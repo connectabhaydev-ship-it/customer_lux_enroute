@@ -137,4 +137,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kOtpDigitsOnly => 'OTP must contain digits only';
+
+  @override
+  String get kEmailAddress => 'Email address';
+
+  @override
+  String get kEnterYourEmail => 'Enter your email address';
+
+  @override
+  String get kPassword => 'Password';
+
+  @override
+  String get kEnterYourPassword => 'Enter your password';
+
+  @override
+  String get kShowPassword => 'Show password';
+
+  @override
+  String get kHidePassword => 'Hide password';
+
+  @override
+  String get kConfirmPassword => 'Confirm password';
+
+  @override
+  String get kEnterConfirmPassword => 'Re-enter your password';
 }

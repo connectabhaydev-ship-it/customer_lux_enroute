@@ -39,7 +39,7 @@ abstract final class AppRadius {
 
   // ── Semantic (M3 component defaults) ──
   static const BorderRadius button = rFull;
-  static const BorderRadius input = rXs;
+  static const BorderRadius input = rFull; // design: pill fields
   static const BorderRadius chip = rSm;
   static const BorderRadius card = rMd;
   static const BorderRadius fab = rLg;

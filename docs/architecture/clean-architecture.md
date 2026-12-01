@@ -255,6 +255,16 @@ Widgets use `context.l10n`. Code without a `BuildContext` (validators, network, 
 
 The only spinner: `AppLoadingIndicator(size: small | medium | large, color:)`, or `.page()` for a centred, large loader. `AppButton` uses it for `isLoading`. Raw `CircularProgressIndicator` / `LinearProgressIndicator` / `CupertinoActivityIndicator` fail `single_loader_test`. Placeholders for content still to come use `skeletonize()`.
 
+## Text fields
+
+| Widget | What |
+|---|---|
+| `CustomFormField` | Optional label above, then a filled pill field (theme `inputDecorationTheme`) with an optional provided-asset `prefixIcon` / `suffixIcon`. `nextFocusNode` moves focus on submit and sets the keyboard action to next (otherwise done). |
+| `EmailField` | Label "Email address", email icon, email keyboard and autofill, `AppValidators.email` |
+| `PasswordField` | Label "Password", lock icon, eye / eye-slash toggle (`ValueNotifier`, key `common_passwordField_visibilityToggle`), password autofill, `AppValidators.loginPassword` (pass `AppValidators.password` + `AutofillHints.newPassword` on sign-up). **Confirm password:** `PasswordField.confirm(passwordController: _password)`, which uses the confirm label/hint, a must-match validator and new-password autofill. |
+
+The screen owns and disposes the `controller` / `focusNode` and passes them in. Build new specialised fields (phone, search …) on `CustomFormField`.
+
 ## Buttons — `AppButton`
 
 All app buttons use `AppButton` (`core/widgets/buttons/app_button.dart`): a pill-shaped button, 56 dp tall, full width by default, labelled in Large Text (18/500), with press feedback from `PressableContainer`.

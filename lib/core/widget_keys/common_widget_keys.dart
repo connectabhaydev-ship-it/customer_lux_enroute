@@ -14,6 +14,12 @@ abstract final class CommonWidgetKeys {
 
   // ══ Feature: Common
 
+  // ── Screen: Password field | lib/core/widgets/text_fields/password_field.dart
+  /// Show / hide password toggle | PressableContainer | tap
+  static const passwordVisibilityToggle = ValueKey<String>(
+    'common_passwordField_visibilityToggle',
+  );
+
   // ── Screen: Flavor banner (DEV / STAGING, every screen) | lib/app/flavor_banner.dart
   /// Flavor ribbon, top-right | Banner | read
   static const flavorBanner = ValueKey<String>('common_shared_flavorBanner');

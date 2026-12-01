@@ -6,7 +6,8 @@ import '../../tokens/app_sizes.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_text_styles.dart';
 
-/// Filled fields on the muted surface; outline only on focus and error.
+/// Filled pill fields on the muted surface with a light outline; primary
+/// outline on focus, error colour on error (design: text fields).
 @immutable
 abstract final class CustomInputDecorationTheme {
   const CustomInputDecorationTheme._();
@@ -31,8 +32,8 @@ abstract final class CustomInputDecorationTheme {
         vertical: AppSpacing.smd,
       ),
       border: border(),
-      enabledBorder: border(),
-      disabledBorder: border(),
+      enabledBorder: border(colors.outlineVariant),
+      disabledBorder: border(colors.outlineVariant),
       focusedBorder: border(colors.primary, AppSizes.focusOutline),
       errorBorder: border(colors.error),
       focusedErrorBorder: border(colors.error, AppSizes.focusOutline),

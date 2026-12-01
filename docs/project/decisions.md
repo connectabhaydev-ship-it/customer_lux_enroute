@@ -2,6 +2,16 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — Text fields: `CustomFormField`, `EmailField`, `PasswordField`
+
+- **Design:** pill fields with a light outline. Following the token rule, `AppRadius.input` was remapped to `rFull` and the theme's enabled border set to `outlineVariant`, so no call site changes.
+- **The label and the text use Body (14/400),** since the stylesheet has no separate label style.
+- **From pcs:** the `nextFocusNode` pattern, reviewed before adopting. pcs owned focus inside the field; here the screen owns and disposes the nodes.
+- **Password visibility** uses a `ValueNotifier` (no `setState`) and is disposed. The toggle is a `PressableContainer` with a widget key and screen-reader label.
+- **Strings** are in the ARB file (`kEmailAddress`, `kEnterYourEmail`, `kPassword`, `kEnterYourPassword`, `kShowPassword`, `kHidePassword`).
+- **"Forgot password?" link:** not built yet; it comes with the text-link component.
+- **New rule:** code from elsewhere is reviewed for bugs before it's added.
+
 ## 2026-12-01 — One loader: `AppLoadingIndicator`
 
 - **Fills the existing stub:** a Material circular indicator with size tokens (16/24/48), a 2 dp stroke, and the theme's primary colour by default; `.page()` centres it.

@@ -2,7 +2,7 @@
 
 Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**3 keys** · 0 of them are key builders that end with an id (shown as `<id>`).
+**4 keys** · 0 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -18,6 +18,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 No new keys yet.
 
 ## Common
+
+### Password field
+
+`lib/core/widgets/text_fields/password_field.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Show / hide password toggle | `PressableContainer` | tap | `common_passwordField_visibilityToggle` | `CommonWidgetKeys.passwordVisibilityToggle` |
 
 ### Flavor banner (DEV / STAGING, every screen)
 

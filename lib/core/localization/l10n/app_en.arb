@@ -58,5 +58,13 @@
       }
     }
   },
-  "kOtpDigitsOnly": "OTP must contain digits only"
+  "kOtpDigitsOnly": "OTP must contain digits only",
+  "kEmailAddress": "Email address",
+  "kEnterYourEmail": "Enter your email address",
+  "kPassword": "Password",
+  "kEnterYourPassword": "Enter your password",
+  "kShowPassword": "Show password",
+  "kHidePassword": "Hide password",
+  "kConfirmPassword": "Confirm password",
+  "kEnterConfirmPassword": "Re-enter your password"
 }

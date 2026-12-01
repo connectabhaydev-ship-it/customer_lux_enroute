@@ -124,7 +124,7 @@ core/
     ├── pressable_container   ✅ the only tap wrapper for custom items (press scale, feedback, semantics)
     ├── buttons/app_button   ✅ AppButton: primary / destructive / secondary (+ icon, loading, disabled)
     ├── app_loading_indicator   ✅ the only spinner (small/medium/large, .page())
-    ├── text_fields/custom_form_field   stub
+    ├── text_fields/   ✅ CustomFormField (label + pill field), EmailField, PasswordField + text_fields.dart barrel
     └── app_bars/ bottom_nav_bar/ bottom_sheets/ checkboxes/ dialogs/ dropdowns/
         otp_fields/ pull_to_refresh/ radio_buttons/   empty — styled widgets come with the design system
 ```

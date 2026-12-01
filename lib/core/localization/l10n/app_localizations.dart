@@ -321,6 +321,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OTP must contain digits only'**
   String get kOtpDigitsOnly;
+
+  /// No description provided for @kEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get kEmailAddress;
+
+  /// No description provided for @kEnterYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address'**
+  String get kEnterYourEmail;
+
+  /// No description provided for @kPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get kPassword;
+
+  /// No description provided for @kEnterYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get kEnterYourPassword;
+
+  /// No description provided for @kShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get kShowPassword;
+
+  /// No description provided for @kHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get kHidePassword;
+
+  /// No description provided for @kConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get kConfirmPassword;
+
+  /// No description provided for @kEnterConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get kEnterConfirmPassword;
 }
 
 class _AppLocalizationsDelegate

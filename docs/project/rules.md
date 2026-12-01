@@ -1,6 +1,10 @@
-# Lux Enroute customer app: working rules
+# Working rules — Lux Enroute customer app
 
 Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the same structure, flavors and rules. The knowledge base is in `docs/` (start at `docs/README.md`).
+
+## No tool names in project files
+- Never write a tool name in code, comments, tests, scripts, docs or file names.
+- These rules live in `docs/project/rules.md`. Tool-specific config files stay local and only point here.
 
 ## Working efficiently (save tokens)
 - Read only what the task needs: `grep`/`sed -n` for the relevant lines, never whole large files. Don't re-read a file you just edited.
@@ -12,6 +16,17 @@ Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the
 ## Reference projects
 - **pcs** (the template this app's structure came from): `~/Documents/Personal/pcs`. Use it as a reference **only when the developer asks**, and never copy project-specific code from it.
 - **Zippiee driver app** (source of the widget-key system and `tool/` scripts): `~/AndroidStudioProjects/zippiee/zippiee_mobile_driver`.
+
+## Code from elsewhere: review and fix
+- Any code taken from elsewhere (pcs, Zippiee, docs, snippets, older files in this repo) is **reviewed for bugs before it's added**. Look for:
+  - un-awaited or hanging futures;
+  - missing `dispose`;
+  - null or cast errors;
+  - wrong colours or values;
+  - leaked secrets or logs;
+  - deprecated APIs;
+  - rule violations (raw values, `setState`, icons …).
+- Fix the bugs, adapt the code to this project's rules, and list what was fixed in the reply (and in `decisions.md` if it's significant). Never copy code verbatim just because it works elsewhere.
 
 ## Reuse first: check before you create
 Before writing anything new or using a raw value, search the code for something that already does it:
