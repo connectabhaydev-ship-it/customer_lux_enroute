@@ -18,7 +18,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppCheckbox` | Checkbox with optional label |
 | `AppTextLink`, `AppRichTextLink` | Text links ("Forgot password?"); text + link ("Don't have an account? Sign Up") |
 | `RouteStops` | Pickup → drop-off timeline (yellow → black dots), `onDark` for dark screens |
-| `AppStatusLabel` + `AppTone` | Dot + status text (assigned / pending / completed / cancelled) |
+| `AppStatusLabel` + `AppTone` | Dot + status text: assigned = `neutral` (gray), pending = `warning` (yellow), completed = `success`, cancelled = `error` |
 | `AppInfoBanner` | Tinted notice box with title + message ("Driver assignment pending") |
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
 | `AppTile` (pill / card) | Places, menu rows, payment methods, help options |

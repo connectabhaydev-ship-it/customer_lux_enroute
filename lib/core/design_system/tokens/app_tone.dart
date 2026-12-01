@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 
 /// Semantic colour of statuses and banners, mapped onto the stylesheet
-/// palette through the theme. (The palette has no blue/info colour.)
+/// palette through the theme. No extra colours: trip statuses use these four
+/// (assigned = neutral, pending = warning, completed = success, cancelled = error).
 enum AppTone {
-  /// Gray: pending, informational.
+  /// Gray: driver assigned, informational.
   neutral,
 
   /// Green: completed, confirmed.
   success,
 
-  /// Yellow: waiting, needs attention.
+  /// Yellow: pending (e.g. driver pending), needs attention.
   warning,
 
   /// Red: cancelled, failed.

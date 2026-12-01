@@ -2,6 +2,10 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — Trip status colours
+
+- The design's blue for "Driver assigned" isn't in the palette. The developer chose **gray (`AppTone.neutral`) for assigned and yellow (`AppTone.warning`) for pending**. No new colour token was added.
+
 ## 2026-12-01 — Logo, edit icon, backend images
 
 - **Logo:** the transparent launcher icon is the Lux Enroute logo, so it was moved and renamed to `assets/images/app_logo.png` (`Assets.images.appLogo`). The launcher icon stays in `ic_launcher/`.
