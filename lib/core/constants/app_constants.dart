@@ -15,4 +15,8 @@ abstract final class AppConstants {
   static const ScrollPhysics defaultScrollPhysics = BouncingScrollPhysics();
 
   static const int otpLength = 6;
+
+  /// Wait before "Resend code" is enabled, and the countdown tick.
+  static const Duration otpResendWait = Duration(seconds: 30);
+  static const Duration countdownTick = Duration(seconds: 1);
 }

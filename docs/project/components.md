@@ -12,6 +12,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `EmailField`, `PasswordField` (`.confirm`), `PhoneField` | Specialised fields |
 | `AppSelectField` | Tap-to-choose field (date/time, hours, lists) |
 | `OtpField` | One-time code boxes |
+| `ResendCodeTimer` | "Resend code in 00:30" countdown → "Resend code" link |
 | `AppSegmentedControl<T>` | Equal-width options, one selected (Upcoming/Past, Pickup ↔ Hourly) |
 | `AppCheckbox` | Checkbox with optional label |
 | `AppTextLink`, `AppRichTextLink` | Text links ("Forgot password?"); text + link ("Don't have an account? Sign Up") |

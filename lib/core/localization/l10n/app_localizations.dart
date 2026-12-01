@@ -387,6 +387,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter your phone number'**
   String get kEnterYourPhone;
+
+  /// No description provided for @kResendCodeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in'**
+  String get kResendCodeIn;
+
+  /// No description provided for @kResendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get kResendCode;
 }
 
 class _AppLocalizationsDelegate

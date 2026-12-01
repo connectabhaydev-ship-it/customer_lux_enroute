@@ -170,4 +170,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kEnterYourPhone => 'Enter your phone number';
+
+  @override
+  String get kResendCodeIn => 'Resend code in';
+
+  @override
+  String get kResendCode => 'Resend code';
 }

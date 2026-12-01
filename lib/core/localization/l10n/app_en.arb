@@ -69,5 +69,7 @@
   "kEnterConfirmPassword": "Re-enter your password",
   "kVerificationCode": "Verification code",
   "kPhoneNumber": "Phone number",
-  "kEnterYourPhone": "Enter your phone number"
+  "kEnterYourPhone": "Enter your phone number",
+  "kResendCodeIn": "Resend code in",
+  "kResendCode": "Resend code"
 }

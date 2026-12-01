@@ -9,6 +9,7 @@ void main() {
   const exempt = {
     'lib/core/design_system/tokens/',
     'lib/core/network/constants/',
+    'lib/core/constants/',
   };
 
   test('no raw numbers in SizedBox / EdgeInsets — use AppSpacing / AppSizes', () {

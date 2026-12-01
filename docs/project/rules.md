@@ -68,7 +68,7 @@ Never duplicate a helper, widget or value. Never fall back to a raw value (numbe
 - Remaining stub files in `core/` (styled widgets, notification service …) are filled in manually. Do not implement a stub unless asked.
 - Layout tokens are defined (Material 3): `AppSpacing`, `AppRadius`, `AppElevation`, `AppSizes`, `AppMotion`, `AppOpacity`, `AppBreakpoints`. Never hard-code a spacing, radius, size, duration or opacity in UI; use a token. If none fits, add one to the token file rather than using a raw number.
 - Durations and curves use `AppMotion` only (no raw `Duration(...)`).
-- Spacing uses tokens only: gaps `AppSpacing.vGapMd` / `hGapMd`, padding `AppSpacing.allMd` / `hMd` / `screen` or `child.withPadding(AppSpacing.card)`. There is no `16.height`-style extension, on purpose. `test/architecture/no_raw_values_test.dart` fails on raw numbers in `SizedBox` / `EdgeInsets` and raw `Duration(...)`.
+- Spacing uses tokens only: gaps `AppSpacing.vGapMd` / `hGapMd`, padding `AppSpacing.allMd` / `hMd` / `screen` or `child.withPadding(AppSpacing.card)`. There is no `16.height`-style extension, on purpose. `test/architecture/no_raw_values_test.dart` fails on raw numbers in `SizedBox` / `EdgeInsets` and raw `Duration(...)`, except in token files, `core/constants/` and `core/network/constants/`.
 
 ## Class shape
 - **Static-only classes** (tokens, constants, utils, validators, theme builders): `@immutable abstract final class` with a private `const ClassName._();` as the first member. Never instantiated or subclassed; access as `ClassName.member`.

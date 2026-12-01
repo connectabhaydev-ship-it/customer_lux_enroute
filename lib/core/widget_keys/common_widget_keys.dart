@@ -48,6 +48,17 @@ abstract final class CommonWidgetKeys {
   static ValueKey<String> segment(String id) =>
       ValueKey<String>('common_segmentedControl_option_$id');
 
+  // ── Screen: Resend code timer | lib/core/widgets/otp_fields/resend_code_timer.dart
+  /// Countdown text ("Resend code in 00:30") | Text | read
+  static const resendCountdown = ValueKey<String>(
+    'common_resendTimer_countdownText',
+  );
+
+  /// "Resend code" link after the countdown | AppTextLink | tap
+  static const resendCodeButton = ValueKey<String>(
+    'common_resendTimer_resendButton',
+  );
+
   // ── Screen: Password field | lib/core/widgets/text_fields/password_field.dart
   /// Show / hide password toggle | PressableContainer | tap
   static const passwordVisibilityToggle = ValueKey<String>(
