@@ -8,7 +8,6 @@ import '../../../../core/network/network.dart';
 import '../../../../core/validators/validators.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
-import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../../domain/entities/otp_purpose.dart';
 import '../args/verify_otp_args.dart';
@@ -103,16 +102,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
             subtitle: l10n.kCreateAccountSubtitle,
             children: [
               FieldTitle(l10n.kFullName),
-              CustomFormField(
+              NameField(
                 key: AuthWidgetKeys.signUpFullNameField,
                 controller: _name,
                 focusNode: _nameFocus,
                 nextFocusNode: _emailFocus,
-                hintText: l10n.kEnterFullName,
-                prefixIcon: Assets.svgs.person.path,
-                textCapitalization: TextCapitalization.words,
-                autofillHints: const [AutofillHints.name],
-                validator: AppValidators.name,
               ),
               AppSpacing.vGapMd,
               FieldTitle(l10n.kEmailAddress),
