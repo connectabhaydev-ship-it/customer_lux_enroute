@@ -23,6 +23,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppAvatar` | Circular profile photo, person-icon fallback, optional edit badge |
 | `AppTile` (pill / card) | Places, menu rows, payment methods, help options |
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
+| Calendar (`CalendarDatePicker` / `showDatePicker`) | Themed by `CustomDatePickerTheme`: selected day black square. No package. |
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
 | `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav |
 | `AppBottomNavBar` | Bottom tabs (Home / Trip History / Profile), yellow active + indicator |

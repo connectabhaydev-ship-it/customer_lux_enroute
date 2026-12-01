@@ -4,6 +4,7 @@ export 'theme/component_themes/custom_app_bar_theme.dart';
 export 'theme/component_themes/custom_bottom_sheet_theme.dart';
 export 'theme/component_themes/custom_button_theme.dart';
 export 'theme/component_themes/custom_card_theme.dart';
+export 'theme/component_themes/custom_date_picker_theme.dart';
 export 'theme/component_themes/custom_dialog_theme.dart';
 export 'theme/component_themes/custom_input_decoration_theme.dart';
 export 'theme/component_themes/custom_switch_theme.dart';

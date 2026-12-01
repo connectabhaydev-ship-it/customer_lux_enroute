@@ -10,6 +10,7 @@ import 'component_themes/custom_app_bar_theme.dart';
 import 'component_themes/custom_bottom_sheet_theme.dart';
 import 'component_themes/custom_button_theme.dart';
 import 'component_themes/custom_card_theme.dart';
+import 'component_themes/custom_date_picker_theme.dart';
 import 'component_themes/custom_dialog_theme.dart';
 import 'component_themes/custom_input_decoration_theme.dart';
 import 'component_themes/custom_switch_theme.dart';
@@ -94,6 +95,7 @@ abstract final class AppLightTheme {
       outlinedButtonTheme: CustomButtonTheme.outlined(colors),
       textButtonTheme: CustomButtonTheme.text(colors),
       cardTheme: CustomCardTheme.light(colors),
+      datePickerTheme: CustomDatePickerTheme.light(colors),
       bottomSheetTheme: CustomBottomSheetTheme.light(colors),
       dividerTheme: DividerThemeData(
         color: colors.outlineVariant,
