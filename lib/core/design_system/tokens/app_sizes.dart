@@ -30,7 +30,12 @@ abstract final class AppSizes {
 
   // ── Components (M3 defaults) ──
   static const double buttonHeight = 40;
-  static const double buttonHeightLg = 56;
+
+  /// Default `AppButton` height (design).
+  static const double buttonHeightLg = 72;
+
+  /// Social sign-in buttons (Continue with email / Apple / Google).
+  static const double socialButtonHeight = 42;
   static const double inputHeight = 56;
   static const double otpBoxHeight = 56;
 

@@ -62,6 +62,7 @@ class WelcomeScreen extends StatelessWidget {
                     key: AuthWidgetKeys.welcomeEmailButton,
                     label: l10n.kContinueWithEmail,
                     icon: Assets.svgs.email.svg(),
+                    height: AppSizes.socialButtonHeight,
                     onPressed: () => context.push(LoginScreen.routeName),
                   ),
                   AppSpacing.vGapSm,

@@ -295,7 +295,7 @@ The screen owns and disposes the `controller` / `focusNode` and passes them in. 
 
 ## Buttons — `AppButton`
 
-All app buttons use `AppButton` (`core/widgets/buttons/app_button.dart`): a pill-shaped button, 56 dp tall, full width by default, labelled in Large Text (18/500), with press feedback from `PressableContainer`.
+All app buttons use `AppButton` (`core/widgets/buttons/app_button.dart`): a pill-shaped button, 72 dp tall by default (social sign-in buttons use `AppSizes.socialButtonHeight`, 42), full width by default, labelled in Large Text (18/500), with press feedback from `PressableContainer`.
 
 | Variant | Look | Use |
 |---|---|---|
