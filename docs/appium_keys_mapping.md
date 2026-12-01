@@ -2,7 +2,7 @@
 
 Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**5 keys** · 0 of them are key builders that end with an id (shown as `<id>`).
+**11 keys** · 0 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -18,6 +18,26 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 No new keys yet.
 
 ## Common
+
+### Shared buttons
+
+`lib/core/widgets/buttons/app_circle_button.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Back button (default; a screen with two passes its own) | `AppCircleButton.back` | tap | `common_shared_backButton` | `CommonWidgetKeys.backButton` |
+| Close (✕) button of dialogs and sheets | `AppCircleButton.close` | tap | `common_shared_closeButton` | `CommonWidgetKeys.closeButton` |
+
+### Confirmation dialog
+
+`lib/core/widgets/dialogs/app_dialog.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Dialog card root | `AppDialog` | wait | `common_dialog_page` | `CommonWidgetKeys.dialog` |
+| Title | `Text` | read | `common_dialog_titleText` | `CommonWidgetKeys.dialogTitle` |
+| Main action ("Yes, Cancel", "Logout") | `AppButton` | tap | `common_dialog_confirmButton` | `CommonWidgetKeys.dialogConfirmButton` |
+| Secondary text action ("Cancel") | `PressableContainer` | tap | `common_dialog_cancelButton` | `CommonWidgetKeys.dialogCancelButton` |
 
 ### Password field
 

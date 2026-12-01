@@ -269,6 +269,11 @@ The screen owns and disposes the `controller` / `focusNode` and passes them in. 
 
 `OtpField(controller:, focusNode:, onCompleted:)` shows `AppConstants.otpLength` boxes. The active box gets a yellow outline and cursor, empty boxes show a dash, and the error state is red. It's one hidden `TextField`, so keyboard, paste, backspace and SMS autofill (`oneTimeCode`) are native. It validates with `AppValidators.otp` inside a `Form`. Appium key: `common_otpField_input` (type the whole code). The resend timer below it is a separate component (to do).
 
+## Round buttons and dialogs
+
+- **`AppCircleButton`:** a white circle with a soft shadow and a provided icon. `.close()` (red ✕, key `common_shared_closeButton`) closes dialogs and sheets; `.back()` (←, key `common_shared_backButton`) is the app's back button. Screen-reader labels default to the platform's "Close" / "Back".
+- **`AppDialog.show(context, icon:, title:, message:, confirmLabel:, cancelLabel:, tone:, ringedIcon:)`** returns `true` for the main action and `false` for cancel, close or tapping outside. `tone: destructive` gives a red badge and button; `neutral` gives a gray badge and black button. `ringedIcon: false` gives a single circle (Logout). Without a context (blocs, services), use `getIt<BaseDialogService>().confirm(...)`.
+
 ## Buttons — `AppButton`
 
 All app buttons use `AppButton` (`core/widgets/buttons/app_button.dart`): a pill-shaped button, 56 dp tall, full width by default, labelled in Large Text (18/500), with press feedback from `PressableContainer`.

@@ -101,7 +101,7 @@ core/
 │   ├── logger_service/ ✅ AppLogger (static facade — the only way to log), BaseLoggerService,
 │   │                      ConsoleLoggerService (package:logger, silent in release) + logger_service.dart barrel
 │   ├── auth_service/   ✅ BaseAuthService contract only — AuthService comes with the auth feature
-│   ├── dialog_service/ ✅ BaseDialogService contract only — implementation comes with the design system
+│   ├── dialog_service/ ✅ BaseDialogService.confirm + AppDialogService (shows AppDialog) + dialog_service.dart barrel
 │   ├── navigation_service/
 │   │   ├── navigation_service.dart   ✅ BaseNavigationService + global navigatorKey
 │   │   ├── router.dart               ✅ GoRouter + appRoute() helper
@@ -122,6 +122,8 @@ core/
 └── widgets/            widgets.dart barrel
     ├── common_divider, universal_image   ✅ (theme-driven)
     ├── pressable_container   ✅ the only tap wrapper for custom items (press scale, feedback, semantics)
+    ├── buttons/app_circle_button   ✅ AppCircleButton: round icon button (.close() / .back() + keys)
+    ├── dialogs/   ✅ AppDialog: confirmation dialog (tone, ringed badge) + dialogs.dart barrel
     ├── buttons/app_button   ✅ AppButton: primary / destructive / secondary (+ icon, loading, disabled)
     ├── app_loading_indicator   ✅ the only spinner (small/medium/large, .page())
     ├── otp_fields/    ✅ OtpField (6 boxes, built-in TextField, SMS autofill) + otp_fields.dart barrel

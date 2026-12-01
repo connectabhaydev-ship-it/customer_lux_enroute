@@ -1,17 +1,19 @@
-/// Blocking success / error dialogs. The implementation (e.g.
-/// `AlertDialogService`) is added with the design system.
-abstract class BaseDialogService {
-  void showSuccessAlert({
-    required String message,
-    String? title,
-    void Function()? onTap,
-    String? buttonText,
-  });
+import 'package:flutter/widgets.dart';
 
-  void showErrorAlert({
+import '../../widgets/dialogs/app_dialog.dart';
+
+/// Confirmation dialogs without a `BuildContext` (blocs, services).
+/// In widgets, call `AppDialog.show(context, ...)` directly.
+abstract interface class BaseDialogService {
+  /// Shows [AppDialog]; `true` for the main action, `false` otherwise
+  /// (also when no navigator is mounted).
+  Future<bool> confirm({
+    required Widget icon,
+    required String title,
     required String message,
-    String? title,
-    void Function()? onTap,
-    String? buttonText,
+    required String confirmLabel,
+    String? cancelLabel,
+    AppDialogTone tone,
+    bool ringedIcon,
   });
 }

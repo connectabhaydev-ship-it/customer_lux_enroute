@@ -14,6 +14,30 @@ abstract final class CommonWidgetKeys {
 
   // ══ Feature: Common
 
+  // ── Screen: Shared buttons | lib/core/widgets/buttons/app_circle_button.dart
+  /// Back button (default; a screen with two passes its own) | AppCircleButton.back | tap
+  static const backButton = ValueKey<String>('common_shared_backButton');
+
+  /// Close (✕) button of dialogs and sheets | AppCircleButton.close | tap
+  static const closeButton = ValueKey<String>('common_shared_closeButton');
+
+  // ── Screen: Confirmation dialog | lib/core/widgets/dialogs/app_dialog.dart
+  /// Dialog card root | AppDialog | wait
+  static const dialog = ValueKey<String>('common_dialog_page');
+
+  /// Title | Text | read
+  static const dialogTitle = ValueKey<String>('common_dialog_titleText');
+
+  /// Main action ("Yes, Cancel", "Logout") | AppButton | tap
+  static const dialogConfirmButton = ValueKey<String>(
+    'common_dialog_confirmButton',
+  );
+
+  /// Secondary text action ("Cancel") | PressableContainer | tap
+  static const dialogCancelButton = ValueKey<String>(
+    'common_dialog_cancelButton',
+  );
+
   // ── Screen: Password field | lib/core/widgets/text_fields/password_field.dart
   /// Show / hide password toggle | PressableContainer | tap
   static const passwordVisibilityToggle = ValueKey<String>(

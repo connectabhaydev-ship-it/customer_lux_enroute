@@ -39,6 +39,13 @@ abstract final class AppSizes {
   static const double listTileHeightLg = 72;
   static const double chipHeight = 32;
   static const double fabSize = 56;
+
+  /// Round icon button (close / back): the minimum touch target.
+  static const double circleButton = minTouchTarget;
+
+  /// Dialog icon badge: outer circle, inner ring, icon.
+  static const double dialogBadge = 96;
+  static const double dialogBadgeInner = 40;
   static const double bottomSheetDragHandleWidth = 32;
   static const double bottomSheetDragHandleHeight = 4;
   static const double progressIndicatorSm = 16;

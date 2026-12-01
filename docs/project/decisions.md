@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — `AppCircleButton` + `AppDialog`, dialog service contract changed
+
+- **`AppCircleButton`** is the generic round button, so close and back share one look (design: the ✕ in the dialog corner). The presets carry the shared widget keys.
+- **`AppDialog`** covers all three designs: destructive (Cancel Ride, Logout) and neutral (Delete Account), ringed or plain badge, optional red text action. The badge tints are the tone colour at `AppOpacity.dragged` / `disabledContent`, so no new colours.
+- **`BaseDialogService`:** the stub's `showSuccessAlert` / `showErrorAlert` were replaced by `confirm()` → `Future<bool>`, since every design is a confirmation and toasts already cover success/error feedback. `AppDialogService` shows `AppDialog` on the global navigator and returns `false` when none is mounted.
+- **Bug fixed in review:** `.back()` would have been announced as "Close".
+
 ## 2026-12-01 — `OtpField` without `pinput`
 
 - **pcs used `pinput`; ours is built on Flutter's `TextField`,** under the no-new-packages rule. One invisible field drives the drawn boxes, so keyboard, paste, backspace and SMS autofill stay native.

@@ -38,6 +38,9 @@ class ServiceLocator {
       )
       ..registerLazySingleton<BaseNavigationService>(NavigationService.new)
       ..registerLazySingleton<BaseAlertService>(ToastAlertService.new)
+      ..registerLazySingleton<BaseDialogService>(
+        () => AppDialogService(getIt()),
+      )
       ..registerSingletonAsync<BaseStorageService>(
         () => _timed(_ServiceLabel.storage, () => HiveStorageService().init()),
       )
