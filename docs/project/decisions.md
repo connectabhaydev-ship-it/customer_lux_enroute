@@ -9,6 +9,7 @@ Newest first. One entry per decision: what, why, date.
 
 - `StatefulShellRoute.indexedStack` keeps tabs alive; the tab index comes from go_router, so no Cubit.
 - Logout moved Home → Profile (`home_home_logoutButton` → `profile_profile_logoutButton`, approved).
+- Removed `core/services/navigation_service/navigation_args/` (empty barrel; args live in `features/<f>/presentation/args/`) and the `bottom_nav_bar_wrapper.dart` stub (replaced by `DashboardShell`).
 - Follow-up (driver app): its own tab shell when its design arrives.
 
 ## 2026-12-01 — Bottom nav bar (`feature/2026-12-01-dashboard-bottom-nav`)
