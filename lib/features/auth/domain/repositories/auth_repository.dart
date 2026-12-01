@@ -5,6 +5,7 @@ import '../entities/resend_otp_param.dart';
 import '../entities/reset_password_param.dart';
 import '../entities/session_entity.dart';
 import '../entities/sign_up_param.dart';
+import '../entities/user_entity.dart';
 import '../entities/verify_otp_param.dart';
 
 abstract class AuthRepository {
@@ -28,4 +29,7 @@ abstract class AuthRepository {
 
   /// Tells the server (best effort), then clears the local session.
   Future<Either<Exception, void>> logout();
+
+  /// The signed-in user from the current session, or null when signed out.
+  UserEntity? get currentUser;
 }

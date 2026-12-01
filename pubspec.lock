@@ -669,14 +669,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.0"
-  loading_overlay:
-    dependency: "direct main"
-    description:
-      name: loading_overlay
-      sha256: bc57f07b2a82a7fb0af17749abb91db3ebbc2b580d2796cfc76e8f2e2e6e50bd
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.7.0"
   logger:
     dependency: "direct main"
     description:

@@ -24,6 +24,12 @@ final class EnvStaging implements EnvValues {
   @EnviedField(varName: EnvKeys.muteApi)
   static final bool _muteApi = _EnvStaging._muteApi;
 
+  @EnviedField(varName: EnvKeys.debugEmail)
+  static final String _debugEmail = _EnvStaging._debugEmail;
+
+  @EnviedField(varName: EnvKeys.debugPassword)
+  static final String _debugPassword = _EnvStaging._debugPassword;
+
   @override
   String get appName => _appName;
 
@@ -38,4 +44,10 @@ final class EnvStaging implements EnvValues {
 
   @override
   bool get muteApi => _muteApi;
+
+  @override
+  String get debugEmail => _debugEmail;
+
+  @override
+  String get debugPassword => _debugPassword;
 }

@@ -25,6 +25,8 @@ class DashboardShell extends StatelessWidget {
     return AppScaffold(
       key: DashboardWidgetKeys.page,
       padded: false,
+      // Tabs own their top inset (Profile draws behind the status bar).
+      safeTop: false,
       body: navigationShell,
       bottomNavigationBar: AppBottomNavBar(
         currentIndex: navigationShell.currentIndex,

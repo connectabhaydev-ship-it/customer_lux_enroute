@@ -38,7 +38,6 @@ dependencies:
   # UI
   toastification: ^3.2.2
   skeletonizer: ^3.0.0
-  loading_overlay: ^0.7.0
   lottie: ^3.8.2
   flutter_svg: ^2.5.1
 

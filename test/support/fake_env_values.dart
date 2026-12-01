@@ -8,6 +8,8 @@ class FakeEnvValues implements EnvValues {
     this.termsUrl = 'https://test.invalid/terms',
     this.privacyUrl = 'https://test.invalid/privacy',
     this.muteApi = false,
+    this.debugEmail = '',
+    this.debugPassword = '',
   });
 
   @override
@@ -24,4 +26,10 @@ class FakeEnvValues implements EnvValues {
 
   @override
   final bool muteApi;
+
+  @override
+  final String debugEmail;
+
+  @override
+  final String debugPassword;
 }

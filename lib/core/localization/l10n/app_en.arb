@@ -5,6 +5,7 @@
   "kYouAreOnline": "You are back online",
   "kSessionExpired": "Your session has expired. Please sign in again.",
   "kCancel": "Cancel",
+  "kPleaseWait": "Please wait",
   "kOpenSettings": "Open Settings",
   "kPermissionRequired": "Permission Required",
   "kPermissionRequiredDescription": "This permission is required to use this feature. Please enable it in settings.",
@@ -119,6 +120,14 @@
   "kTripHistory": "Trip History",
   "kProfile": "Profile",
   "kLogout": "Logout",
+  "kPersonalDetails": "Personal Details",
+  "kChangePassword": "Change Password",
+  "kPayment": "Payment",
+  "kDeleteAccount": "Delete Account",
+  "kDeleteAccountTitle": "Delete Account?",
+  "kDeleteAccountMessage": "Are you sure you want to delete your account?",
+  "kLogoutTitle": "Leaving Already?",
+  "kLogoutMessage": "Are you sure you want to log out of your account?",
   "@kEnterCodeSentTo": {
     "placeholders": {
       "destination": {

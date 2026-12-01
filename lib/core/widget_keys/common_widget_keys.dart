@@ -89,4 +89,8 @@ abstract final class CommonWidgetKeys {
   // ── Screen: Flavor banner (DEV / STAGING, every screen) | lib/app/flavor_banner.dart
   /// Flavor ribbon, top-right | Banner | read
   static const flavorBanner = ValueKey<String>('common_shared_flavorBanner');
+
+  // ── Screen: Loading overlay | lib/core/widgets/dialogs/app_loading_overlay.dart
+  /// Blocking loading overlay | AppLoadingOverlay | wait | added 2026-12-02
+  static const loadingOverlay = ValueKey<String>('common_loadingOverlay_page');
 }

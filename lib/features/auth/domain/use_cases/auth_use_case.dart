@@ -5,6 +5,7 @@ import '../entities/resend_otp_param.dart';
 import '../entities/reset_password_param.dart';
 import '../entities/session_entity.dart';
 import '../entities/sign_up_param.dart';
+import '../entities/user_entity.dart';
 import '../entities/verify_otp_param.dart';
 import '../repositories/auth_repository.dart';
 
@@ -36,4 +37,6 @@ class AuthUseCase {
       _repository.resetPassword(params);
 
   Future<Either<Exception, void>> logout() => _repository.logout();
+
+  UserEntity? get currentUser => _repository.currentUser;
 }

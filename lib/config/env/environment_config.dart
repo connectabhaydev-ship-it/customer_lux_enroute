@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'app_environment.dart';
 import 'env_values.dart';
 
@@ -30,6 +32,13 @@ final class EnvironmentConfig {
   /// makes features use their offline mock data sources (no network calls).
   /// Always off in production, whatever the env file says.
   bool get muteApi => values.muteApi && !isProduction;
+
+  /// Test login prefilled on Login (`DEBUG_EMAIL` / `DEBUG_PASSWORD`).
+  /// Empty outside debug builds and in production, whatever the env file says.
+  String get debugEmail => _debugOnly(values.debugEmail);
+  String get debugPassword => _debugOnly(values.debugPassword);
+
+  String _debugOnly(String value) => kDebugMode && !isProduction ? value : '';
 
   String get appName => values.appName;
   String get apiBaseUrl => values.apiBaseUrl;

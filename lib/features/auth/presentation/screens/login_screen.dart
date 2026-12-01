@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../config/env/environment_config.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/network/network.dart';
@@ -27,8 +28,13 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _email = TextEditingController();
-  final _password = TextEditingController();
+  // Debug builds prefill the test login from the env (empty otherwise).
+  final _email = TextEditingController(
+    text: EnvironmentConfig.instance.debugEmail,
+  );
+  final _password = TextEditingController(
+    text: EnvironmentConfig.instance.debugPassword,
+  );
   final _emailFocus = FocusNode();
   final _passwordFocus = FocusNode();
 

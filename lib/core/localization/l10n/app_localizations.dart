@@ -124,6 +124,12 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get kCancel;
 
+  /// No description provided for @kPleaseWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait'**
+  String get kPleaseWait;
+
   /// No description provided for @kOpenSettings.
   ///
   /// In en, this message translates to:
@@ -681,6 +687,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Logout'**
   String get kLogout;
+
+  /// No description provided for @kPersonalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Details'**
+  String get kPersonalDetails;
+
+  /// No description provided for @kChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get kChangePassword;
+
+  /// No description provided for @kPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get kPayment;
+
+  /// No description provided for @kDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get kDeleteAccount;
+
+  /// No description provided for @kDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account?'**
+  String get kDeleteAccountTitle;
+
+  /// No description provided for @kDeleteAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete your account?'**
+  String get kDeleteAccountMessage;
+
+  /// No description provided for @kLogoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving Already?'**
+  String get kLogoutTitle;
+
+  /// No description provided for @kLogoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out of your account?'**
+  String get kLogoutMessage;
 }
 
 class _AppLocalizationsDelegate
