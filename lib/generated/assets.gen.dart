@@ -137,6 +137,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/profile_image_edit.svg
   SvgGenImage get profileImageEdit => const SvgGenImage('assets/svgs/profile_image_edit.svg');
 
+  /// File path: assets/svgs/welcome_intro.svg
+  SvgGenImage get welcomeIntro => const SvgGenImage('assets/svgs/welcome_intro.svg');
+
   /// List of all assets
   List<SvgGenImage> get values => [
     add,
@@ -166,6 +169,7 @@ class $AssetsSvgsGen {
     profile,
     profile1,
     profileImageEdit,
+    welcomeIntro,
   ];
 }
 

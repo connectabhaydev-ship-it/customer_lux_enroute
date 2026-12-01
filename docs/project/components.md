@@ -4,7 +4,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 
 | Component | Use for |
 |---|---|
-| `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, 72 dp default (`height:` → 42 for social sign-in), icon, loading, disabled |
+| `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, 72 dp default (`height:` → 42 for social sign-in), label 16/500 (`AppTextStyles.button`), 20 dp icon, loading, disabled |
 | `AppCircleButton` (`.close` / `.back`) | Round icon buttons: dialog ✕, back |
 | `AppLoadingIndicator` (`.page`) | Every spinner |
 | `PressableContainer` | Making any custom item tappable (press effect) |

@@ -20,7 +20,6 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final title = context.text.headlineLarge;
     return AppScaffold(
       key: AuthWidgetKeys.welcomePage,
       padded: false,
@@ -35,28 +34,20 @@ class WelcomeScreen extends StatelessWidget {
                 children: [
                   const AuthLogo(),
                   AppSpacing.vGapXl,
-                  Text.rich(
-                    TextSpan(
-                      style: title,
-                      children: [
-                        TextSpan(text: '${l10n.kWelcomeTitleStart}\n'),
-                        TextSpan(
-                          text: l10n.kWelcomeTitleAccent,
-                          style: title?.copyWith(
-                            color: context.colors.tertiary,
-                          ),
-                        ),
-                      ],
+                  // Design intro (title, subtitle, illustration) as one provided
+                  // SVG; screen readers get the same text from l10n.
+                  Semantics(
+                    label:
+                        '${l10n.kWelcomeTitleStart} ${l10n.kWelcomeTitleAccent}. '
+                        '${l10n.kWelcomeSubtitle}',
+                    child: ExcludeSemantics(
+                      child: AspectRatio(
+                        aspectRatio: AppSizes.welcomeIntroAspectRatio,
+                        child: Assets.svgs.welcomeIntro.svg(),
+                      ),
                     ),
                   ),
-                  AppSpacing.vGapSm,
-                  Text(
-                    l10n.kWelcomeSubtitle,
-                    style: context.text.bodyMedium?.copyWith(
-                      color: context.colors.onSurfaceVariant,
-                    ),
-                  ),
-                  const Spacer(),
+                  const Spacer(flex: 3),
                   AppSpacing.vGapXl,
                   AppButton.secondary(
                     key: AuthWidgetKeys.welcomeEmailButton,
@@ -79,6 +70,7 @@ class WelcomeScreen extends StatelessWidget {
                     linkText: l10n.kSignUp,
                     onTap: () => context.push(SignUpScreen.routeName),
                   ),
+                  const Spacer(flex: 2),
                 ],
               ),
             ),

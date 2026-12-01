@@ -56,4 +56,12 @@ abstract final class AppTextStyles {
     fontWeight: AppFonts.medium,
     letterSpacing: 0,
   );
+
+  /// Button label (design: 16 / 500).
+  static const TextStyle button = TextStyle(
+    fontFamily: AppFonts.primary,
+    fontSize: 16,
+    fontWeight: AppFonts.medium,
+    letterSpacing: 0,
+  );
 }

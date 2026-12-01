@@ -78,7 +78,7 @@ class AppButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final AppButtonVariant variant;
 
-  /// Leading icon (a provided asset widget), sized to [AppSizes.iconMd].
+  /// Leading icon (a provided asset widget), sized to [AppSizes.iconSm] (20).
   final Widget? icon;
   final bool isLoading;
 
@@ -119,10 +119,10 @@ class AppButton extends StatelessWidget {
                   IconTheme(
                     data: IconThemeData(
                       color: foreground,
-                      size: AppSizes.iconMd,
+                      size: AppSizes.iconSm,
                     ),
                     child: SizedBox.square(
-                      dimension: AppSizes.iconMd,
+                      dimension: AppSizes.iconSm,
                       child: icon,
                     ),
                   ),
@@ -133,7 +133,7 @@ class AppButton extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.largeText.copyWith(color: foreground),
+                    style: AppTextStyles.button.copyWith(color: foreground),
                   ),
                 ),
               ],

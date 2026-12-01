@@ -57,7 +57,10 @@ abstract final class AppSizes {
   static const double routeLine = borderThin;
 
   /// Logo at the top of auth screens.
-  static const double authLogo = 72;
+  static const double authLogo = 84;
+
+  /// Welcome intro artwork (362 × 215): scales to the screen width.
+  static const double welcomeIntroAspectRatio = 362 / 215;
 
   /// Splash icon: matches the native splash (924 px launcher icon as @4x).
   static const double splashLogo = 231;

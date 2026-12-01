@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — Welcome matches the design; button text and icons
+
+- **Welcome intro:** the provided `welcome_intro.svg` (title, subtitle and illustration in one image) replaces the text title and subtitle, matching the design exactly ("planned" yellow, "ahead" black). It has a screen-reader label built from the existing ARB strings, so it stays accessible and translatable for screen readers.
+- **Button text:** `AppTextStyles.button`, 16/500 (developer spec; the stylesheet had no button style). **Button icon:** 20 dp (`AppSizes.iconSm`).
+- **Auth logo:** height 84 (`AppSizes.authLogo`).
+
 ## 2026-12-01 — Auth screens and routing
 
 - **Screens are built only from shared components**, plus a DRY `AuthFormLayout` (back, logo, header, scrollable form). One common `VerifyOtpScreen` for sign-up and reset.
