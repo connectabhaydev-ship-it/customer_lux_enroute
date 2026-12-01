@@ -20,6 +20,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `RouteStops` | Pickup → drop-off timeline (yellow → black dots), `onDark` for dark screens |
 | `AppStatusLabel` + `AppTone` | Dot + status text (assigned / pending / completed / cancelled) |
 | `AppInfoBanner` | Tinted notice box with title + message ("Driver assignment pending") |
+| `AppAvatar` | Circular profile photo, person-icon fallback, optional edit badge |
 | `AppTile` (pill / card) | Places, menu rows, payment methods, help options |
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |

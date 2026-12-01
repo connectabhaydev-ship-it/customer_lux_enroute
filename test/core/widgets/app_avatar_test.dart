@@ -1,0 +1,34 @@
+import 'package:customer_lux_enroute/core/design_system/design_system.dart';
+import 'package:customer_lux_enroute/core/widgets/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('fallback without photo, badge shown, size from token', (
+    tester,
+  ) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppLightTheme.theme,
+        home: Scaffold(
+          body: Center(
+            child: AppAvatar(
+              badge: const SizedBox.square(
+                key: ValueKey<String>('badge'),
+                dimension: 24,
+              ),
+              onTap: () => taps++,
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.byType(UniversalImage), findsNothing);
+    expect(find.byKey(const ValueKey<String>('badge')), findsOneWidget);
+    expect(tester.getSize(find.byType(ClipOval)).width, AppSizes.avatarXl);
+    await tester.tap(find.byType(AppAvatar));
+    await tester.pumpAndSettle();
+    expect(taps, 1);
+  });
+}
