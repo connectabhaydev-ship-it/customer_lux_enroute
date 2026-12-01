@@ -11,7 +11,9 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final config = EnvironmentConfig.instance;
     return Scaffold(
-      body: Center(child: Text('${config.appName} (${config.environment.name})')),
+      body: Center(
+        child: Text('${config.appName} (${config.environment.name})'),
+      ),
     );
   }
 }

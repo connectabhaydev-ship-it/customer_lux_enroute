@@ -9,7 +9,10 @@ final GoRouter router = GoRouter(
   navigatorKey: navigationService.navigatorStateKey,
   initialLocation: SplashScreen.routeName,
   routes: [
-    appRoute(path: SplashScreen.routeName, builder: (_, _) => const SplashScreen()),
+    appRoute(
+      path: SplashScreen.routeName,
+      builder: (_, _) => const SplashScreen(),
+    ),
   ],
 );
 
@@ -18,5 +21,4 @@ GoRoute appRoute({
   required String path,
   required Widget Function(BuildContext, GoRouterState) builder,
   List<RouteBase> routes = const [],
-}) =>
-    GoRoute(path: path, builder: builder, routes: routes);
+}) => GoRoute(path: path, builder: builder, routes: routes);

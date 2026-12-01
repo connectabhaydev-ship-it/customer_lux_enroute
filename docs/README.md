@@ -25,9 +25,14 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Area | State |
 |---|---|
 | Project + 3 flavors (Android + iOS) | Done |
-| Folder structure (`core/`, `features/`) | Done — files are **stubs**; contents are filled in manually |
-| Design tokens / themes | Stubs — to be added manually |
-| Network, services, widgets | Stubs |
+| Folder structure (`core/`, `features/`) | Done |
+| Layout tokens (spacing, radius, elevation, sizes, motion, opacity, breakpoints) | Done — Material 3 values |
+| Colours, fonts (Poppins), text styles, light theme + component themes | Done — from the design stylesheet |
+| Dark theme | Pending — needs a dark palette from design |
+| Network, services, extensions, validators, global cubits | Done — generic code ported from `pcs` (see decisions.md) |
+| Interceptor chain + `AppLogger` logging service | Done — raw logging is blocked by an architecture test |
+| Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |
+| Auth service implementation | Pending — comes with the authentication feature |
 | Firebase / push notifications | Pending (`flutterfire configure` per flavor) |
 | Launcher icons / splash | Pending (`flutter_launcher_icons.yaml`, `flutter_native_splash.yaml`) |
 | Release signing (Android) | Pending — release still uses the debug key |

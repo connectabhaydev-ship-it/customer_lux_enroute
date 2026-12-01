@@ -2,7 +2,7 @@
 
 Source templates: `PROJECT_STRUCTURE.md` (Clean Architecture + BLoC) and `env_flavor_setup_guide.md` (flavors). Where they conflict, the **flavor guide wins** on env/config: `envied` + `env/` + `main_<flavor>.dart` replaces `flutter_dotenv` + root `.env.*` + `main.dart`.
 
-Files under `core/` are **stubs** (empty classes with a one-line purpose comment). Contents are added manually; keep the file and class names.
+`core/` is partly implemented — see the ✅ markers in [`lib/core/`](#libcore). The rest are stubs filled in manually.
 
 ## Root
 
@@ -13,7 +13,7 @@ customer_lux_enroute/
 │   ├── Flutter/             # {Debug,Release,Profile}-{flavor}.xcconfig
 │   └── scripts/             # write_dart_defines_xcconfig.sh (scheme pre-action)
 ├── assets/
-│   ├── fonts/               # one subfolder per family
+│   ├── fonts/               # one subfolder per family: poppins/ (400/500/600/700 + OFL.txt)
 │   ├── ic_launcher/
 │   ├── images/
 │   ├── lottie/
@@ -23,11 +23,13 @@ customer_lux_enroute/
 │   ├── .env.example         # committed
 │   └── .env.{development,staging,production}   # git-ignored
 ├── lib/
-├── test/
-│   └── support/             # FakeEnvValues and other test doubles
+├── test/                    # mirrors lib/ (test/core/network/…, test/config/…)
+│   ├── architecture/        # rule checks over lib/: no raw logging, no setState, no built-in icons (helper: support/source_rules.dart)
+│   └── support/             # FakeEnvValues, FakeAuthService, FakeHttpAdapter, RecordingLogger
 ├── .idea/runConfigurations/ # Android Studio run configs per flavor (committed)
 ├── .vscode/launch.json      # VS Code run configs per flavor
 ├── docs/project/rules.md                # Working rules
+├── analysis_options.yaml    # flutter_lints + strict typing + extra lints (clean-architecture.md)
 ├── l10n.yaml
 └── pubspec.yaml             # flutter_gen config lives here
 ```
@@ -52,47 +54,66 @@ lib/
 
 ## `lib/core/`
 
+✅ = implemented (generic code ported from the `pcs` reference, 2026-12-01). Everything else is a **stub** (empty class + one-line purpose comment), filled in manually — keep the file and class names.
+
 ```
 core/
-├── constants/          constants.dart (barrel), app_constants, app_strings, app_urls (baseUrl from env), key_constants
+├── constants/          constants.dart (barrel)
+│   ├── app_constants     ✅ pagination defaults, scroll offset, OTP length
+│   └── app_strings, key_constants          stubs
 ├── design_system/      design_system.dart (barrel)
-│   ├── tokens/         app_colors, app_text_styles, app_fonts, app_spacing, app_radius, app_elevation
-│   └── theme/          app_light_theme, app_dark_theme
-│       └── component_themes/   custom_app_bar_theme, custom_input_decoration_theme, custom_dialog_theme,
+│   ├── tokens/         ✅ app_spacing, app_radius, app_elevation, app_sizes, app_motion, app_opacity,
+│   │                      app_breakpoints (Material 3 values — see clean-architecture.md § Design tokens)
+│   │                   ✅ app_colors, app_fonts, app_text_styles (from the design stylesheet)
+│   └── theme/          ✅ app_light_theme; app_dark_theme = null until a dark palette is designed
+│       └── component_themes/   ✅ one class per component, `light(ColorScheme)`: custom_app_bar_theme,
+│                               custom_button_theme (filled/elevated/outlined/text), custom_card_theme,
+│                               custom_bottom_sheet_theme, custom_input_decoration_theme, custom_dialog_theme,
 │                               custom_switch_theme, custom_tab_bar_theme
 ├── enums/              one enum per file + enums.dart barrel
-├── extensions/         context_, map_, num_, widget_extensions + extensions.dart barrel
-├── global/
-│   ├── cubits/         theme_cubit, locale_cubit
-│   ├── states/         locale_state
-│   ├── models/         pagination_model
-│   └── observer/       bloc_observer (AppBlocObserver — implemented)
-├── localization/
-│   ├── app_locale.dart
+├── extensions/         ✅ context_ (theme, l10n, media query), map_ (removeNullOrEmpty), num_ (16.height),
+│                          widget_ (skeletonize, pull-to-refresh, padding) + extensions.dart barrel
+├── global/             global.dart barrel
+│   ├── cubits/         ✅ theme_cubit, locale_cubit (HydratedCubit, provided in app.dart)
+│   ├── states/         ✅ locale_state
+│   ├── models/         ✅ pagination_model
+│   └── observer/       ✅ bloc_observer (AppBlocObserver)
+├── localization/       localization.dart barrel
+│   ├── app_locale.dart ✅ SupportedLanguage enum + AppLocale.supportedLocales
+│   ├── app_l10n.dart   ✅ `appL10n` — strings without a BuildContext (validators, network, services)
 │   └── l10n/           app_en.arb (+ generated app_localizations*.dart)
-├── mixins/             mixins.dart barrel
-├── network/            network.dart barrel
-│   ├── api_response/   api_response (ApiStatus + ApiResponse<T>)
-│   ├── app_exception/  app_exceptions
-│   ├── constants/      network_constants
-│   └── dio/            api_service (abstract), dio_api_service
-├── services/           services.dart barrel
-│   ├── alert_service/  base_alert_service
-│   ├── auth_service/   base_auth_service
-│   ├── dialog_service/ base_dialog_service
+├── mixins/             ✅ infinite_scroll_mixin + mixins.dart barrel
+├── network/            ✅ network.dart barrel
+│   ├── api_response/   ApiStatus (+ isLoading/isSuccess…) + ApiResponse<T>
+│   ├── app_exception/  AppExceptions + one subclass per failure (BadRequest, UnAuthorized, NotFound …)
+│   ├── constants/      api_endpoints (endpoint paths, relative to env base URL), network_constants (timeouts, content types, auth header)
+│   ├── dio/            ApiService (abstract) + DioApiService (HTTP calls + error mapping; takes interceptors)
+│   ├── interceptors/   one class per concern + interceptors.dart barrel:
+│   │                     connectivity_, auth_token_, unauthorized_ (refresh + retry / sign-out), logging_
+│   └── utils/          api_error_parser (server error body → message)
+├── services/           services.dart barrel (everything except router.dart — see clean-architecture.md)
+│   ├── alert_service/  ✅ BaseAlertService + ToastAlertService (+ alert_service.dart barrel)
+│   ├── logger_service/ ✅ AppLogger (static facade — the only way to log), BaseLoggerService,
+│   │                      ConsoleLoggerService (package:logger, silent in release) + logger_service.dart barrel
+│   ├── auth_service/   ✅ BaseAuthService contract only — AuthService comes with the auth feature
+│   ├── dialog_service/ ✅ BaseDialogService contract only — implementation comes with the design system
 │   ├── navigation_service/
-│   │   ├── navigation_service.dart   # BaseNavigationService + global navigatorKey (implemented)
-│   │   ├── router.dart               # GoRouter + appRoute() helper (implemented)
-│   │   ├── bottom_nav_bar_wrapper.dart
-│   │   └── navigation_args/          # typed `extra` args
-│   ├── notification_service/  model/, navigator/, service/ (after Firebase)
-│   ├── storage_service, internet_service, permission_service, file_picker_service, download_service
-├── utils/              date_time_utils, ui_utils, url_launcher_utils + utils.dart barrel
-├── validators/         app_validators + validators.dart barrel
+│   │   ├── navigation_service.dart   ✅ BaseNavigationService + global navigatorKey
+│   │   ├── router.dart               ✅ GoRouter + appRoute() helper
+│   │   ├── bottom_nav_bar_wrapper.dart   stub
+│   │   └── navigation_args/          typed `extra` args + navigation_args.dart barrel
+│   ├── notification_service/  model/, navigator/, service/ — stubs (after Firebase)
+│   ├── storage_service ✅, internet_service ✅, permission_service ✅
+│   └── file_picker_service, download_service   stubs (need file_picker / file saver packages)
+├── utils/              utils.dart barrel
+│   ├── date_time_utils, enum_utils, svg_utils, ui_utils   ✅
+│   └── url_launcher_utils                                 stub (needs url_launcher)
+├── validators/         ✅ app_validators (localized) + validators.dart barrel
 └── widgets/            widgets.dart barrel
-    ├── app_bars/ bottom_nav_bar/ bottom_sheets/ buttons/ checkboxes/ dialogs/
-    ├── dropdowns/ otp_fields/ pull_to_refresh/ radio_buttons/ text_fields/
-    └── *.dart          single-file widgets (app_loading_indicator …)
+    ├── common_divider, pressable_container, universal_image   ✅ (theme-driven, no design tokens)
+    ├── app_loading_indicator, buttons/app_button, text_fields/custom_form_field   stubs
+    └── app_bars/ bottom_nav_bar/ bottom_sheets/ checkboxes/ dialogs/ dropdowns/
+        otp_fields/ pull_to_refresh/ radio_buttons/   empty — styled widgets come with the design system
 ```
 
 **Barrels:** every `core/` subfolder exposes one `<folder>.dart` exporting its files. When you add a file, add it to the barrel.

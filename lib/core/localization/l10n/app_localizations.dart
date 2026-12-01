@@ -93,6 +93,234 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+
+  /// No description provided for @kSomethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get kSomethingWentWrong;
+
+  /// No description provided for @kYouAreOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline'**
+  String get kYouAreOffline;
+
+  /// No description provided for @kYouAreOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are back online'**
+  String get kYouAreOnline;
+
+  /// No description provided for @kSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get kSessionExpired;
+
+  /// No description provided for @kCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get kCancel;
+
+  /// No description provided for @kOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get kOpenSettings;
+
+  /// No description provided for @kPermissionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission Required'**
+  String get kPermissionRequired;
+
+  /// No description provided for @kPermissionRequiredDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This permission is required to use this feature. Please enable it in settings.'**
+  String get kPermissionRequiredDescription;
+
+  /// No description provided for @kErrorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection timed out. Please check your internet connection.'**
+  String get kErrorTimeout;
+
+  /// No description provided for @kErrorNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection.'**
+  String get kErrorNoInternet;
+
+  /// No description provided for @kErrorBadCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection is not secure.'**
+  String get kErrorBadCertificate;
+
+  /// No description provided for @kErrorDataFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Received data in an unexpected format.'**
+  String get kErrorDataFormat;
+
+  /// No description provided for @kErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is not responding ({statusCode}). Please try again in a moment.'**
+  String kErrorServer(int statusCode);
+
+  /// No description provided for @kErrorBadResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Received an invalid response from the server ({statusCode}).'**
+  String kErrorBadResponse(int statusCode);
+
+  /// No description provided for @kFieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get kFieldRequired;
+
+  /// No description provided for @kEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is required'**
+  String get kEmailRequired;
+
+  /// No description provided for @kInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get kInvalidEmail;
+
+  /// No description provided for @kPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get kPasswordRequired;
+
+  /// No description provided for @kInvalidPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters, include an uppercase letter, a number, and a special character'**
+  String get kInvalidPassword;
+
+  /// No description provided for @kConfirmPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get kConfirmPasswordRequired;
+
+  /// No description provided for @kPasswordDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get kPasswordDoNotMatch;
+
+  /// No description provided for @kNewPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'New password is required'**
+  String get kNewPasswordRequired;
+
+  /// No description provided for @kInvalidNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password must be at least 8 characters, include an uppercase letter, a number, and a special character'**
+  String get kInvalidNewPassword;
+
+  /// No description provided for @kOldNewCannotBeSame.
+  ///
+  /// In en, this message translates to:
+  /// **'New password cannot be the same as the old password'**
+  String get kOldNewCannotBeSame;
+
+  /// No description provided for @kNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get kNameRequired;
+
+  /// No description provided for @kInvalidName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid name'**
+  String get kInvalidName;
+
+  /// No description provided for @kFirstNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'First name is required'**
+  String get kFirstNameRequired;
+
+  /// No description provided for @kInvalidFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid first name'**
+  String get kInvalidFirstName;
+
+  /// No description provided for @kLastNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name is required'**
+  String get kLastNameRequired;
+
+  /// No description provided for @kInvalidLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid last name'**
+  String get kInvalidLastName;
+
+  /// No description provided for @kUsernameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Username cannot be empty'**
+  String get kUsernameEmpty;
+
+  /// No description provided for @kUsernameLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'Username must be between 3 and 16 characters'**
+  String get kUsernameLengthError;
+
+  /// No description provided for @kUsernameInvalidChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Username can contain only letters, numbers, _ and -'**
+  String get kUsernameInvalidChars;
+
+  /// No description provided for @kMobileNumberRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is required'**
+  String get kMobileNumberRequired;
+
+  /// No description provided for @kInvalidMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number must contain only digits and be 7 to 15 digits long'**
+  String get kInvalidMobileNumber;
+
+  /// No description provided for @kOtpRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP is required'**
+  String get kOtpRequired;
+
+  /// No description provided for @kOtpWrongLength.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP must be {length} digits long'**
+  String kOtpWrongLength(int length);
+
+  /// No description provided for @kOtpDigitsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP must contain digits only'**
+  String get kOtpDigitsOnly;
 }
 
 class _AppLocalizationsDelegate

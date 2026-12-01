@@ -9,7 +9,7 @@ What the user can do when this ships.
 In / out.
 
 ## API
-Endpoints (method, path, request, response) → `AppUrls` names.
+Endpoints (method, path, request, response) → `ApiEndpoints` names.
 
 ## Structure
 Files to add under `lib/features/<feature>/` (data / domain / presentation), DI and routes.

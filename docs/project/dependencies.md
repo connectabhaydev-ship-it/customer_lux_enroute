@@ -20,7 +20,6 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | Loading UI | `skeletonizer`, `loading_overlay`, `lottie` | 3.0.0, 0.7.0, 3.8.2 |
 | SVG | `flutter_svg` | 2.5.1 |
 | Logging | `logger` | 2.8.0 |
-| Icons | `cupertino_icons` | 2.0.0 |
 
 ## Dev
 

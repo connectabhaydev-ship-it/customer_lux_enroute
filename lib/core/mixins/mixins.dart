@@ -1,1 +1,1 @@
-// Barrel — export files in this folder here.
+export 'infinite_scroll_mixin.dart';

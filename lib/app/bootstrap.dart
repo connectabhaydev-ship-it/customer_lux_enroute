@@ -5,7 +5,8 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../config/env/env.dart';
-import '../core/global/observer/bloc_observer.dart';
+import '../core/global/global.dart';
+import '../core/services/logger_service/logger_service.dart';
 import '../injection_container.dart';
 import 'app.dart';
 
@@ -15,14 +16,17 @@ Future<void> bootstrap(AppEnvironment environment, EnvValues values) async {
   WidgetsFlutterBinding.ensureInitialized();
   _ensureNativeFlavorMatches(environment);
   EnvironmentConfig.initialize(environment: environment, values: values);
-  if (kDebugMode) debugPrint('App flavor: ${environment.name}');
+  _registerGlobalErrorHandlers();
+  AppLogger.info('App flavor: ${environment.name}', tag: 'Bootstrap');
 
   Bloc.observer = AppBlocObserver();
 
   HydratedBloc.storage = await HydratedStorage.build(
     storageDirectory: kIsWeb
         ? HydratedStorageDirectory.web
-        : HydratedStorageDirectory((await getApplicationDocumentsDirectory()).path),
+        : HydratedStorageDirectory(
+            (await getApplicationDocumentsDirectory()).path,
+          ),
   );
 
   // TODO(firebase): Firebase.initializeApp + NotificationService().init()
@@ -33,8 +37,31 @@ Future<void> bootstrap(AppEnvironment environment, EnvValues values) async {
   runApp(const App());
 }
 
+/// Routes uncaught framework and async errors to [AppLogger].
+/// Add a crash-reporting backend via `AppLogger.init([...])` before this.
+void _registerGlobalErrorHandlers() {
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    AppLogger.error(
+      'Flutter error: ${details.exceptionAsString()}',
+      tag: 'Bootstrap',
+      error: details.exception,
+      stackTrace: details.stack,
+    );
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    AppLogger.error(
+      'Uncaught error',
+      tag: 'Bootstrap',
+      error: error,
+      stackTrace: stack,
+    );
+    return true;
+  };
+}
+
 void _ensureNativeFlavorMatches(AppEnvironment environment) {
-  final nativeFlavor = appFlavor;
+  const nativeFlavor = appFlavor;
   if (nativeFlavor == null || nativeFlavor == environment.name) return;
   throw StateError(
     'Native flavor "$nativeFlavor" was built with the ${environment.name} '

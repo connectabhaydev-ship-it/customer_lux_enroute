@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 
-// Build the dark theme from the tokens and component themes.
+/// Not designed yet: the stylesheet defines a light palette only.
+///
+/// Until a dark palette exists, `App` passes no `darkTheme`, so Flutter uses
+/// [AppLightTheme] in dark mode too. To add dark mode: define the dark
+/// palette in `AppColors`, build a `ColorScheme` here like `AppLightTheme`
+/// (component themes already take a `ColorScheme`), then pass `darkTheme:`
+/// in `app.dart`.
 abstract final class AppDarkTheme {
-  static ThemeData get theme => ThemeData(brightness: Brightness.dark);
+  static ThemeData? get theme => null;
 }

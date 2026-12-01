@@ -7,5 +7,6 @@ abstract class BaseNavigationService {
 
 class NavigationService implements BaseNavigationService {
   @override
-  final GlobalKey<NavigatorState> navigatorStateKey = GlobalKey<NavigatorState>();
+  final GlobalKey<NavigatorState> navigatorStateKey =
+      GlobalKey<NavigatorState>();
 }
