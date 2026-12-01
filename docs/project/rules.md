@@ -16,6 +16,7 @@ Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the
 - **One task per session.** Every turn re-sends the whole conversation, so long sessions are the biggest cost. Start a fresh session (or clear it) after each committed task, and compact when a session gets long. Durable facts go in the KB, not the chat.
 - Keep tool output small: scripts print only a one-line result (`ok` / counts), never echo file contents. List reference-project folders with `ls`/`grep -l`, not full dumps. Cap noisy commands with `| tail -20`.
 - Prefer `Edit` for small changes; use a script only for many mechanical edits at once.
+- **UI-only work: docs stay minimal.** A plan of 2–3 bullets at most; add a rule only when the screen introduced something important and reusable.
 - **Docs: small and only what matters.** Write only the docs the rules require (plan, decisions, KB updates). A plan is a few short bullets (goal, routes/files, open questions), and a decision is 1–3 lines. No essays, no repeating what the code or another doc already says.
 
 ## Reference projects
@@ -80,6 +81,7 @@ Never duplicate a helper, widget or value. Never fall back to a raw value (numbe
 - **Never add icons yourself.** No `Icons.*`, no `CupertinoIcons.*`, no icon packages, no downloaded or generated icon files (app launcher icon included). The developer provides every icon as an asset (`assets/svgs/`, `assets/images/`), used through the generated `Assets` class. If a screen needs an icon that hasn't been provided, leave a clearly marked `// TODO(icon): <name>` placeholder and ask for it. `test/architecture/no_builtin_icons_test.dart` enforces this.
 - Remaining stub files in `core/` (styled widgets, notification service …) are filled in manually. Do not implement a stub unless asked.
 - Layout tokens are defined (Material 3): `AppSpacing`, `AppRadius`, `AppElevation`, `AppSizes`, `AppMotion`, `AppOpacity`, `AppBreakpoints`. Never hard-code a spacing, radius, size, duration or opacity in UI; use a token. If none fits, add one to the token file rather than using a raw number.
+- **Size with padding, not fixed heights.** Let content plus padding (spacing tokens) set a widget's size. Use a fixed `height`/`width`/`SizedBox` only when the design truly needs an exact size (avatars, icons, touch targets, image boxes), so text scaling and long text never overflow or clip.
 - Durations and curves use `AppMotion` only (no raw `Duration(...)`).
 - Spacing uses tokens only: gaps `AppSpacing.vGapMd` / `hGapMd`, padding `AppSpacing.allMd` / `hMd` / `screen` or `child.withPadding(AppSpacing.card)`. There is no `16.height`-style extension, on purpose. `test/architecture/no_raw_values_test.dart` fails on raw numbers in `SizedBox` / `EdgeInsets` and raw `Duration(...)`, except in token files, `core/constants/` and `core/network/constants/`.
 

@@ -17,7 +17,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | Connectivity | `connectivity_plus` | 7.3.2 |
 | Permissions | `permission_handler` | 13.0.2 (needs compileSdk ≥ 37) |
 | Alerts | `toastification` | 3.2.2 |
-| Loading UI | `skeletonizer`, `loading_overlay`, `lottie` | 3.0.0, 0.7.0, 3.8.2 |
+| Loading UI | `skeletonizer`, `lottie` | 3.0.0, 3.8.2 |
 | SVG | `flutter_svg` | 2.5.1 |
 | Neumorphic shadow | `flutter_neumorphism_ui` | 1.0.2 (only in `AppCircleButton`; shadows only — taps stay on `PressableContainer`) |
 | Logging | `logger` | 2.8.0 |

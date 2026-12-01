@@ -26,6 +26,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kCancel => 'Cancel';
 
   @override
+  String get kPleaseWait => 'Please wait';
+
+  @override
   String get kOpenSettings => 'Open Settings';
 
   @override
@@ -327,4 +330,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kLogout => 'Logout';
+
+  @override
+  String get kPersonalDetails => 'Personal Details';
+
+  @override
+  String get kChangePassword => 'Change Password';
+
+  @override
+  String get kPayment => 'Payment';
+
+  @override
+  String get kDeleteAccount => 'Delete Account';
+
+  @override
+  String get kDeleteAccountTitle => 'Delete Account?';
+
+  @override
+  String get kDeleteAccountMessage =>
+      'Are you sure you want to delete your account?';
+
+  @override
+  String get kLogoutTitle => 'Leaving Already?';
+
+  @override
+  String get kLogoutMessage =>
+      'Are you sure you want to log out of your account?';
 }

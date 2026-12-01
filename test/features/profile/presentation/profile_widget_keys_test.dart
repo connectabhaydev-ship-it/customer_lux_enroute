@@ -12,7 +12,37 @@ void main() {
   testWidgets('ProfileWidgetKeys are wired', (tester) async {
     await tester.pumpWidget(authApp(const ProfileScreen()));
     await tester.pumpAndSettle();
-    expect(find.byKey(ProfileWidgetKeys.page), findsOneWidget);
-    expect(find.byKey(ProfileWidgetKeys.logoutButton), findsOneWidget);
+    for (final key in [
+      ProfileWidgetKeys.page,
+      ProfileWidgetKeys.avatarImage,
+      ProfileWidgetKeys.nameText,
+      ProfileWidgetKeys.emailText,
+      ProfileWidgetKeys.personalDetailsTile,
+      ProfileWidgetKeys.changePasswordTile,
+      ProfileWidgetKeys.paymentTile,
+      ProfileWidgetKeys.deleteAccountTile,
+      ProfileWidgetKeys.logoutButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
   });
+
+  for (final row in [
+    ProfileWidgetKeys.deleteAccountTile,
+    ProfileWidgetKeys.logoutButton,
+  ]) {
+    testWidgets('$row asks for confirmation; close dismisses', (tester) async {
+      await tester.pumpWidget(authApp(const ProfileScreen()));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(row));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(row));
+      await tester.pumpAndSettle();
+      expect(find.byKey(CommonWidgetKeys.dialog), findsOneWidget);
+      expect(find.byKey(CommonWidgetKeys.dialogConfirmButton), findsOneWidget);
+      await tester.tap(find.byKey(CommonWidgetKeys.closeButton));
+      await tester.pumpAndSettle();
+      expect(find.byKey(CommonWidgetKeys.dialog), findsNothing);
+    });
+  }
 }

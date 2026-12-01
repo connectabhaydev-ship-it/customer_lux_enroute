@@ -28,6 +28,18 @@ abstract final class AppSizes {
   /// Edit-photo badge on an avatar.
   static const double avatarBadge = 28;
 
+  /// Profile header photo (design: 124, white ring of [borderThick]).
+  static const double avatarProfile = 124;
+
+  /// Part of the profile photo that sits over the dark header.
+  static const double profileAvatarOverlap = 76;
+
+  /// White rounded box around a menu row's leading icon (design: profile menu).
+  static const double menuIconBox = 48;
+
+  /// Gray square around a menu row's trailing chevron.
+  static const double menuChevronBox = 28;
+
   // ── Components (M3 defaults) ──
   static const double buttonHeight = 40;
 
@@ -100,6 +112,13 @@ abstract final class AppSizes {
   static const double progressIndicatorSm = 16;
   static const double progressIndicatorMd = 24;
   static const double progressIndicatorLg = 48;
+  static const double progressIndicatorXl = 88;
+
+  /// Ring thickness of the [progressIndicatorXl] loader.
+  static const double progressStrokeXl = 3;
+
+  /// Logo inside the loading overlay's ring.
+  static const double loadingOverlayLogo = 56;
 
   // ── Borders ──
   static const double borderHairline = 0.5;
@@ -115,4 +134,7 @@ abstract final class AppSizes {
   /// Max width of readable content (forms, text) on tablets / large screens.
   static const double maxContentWidth = 600;
   static const double maxDialogWidth = 560;
+
+  /// Blur sigma behind blocking overlays ([AppLoadingOverlay]).
+  static const double backdropBlur = 6;
 }

@@ -361,3 +361,5 @@ Requested by the developer: copy everything in `pcs/lib/core` that isn't project
 - **iOS env pre-action is merged into the scheme's existing `<PreActions>`**. A second `<PreActions>` block is silently ignored by Xcode, so `DartDefines.xcconfig` was never written.
 - **`flutter_gen` output** is `lib/generated/assets.gen.dart` (current flutter_gen naming; the template said `assets.dart`).
 - **Firebase deferred** until a Firebase project exists per flavor.
+
+- **2026-12-02 — Own blocking loader.** `AppLoadingOverlay` / `AppLoadingOverlayListener` (`core/widgets/dialogs/`) replace the unused `loading_overlay` package (removed): themed, blurs, blocks the back button, no dependency.

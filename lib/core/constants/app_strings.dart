@@ -10,4 +10,7 @@ abstract final class AppStrings {
 
   /// Separator between inline links ("Terms of Service · Privacy Policy").
   static const String dotSeparator = '·';
+
+  /// Shown when a value is missing (e.g. no user name).
+  static const String emptyValue = '--';
 }

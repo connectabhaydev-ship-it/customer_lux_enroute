@@ -5,6 +5,7 @@ import '../../domain/entities/resend_otp_param.dart';
 import '../../domain/entities/reset_password_param.dart';
 import '../../domain/entities/session_entity.dart';
 import '../../domain/entities/sign_up_param.dart';
+import '../../domain/entities/user_entity.dart';
 import '../../domain/entities/verify_otp_param.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../data_sources/remote/auth_remote_data_source.dart';
@@ -72,4 +73,7 @@ class AuthRepositoryImpl implements AuthRepository {
     await _authService.clearSession();
     return const Right(null);
   }
+
+  @override
+  UserEntity? get currentUser => _authService.session?.user;
 }

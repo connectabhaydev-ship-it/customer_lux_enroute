@@ -7,6 +7,7 @@ import 'core/localization/app_l10n.dart';
 import 'core/network/network.dart';
 import 'core/services/services.dart';
 import 'features/auth/inject_auth.dart';
+import 'features/profile/inject_profile.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -59,6 +60,7 @@ class ServiceLocator {
 
     // ── Features ──
     injectAuth();
+    injectProfile();
 
     await getIt.allReady();
   }

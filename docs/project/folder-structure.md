@@ -161,4 +161,4 @@ Current features:
 - `auth`: Welcome, Login, Sign up, common Verify code, Forgot password, Reset password; `AuthService` (`data/services/`); `presentation/auth_routes.dart` (routes + public set); `args/`, `widgets/` (`AuthFormLayout`, `AuthLogo`, `SocialSignInButtons`, `LegalLinks`).
 - `dashboard`: signed-in shell (`DashboardShell` + `AppBottomNavBar`), `presentation/dashboard_routes.dart` (`StatefulShellRoute.indexedStack`, one branch per tab).
 - `home`, `trip_history`: empty tab screens until built.
-- `profile`: Profile tab; for now title + Logout.
+- `profile`: Profile tab (header + photo, name, email, menu, Logout); `ProfileCubit` reads the session user; `widgets/` (`ProfileHeader`, `ProfileMenuTile`); `inject_profile.dart`.

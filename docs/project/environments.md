@@ -37,6 +37,7 @@ env/.env.<flavor>
 | `PRIVACY_URL` | `EnvironmentConfig.privacyUrl` | — | — |
 | `API_BASE_URL` | `EnvironmentConfig.apiBaseUrl` → Dio `baseUrl` (set in `DioApiService`) | — | — |
 | `MUTE_API` | `EnvironmentConfig.muteApi` (`true` = offline mock data sources, no API calls; always off in production) | — | — |
+| `DEBUG_EMAIL`, `DEBUG_PASSWORD` | `EnvironmentConfig.debugEmail` / `debugPassword`: test login prefilled on Login; debug builds only, empty in production | — | — |
 
 ## Android
 

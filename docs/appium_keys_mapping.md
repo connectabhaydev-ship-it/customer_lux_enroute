@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**58 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
+**66 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,13 +17,21 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-02 | added | `common_loadingOverlay_page` | Common | Loading overlay | Blocking loading overlay | `AppLoadingOverlay` | wait | `CommonWidgetKeys.loadingOverlay` | `lib/core/widgets/dialogs/app_loading_overlay.dart` |
 | 2026-12-01 | added | `common_toast_page` | Common | Toast | Toast card root (swipe to dismiss, hold to pause) | `AppToast` | wait | `CommonWidgetKeys.toast` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_titleText` | Common | Toast | Title (or the message when there is no title) | `Text` | read | `CommonWidgetKeys.toastTitle` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_messageText` | Common | Toast | Message under the title | `Text` | read | `CommonWidgetKeys.toastMessage` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_closeButton` | Common | Toast | Close (✕) | `IconButton` | tap | `CommonWidgetKeys.toastCloseButton` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `dashboard_shell_page` | Dashboard | Dashboard shell | Page root | `Scaffold` | wait | `DashboardWidgetKeys.page` | `lib/features/dashboard/presentation/screens/dashboard_shell.dart` |
 | 2026-12-01 | added | `profile_profile_page` | Profile | Profile | Page root | `Scaffold` | wait | `ProfileWidgetKeys.page` | `lib/features/profile/presentation/screens/profile_screen.dart` |
-| 2026-12-01 | renamed from home_home_logoutButton | `profile_profile_logoutButton` | Profile | Profile | "Logout" | `AppButton` | tap | `ProfileWidgetKeys.logoutButton` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | added | `profile_profile_avatarImage` | Profile | Profile | Profile photo | `AppAvatar` | read | `ProfileWidgetKeys.avatarImage` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | added | `profile_profile_nameText` | Profile | Profile | User's full name | `Text` | read | `ProfileWidgetKeys.nameText` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | added | `profile_profile_emailText` | Profile | Profile | User's email | `Text` | read | `ProfileWidgetKeys.emailText` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | added | `profile_profile_personalDetailsTile` | Profile | Profile | "Personal Details" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.personalDetailsTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | added | `profile_profile_changePasswordTile` | Profile | Profile | "Change Password" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.changePasswordTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | added | `profile_profile_paymentTile` | Profile | Profile | "Payment" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.paymentTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | added | `profile_profile_deleteAccountTile` | Profile | Profile | "Delete Account" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.deleteAccountTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | renamed from home_home_logoutButton | `profile_profile_logoutButton` | Profile | Profile | "Logout" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.logoutButton` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-01 | added | `tripHistory_tripHistory_page` | Trip History | Trip History (empty) | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.page` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
 | 2026-12-01 | removed (Logout moved to Profile → profile_profile_logoutButton) | `home_home_logoutButton` | Home | Home (empty) |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
 
@@ -116,6 +124,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Flavor ribbon, top-right | `Banner` | read | `common_shared_flavorBanner` | `CommonWidgetKeys.flavorBanner` |
+
+### Loading overlay
+
+`lib/core/widgets/dialogs/app_loading_overlay.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Blocking loading overlay | `AppLoadingOverlay` | wait | `common_loadingOverlay_page` | `CommonWidgetKeys.loadingOverlay` |
 
 ## Auth
 
@@ -223,7 +239,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `profile_profile_page` | `ProfileWidgetKeys.page` |
-| "Logout" | `AppButton` | tap | `profile_profile_logoutButton` | `ProfileWidgetKeys.logoutButton` |
+| Profile photo | `AppAvatar` | read | `profile_profile_avatarImage` | `ProfileWidgetKeys.avatarImage` |
+| User's full name | `Text` | read | `profile_profile_nameText` | `ProfileWidgetKeys.nameText` |
+| User's email | `Text` | read | `profile_profile_emailText` | `ProfileWidgetKeys.emailText` |
+| "Personal Details" row | `ProfileMenuTile` | tap | `profile_profile_personalDetailsTile` | `ProfileWidgetKeys.personalDetailsTile` |
+| "Change Password" row | `ProfileMenuTile` | tap | `profile_profile_changePasswordTile` | `ProfileWidgetKeys.changePasswordTile` |
+| "Payment" row | `ProfileMenuTile` | tap | `profile_profile_paymentTile` | `ProfileWidgetKeys.paymentTile` |
+| "Delete Account" row | `ProfileMenuTile` | tap | `profile_profile_deleteAccountTile` | `ProfileWidgetKeys.deleteAccountTile` |
+| "Logout" row | `ProfileMenuTile` | tap | `profile_profile_logoutButton` | `ProfileWidgetKeys.logoutButton` |
 
 ## Splash
 

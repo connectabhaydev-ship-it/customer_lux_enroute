@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/constants/constants.dart';
+import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
+import '../../../auth/domain/entities/user_entity.dart';
 import '../../../auth/presentation/bloc/logout/logout_cubit.dart';
+import '../bloc/profile_cubit.dart';
+import '../widgets/profile_header.dart';
+import '../widgets/profile_menu_tile.dart';
 
-/// Profile tab of the dashboard. For now only the title and Logout.
+/// Profile tab: dark header with the photo, name, email and the menu.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -16,22 +24,166 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<ProfileCubit>()),
+        BlocProvider(create: (_) => getIt<LogoutCubit>()),
+      ],
+      child: const _ProfileView(),
+    );
+  }
+}
+
+class _ProfileView extends StatelessWidget {
+  const _ProfileView();
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return BlocProvider(
-      create: (_) => getIt<LogoutCubit>(),
-      child: AppScaffold(
-        key: ProfileWidgetKeys.page,
-        appBar: AppAppBar(title: l10n.kProfile),
-        body: const SizedBox.shrink(),
-        bottomAction: BlocBuilder<LogoutCubit, ApiStatus>(
-          builder: (context, status) => AppButton.destructive(
-            key: ProfileWidgetKeys.logoutButton,
-            label: l10n.kLogout,
-            isLoading: status.isLoading,
-            onPressed: () => context.read<LogoutCubit>().logout(),
+    final colors = context.colors;
+    final user = context.watch<ProfileCubit>().state;
+    // TODO(profile): open each screen once it's built.
+    final items = <(Key, String, String, VoidCallback?)>[
+      (
+        ProfileWidgetKeys.personalDetailsTile,
+        Assets.svgs.profile1.path,
+        l10n.kPersonalDetails,
+        () {},
+      ),
+      (
+        ProfileWidgetKeys.changePasswordTile,
+        Assets.svgs.lock1.path,
+        l10n.kChangePassword,
+        () {},
+      ),
+      (
+        ProfileWidgetKeys.paymentTile,
+        Assets.svgs.moneys.path,
+        l10n.kPayment,
+        () {},
+      ),
+    ];
+    return AppLoadingOverlayListener<LogoutCubit, ApiStatus>(
+      isLoading: (status) => status.isLoading,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: Scaffold(
+          key: ProfileWidgetKeys.page,
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ProfileHeader(title: l10n.kProfile),
+                Padding(
+                  padding: AppSpacing.screen,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AppSpacing.vGapLg,
+                      _UserInfo(user: user),
+                      AppSpacing.vGapMd,
+                      for (final (key, icon, title, onTap) in items) ...[
+                        ProfileMenuTile(
+                          key: key,
+                          iconPath: icon,
+                          title: title,
+                          onTap: onTap,
+                        ),
+                        const CommonDivider(),
+                      ],
+                      ProfileMenuTile(
+                        key: ProfileWidgetKeys.deleteAccountTile,
+                        iconPath: Assets.svgs.bin.path,
+                        title: l10n.kDeleteAccount,
+                        showChevron: false,
+                        onTap: () => _confirmDeleteAccount(context),
+                      ),
+                      const CommonDivider(),
+                      ProfileMenuTile(
+                        key: ProfileWidgetKeys.logoutButton,
+                        iconPath: Assets.svgs.logout.path,
+                        title: l10n.kLogout,
+                        showChevron: false,
+                        destructive: true,
+                        onTap: () => _confirmLogout(context),
+                      ),
+                      AppSpacing.vGapLg,
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
+          backgroundColor: colors.surface,
         ),
       ),
+    );
+  }
+}
+
+Future<void> _confirmDeleteAccount(BuildContext context) async {
+  final l10n = context.l10n;
+  final confirmed = await AppDialog.show(
+    context,
+    icon: UniversalImage(path: Assets.svgs.cross.path),
+    title: l10n.kDeleteAccountTitle,
+    message: l10n.kDeleteAccountMessage,
+    confirmLabel: l10n.kDeleteAccount,
+    cancelLabel: l10n.kCancel,
+    tone: AppDialogTone.neutral,
+  );
+  if (confirmed) {
+    // TODO(profile): call the delete-account API once it's available.
+  }
+}
+
+Future<void> _confirmLogout(BuildContext context) async {
+  final l10n = context.l10n;
+  final logout = context.read<LogoutCubit>();
+  final confirmed = await AppDialog.show(
+    context,
+    icon: UniversalImage(path: Assets.svgs.logout.path),
+    title: l10n.kLogoutTitle,
+    message: l10n.kLogoutMessage,
+    confirmLabel: l10n.kLogout,
+    ringedIcon: false,
+  );
+  if (confirmed) await logout.logout();
+}
+
+class _UserInfo extends StatelessWidget {
+  const _UserInfo({required this.user});
+
+  final UserEntity? user;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final name = user?.fullName.trim() ?? '';
+    final email = user?.email.trim() ?? '';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          name.isEmpty ? AppStrings.emptyValue : name,
+          key: ProfileWidgetKeys.nameText,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: context.text.headlineSmall?.copyWith(color: colors.onSurface),
+        ),
+        if (email.isNotEmpty) ...[
+          AppSpacing.vGapXs,
+          Text(
+            email,
+            key: ProfileWidgetKeys.emailText,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.text.bodyLarge?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ],
     );
   }
 }
