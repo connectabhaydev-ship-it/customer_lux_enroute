@@ -71,5 +71,6 @@
   "kPhoneNumber": "Phone number",
   "kEnterYourPhone": "Enter your phone number",
   "kResendCodeIn": "Resend code in",
-  "kResendCode": "Resend code"
+  "kResendCode": "Resend code",
+  "kEditPhoto": "Edit photo"
 }

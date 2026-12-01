@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../generated/assets.gen.dart';
 import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
+import '../../widget_keys/widget_keys.dart';
 import '../pressable_container.dart';
 import '../universal_image.dart';
 
@@ -15,6 +16,7 @@ class AppAvatar extends StatelessWidget {
     this.size = AppSizes.avatarXl,
     this.badge,
     this.onTap,
+    this.onEdit,
     super.key,
   });
 
@@ -24,6 +26,10 @@ class AppAvatar extends StatelessWidget {
   /// Small widget over the bottom-right edge (a provided icon in a circle).
   final Widget? badge;
   final VoidCallback? onTap;
+
+  /// Shows the edit-photo badge (provided `profile_image_edit` icon) and
+  /// calls this on tap. Ignored when [badge] is given.
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +56,20 @@ class AppAvatar extends StatelessWidget {
             : UniversalImage.network(url, width: size, height: size),
       ),
     );
-    final avatar = badge == null
+    final effectiveBadge =
+        badge ??
+        (onEdit == null
+            ? null
+            : PressableContainer(
+                key: CommonWidgetKeys.avatarEditButton,
+                onTap: onEdit,
+                semanticLabel: context.l10n.kEditPhoto,
+                child: SizedBox.square(
+                  dimension: AppSizes.avatarBadge,
+                  child: Assets.svgs.profileImageEdit.svg(),
+                ),
+              ));
+    final avatar = effectiveBadge == null
         ? photo
         : Stack(
             clipBehavior: Clip.none,
@@ -59,7 +78,7 @@ class AppAvatar extends StatelessWidget {
               PositionedDirectional(
                 bottom: AppSpacing.none,
                 end: AppSpacing.none,
-                child: badge!,
+                child: effectiveBadge,
               ),
             ],
           );

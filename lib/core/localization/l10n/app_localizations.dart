@@ -399,6 +399,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resend code'**
   String get kResendCode;
+
+  /// No description provided for @kEditPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit photo'**
+  String get kEditPhoto;
 }
 
 class _AppLocalizationsDelegate

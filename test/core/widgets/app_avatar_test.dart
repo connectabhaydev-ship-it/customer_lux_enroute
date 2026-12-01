@@ -1,4 +1,6 @@
 import 'package:customer_lux_enroute/core/design_system/design_system.dart';
+import 'package:customer_lux_enroute/core/localization/localization.dart';
+import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,5 +32,22 @@ void main() {
     await tester.tap(find.byType(AppAvatar));
     await tester.pumpAndSettle();
     expect(taps, 1);
+  });
+
+  testWidgets('onEdit shows the edit badge and calls back', (tester) async {
+    var edits = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppLightTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: Center(child: AppAvatar(onEdit: () => edits++)),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(CommonWidgetKeys.avatarEditButton));
+    await tester.pumpAndSettle();
+    expect(edits, 1);
   });
 }

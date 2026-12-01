@@ -14,6 +14,10 @@ abstract final class CommonWidgetKeys {
 
   // ══ Feature: Common
 
+  // ── Screen: Avatar | lib/core/widgets/avatar/app_avatar.dart
+  /// Edit-photo badge | PressableContainer | tap
+  static const avatarEditButton = ValueKey<String>('common_avatar_editButton');
+
   // ── Screen: Shared buttons | lib/core/widgets/buttons/app_circle_button.dart
   /// Back button (default; a screen with two passes its own) | AppCircleButton.back | tap
   static const backButton = ValueKey<String>('common_shared_backButton');

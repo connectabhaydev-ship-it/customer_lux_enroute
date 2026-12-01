@@ -176,4 +176,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kResendCode => 'Resend code';
+
+  @override
+  String get kEditPhoto => 'Edit photo';
 }

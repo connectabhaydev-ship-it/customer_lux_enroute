@@ -25,6 +25,9 @@ abstract final class AppSizes {
   static const double avatarLg = 56;
   static const double avatarXl = 96;
 
+  /// Edit-photo badge on an avatar.
+  static const double avatarBadge = 28;
+
   // ── Components (M3 defaults) ──
   static const double buttonHeight = 40;
   static const double buttonHeightLg = 56;
