@@ -44,6 +44,10 @@ abstract final class AppSizes {
   static const double chipHeight = 32;
   static const double fabSize = 56;
 
+  /// Route timeline: stop dot diameter and connector width.
+  static const double routeDot = 10;
+  static const double routeLine = borderThin;
+
   /// Checkbox box (design: rounded square, inner fill when checked).
   static const double checkbox = iconMd;
 

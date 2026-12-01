@@ -16,6 +16,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppSegmentedControl<T>` | Equal-width options, one selected (Upcoming/Past, Pickup ↔ Hourly) |
 | `AppCheckbox` | Checkbox with optional label |
 | `AppTextLink`, `AppRichTextLink` | Text links ("Forgot password?"); text + link ("Don't have an account? Sign Up") |
+| `RouteStops` | Pickup → drop-off timeline (yellow → black dots), `onDark` for dark screens |
 | `AppTile` (pill / card) | Places, menu rows, payment methods, help options |
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |

@@ -12,6 +12,7 @@ export 'dialogs/dialogs.dart';
 export 'links/links.dart';
 export 'otp_fields/otp_fields.dart';
 export 'pressable_container.dart';
+export 'route/route.dart';
 export 'segmented/segmented.dart';
 export 'text_fields/text_fields.dart';
 export 'tiles/tiles.dart';
