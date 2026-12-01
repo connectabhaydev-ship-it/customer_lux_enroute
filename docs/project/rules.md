@@ -3,8 +3,8 @@
 Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the same structure, flavors and rules. The knowledge base is in `docs/` (start at `docs/README.md`).
 
 ## No tool names in project files
-- Never write a tool name in code, comments, tests, scripts, docs or file names.
-- These rules live in `docs/project/rules.md`. Tool-specific config files stay local and only point here.
+- Never write the name of any code-generation or assistant tool in code, comments, tests, scripts, docs, file names or commit messages.
+- These rules live in `docs/project/rules.md`, the single source of truth. Editor- or tool-specific config files stay local (git-ignored via `.git/info/exclude`) and only point here. They are never committed or referenced.
 
 ## Working efficiently (save tokens)
 - Read only what the task needs: `grep`/`sed -n` for the relevant lines, never whole large files. Don't re-read a file you just edited.
