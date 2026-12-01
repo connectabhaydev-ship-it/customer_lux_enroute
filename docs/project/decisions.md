@@ -2,6 +2,20 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — One loader: `AppLoadingIndicator`
+
+- **Fills the existing stub:** a Material circular indicator with size tokens (16/24/48), a 2 dp stroke, and the theme's primary colour by default; `.page()` centres it.
+- **Every loading state uses it.** `AppButton` was switched over, and `single_loader_test.dart` bans raw progress indicators elsewhere.
+
+## 2026-12-01 — `AppButton` (components design, branch `feature/2026-12-01-components-design`)
+
+- **Built from the three designs:** primary (black), destructive (red) and secondary (light gray + border, used for social buttons with an icon). All pills, 56 dp tall, labelled in Large Text 18/500.
+- **A custom widget on `PressableContainer`,** not themed Material buttons, so every button has the same press-scale feedback as other tappables.
+- **The border colour isn't in the palette,** so it uses the theme's `outlineVariant` (black at 12 %).
+- **Loading** cross-fades to a spinner through `AppAnimatedSwitcher`. **Disabled** is dimmed to 38 %.
+- **Screen readers** read it as one button via `MergeSemantics`.
+- **Not built yet:** the "OR" / "or continue with" dividers and the "Sign Up" text link, which come in later components.
+
 ## 2026-12-01 — Build scripts, flavor banner, startup report, focus-node rule
 
 - **`tool/run.sh` and `tool/build_flavor.sh`** (+ `flavor_common.sh`) are ported from the Zippiee driver app. They accept short flavor names (`dev`/`prod`), check the env file (it exists, `FLAVOR` matches, `API_BASE_URL` isn't the placeholder) without printing values, and run `build_runner` first, because `envied` bakes values in at codegen time and a stale build would ship old env values. Extra args pass through to Flutter. Zippiee's iOS env scripts weren't needed: our scheme pre-action already writes `DartDefines.xcconfig`.

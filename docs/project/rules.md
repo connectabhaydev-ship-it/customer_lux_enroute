@@ -96,6 +96,10 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 
    The final message lists the keys added.
 
+## Loading indicators
+- Every spinner is `AppLoadingIndicator` (`core/widgets/app_loading_indicator.dart`): `small` / `medium` / `large`, `.page()` for a screen or section, `color:` on dark backgrounds. Don't build or use another loader (`CircularProgressIndicator` etc.). `test/architecture/single_loader_test.dart` enforces this.
+- Content placeholders use `skeletonize()`, not spinners.
+
 ## Tappable items
 - Every custom tappable item (card, tile, list row, image, container, icon) is wrapped in `PressableContainer(onTap: …)`. It gives the press-scale effect, platform tap feedback, button semantics and `onLongPress`.
 - Never `InkWell` / `InkResponse`, and never `GestureDetector` with `onTap`/`onLongPress`/`onDoubleTap`. A `GestureDetector` for drags and pans is fine.

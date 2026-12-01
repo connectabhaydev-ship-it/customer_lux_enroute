@@ -9,24 +9,39 @@
 // ignore_for_file: type=lint
 // ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
 
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart' as _svg;
+import 'package:vector_graphics/vector_graphics.dart' as _vg;
+
 class $AssetsIcLauncherGen {
   const $AssetsIcLauncherGen();
 
-  /// File path: assets/ic_launcher/.gitkeep
-  String get aGitkeep => 'assets/ic_launcher/.gitkeep';
+  /// File path: assets/ic_launcher/launcher_icon.png
+  AssetGenImage get launcherIcon => const AssetGenImage('assets/ic_launcher/launcher_icon.png');
+
+  /// File path: assets/ic_launcher/launcher_icon_transparent.png
+  AssetGenImage get launcherIconTransparent =>
+      const AssetGenImage('assets/ic_launcher/launcher_icon_transparent.png');
 
   /// List of all assets
-  List<String> get values => [aGitkeep];
+  List<AssetGenImage> get values => [launcherIcon, launcherIconTransparent];
 }
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
-  /// File path: assets/images/.gitkeep
-  String get aGitkeep => 'assets/images/.gitkeep';
+  /// File path: assets/images/marker_black.png
+  AssetGenImage get markerBlack => const AssetGenImage('assets/images/marker_black.png');
+
+  /// File path: assets/images/marker_yellow.png
+  AssetGenImage get markerYellow => const AssetGenImage('assets/images/marker_yellow.png');
+
+  /// File path: assets/images/no_history.png
+  AssetGenImage get noHistory => const AssetGenImage('assets/images/no_history.png');
 
   /// List of all assets
-  List<String> get values => [aGitkeep];
+  List<AssetGenImage> get values => [markerBlack, markerYellow, noHistory];
 }
 
 class $AssetsLottieGen {
@@ -42,11 +57,113 @@ class $AssetsLottieGen {
 class $AssetsSvgsGen {
   const $AssetsSvgsGen();
 
-  /// File path: assets/svgs/.gitkeep
-  String get aGitkeep => 'assets/svgs/.gitkeep';
+  /// File path: assets/svgs/add.svg
+  SvgGenImage get add => const SvgGenImage('assets/svgs/add.svg');
+
+  /// File path: assets/svgs/apple.svg
+  SvgGenImage get apple => const SvgGenImage('assets/svgs/apple.svg');
+
+  /// File path: assets/svgs/arrow_1.svg
+  SvgGenImage get arrow1 => const SvgGenImage('assets/svgs/arrow_1.svg');
+
+  /// File path: assets/svgs/arrow_back.svg
+  SvgGenImage get arrowBack => const SvgGenImage('assets/svgs/arrow_back.svg');
+
+  /// File path: assets/svgs/arrow_down.svg
+  SvgGenImage get arrowDown => const SvgGenImage('assets/svgs/arrow_down.svg');
+
+  /// File path: assets/svgs/arrow_right.svg
+  SvgGenImage get arrowRight => const SvgGenImage('assets/svgs/arrow_right.svg');
+
+  /// File path: assets/svgs/bell.svg
+  SvgGenImage get bell => const SvgGenImage('assets/svgs/bell.svg');
+
+  /// File path: assets/svgs/bin.svg
+  SvgGenImage get bin => const SvgGenImage('assets/svgs/bin.svg');
+
+  /// File path: assets/svgs/calendar.svg
+  SvgGenImage get calendar => const SvgGenImage('assets/svgs/calendar.svg');
+
+  /// File path: assets/svgs/clock.svg
+  SvgGenImage get clock => const SvgGenImage('assets/svgs/clock.svg');
+
+  /// File path: assets/svgs/cross.svg
+  SvgGenImage get cross => const SvgGenImage('assets/svgs/cross.svg');
+
+  /// File path: assets/svgs/email.svg
+  SvgGenImage get email => const SvgGenImage('assets/svgs/email.svg');
+
+  /// File path: assets/svgs/eye.svg
+  SvgGenImage get eye => const SvgGenImage('assets/svgs/eye.svg');
+
+  /// File path: assets/svgs/eye_slash.svg
+  SvgGenImage get eyeSlash => const SvgGenImage('assets/svgs/eye_slash.svg');
+
+  /// File path: assets/svgs/google.svg
+  SvgGenImage get google => const SvgGenImage('assets/svgs/google.svg');
+
+  /// File path: assets/svgs/home.svg
+  SvgGenImage get home => const SvgGenImage('assets/svgs/home.svg');
+
+  /// File path: assets/svgs/location_pin.svg
+  SvgGenImage get locationPin => const SvgGenImage('assets/svgs/location_pin.svg');
+
+  /// File path: assets/svgs/lock.svg
+  SvgGenImage get lock => const SvgGenImage('assets/svgs/lock.svg');
+
+  /// File path: assets/svgs/lock_1.svg
+  SvgGenImage get lock1 => const SvgGenImage('assets/svgs/lock_1.svg');
+
+  /// File path: assets/svgs/logout.svg
+  SvgGenImage get logout => const SvgGenImage('assets/svgs/logout.svg');
+
+  /// File path: assets/svgs/moneys.svg
+  SvgGenImage get moneys => const SvgGenImage('assets/svgs/moneys.svg');
+
+  /// File path: assets/svgs/more.svg
+  SvgGenImage get more => const SvgGenImage('assets/svgs/more.svg');
+
+  /// File path: assets/svgs/person.svg
+  SvgGenImage get person => const SvgGenImage('assets/svgs/person.svg');
+
+  /// File path: assets/svgs/phone.svg
+  SvgGenImage get phone => const SvgGenImage('assets/svgs/phone.svg');
+
+  /// File path: assets/svgs/profile.svg
+  SvgGenImage get profile => const SvgGenImage('assets/svgs/profile.svg');
+
+  /// File path: assets/svgs/profile_1.svg
+  SvgGenImage get profile1 => const SvgGenImage('assets/svgs/profile_1.svg');
 
   /// List of all assets
-  List<String> get values => [aGitkeep];
+  List<SvgGenImage> get values => [
+    add,
+    apple,
+    arrow1,
+    arrowBack,
+    arrowDown,
+    arrowRight,
+    bell,
+    bin,
+    calendar,
+    clock,
+    cross,
+    email,
+    eye,
+    eyeSlash,
+    google,
+    home,
+    locationPin,
+    lock,
+    lock1,
+    logout,
+    moneys,
+    more,
+    person,
+    phone,
+    profile,
+    profile1,
+  ];
 }
 
 abstract final class Assets {
@@ -54,4 +171,154 @@ abstract final class Assets {
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsLottieGen lottie = $AssetsLottieGen();
   static const $AssetsSvgsGen svgs = $AssetsSvgsGen();
+}
+
+class AssetGenImage {
+  const AssetGenImage(this._assetName, {this.size, this.flavors = const {}, this.animation});
+
+  final String _assetName;
+
+  final Size? size;
+  final Set<String> flavors;
+  final AssetGenImageAnimation? animation;
+
+  Image image({
+    Key? key,
+    AssetBundle? bundle,
+    ImageFrameBuilder? frameBuilder,
+    ImageErrorWidgetBuilder? errorBuilder,
+    String? semanticLabel,
+    bool excludeFromSemantics = false,
+    double? scale,
+    double? width,
+    double? height,
+    Color? color,
+    Animation<double>? opacity,
+    BlendMode? colorBlendMode,
+    BoxFit? fit,
+    AlignmentGeometry alignment = Alignment.center,
+    ImageRepeat repeat = ImageRepeat.noRepeat,
+    Rect? centerSlice,
+    bool matchTextDirection = false,
+    bool gaplessPlayback = true,
+    bool isAntiAlias = false,
+    String? package,
+    FilterQuality filterQuality = FilterQuality.medium,
+    int? cacheWidth,
+    int? cacheHeight,
+  }) {
+    return Image.asset(
+      _assetName,
+      key: key,
+      bundle: bundle,
+      frameBuilder: frameBuilder,
+      errorBuilder: errorBuilder,
+      semanticLabel: semanticLabel,
+      excludeFromSemantics: excludeFromSemantics,
+      scale: scale,
+      width: width,
+      height: height,
+      color: color,
+      opacity: opacity,
+      colorBlendMode: colorBlendMode,
+      fit: fit,
+      alignment: alignment,
+      repeat: repeat,
+      centerSlice: centerSlice,
+      matchTextDirection: matchTextDirection,
+      gaplessPlayback: gaplessPlayback,
+      isAntiAlias: isAntiAlias,
+      package: package,
+      filterQuality: filterQuality,
+      cacheWidth: cacheWidth,
+      cacheHeight: cacheHeight,
+    );
+  }
+
+  ImageProvider provider({AssetBundle? bundle, String? package}) {
+    return AssetImage(_assetName, bundle: bundle, package: package);
+  }
+
+  String get path => _assetName;
+
+  String get keyName => _assetName;
+}
+
+class AssetGenImageAnimation {
+  const AssetGenImageAnimation({
+    required this.isAnimation,
+    required this.duration,
+    required this.frames,
+  });
+
+  final bool isAnimation;
+  final Duration duration;
+  final int frames;
+}
+
+class SvgGenImage {
+  const SvgGenImage(this._assetName, {this.size, this.flavors = const {}}) : _isVecFormat = false;
+
+  const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = true;
+
+  final String _assetName;
+  final Size? size;
+  final Set<String> flavors;
+  final bool _isVecFormat;
+
+  _svg.SvgPicture svg({
+    Key? key,
+    bool matchTextDirection = false,
+    AssetBundle? bundle,
+    String? package,
+    double? width,
+    double? height,
+    BoxFit fit = BoxFit.contain,
+    AlignmentGeometry alignment = Alignment.center,
+    bool allowDrawingOutsideViewBox = false,
+    WidgetBuilder? placeholderBuilder,
+    String? semanticsLabel,
+    bool excludeFromSemantics = false,
+    _svg.SvgTheme? theme,
+    _svg.ColorMapper? colorMapper,
+    ColorFilter? colorFilter,
+    Clip clipBehavior = Clip.hardEdge,
+    @deprecated Color? color,
+    @deprecated BlendMode colorBlendMode = BlendMode.srcIn,
+    @deprecated bool cacheColorFilter = false,
+  }) {
+    final _svg.BytesLoader loader;
+    if (_isVecFormat) {
+      loader = _vg.AssetBytesLoader(_assetName, assetBundle: bundle, packageName: package);
+    } else {
+      loader = _svg.SvgAssetLoader(
+        _assetName,
+        assetBundle: bundle,
+        packageName: package,
+        theme: theme,
+        colorMapper: colorMapper,
+      );
+    }
+    return _svg.SvgPicture(
+      loader,
+      key: key,
+      matchTextDirection: matchTextDirection,
+      width: width,
+      height: height,
+      fit: fit,
+      alignment: alignment,
+      allowDrawingOutsideViewBox: allowDrawingOutsideViewBox,
+      placeholderBuilder: placeholderBuilder,
+      semanticsLabel: semanticsLabel,
+      excludeFromSemantics: excludeFromSemantics,
+      colorFilter: colorFilter ?? (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
+      clipBehavior: clipBehavior,
+      cacheColorFilter: cacheColorFilter,
+    );
+  }
+
+  String get path => _assetName;
+
+  String get keyName => _assetName;
 }

@@ -14,10 +14,10 @@ customer_lux_enroute/
 │   └── scripts/             # write_dart_defines_xcconfig.sh (scheme pre-action)
 ├── assets/
 │   ├── fonts/               # one subfolder per family: poppins/ (400/500/600/700 + OFL.txt)
-│   ├── ic_launcher/
-│   ├── images/
+│   ├── ic_launcher/          # launcher_icon(.png, _transparent) — provided
+│   ├── images/               # marker_black/yellow, no_history — provided
 │   ├── lottie/
-│   └── svgs/
+│   └── svgs/                 # 26 provided icons → Assets.svgs.<name>.svg()
 ├── docs/                    # Knowledge base (this folder); appium_keys_mapping.md/.xlsx are generated
 ├── tool/                    # run.sh, build_flavor.sh (+ flavor_common.sh), generate_key_mapping.py — scripts ported from the Zippiee driver app
 ├── env/
@@ -122,7 +122,9 @@ core/
 └── widgets/            widgets.dart barrel
     ├── common_divider, universal_image   ✅ (theme-driven)
     ├── pressable_container   ✅ the only tap wrapper for custom items (press scale, feedback, semantics)
-    ├── app_loading_indicator, buttons/app_button, text_fields/custom_form_field   stubs
+    ├── buttons/app_button   ✅ AppButton: primary / destructive / secondary (+ icon, loading, disabled)
+    ├── app_loading_indicator   ✅ the only spinner (small/medium/large, .page())
+    ├── text_fields/custom_form_field   stub
     └── app_bars/ bottom_nav_bar/ bottom_sheets/ checkboxes/ dialogs/ dropdowns/
         otp_fields/ pull_to_refresh/ radio_buttons/   empty — styled widgets come with the design system
 ```

@@ -251,6 +251,24 @@ class _SignInScreenState extends State<SignInScreen> {
 
 Widgets use `context.l10n`. Code without a `BuildContext` (validators, network, services) uses `appL10n` (`core/localization/app_l10n.dart`), which falls back to English when no navigator is mounted (unit tests). Form fields use `validator: AppValidators.email` etc.
 
+## Loading — `AppLoadingIndicator`
+
+The only spinner: `AppLoadingIndicator(size: small | medium | large, color:)`, or `.page()` for a centred, large loader. `AppButton` uses it for `isLoading`. Raw `CircularProgressIndicator` / `LinearProgressIndicator` / `CupertinoActivityIndicator` fail `single_loader_test`. Placeholders for content still to come use `skeletonize()`.
+
+## Buttons — `AppButton`
+
+All app buttons use `AppButton` (`core/widgets/buttons/app_button.dart`): a pill-shaped button, 56 dp tall, full width by default, labelled in Large Text (18/500), with press feedback from `PressableContainer`.
+
+| Variant | Look | Use |
+|---|---|---|
+| `AppButton.primary` | black, white label | main action (Login, Share Ride) |
+| `AppButton.destructive` | red, white label | destructive action (Cancel Ride) |
+| `AppButton.secondary` | light gray, thin border, dark label, optional `icon` | alternatives, social sign-in |
+
+- `onPressed: null` disables it (dimmed to `AppOpacity.disabledContent`). `isLoading: true` swaps the label for a spinner and blocks taps.
+- `icon` is a provided asset widget. Side by side: `expand: false` inside `Expanded`.
+- Material buttons stay themed for system dialogs, but screens use `AppButton`.
+
 ## Tappable items — `PressableContainer`
 
 Custom tappable items (cards, tiles, list rows, images, containers, icons) use `PressableContainer` (`core/widgets/pressable_container.dart`):
