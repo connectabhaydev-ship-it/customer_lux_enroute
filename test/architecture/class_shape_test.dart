@@ -101,8 +101,12 @@ void main() {
         final modifiers = match[1]!.trim();
         final name = match[2]!;
         final header = match[4]!;
-        // Widget State classes are mutable by design.
-        if (RegExp(r'extends\s+State<').hasMatch(header)) continue;
+        // Widget State classes are mutable by design; widgets are already
+        // @immutable through `Widget` (e.g. `AppEmptyState` is a widget).
+        if (RegExp(r'extends\s+(State<|StatelessWidget|StatefulWidget)')
+            .hasMatch(header)) {
+          continue;
+        }
         final needsImmutable =
             modifiers == 'abstract final' ||
             valueName.hasMatch(name) ||

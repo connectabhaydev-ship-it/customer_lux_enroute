@@ -26,5 +26,6 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppBottomNavBar` | Bottom tabs (Home / Trip History / Profile), yellow active + indicator |
 | `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit") |
 | `AppScreenHeader` | Screen title + gray subtitle ("Welcome back" / "Sign in to …") |
+| `AppEmptyState` | Illustration + title + message + optional action ("No upcoming rides") |
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
 | `UniversalImage`, `CommonDivider` | Images from any source; divider |

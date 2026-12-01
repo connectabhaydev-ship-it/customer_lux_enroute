@@ -48,6 +48,9 @@ abstract final class AppSizes {
   static const double routeDot = 10;
   static const double routeLine = borderThin;
 
+  /// Empty-state illustration box.
+  static const double emptyStateImage = 200;
+
   /// Checkbox box (design: rounded square, inner fill when checked).
   static const double checkbox = iconMd;
 
