@@ -14,6 +14,7 @@ export 'otp_fields/otp_fields.dart';
 export 'pressable_container.dart';
 export 'route/route.dart';
 export 'segmented/segmented.dart';
+export 'status/status.dart';
 export 'text_fields/text_fields.dart';
 export 'tiles/tiles.dart';
 export 'universal_image.dart';
