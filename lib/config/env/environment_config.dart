@@ -28,4 +28,6 @@ final class EnvironmentConfig {
 
   String get appName => values.appName;
   String get apiBaseUrl => values.apiBaseUrl;
+  String get termsUrl => values.termsUrl;
+  String get privacyUrl => values.privacyUrl;
 }

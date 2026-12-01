@@ -33,6 +33,8 @@ env/.env.<flavor>
 |---|---|---|---|
 | `FLAVOR` | — (checks) | dart-define match | dart-define match |
 | `APP_NAME` | `EnvironmentConfig.appName` | `@string/app_name` (resValue) | `CFBundleDisplayName = $(APP_NAME)` |
+| `TERMS_URL` | `EnvironmentConfig.termsUrl` | — | — |
+| `PRIVACY_URL` | `EnvironmentConfig.privacyUrl` | — | — |
 | `API_BASE_URL` | `EnvironmentConfig.apiBaseUrl` → Dio `baseUrl` (set in `DioApiService`) | — | — |
 
 ## Android

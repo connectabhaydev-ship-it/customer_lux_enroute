@@ -15,9 +15,21 @@ final class EnvProduction implements EnvValues {
   @EnviedField(varName: EnvKeys.apiBaseUrl)
   static final String _apiBaseUrl = _EnvProduction._apiBaseUrl;
 
+  @EnviedField(varName: EnvKeys.termsUrl)
+  static final String _termsUrl = _EnvProduction._termsUrl;
+
+  @EnviedField(varName: EnvKeys.privacyUrl)
+  static final String _privacyUrl = _EnvProduction._privacyUrl;
+
   @override
   String get appName => _appName;
 
   @override
   String get apiBaseUrl => _apiBaseUrl;
+
+  @override
+  String get termsUrl => _termsUrl;
+
+  @override
+  String get privacyUrl => _privacyUrl;
 }

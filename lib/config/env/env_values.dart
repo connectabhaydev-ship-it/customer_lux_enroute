@@ -2,4 +2,6 @@
 abstract interface class EnvValues {
   String get appName;
   String get apiBaseUrl;
+  String get termsUrl;
+  String get privacyUrl;
 }

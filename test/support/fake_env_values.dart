@@ -5,6 +5,8 @@ class FakeEnvValues implements EnvValues {
   const FakeEnvValues({
     this.appName = 'Lux Enroute Test',
     this.apiBaseUrl = 'https://test.invalid',
+    this.termsUrl = 'https://test.invalid/terms',
+    this.privacyUrl = 'https://test.invalid/privacy',
   });
 
   @override
@@ -12,4 +14,10 @@ class FakeEnvValues implements EnvValues {
 
   @override
   final String apiBaseUrl;
+
+  @override
+  final String termsUrl;
+
+  @override
+  final String privacyUrl;
 }
