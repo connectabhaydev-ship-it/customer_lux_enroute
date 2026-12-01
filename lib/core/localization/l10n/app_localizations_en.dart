@@ -320,5 +320,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kHome => 'Home';
 
   @override
+  String get kTripHistory => 'Trip History';
+
+  @override
+  String get kProfile => 'Profile';
+
+  @override
   String get kLogout => 'Logout';
 }

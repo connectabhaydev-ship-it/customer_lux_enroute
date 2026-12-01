@@ -664,6 +664,18 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get kHome;
 
+  /// No description provided for @kTripHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip History'**
+  String get kTripHistory;
+
+  /// No description provided for @kProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get kProfile;
+
   /// No description provided for @kLogout.
   ///
   /// In en, this message translates to:

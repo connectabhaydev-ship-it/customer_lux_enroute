@@ -3,6 +3,21 @@
 Newest first. One entry per decision: what, why, date.
 
 
+
+
+## 2026-12-01 — Dashboard tabs
+
+- `StatefulShellRoute.indexedStack` keeps tabs alive; the tab index comes from go_router, so no Cubit.
+- Logout moved Home → Profile (`home_home_logoutButton` → `profile_profile_logoutButton`, approved).
+- Follow-up (driver app): its own tab shell when its design arrives.
+
+## 2026-12-01 — Bottom nav bar (`feature/2026-12-01-dashboard-bottom-nav`)
+
+- **Height 88, not 90.** The design's 90 includes the iOS home-indicator area and is off the 4px grid. The bar is `max(88, bottom inset + 64)` tall: 88 with no inset, and it grows only when the inset would squeeze the tabs.
+- **No home-indicator handle.** The black handle in the design is the iOS system indicator, not part of the bar.
+- **Top border via a non-uniform `Border`** (top/left/right, same colour) with `AppRadius.navigationBar`; Flutter paints it because the visible colours are uniform.
+- **Icons go through `UniversalImage`** (tinted with `color:`). The first version called the generated `.svg()` directly, which breaks the images rule.
+
 ## 2026-12-01 — Mute API switch in env
 - `MUTE_API` (`true`/`false`) in `env/.env.<flavor>` replaces the hard-coded `_muteApiSwitch` in `EnvironmentConfig`. `muteApi` is still forced off in production. Change the env file and rebuild (envied values are compiled in).
 - Driver app follow-up: mirror the key if it gets mock data sources.

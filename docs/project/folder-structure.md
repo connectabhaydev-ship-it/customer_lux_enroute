@@ -161,4 +161,6 @@ features/<feature>/
 Current features:
 - `splash`: launch screen; `/splash` forwards to Home or Welcome by session.
 - `auth`: Welcome, Login, Sign up, common Verify code, Forgot password, Reset password; `AuthService` (`data/services/`); `presentation/auth_routes.dart` (routes + public set); `args/`, `widgets/` (`AuthFormLayout`, `AuthLogo`, `SocialSignInButtons`, `LegalLinks`).
-- `home`: placeholder screen (title + Logout) until the Home feature is built.
+- `dashboard`: signed-in shell (`DashboardShell` + `AppBottomNavBar`), `presentation/dashboard_routes.dart` (`StatefulShellRoute.indexedStack`, one branch per tab).
+- `home`, `trip_history`: empty tab screens until built.
+- `profile`: Profile tab; for now title + Logout.

@@ -16,6 +16,7 @@ Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the
 - **One task per session.** Every turn re-sends the whole conversation, so long sessions are the biggest cost. Start a fresh session (or clear it) after each committed task, and compact when a session gets long. Durable facts go in the KB, not the chat.
 - Keep tool output small: scripts print only a one-line result (`ok` / counts), never echo file contents. List reference-project folders with `ls`/`grep -l`, not full dumps. Cap noisy commands with `| tail -20`.
 - Prefer `Edit` for small changes; use a script only for many mechanical edits at once.
+- **Docs: small and only what matters.** Write only the docs the rules require (plan, decisions, KB updates). A plan is a few short bullets (goal, routes/files, open questions), and a decision is 1–3 lines. No essays, no repeating what the code or another doc already says.
 
 ## Reference projects
 - **pcs** (the template this app's structure came from): `~/Documents/Personal/pcs`. Use it as a reference **only when the developer asks**, and never copy project-specific code from it.

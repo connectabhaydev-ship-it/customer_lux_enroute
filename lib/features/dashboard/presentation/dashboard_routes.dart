@@ -1,0 +1,46 @@
+import 'package:go_router/go_router.dart';
+import 'package:meta/meta.dart';
+
+import '../../../core/services/navigation_service/router.dart';
+import '../../home/presentation/screens/home_screen.dart';
+import '../../profile/presentation/screens/profile_screen.dart';
+import '../../trip_history/presentation/screens/trip_history_screen.dart';
+import 'screens/dashboard_shell.dart';
+
+/// Signed-in tabs. `indexedStack` keeps every tab alive, so switching tabs
+/// never rebuilds or refetches one (rules → "Tabs load once").
+@immutable
+abstract final class DashboardRoutes {
+  const DashboardRoutes._();
+
+  static final StatefulShellRoute shell = StatefulShellRoute.indexedStack(
+    builder: (_, _, navigationShell) =>
+        DashboardShell(navigationShell: navigationShell),
+    branches: [
+      StatefulShellBranch(
+        routes: [
+          appRoute(
+            path: HomeScreen.routeName,
+            builder: (_, _) => const HomeScreen(),
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: [
+          appRoute(
+            path: TripHistoryScreen.routeName,
+            builder: (_, _) => const TripHistoryScreen(),
+          ),
+        ],
+      ),
+      StatefulShellBranch(
+        routes: [
+          appRoute(
+            path: ProfileScreen.routeName,
+            builder: (_, _) => const ProfileScreen(),
+          ),
+        ],
+      ),
+    ],
+  );
+}
