@@ -694,6 +694,24 @@ abstract class AppLocalizations {
   /// **'Personal Details'**
   String get kPersonalDetails;
 
+  /// No description provided for @kEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get kEdit;
+
+  /// No description provided for @kEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get kEditProfile;
+
+  /// No description provided for @kSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get kSaveChanges;
+
   /// No description provided for @kChangePassword.
   ///
   /// In en, this message translates to:

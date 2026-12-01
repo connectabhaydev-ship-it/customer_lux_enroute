@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**66 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
+**74 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -18,6 +18,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-02 | added | `common_loadingOverlay_page` | Common | Loading overlay | Blocking loading overlay | `AppLoadingOverlay` | wait | `CommonWidgetKeys.loadingOverlay` | `lib/core/widgets/dialogs/app_loading_overlay.dart` |
+| 2026-12-02 | added | `profile_personalDetails_page` | Profile | Personal Details | Page root (view mode) | `Scaffold` | wait | `ProfileWidgetKeys.personalDetailsPage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_personalDetails_editButton` | Profile | Personal Details | "Edit" action (view mode) | `AppTextLink` | tap | `ProfileWidgetKeys.personalDetailsEditButton` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_personalDetails_avatarImage` | Profile | Personal Details | Profile photo with the edit-photo badge (both modes) | `AppAvatar` | read | `ProfileWidgetKeys.personalDetailsAvatarImage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_personalDetails_nameField` | Profile | Personal Details | Full name (both modes; editable in Edit Profile) | `CustomFormField` | type | `ProfileWidgetKeys.personalDetailsNameField` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_personalDetails_emailField` | Profile | Personal Details | Email (both modes; editable in Edit Profile) | `EmailField` | type | `ProfileWidgetKeys.personalDetailsEmailField` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_personalDetails_phoneField` | Profile | Personal Details | Phone number (both modes; editable in Edit Profile) | `PhoneField` | type | `ProfileWidgetKeys.personalDetailsPhoneField` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_editProfile_page` | Profile | Personal Details | Page root (Edit Profile mode) | `Scaffold` | wait | `ProfileWidgetKeys.editProfilePage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_editProfile_saveButton` | Profile | Personal Details | "Save Changes" (Edit Profile mode) | `AppButton` | tap | `ProfileWidgetKeys.editProfileSaveButton` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-01 | added | `common_toast_page` | Common | Toast | Toast card root (swipe to dismiss, hold to pause) | `AppToast` | wait | `CommonWidgetKeys.toast` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_titleText` | Common | Toast | Title (or the message when there is no title) | `Text` | read | `CommonWidgetKeys.toastTitle` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_messageText` | Common | Toast | Message under the title | `Text` | read | `CommonWidgetKeys.toastMessage` | `lib/core/widgets/status/app_toast.dart` |
@@ -247,6 +255,21 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Payment" row | `ProfileMenuTile` | tap | `profile_profile_paymentTile` | `ProfileWidgetKeys.paymentTile` |
 | "Delete Account" row | `ProfileMenuTile` | tap | `profile_profile_deleteAccountTile` | `ProfileWidgetKeys.deleteAccountTile` |
 | "Logout" row | `ProfileMenuTile` | tap | `profile_profile_logoutButton` | `ProfileWidgetKeys.logoutButton` |
+
+### Personal Details
+
+`lib/features/profile/presentation/screens/personal_details_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root (view mode) | `Scaffold` | wait | `profile_personalDetails_page` | `ProfileWidgetKeys.personalDetailsPage` |
+| "Edit" action (view mode) | `AppTextLink` | tap | `profile_personalDetails_editButton` | `ProfileWidgetKeys.personalDetailsEditButton` |
+| Profile photo with the edit-photo badge (both modes) | `AppAvatar` | read | `profile_personalDetails_avatarImage` | `ProfileWidgetKeys.personalDetailsAvatarImage` |
+| Full name (both modes; editable in Edit Profile) | `CustomFormField` | type | `profile_personalDetails_nameField` | `ProfileWidgetKeys.personalDetailsNameField` |
+| Email (both modes; editable in Edit Profile) | `EmailField` | type | `profile_personalDetails_emailField` | `ProfileWidgetKeys.personalDetailsEmailField` |
+| Phone number (both modes; editable in Edit Profile) | `PhoneField` | type | `profile_personalDetails_phoneField` | `ProfileWidgetKeys.personalDetailsPhoneField` |
+| Page root (Edit Profile mode) | `Scaffold` | wait | `profile_editProfile_page` | `ProfileWidgetKeys.editProfilePage` |
+| "Save Changes" (Edit Profile mode) | `AppButton` | tap | `profile_editProfile_saveButton` | `ProfileWidgetKeys.editProfileSaveButton` |
 
 ## Splash
 

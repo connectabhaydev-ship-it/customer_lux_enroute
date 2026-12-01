@@ -1,5 +1,6 @@
 import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/localization/l10n/app_localizations.dart';
+import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/dashboard/presentation/dashboard_routes.dart';
 import 'package:customer_lux_enroute/features/home/presentation/screens/home_screen.dart';
@@ -11,7 +12,11 @@ import 'package:go_router/go_router.dart';
 import '../../../support/auth_test_harness.dart';
 
 void main() {
-  setUp(setUpAuthScreens);
+  setUp(() async {
+    await setUpAuthScreens();
+    // Profile sub-routes open on the app's root navigator.
+    getIt.registerLazySingleton<BaseNavigationService>(NavigationService.new);
+  });
   tearDown(getIt.reset);
 
   Widget app() => MaterialApp.router(
@@ -19,6 +24,7 @@ void main() {
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     routerConfig: GoRouter(
+      navigatorKey: navigationService.navigatorStateKey,
       initialLocation: HomeScreen.routeName,
       routes: [DashboardRoutes.shell],
     ),
