@@ -16,7 +16,6 @@ migrate_working_dir/
 *.iml
 *.ipr
 *.iws
-.idea/
 
 # The .vscode folder contains launch configuration and tasks you configure in
 # VS Code which you may wish to be included in version control, so this line
@@ -46,3 +45,13 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Flavor env files (secrets) — only the example is committed
+env/.env.*
+!env/.env.example
+lib/config/env/*.g.dart
+ios/Flutter/DartDefines.xcconfig
+
+# Shared Android Studio run configs are tracked
+.idea/*
+!.idea/runConfigurations/

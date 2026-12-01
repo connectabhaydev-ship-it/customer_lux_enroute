@@ -1,0 +1,2 @@
+// supportedLocales.
+abstract class AppLocale {}

@@ -1,1 +1,3 @@
 #include "Generated.xcconfig"
+APP_NAME = Lux Enroute
+#include? "DartDefines.xcconfig"

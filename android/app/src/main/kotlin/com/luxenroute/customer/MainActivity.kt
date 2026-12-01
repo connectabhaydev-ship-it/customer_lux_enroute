@@ -1,4 +1,4 @@
-package com.luxenroute.customer_lux_enroute
+package com.luxenroute.customer
 
 import io.flutter.embedding.android.FlutterActivity
 

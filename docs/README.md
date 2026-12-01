@@ -1,0 +1,33 @@
+# Lux Enroute Customer App — Knowledge Base
+
+Last updated: 2026-12-01
+
+The KB for `customer_lux_enroute`, the customer app for Lux Enroute. The driver app (`driver_lux_enroute`) uses **the same structure, flavors and KB layout**; see [project/shared-structure.md](project/shared-structure.md).
+
+Keep this KB current: every change that touches structure, flavors, env keys, dependencies or conventions updates the matching doc **in the same commit** (rule in `docs/project/rules.md`).
+
+## Index
+
+| Doc | What it covers |
+|---|---|
+| [project/setup.md](project/setup.md) | Toolchain, first run, everyday commands |
+| [project/folder-structure.md](project/folder-structure.md) | Root, `lib/`, `core/` and feature layout |
+| [project/environments.md](project/environments.md) | Flavors, bundle IDs, env files, Android/iOS wiring, adding a key |
+| [architecture/clean-architecture.md](architecture/clean-architecture.md) | Layers, data flow, code patterns, naming, new-feature checklist |
+| [project/dependencies.md](project/dependencies.md) | Packages and versions, toolchain versions |
+| [project/shared-structure.md](project/shared-structure.md) | How the driver app mirrors this project |
+| [project/decisions.md](project/decisions.md) | Decision log (why things are the way they are) |
+| [plans/](plans/) | Feature plans (`<feature>_plan.md`), written before implementation |
+| [templates/plan-template.md](templates/plan-template.md) | Template for a feature plan |
+
+## Status
+
+| Area | State |
+|---|---|
+| Project + 3 flavors (Android + iOS) | Done |
+| Folder structure (`core/`, `features/`) | Done — files are **stubs**; contents are filled in manually |
+| Design tokens / themes | Stubs — to be added manually |
+| Network, services, widgets | Stubs |
+| Firebase / push notifications | Pending (`flutterfire configure` per flavor) |
+| Launcher icons / splash | Pending (`flutter_launcher_icons.yaml`, `flutter_native_splash.yaml`) |
+| Release signing (Android) | Pending — release still uses the debug key |

@@ -1,17 +1,12 @@
-# customer_lux_enroute
+# Lux Enroute — Customer app
 
-Lux Enroute customer app
+Flutter customer app for Lux Enroute. Clean Architecture + BLoC, three flavors (development / staging / production).
 
-## Getting Started
+```bash
+cp env/.env.example env/.env.development   # and staging, production
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter run --flavor development -t lib/main_development.dart --dart-define-from-file=env/.env.development
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Documentation: [docs/README.md](docs/README.md). Working rules: [docs/project/rules.md](docs/project/rules.md).
