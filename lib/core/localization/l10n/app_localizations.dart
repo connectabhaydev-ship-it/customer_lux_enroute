@@ -405,6 +405,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit photo'**
   String get kEditPhoto;
+
+  /// No description provided for @kWelcomeTitleStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ride,'**
+  String get kWelcomeTitleStart;
+
+  /// No description provided for @kWelcomeTitleAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'planned ahead'**
+  String get kWelcomeTitleAccent;
+
+  /// No description provided for @kWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule your pickup at least 2 hours in advance.'**
+  String get kWelcomeSubtitle;
+
+  /// No description provided for @kContinueWithEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with email'**
+  String get kContinueWithEmail;
+
+  /// No description provided for @kContinueWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get kContinueWithApple;
+
+  /// No description provided for @kContinueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get kContinueWithGoogle;
+
+  /// No description provided for @kOr.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get kOr;
+
+  /// No description provided for @kOrContinueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'or continue with'**
+  String get kOrContinueWith;
+
+  /// No description provided for @kApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple'**
+  String get kApple;
+
+  /// No description provided for @kGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get kGoogle;
+
+  /// No description provided for @kNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get kNoAccount;
+
+  /// No description provided for @kSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get kSignUp;
+
+  /// No description provided for @kHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get kHaveAccount;
+
+  /// No description provided for @kLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get kLogIn;
+
+  /// No description provided for @kComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get kComingSoon;
+
+  /// No description provided for @kCouldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link'**
+  String get kCouldNotOpenLink;
+
+  /// No description provided for @kWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get kWelcomeBack;
+
+  /// No description provided for @kSignInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to plan your next ride.'**
+  String get kSignInSubtitle;
+
+  /// No description provided for @kForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get kForgotPassword;
+
+  /// No description provided for @kLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get kLogin;
+
+  /// No description provided for @kTermsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get kTermsOfService;
+
+  /// No description provided for @kPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get kPrivacyPolicy;
+
+  /// No description provided for @kCreateYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get kCreateYourAccount;
+
+  /// No description provided for @kCreateAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A few details, then you\'re ready to ride.'**
+  String get kCreateAccountSubtitle;
+
+  /// No description provided for @kFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get kFullName;
+
+  /// No description provided for @kEnterFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get kEnterFullName;
+
+  /// No description provided for @kPasswordRuleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters with a capital letter, a number and a symbol.'**
+  String get kPasswordRuleHint;
+
+  /// No description provided for @kAgreeToTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the Terms of Service and Privacy Policy.'**
+  String get kAgreeToTerms;
+
+  /// No description provided for @kAcceptTermsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the Terms of Service and Privacy Policy.'**
+  String get kAcceptTermsRequired;
+
+  /// No description provided for @kCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get kCreateAccount;
+
+  /// No description provided for @kVerifyYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email'**
+  String get kVerifyYourEmail;
+
+  /// No description provided for @kVerifyYourPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your phone'**
+  String get kVerifyYourPhone;
+
+  /// No description provided for @kEnterCodeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {destination}'**
+  String kEnterCodeSentTo(String destination);
+
+  /// No description provided for @kVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get kVerify;
+
+  /// No description provided for @kChangeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get kChangeEmail;
+
+  /// No description provided for @kChangePhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change phone number'**
+  String get kChangePhoneNumber;
+
+  /// No description provided for @kForgotPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account email and we\'ll send you a verification code.'**
+  String get kForgotPasswordSubtitle;
+
+  /// No description provided for @kSendVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Verification Code'**
+  String get kSendVerificationCode;
+
+  /// No description provided for @kSetNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get kSetNewPassword;
+
+  /// No description provided for @kSetNewPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password you haven\'t used before.'**
+  String get kSetNewPasswordSubtitle;
+
+  /// No description provided for @kResetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get kResetPassword;
+
+  /// No description provided for @kResetPasswordFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'After resetting, sign in with your new password.'**
+  String get kResetPasswordFootnote;
+
+  /// No description provided for @kPasswordResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password has been reset. Please sign in.'**
+  String get kPasswordResetDone;
+
+  /// No description provided for @kHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get kHome;
+
+  /// No description provided for @kLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get kLogout;
 }
 
 class _AppLocalizationsDelegate

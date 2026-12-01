@@ -2,7 +2,7 @@
 
 Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**16 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
+**49 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -95,6 +95,83 @@ No new keys yet.
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Flavor ribbon, top-right | `Banner` | read | `common_shared_flavorBanner` | `CommonWidgetKeys.flavorBanner` |
+
+## Auth
+
+### Welcome
+
+`lib/features/auth/presentation/screens/welcome_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `auth_welcome_page` | `AuthWidgetKeys.welcomePage` |
+| "Continue with email" | `AppButton` | tap | `auth_welcome_emailButton` | `AuthWidgetKeys.welcomeEmailButton` |
+| "Continue with Apple" | `AppButton` | tap | `auth_welcome_appleButton` | `AuthWidgetKeys.welcomeAppleButton` |
+| "Continue with Google" | `AppButton` | tap | `auth_welcome_googleButton` | `AuthWidgetKeys.welcomeGoogleButton` |
+| "Sign Up" link | `AppTextLink` | tap | `auth_welcome_signUpLink` | `AuthWidgetKeys.welcomeSignUpLink` |
+
+### Login
+
+`lib/features/auth/presentation/screens/login_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `auth_login_page` | `AuthWidgetKeys.loginPage` |
+| Email | `EmailField` | type | `auth_login_emailField` | `AuthWidgetKeys.loginEmailField` |
+| Password | `PasswordField` | type | `auth_login_passwordField` | `AuthWidgetKeys.loginPasswordField` |
+| "Forgot password?" | `AppTextLink` | tap | `auth_login_forgotPasswordLink` | `AuthWidgetKeys.loginForgotPasswordLink` |
+| "Login" | `AppButton` | tap | `auth_login_loginButton` | `AuthWidgetKeys.loginButton` |
+| "Apple" | `AppButton` | tap | `auth_login_appleButton` | `AuthWidgetKeys.loginAppleButton` |
+| "Google" | `AppButton` | tap | `auth_login_googleButton` | `AuthWidgetKeys.loginGoogleButton` |
+| "Sign Up" link | `AppTextLink` | tap | `auth_login_signUpLink` | `AuthWidgetKeys.loginSignUpLink` |
+| "Terms of Service" | `AppTextLink` | tap | `auth_legal_termsLink` | `AuthWidgetKeys.termsLink` |
+| "Privacy Policy" | `AppTextLink` | tap | `auth_legal_privacyLink` | `AuthWidgetKeys.privacyLink` |
+
+### Sign up
+
+`lib/features/auth/presentation/screens/sign_up_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `auth_signUp_page` | `AuthWidgetKeys.signUpPage` |
+| Full name | `CustomFormField` | type | `auth_signUp_fullNameField` | `AuthWidgetKeys.signUpFullNameField` |
+| Email | `EmailField` | type | `auth_signUp_emailField` | `AuthWidgetKeys.signUpEmailField` |
+| Phone number | `PhoneField` | type | `auth_signUp_phoneField` | `AuthWidgetKeys.signUpPhoneField` |
+| Password | `PasswordField` | type | `auth_signUp_passwordField` | `AuthWidgetKeys.signUpPasswordField` |
+| Accept terms | `AppCheckbox` | tap | `auth_signUp_termsCheckbox` | `AuthWidgetKeys.signUpTermsCheckbox` |
+| "Create Account" | `AppButton` | tap | `auth_signUp_createAccountButton` | `AuthWidgetKeys.signUpCreateAccountButton` |
+| "Log in" link | `AppTextLink` | tap | `auth_signUp_loginLink` | `AuthWidgetKeys.signUpLoginLink` |
+
+### Verify code (sign-up + reset)
+
+`lib/features/auth/presentation/screens/verify_otp_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `auth_verifyOtp_page` | `AuthWidgetKeys.verifyOtpPage` |
+| "Verify" | `AppButton` | tap | `auth_verifyOtp_verifyButton` | `AuthWidgetKeys.verifyOtpVerifyButton` |
+| "Change email" / "Change phone number" | `AppTextLink` | tap | `auth_verifyOtp_changeLink` | `AuthWidgetKeys.verifyOtpChangeLink` |
+
+### Forgot password
+
+`lib/features/auth/presentation/screens/forgot_password_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `auth_forgotPassword_page` | `AuthWidgetKeys.forgotPasswordPage` |
+| Email | `EmailField` | type | `auth_forgotPassword_emailField` | `AuthWidgetKeys.forgotPasswordEmailField` |
+| "Send Verification Code" | `AppButton` | tap | `auth_forgotPassword_sendButton` | `AuthWidgetKeys.forgotPasswordSendButton` |
+
+### Reset password
+
+`lib/features/auth/presentation/screens/reset_password_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `auth_resetPassword_page` | `AuthWidgetKeys.resetPasswordPage` |
+| New password | `PasswordField` | type | `auth_resetPassword_passwordField` | `AuthWidgetKeys.resetPasswordField` |
+| Confirm password | `PasswordField.confirm` | type | `auth_resetPassword_confirmField` | `AuthWidgetKeys.resetPasswordConfirmField` |
+| "Reset Password" | `AppButton` | tap | `auth_resetPassword_resetButton` | `AuthWidgetKeys.resetPasswordButton` |
 
 ## Splash
 

@@ -179,4 +179,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kEditPhoto => 'Edit photo';
+
+  @override
+  String get kWelcomeTitleStart => 'Your ride,';
+
+  @override
+  String get kWelcomeTitleAccent => 'planned ahead';
+
+  @override
+  String get kWelcomeSubtitle =>
+      'Schedule your pickup at least 2 hours in advance.';
+
+  @override
+  String get kContinueWithEmail => 'Continue with email';
+
+  @override
+  String get kContinueWithApple => 'Continue with Apple';
+
+  @override
+  String get kContinueWithGoogle => 'Continue with Google';
+
+  @override
+  String get kOr => 'OR';
+
+  @override
+  String get kOrContinueWith => 'or continue with';
+
+  @override
+  String get kApple => 'Apple';
+
+  @override
+  String get kGoogle => 'Google';
+
+  @override
+  String get kNoAccount => 'Don\'t have an account?';
+
+  @override
+  String get kSignUp => 'Sign Up';
+
+  @override
+  String get kHaveAccount => 'Already have an account?';
+
+  @override
+  String get kLogIn => 'Log in';
+
+  @override
+  String get kComingSoon => 'Coming soon';
+
+  @override
+  String get kCouldNotOpenLink => 'Couldn\'t open the link';
+
+  @override
+  String get kWelcomeBack => 'Welcome back';
+
+  @override
+  String get kSignInSubtitle => 'Sign in to plan your next ride.';
+
+  @override
+  String get kForgotPassword => 'Forgot password?';
+
+  @override
+  String get kLogin => 'Login';
+
+  @override
+  String get kTermsOfService => 'Terms of Service';
+
+  @override
+  String get kPrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get kCreateYourAccount => 'Create your account';
+
+  @override
+  String get kCreateAccountSubtitle =>
+      'A few details, then you\'re ready to ride.';
+
+  @override
+  String get kFullName => 'Full name';
+
+  @override
+  String get kEnterFullName => 'Enter your full name';
+
+  @override
+  String get kPasswordRuleHint =>
+      'Use at least 8 characters with a capital letter, a number and a symbol.';
+
+  @override
+  String get kAgreeToTerms =>
+      'I agree to the Terms of Service and Privacy Policy.';
+
+  @override
+  String get kAcceptTermsRequired =>
+      'Please accept the Terms of Service and Privacy Policy.';
+
+  @override
+  String get kCreateAccount => 'Create Account';
+
+  @override
+  String get kVerifyYourEmail => 'Verify your email';
+
+  @override
+  String get kVerifyYourPhone => 'Verify your phone';
+
+  @override
+  String kEnterCodeSentTo(String destination) {
+    return 'Enter the 6-digit code sent to $destination';
+  }
+
+  @override
+  String get kVerify => 'Verify';
+
+  @override
+  String get kChangeEmail => 'Change email';
+
+  @override
+  String get kChangePhoneNumber => 'Change phone number';
+
+  @override
+  String get kForgotPasswordSubtitle =>
+      'Enter your account email and we\'ll send you a verification code.';
+
+  @override
+  String get kSendVerificationCode => 'Send Verification Code';
+
+  @override
+  String get kSetNewPassword => 'Set a new password';
+
+  @override
+  String get kSetNewPasswordSubtitle =>
+      'Choose a password you haven\'t used before.';
+
+  @override
+  String get kResetPassword => 'Reset Password';
+
+  @override
+  String get kResetPasswordFootnote =>
+      'After resetting, sign in with your new password.';
+
+  @override
+  String get kPasswordResetDone =>
+      'Your password has been reset. Please sign in.';
+
+  @override
+  String get kHome => 'Home';
+
+  @override
+  String get kLogout => 'Logout';
 }
