@@ -7,9 +7,9 @@ Newest first. One entry per decision: what, why, date.
 - **Icon** (`flutter_launcher_icons.yaml`, all flavors): `launcher_icon.png`.
   - iOS: made opaque, with the palette black filling the transparent corners; iOS masks the corners anyway.
   - Android adaptive icon: the same `launcher_icon.png` as foreground on a `#0F0F0F` background. Corrected: a first version wrongly used `app_logo.png`.
-- **Native splash** (`flutter_native_splash.yaml`): `#0F0F0F` with `app_logo.png` centred.
-  - Android 12+ crops the splash icon to a circle, so it uses `assets/splash/android12_logo.png` (the logo padded to 1152 px; not bundled).
-  - The Flutter `SplashScreen` draws the same logo at `AppSizes.splashLogo` (189 dp = 756 px @4x) on the same black, so the hand-over is seamless. Status bar icons are light.
+- **Native splash** (`flutter_native_splash.yaml`): the launcher icon centred on `#000000`. That's the icon artwork's own black, so no square edge shows; it's the token `AppColors.splashBackground`. The splash was first made with `app_logo.png` on `#0F0F0F`, and changed to the launcher icon at the developer's request.
+  - Android 12+ crops the splash icon to a circle, so it uses `assets/splash/android12_logo.png` (the launcher icon padded to 1386 px; not bundled).
+  - The Flutter `SplashScreen` draws the same icon at `AppSizes.splashLogo` (231 dp = 924 px @4x) on `AppColors.splashBackground`, so the hand-over is seamless. Status bar icons are light.
 - **Generator issues, reviewed before committing:**
   - `flutter_launcher_icons` 0.14.4 replaced `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES` with `AppIcon` in `project.pbxproj`. That's a tool bug; the file was reverted, since the AppIcon name was already correct.
   - `flutter_native_splash` reformatted the whole `Info.plist` just to add `UIStatusBarHidden = false`, which is the iOS default. Reverted.

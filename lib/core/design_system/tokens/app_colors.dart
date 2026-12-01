@@ -47,6 +47,10 @@ abstract final class AppColors {
   /// Filled inputs, chips, grouped / secondary surfaces.
   static const Color surfaceMuted = lightGray;
 
+  /// Splash background: the provided launcher icon's own black, so the icon
+  /// blends in with no visible square (matches flutter_native_splash.yaml).
+  static const Color splashBackground = Color(0xFF000000);
+
   /// Text and icons on background / surface.
   static const Color textPrimary = black;
 }

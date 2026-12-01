@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import '../../../../config/env/environment_config.dart';
 import '../../../../core/design_system/design_system.dart';
-import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../generated/assets.gen.dart';
 
@@ -20,13 +19,13 @@ class SplashScreen extends StatelessWidget {
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
         key: SplashWidgetKeys.page,
-        backgroundColor: context.colors.primary,
+        backgroundColor: AppColors.splashBackground,
         body: Center(
           child: Semantics(
             key: SplashWidgetKeys.appNameText,
             label: EnvironmentConfig.instance.appName,
             image: true,
-            child: Assets.images.appLogo.image(
+            child: Assets.icLauncher.launcherIcon.image(
               width: AppSizes.splashLogo,
               height: AppSizes.splashLogo,
               excludeFromSemantics: true,

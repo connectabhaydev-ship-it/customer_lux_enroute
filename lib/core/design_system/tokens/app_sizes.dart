@@ -51,8 +51,8 @@ abstract final class AppSizes {
   static const double routeDot = 10;
   static const double routeLine = borderThin;
 
-  /// Splash logo: matches the native splash (756 px logo rendered as @4x).
-  static const double splashLogo = 189;
+  /// Splash icon: matches the native splash (924 px launcher icon as @4x).
+  static const double splashLogo = 231;
 
   /// Empty-state illustration box.
   static const double emptyStateImage = 200;

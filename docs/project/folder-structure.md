@@ -15,7 +15,7 @@ customer_lux_enroute/
 ├── assets/
 │   ├── fonts/               # one subfolder per family: poppins/ (400/500/600/700 + OFL.txt)
 │   ├── ic_launcher/          # launcher_icon.png — provided
-│   ├── splash/               # android12_logo.png (padded logo for Android 12+ splash; not bundled)
+│   ├── splash/               # android12_logo.png (padded launcher icon for Android 12+ splash; not bundled)
 │   ├── images/               # app_logo (Lux Enroute logo), marker_black/yellow, no_history — provided
 │   ├── lottie/
 │   └── svgs/                 # 27 provided icons → Assets.svgs.<name>.svg()
