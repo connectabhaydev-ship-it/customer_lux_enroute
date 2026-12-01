@@ -205,7 +205,7 @@ class DioApiService implements ApiService {
         DioExceptionType.transformTimeout => FetchDataException(
           l10n.kErrorTimeout,
         ),
-        DioExceptionType.cancel => RequestCancelledException(),
+        DioExceptionType.cancel => const RequestCancelledException(),
         DioExceptionType.badCertificate => FetchDataException(
           l10n.kErrorBadCertificate,
         ),

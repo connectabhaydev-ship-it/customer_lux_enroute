@@ -6,7 +6,10 @@ import 'package:flutter/widgets.dart';
 /// which renders M3 tonal surfaces + shadows from the theme. For custom
 /// containers use [shadows] with the theme's shadow colour:
 /// `BoxDecoration(boxShadow: AppElevation.shadows(AppElevation.level1, context.colors.shadow))`.
+@immutable
 abstract final class AppElevation {
+  const AppElevation._();
+
   // ── Scale ──
   static const double level0 = 0;
   static const double level1 = 1;

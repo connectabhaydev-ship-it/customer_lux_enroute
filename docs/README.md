@@ -16,6 +16,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | [architecture/clean-architecture.md](architecture/clean-architecture.md) | Layers, data flow, code patterns, naming, new-feature checklist |
 | [project/dependencies.md](project/dependencies.md) | Packages and versions, toolchain versions |
 | [project/shared-structure.md](project/shared-structure.md) | How the driver app mirrors this project |
+| [project/widget-keys.md](project/widget-keys.md) | Appium widget keys: naming, file format, mapping generator |
 | [project/decisions.md](project/decisions.md) | Decision log (why things are the way they are) |
 | [plans/](plans/) | Feature plans (`<feature>_plan.md`), written before implementation |
 | [templates/plan-template.md](templates/plan-template.md) | Template for a feature plan |
@@ -30,6 +31,9 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Colours, fonts (Poppins), text styles, light theme + component themes | Done — from the design stylesheet |
 | Dark theme | Pending — needs a dark palette from design |
 | Network, services, extensions, validators, global cubits | Done — generic code ported from `pcs` (see decisions.md) |
+| Appium widget keys (`CommonWidgetKeys` + `<Feature>WidgetKeys`, all in `core/widget_keys/` with one barrel, mapping generator) | Done — splash keyed; every new UI adds keys |
+| Offline-first (HydratedBloc cache, Hive storage, secure tokens) | Done — rule enforced by test; feature blocs adopt it as they're built |
+| Animations (Flutter built-ins, `core/motion`, themed page transitions) | Done |
 | Interceptor chain + `AppLogger` logging service | Done — raw logging is blocked by an architecture test |
 | Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |
 | Auth service implementation | Pending — comes with the authentication feature |

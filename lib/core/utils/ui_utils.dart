@@ -4,7 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../services/logger_service/app_logger.dart';
 
+@immutable
 abstract final class UiUtils {
+  const UiUtils._();
+
   /// Pre-loads SVG and raster assets so the first frame that shows them does not flicker.
   static Future<void> precacheAssets(
     BuildContext context,

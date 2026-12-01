@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 
 /// Animation durations and curves — Material 3 motion tokens.
 /// Aliases Flutter's [Durations] / [Easing] under intent-based names.
+@immutable
 abstract final class AppMotion {
+  const AppMotion._();
+
   // ── Durations ──
 
   /// Micro-interactions: ripple, press scale, switch thumb.
@@ -25,6 +28,24 @@ abstract final class AppMotion {
 
   /// Debounce for search-as-you-type.
   static const Duration searchDebounce = Duration(milliseconds: 400);
+
+  /// How long a toast stays on screen.
+  static const Duration toastDuration = Duration(seconds: 3);
+
+  // ── Entrance & stagger (core/motion/EntranceAnimation) ──
+
+  /// Entrance slide: start this fraction of the child's height below, then rise into place.
+  static const Offset entranceSlide = Offset(0, 0.08);
+
+  /// Delay between consecutive items in a staggered list.
+  static const Duration staggerInterval = Duration(milliseconds: 50);
+
+  /// Items after this many get no extra delay, so long lists never wait.
+  static const int maxStaggeredItems = 8;
+
+  /// Entrance delay for the item at [index] in a staggered list.
+  static Duration stagger(int index) =>
+      staggerInterval * (index < maxStaggeredItems ? index : maxStaggeredItems);
 
   // ── Curves ──
 

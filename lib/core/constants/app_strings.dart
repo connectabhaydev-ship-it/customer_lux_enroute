@@ -1,2 +1,7 @@
+import 'package:meta/meta.dart';
+
 // Non-localized strings. User-facing text goes in the ARB files.
-abstract final class AppStrings {}
+@immutable
+abstract final class AppStrings {
+  const AppStrings._();
+}

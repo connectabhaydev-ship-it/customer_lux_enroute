@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/widgets.dart';
 
+@immutable
 class LocaleState extends Equatable {
   const LocaleState({
     required this.currentLocale,

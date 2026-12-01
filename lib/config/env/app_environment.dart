@@ -8,4 +8,12 @@ enum AppEnvironment {
   bool get isDevelopment => this == AppEnvironment.development;
   bool get isStaging => this == AppEnvironment.staging;
   bool get isProduction => this == AppEnvironment.production;
+
+  /// Corner-banner label so testers always know which backend they're on.
+  /// Null for production (no banner).
+  String? get bannerLabel => switch (this) {
+    AppEnvironment.development => 'DEV',
+    AppEnvironment.staging => 'STAGING',
+    AppEnvironment.production => null,
+  };
 }

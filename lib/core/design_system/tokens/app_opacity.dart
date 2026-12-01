@@ -1,6 +1,11 @@
+import 'package:meta/meta.dart';
+
 /// Opacity values — Material 3 state-layer and disabled-state opacities.
 /// Use with a theme colour: `context.colors.onSurface.withValues(alpha: AppOpacity.disabledContent)`.
+@immutable
 abstract final class AppOpacity {
+  const AppOpacity._();
+
   // ── State layers (overlay on top of a component) ──
   static const double hover = 0.08;
   static const double focus = 0.10;

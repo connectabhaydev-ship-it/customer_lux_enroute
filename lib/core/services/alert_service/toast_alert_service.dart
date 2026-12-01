@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:toastification/toastification.dart';
 
+import '../../design_system/tokens/app_motion.dart';
 import 'base_alert_service.dart';
 
 /// [BaseAlertService] backed by `toastification`. Needs a
@@ -8,8 +9,6 @@ import 'base_alert_service.dart';
 /// Colours come from toastification's built-in type styles until the design
 /// system defines alert colours.
 class ToastAlertService implements BaseAlertService {
-  static const Duration _defaultDuration = Duration(seconds: 3);
-
   @override
   void showAlert(String message, {String? title}) =>
       _show(message: message, title: title, type: ToastificationType.info);
@@ -48,7 +47,7 @@ class ToastAlertService implements BaseAlertService {
         type: type,
         style: ToastificationStyle.minimal,
         showIcon: false,
-        autoCloseDuration: duration ?? _defaultDuration,
+        autoCloseDuration: duration ?? AppMotion.toastDuration,
         title: Text(
           title ?? message,
           maxLines: 3,

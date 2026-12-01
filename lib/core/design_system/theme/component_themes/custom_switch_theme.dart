@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 /// "On" uses the success colour (green); "off" uses the muted surface.
+@immutable
 abstract final class CustomSwitchTheme {
+  const CustomSwitchTheme._();
+
   static SwitchThemeData light(
     ColorScheme colors, {
     required Color activeColor,

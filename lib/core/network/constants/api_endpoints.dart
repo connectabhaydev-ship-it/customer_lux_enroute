@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart';
+
 /// Every API endpoint path, relative to the base URL, as `static const`.
 ///
 /// The base URL is environment config, not an endpoint: it comes from
@@ -10,4 +12,7 @@
 /// // ── Booking ──
 /// static String bookingById(String id) => '/bookings/$id';
 /// ```
-abstract final class ApiEndpoints {}
+@immutable
+abstract final class ApiEndpoints {
+  const ApiEndpoints._();
+}

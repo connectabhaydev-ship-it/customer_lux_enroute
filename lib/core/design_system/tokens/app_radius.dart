@@ -5,7 +5,10 @@ import 'package:flutter/widgets.dart';
 /// Three layers: `double` (custom shapes), [Radius], [BorderRadius] (most used).
 /// Semantic tokens map components to the scale; change the mapping there,
 /// not at call sites.
+@immutable
 abstract final class AppRadius {
+  const AppRadius._();
+
   // ── Scale (M3 shape: none / extra-small / small / medium / large / extra-large / full) ──
   static const double none = 0;
   static const double xs = 4;

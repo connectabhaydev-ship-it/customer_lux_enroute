@@ -28,6 +28,8 @@ Run configurations for all three flavors are committed:
 
 ## Everyday commands
 
+Scripts (preferred): `tool/run.sh <dev|staging|prod> [mode] [args]` and `tool/build_flavor.sh <dev|staging|prod> <apk|appbundle|ipa> [args]`. Full guide: the root `README.md`.
+
 ```bash
 # Run (always pass the three flags with the same flavor)
 flutter run --flavor <flavor> -t lib/main_<flavor>.dart --dart-define-from-file=env/.env.<flavor>

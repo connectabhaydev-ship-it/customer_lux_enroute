@@ -2,7 +2,10 @@ import 'package:flutter/widgets.dart';
 
 /// Component sizes, icon sizes and border widths.
 /// Defaults follow Material 3 and platform accessibility guidelines.
+@immutable
 abstract final class AppSizes {
+  const AppSizes._();
+
   // ── Touch targets ──
 
   /// Minimum tappable size (M3 / Android accessibility: 48 dp; iOS HIG: 44 pt).

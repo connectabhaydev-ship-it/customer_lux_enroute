@@ -5,8 +5,9 @@ import '../../localization/app_locale.dart';
 import '../states/locale_state.dart';
 
 /// App-wide locale, persisted across launches.
+/// Uses the **preferences** storage (survives logout), passed from DI.
 class LocaleCubit extends HydratedCubit<LocaleState> {
-  LocaleCubit()
+  LocaleCubit({super.storage})
     : super(
         const LocaleState(
           currentLocale: AppLocale.fallbackLocale,

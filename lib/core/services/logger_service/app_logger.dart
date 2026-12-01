@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart';
+
 import 'base_logger_service.dart';
 import 'console_logger_service.dart';
 
@@ -11,7 +13,10 @@ import 'console_logger_service.dart';
 ///
 /// Static (not resolved from GetIt) so it works before DI is set up —
 /// in `bootstrap.dart`, the bloc observer and global error handlers.
+@immutable
 abstract final class AppLogger {
+  const AppLogger._();
+
   static List<BaseLoggerService> _backends = [ConsoleLoggerService()];
 
   /// Replaces the backends, e.g. `[ConsoleLoggerService(), CrashlyticsLoggerService()]`.

@@ -1,7 +1,10 @@
+import 'package:meta/meta.dart';
+
 import '../../constants/app_constants.dart';
 
 /// Pagination meta returned with list endpoints
 /// (`{total, page, limit, totalPages}`; numbers may arrive as strings).
+@immutable
 class PaginationModel {
   const PaginationModel({
     this.total,

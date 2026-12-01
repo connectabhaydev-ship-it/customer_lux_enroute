@@ -4,7 +4,10 @@ import '../../../generated/fonts.gen.dart';
 
 /// Font family and weights from the stylesheet (Poppins, bundled in
 /// `assets/fonts/poppins/` — 400, 500, 600 and 700 are shipped).
+@immutable
 abstract final class AppFonts {
+  const AppFonts._();
+
   static const String primary = FontFamily.poppins;
 
   static const FontWeight regular = FontWeight.w400;

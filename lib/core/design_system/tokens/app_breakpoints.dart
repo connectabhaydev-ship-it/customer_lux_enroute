@@ -23,7 +23,10 @@ enum WindowSizeClass {
 }
 
 /// Width breakpoints for responsive layouts (Material 3 window size classes).
+@immutable
 abstract final class AppBreakpoints {
+  const AppBreakpoints._();
+
   static const double medium = 600;
   static const double expanded = 840;
   static const double large = 1200;

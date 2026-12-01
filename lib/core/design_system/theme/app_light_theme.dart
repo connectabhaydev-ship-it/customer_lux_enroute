@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
 import '../tokens/app_colors.dart';
@@ -15,7 +16,10 @@ import 'component_themes/custom_switch_theme.dart';
 import 'component_themes/custom_tab_bar_theme.dart';
 
 /// Light theme built only from the stylesheet palette and tokens.
+@immutable
 abstract final class AppLightTheme {
+  const AppLightTheme._();
+
   /// Every Material colour role mapped to the 6-colour palette. Roles the
   /// stylesheet has no colour for (outlines) are derived from black with the
   /// M3 opacity tokens instead of inventing new hex values.
@@ -97,6 +101,14 @@ abstract final class AppLightTheme {
         space: AppSizes.dividerThickness,
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: colors.primary),
+      // Page transitions for every route (GoRoute pages read this):
+      // Material "fade forwards" on Android, native slide on iOS.
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
     );
   }
 }

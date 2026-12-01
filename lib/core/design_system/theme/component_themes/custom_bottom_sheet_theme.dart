@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_sizes.dart';
 
+@immutable
 abstract final class CustomBottomSheetTheme {
+  const CustomBottomSheetTheme._();
+
   static BottomSheetThemeData light(ColorScheme colors) => BottomSheetThemeData(
     backgroundColor: colors.surface,
     modalBackgroundColor: colors.surface,

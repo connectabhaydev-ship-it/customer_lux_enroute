@@ -1,9 +1,13 @@
 import 'package:dio/dio.dart';
+import 'package:meta/meta.dart';
 
 /// Extracts a readable message from common API error bodies:
 /// `{message}`, `{msg}`, `{error: "..."}`, `{error: {field: [..]}}`,
 /// `{errors: [{message}]}`, `{errors: {field: [..]}}`.
+@immutable
 abstract final class ApiErrorParser {
+  const ApiErrorParser._();
+
   /// Returns null when the body has no recognisable message.
   static String? message(Response<dynamic>? response) {
     final data = response?.data;

@@ -6,6 +6,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:skeletonizer/skeletonizer.dart';
 
+import 'pressable_container.dart';
+
 enum ImageSourceType { asset, network, file, memory }
 
 /// One widget for SVG and raster images from asset, network, file or memory.
@@ -81,11 +83,7 @@ class UniversalImage extends StatelessWidget {
       image = ClipRRect(borderRadius: borderRadius!, child: image);
     }
     if (onTap != null) {
-      image = GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: image,
-      );
+      image = PressableContainer(onTap: onTap, child: image);
     }
     return image;
   }

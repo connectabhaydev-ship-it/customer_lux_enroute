@@ -8,6 +8,8 @@ import '../core/design_system/design_system.dart';
 import '../core/global/global.dart';
 import '../core/localization/localization.dart';
 import '../core/services/navigation_service/router.dart';
+import '../injection_container.dart';
+import 'flavor_banner.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -16,8 +18,8 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => ThemeCubit()),
-        BlocProvider(create: (_) => LocaleCubit()),
+        BlocProvider(create: (_) => ThemeCubit(storage: preferencesStorage)),
+        BlocProvider(create: (_) => LocaleCubit(storage: preferencesStorage)),
       ],
       child: ToastificationWrapper(
         child: Builder(
@@ -28,8 +30,8 @@ class App extends StatelessWidget {
             );
             return MaterialApp.router(
               title: EnvironmentConfig.instance.appName,
-              debugShowCheckedModeBanner:
-                  !EnvironmentConfig.instance.isProduction,
+              // The flavor banner (DEV / STAGING) replaces Flutter's DEBUG ribbon.
+              debugShowCheckedModeBanner: false,
               theme: AppLightTheme.theme,
               darkTheme:
                   AppDarkTheme.theme, // null until a dark palette is designed
@@ -43,6 +45,10 @@ class App extends StatelessWidget {
                 GlobalCupertinoLocalizations.delegate,
               ],
               routerConfig: router,
+              builder: (context, child) => FlavorBanner(
+                environment: EnvironmentConfig.instance.environment,
+                child: child ?? const SizedBox.shrink(),
+              ),
             );
           },
         ),

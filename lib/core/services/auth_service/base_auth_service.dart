@@ -1,7 +1,7 @@
 /// Session contract used by the network layer and routing.
 ///
 /// The implementation (`AuthService`) belongs with the authentication feature:
-/// it owns the login entity, persists it via `StorageService` (secure) and
+/// it owns the login entity, persists it via `BaseStorageService` (secure) and
 /// decides where to route after login / logout. Add entity-specific members
 /// (user, saveLoginData …) when that feature is built.
 abstract class BaseAuthService {
@@ -21,6 +21,8 @@ abstract class BaseAuthService {
   /// itself) — use a separate bare `Dio` for the refresh call.
   Future<bool> refreshToken();
 
-  /// Clears the persisted session and routes to the logged-out flow.
+  /// Clears the persisted session (`storageService.clearUserData()`: tokens +
+  /// cached screen data, so the next user never sees it) and routes to the
+  /// logged-out flow.
   Future<void> clearSession();
 }

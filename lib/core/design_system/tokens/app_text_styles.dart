@@ -1,4 +1,5 @@
 import 'package:flutter/painting.dart';
+import 'package:meta/meta.dart';
 
 import 'app_fonts.dart';
 
@@ -17,7 +18,10 @@ import 'app_fonts.dart';
 ///
 /// Letter spacing is 0 (the stylesheet specifies none; Material's defaults
 /// would add tracking). Line height uses Poppins' own metrics.
+@immutable
 abstract final class AppTextStyles {
+  const AppTextStyles._();
+
   static const TextStyle heading1 = TextStyle(
     fontFamily: AppFonts.primary,
     fontSize: 32,

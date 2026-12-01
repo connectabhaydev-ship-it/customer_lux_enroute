@@ -7,6 +7,9 @@ import 'package:flutter/material.dart';
 /// palette in `AppColors`, build a `ColorScheme` here like `AppLightTheme`
 /// (component themes already take a `ColorScheme`), then pass `darkTheme:`
 /// in `app.dart`.
+@immutable
 abstract final class AppDarkTheme {
+  const AppDarkTheme._();
+
   static ThemeData? get theme => null;
 }

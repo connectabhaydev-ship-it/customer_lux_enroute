@@ -15,4 +15,4 @@ export 'notification_service/navigator/notification_navigator.dart';
 export 'notification_service/service/local_notification_service.dart';
 export 'notification_service/service/notification_service.dart';
 export 'permission_service.dart';
-export 'storage_service.dart';
+export 'storage_service/storage_service.dart';

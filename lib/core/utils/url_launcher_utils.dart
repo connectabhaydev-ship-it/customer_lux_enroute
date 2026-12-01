@@ -1,2 +1,7 @@
+import 'package:meta/meta.dart';
+
 // URL launcher helpers.
-abstract class UrlLauncherUtils {}
+@immutable
+abstract final class UrlLauncherUtils {
+  const UrlLauncherUtils._();
+}

@@ -7,7 +7,10 @@ import '../../tokens/app_spacing.dart';
 import '../../tokens/app_text_styles.dart';
 
 /// Filled fields on the muted surface; outline only on focus and error.
+@immutable
 abstract final class CustomInputDecorationTheme {
+  const CustomInputDecorationTheme._();
+
   static InputDecorationThemeData light(ColorScheme colors) {
     OutlineInputBorder border([
       Color? color,

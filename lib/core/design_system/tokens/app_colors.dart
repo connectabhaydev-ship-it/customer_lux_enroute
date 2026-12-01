@@ -1,4 +1,5 @@
 import 'package:flutter/painting.dart';
+import 'package:meta/meta.dart';
 
 /// Colour tokens from the Lux Enroute stylesheet.
 ///
@@ -7,7 +8,10 @@ import 'package:flutter/painting.dart';
 /// 2. **Semantic** — what a colour means (primary, error, surface …). Use
 ///    these, or better the theme (`context.colors.primary`), so a palette
 ///    change never touches widgets.
+@immutable
 abstract final class AppColors {
+  const AppColors._();
+
   // ── Palette (stylesheet) ──
   static const Color black = Color(0xFF0F0F0F);
   static const Color green = Color(0xFF34C759);

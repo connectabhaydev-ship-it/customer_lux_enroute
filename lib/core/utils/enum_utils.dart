@@ -1,4 +1,9 @@
+import 'package:meta/meta.dart';
+
+@immutable
 abstract final class EnumUtils {
+  const EnumUtils._();
+
   /// Maps a backend string to an enum value, case-insensitively.
   /// Returns null if nothing matches.
   ///

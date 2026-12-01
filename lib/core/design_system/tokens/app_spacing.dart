@@ -6,7 +6,10 @@ import 'package:flutter/widgets.dart';
 /// - Scale: `AppSpacing.md` (double)
 /// - Insets: `AppSpacing.allMd`, `AppSpacing.hMd`, `AppSpacing.vMd`, `AppSpacing.screen`
 /// - Gaps: `AppSpacing.vGapMd` (vertical, in a Column), `AppSpacing.hGapMd` (horizontal, in a Row)
+@immutable
 abstract final class AppSpacing {
+  const AppSpacing._();
+
   // ── Scale ──
   static const double none = 0;
   static const double xxs = 2;

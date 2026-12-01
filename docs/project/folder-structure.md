@@ -18,14 +18,15 @@ customer_lux_enroute/
 │   ├── images/
 │   ├── lottie/
 │   └── svgs/
-├── docs/                    # Knowledge base (this folder)
+├── docs/                    # Knowledge base (this folder); appium_keys_mapping.md/.xlsx are generated
+├── tool/                    # run.sh, build_flavor.sh (+ flavor_common.sh), generate_key_mapping.py — scripts ported from the Zippiee driver app
 ├── env/
 │   ├── .env.example         # committed
 │   └── .env.{development,staging,production}   # git-ignored
 ├── lib/
 ├── test/                    # mirrors lib/ (test/core/network/…, test/config/…)
-│   ├── architecture/        # rule checks over lib/: no raw logging, no setState, no built-in icons (helper: support/source_rules.dart)
-│   └── support/             # FakeEnvValues, FakeAuthService, FakeHttpAdapter, RecordingLogger
+│   ├── architecture/        # rule checks over lib/: disposables (focus nodes/controllers), no raw logging, no setState, no built-in icons, no raw spacing/durations, offline-first blocs, class shape (abstract final / DI singletons / @immutable), taps via PressableContainer (helper: support/source_rules.dart)
+│   └── support/             # FakeEnvValues, FakeAuthService, FakeHttpAdapter, RecordingLogger, InMemoryHydratedStorage
 ├── .idea/runConfigurations/ # Android Studio run configs per flavor (committed)
 ├── .vscode/launch.json      # VS Code run configs per flavor
 ├── docs/project/rules.md                # Working rules
@@ -42,7 +43,9 @@ lib/
 ├── main_staging.dart
 ├── main_production.dart
 ├── app/
-│   ├── bootstrap.dart        # flavor check, EnvironmentConfig, BlocObserver, HydratedStorage, DI, runApp
+│   ├── app_keys.dart         # single import for all Appium widget keys (CommonWidgetKeys + every <Feature>WidgetKeys)
+│   ├── bootstrap.dart        # flavor check, EnvironmentConfig, BlocObserver, storage, DI + startup status log, runApp
+│   ├── flavor_banner.dart    # DEV / STAGING corner banner (none in production)
 │   └── app.dart              # MaterialApp.router (themes, l10n, router)
 ├── config/env/               # AppEnvironment, EnvKeys, EnvValues, Env<Flavor>, EnvironmentConfig, env.dart barrel
 ├── injection_container.dart  # getIt + ServiceLocator.setup() + service shortcuts
@@ -60,6 +63,7 @@ lib/
 core/
 ├── constants/          constants.dart (barrel)
 │   ├── app_constants     ✅ pagination defaults, scroll offset, OTP length
+│   ├── common_keys       ✅ Appium keys for shared widgets (`common_…`; see widget-keys.md)
 │   └── app_strings, key_constants          stubs
 ├── design_system/      design_system.dart (barrel)
 │   ├── tokens/         ✅ app_spacing, app_radius, app_elevation, app_sizes, app_motion, app_opacity,
@@ -71,8 +75,8 @@ core/
 │                               custom_bottom_sheet_theme, custom_input_decoration_theme, custom_dialog_theme,
 │                               custom_switch_theme, custom_tab_bar_theme
 ├── enums/              one enum per file + enums.dart barrel
-├── extensions/         ✅ context_ (theme, l10n, media query), map_ (removeNullOrEmpty), num_ (16.height),
-│                          widget_ (skeletonize, pull-to-refresh, padding) + extensions.dart barrel
+├── extensions/         ✅ context_ (theme, l10n, media query), map_ (removeNullOrEmpty),
+│                          widget_ (skeletonize, pull-to-refresh, withPadding(EdgeInsets)) + extensions.dart barrel
 ├── global/             global.dart barrel
 │   ├── cubits/         ✅ theme_cubit, locale_cubit (HydratedCubit, provided in app.dart)
 │   ├── states/         ✅ locale_state
@@ -83,6 +87,7 @@ core/
 │   ├── app_l10n.dart   ✅ `appL10n` — strings without a BuildContext (validators, network, services)
 │   └── l10n/           app_en.arb (+ generated app_localizations*.dart)
 ├── mixins/             ✅ infinite_scroll_mixin + mixins.dart barrel
+├── motion/             ✅ EntranceAnimation, AppAnimatedSwitcher + motion.dart barrel (Flutter built-ins only)
 ├── network/            ✅ network.dart barrel
 │   ├── api_response/   ApiStatus (+ isLoading/isSuccess…) + ApiResponse<T>
 │   ├── app_exception/  AppExceptions + one subclass per failure (BadRequest, UnAuthorized, NotFound …)
@@ -103,14 +108,20 @@ core/
 │   │   ├── bottom_nav_bar_wrapper.dart   stub
 │   │   └── navigation_args/          typed `extra` args + navigation_args.dart barrel
 │   ├── notification_service/  model/, navigator/, service/ — stubs (after Firebase)
-│   ├── storage_service ✅, internet_service ✅, permission_service ✅
+│   ├── storage_service/ ✅ BaseStorageService + HiveStorageService (Hive local, secure storage, screen-cache clearing) + storage_service.dart barrel
+│   ├── internet_service ✅, permission_service ✅
 │   └── file_picker_service, download_service   stubs (need file_picker / file saver packages)
 ├── utils/              utils.dart barrel
 │   ├── date_time_utils, enum_utils, svg_utils, ui_utils   ✅
 │   └── url_launcher_utils                                 stub (needs url_launcher)
 ├── validators/         ✅ app_validators (localized) + validators.dart barrel
+├── widget_keys/        ✅ ALL Appium widget keys, one file per feature (see widget-keys.md)
+│   ├── widget_keys.dart          barrel — the one import
+│   ├── common_widget_keys.dart   CommonWidgetKeys (shared widgets, `common_…`)
+│   └── <feature>_widget_keys.dart   <Feature>WidgetKeys (`<feature>_…`), e.g. splash_widget_keys.dart
 └── widgets/            widgets.dart barrel
-    ├── common_divider, pressable_container, universal_image   ✅ (theme-driven, no design tokens)
+    ├── common_divider, universal_image   ✅ (theme-driven)
+    ├── pressable_container   ✅ the only tap wrapper for custom items (press scale, feedback, semantics)
     ├── app_loading_indicator, buttons/app_button, text_fields/custom_form_field   stubs
     └── app_bars/ bottom_nav_bar/ bottom_sheets/ checkboxes/ dialogs/ dropdowns/
         otp_fields/ pull_to_refresh/ radio_buttons/   empty — styled widgets come with the design system

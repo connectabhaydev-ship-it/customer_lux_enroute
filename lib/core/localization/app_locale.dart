@@ -20,7 +20,10 @@ enum SupportedLanguage {
       );
 }
 
+@immutable
 abstract final class AppLocale {
+  const AppLocale._();
+
   static const Locale fallbackLocale = Locale('en');
 
   static final List<Locale> supportedLocales = SupportedLanguage.values

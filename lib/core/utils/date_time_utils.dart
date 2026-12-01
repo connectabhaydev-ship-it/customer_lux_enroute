@@ -1,6 +1,10 @@
 import 'package:intl/intl.dart';
+import 'package:meta/meta.dart';
 
+@immutable
 abstract final class DateTimeUtils {
+  const DateTimeUtils._();
+
   /// `65` → `01:05` (minutes:seconds), e.g. for an OTP resend timer.
   static String formatSeconds(int seconds) {
     final minutes = (seconds ~/ 60).toString().padLeft(2, '0');

@@ -1,9 +1,14 @@
+import 'package:meta/meta.dart';
+
 import '../constants/app_constants.dart';
 import '../localization/app_l10n.dart';
 
 /// `TextFormField` validators. Each returns null when valid, otherwise a
 /// localized message: `validator: AppValidators.email`.
+@immutable
 abstract final class AppValidators {
+  const AppValidators._();
+
   static final _emailRegex = RegExp(
     r'^[a-zA-Z0-9]+([._%+-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$',
   );

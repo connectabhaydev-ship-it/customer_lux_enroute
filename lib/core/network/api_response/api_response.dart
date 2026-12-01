@@ -1,3 +1,5 @@
+import 'package:meta/meta.dart';
+
 /// Request lifecycle status, kept in every bloc state as `apiStatus`.
 enum ApiStatus { initial, loading, success, error }
 
@@ -9,6 +11,7 @@ extension ApiStatusX on ApiStatus {
 }
 
 /// Wraps a value with its [ApiStatus] and an optional error message.
+@immutable
 class ApiResponse<T> {
   const ApiResponse({
     this.message,
