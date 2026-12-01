@@ -161,4 +161,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kEnterConfirmPassword => 'Re-enter your password';
+
+  @override
+  String get kVerificationCode => 'Verification code';
 }

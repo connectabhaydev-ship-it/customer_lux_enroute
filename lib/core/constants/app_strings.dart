@@ -4,4 +4,7 @@ import 'package:meta/meta.dart';
 @immutable
 abstract final class AppStrings {
   const AppStrings._();
+
+  /// Placeholder shown in an empty OTP box.
+  static const String otpPlaceholder = '—';
 }

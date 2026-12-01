@@ -20,6 +20,10 @@ abstract final class CommonWidgetKeys {
     'common_passwordField_visibilityToggle',
   );
 
+  // ── Screen: OTP field | lib/core/widgets/otp_fields/otp_field.dart
+  /// Whole OTP input (type the full code) | TextField | type
+  static const otpInput = ValueKey<String>('common_otpField_input');
+
   // ── Screen: Flavor banner (DEV / STAGING, every screen) | lib/app/flavor_banner.dart
   /// Flavor ribbon, top-right | Banner | read
   static const flavorBanner = ValueKey<String>('common_shared_flavorBanner');

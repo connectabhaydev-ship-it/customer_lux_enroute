@@ -29,6 +29,10 @@ abstract final class AppSizes {
   static const double buttonHeight = 40;
   static const double buttonHeightLg = 56;
   static const double inputHeight = 56;
+  static const double otpBoxHeight = 56;
+
+  /// Height of the typing cursor drawn in the active OTP box.
+  static const double otpCursorHeight = 24;
   static const double appBarHeight = 64;
   static const double navigationBarHeight = 80;
   static const double listTileHeight = 56;

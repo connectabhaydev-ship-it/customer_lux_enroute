@@ -2,6 +2,19 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — `OtpField` without `pinput`
+
+- **pcs used `pinput`; ours is built on Flutter's `TextField`,** under the no-new-packages rule. One invisible field drives the drawn boxes, so keyboard, paste, backspace and SMS autofill stay native.
+- **Reviewed from pcs and fixed:**
+  - the length was hard-coded to 6 (now `AppConstants.otpLength`);
+  - sizes and border width were raw numbers (now tokens: `AppSizes.otpBoxHeight`, `AppRadius.otpBox`);
+  - the active colour was primary at 20 % (now the design's yellow `tertiary`).
+- **Bugs fixed in our own first draft:**
+  - `focusNode` is now required, since the highlight needs it;
+  - validation reads `controller.text`, not FormField's stale copy;
+  - a tap keeps the caret at the end, so digits are never inserted mid-code.
+- **Not built yet:** the "Resend code in 00:00" timer, which comes as its own component.
+
 ## 2026-12-01 — Text fields: `CustomFormField`, `EmailField`, `PasswordField`
 
 - **Design:** pill fields with a light outline. Following the token rule, `AppRadius.input` was remapped to `rFull` and the theme's enabled border set to `outlineVariant`, so no call site changes.

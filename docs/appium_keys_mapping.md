@@ -2,7 +2,7 @@
 
 Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**4 keys** · 0 of them are key builders that end with an id (shown as `<id>`).
+**5 keys** · 0 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -26,6 +26,14 @@ No new keys yet.
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Show / hide password toggle | `PressableContainer` | tap | `common_passwordField_visibilityToggle` | `CommonWidgetKeys.passwordVisibilityToggle` |
+
+### OTP field
+
+`lib/core/widgets/otp_fields/otp_field.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Whole OTP input (type the full code) | `TextField` | type | `common_otpField_input` | `CommonWidgetKeys.otpInput` |
 
 ### Flavor banner (DEV / STAGING, every screen)
 

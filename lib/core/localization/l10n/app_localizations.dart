@@ -369,6 +369,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Re-enter your password'**
   String get kEnterConfirmPassword;
+
+  /// No description provided for @kVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get kVerificationCode;
 }
 
 class _AppLocalizationsDelegate

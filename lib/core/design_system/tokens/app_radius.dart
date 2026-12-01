@@ -45,6 +45,7 @@ abstract final class AppRadius {
   static const BorderRadius fab = rLg;
   static const BorderRadius dialog = rXl;
   static const BorderRadius snackBar = rXs;
+  static const BorderRadius otpBox = rLg; // design: OTP boxes
 
   /// Bottom sheets round only the top corners.
   static const BorderRadius bottomSheet = BorderRadius.vertical(top: radiusXl);

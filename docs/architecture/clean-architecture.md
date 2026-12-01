@@ -265,6 +265,10 @@ The only spinner: `AppLoadingIndicator(size: small | medium | large, color:)`, o
 
 The screen owns and disposes the `controller` / `focusNode` and passes them in. Build new specialised fields (phone, search …) on `CustomFormField`.
 
+## OTP — `OtpField`
+
+`OtpField(controller:, focusNode:, onCompleted:)` shows `AppConstants.otpLength` boxes. The active box gets a yellow outline and cursor, empty boxes show a dash, and the error state is red. It's one hidden `TextField`, so keyboard, paste, backspace and SMS autofill (`oneTimeCode`) are native. It validates with `AppValidators.otp` inside a `Form`. Appium key: `common_otpField_input` (type the whole code). The resend timer below it is a separate component (to do).
+
 ## Buttons — `AppButton`
 
 All app buttons use `AppButton` (`core/widgets/buttons/app_button.dart`): a pill-shaped button, 56 dp tall, full width by default, labelled in Large Text (18/500), with press feedback from `PressableContainer`.
