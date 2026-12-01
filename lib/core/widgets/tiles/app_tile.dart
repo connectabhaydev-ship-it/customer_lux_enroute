@@ -45,18 +45,32 @@ class AppTile extends StatelessWidget {
     final colors = context.colors;
     final tile = Container(
       constraints: const BoxConstraints(minHeight: AppSizes.listTileHeight),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.md,
+      ),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest,
-        borderRadius: shape == AppTileShape.pill ? AppRadius.rFull : AppRadius.card,
-        border: Border.all(color: colors.outlineVariant, width: AppSizes.borderThin),
+        borderRadius: shape == AppTileShape.pill
+            ? AppRadius.rFull
+            : AppRadius.card,
+        border: Border.all(
+          color: colors.outlineVariant,
+          width: AppSizes.borderThin,
+        ),
       ),
       child: Row(
         children: [
           if (leading != null) ...[
             IconTheme(
-              data: IconThemeData(color: colors.onSurface, size: AppSizes.iconMd),
-              child: SizedBox.square(dimension: AppSizes.iconMd, child: leading),
+              data: IconThemeData(
+                color: colors.onSurface,
+                size: AppSizes.iconMd,
+              ),
+              child: SizedBox.square(
+                dimension: AppSizes.iconMd,
+                child: leading,
+              ),
             ),
             AppSpacing.hGapMd,
           ],
@@ -69,7 +83,9 @@ class AppTile extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: context.text.titleMedium?.copyWith(color: colors.onSurface),
+                  style: context.text.titleMedium?.copyWith(
+                    color: colors.onSurface,
+                  ),
                 ),
                 if (subtitle != null) ...[
                   AppSpacing.vGapXxs,
@@ -77,7 +93,9 @@ class AppTile extends StatelessWidget {
                     subtitle!,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: context.text.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+                    style: context.text.bodyMedium?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
                   ),
                 ],
               ],
@@ -89,6 +107,8 @@ class AppTile extends StatelessWidget {
     );
     return onTap == null
         ? tile
-        : MergeSemantics(child: PressableContainer(onTap: onTap, child: tile));
+        : MergeSemantics(
+            child: PressableContainer(onTap: onTap, child: tile),
+          );
   }
 }

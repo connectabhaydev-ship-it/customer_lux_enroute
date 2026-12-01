@@ -14,10 +14,7 @@ class SplashScreen extends StatelessWidget {
     return Scaffold(
       key: SplashWidgetKeys.page,
       body: Center(
-        child: Text(
-          config.appName,
-          key: SplashWidgetKeys.appNameText,
-        ),
+        child: Text(config.appName, key: SplashWidgetKeys.appNameText),
       ),
     );
   }
