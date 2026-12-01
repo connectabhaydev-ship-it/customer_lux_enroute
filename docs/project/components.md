@@ -17,4 +17,5 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppTile` (pill / card) | Places, menu rows, payment methods, help options |
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
+| `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
 | `UniversalImage`, `CommonDivider` | Images from any source; divider |

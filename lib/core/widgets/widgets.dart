@@ -1,3 +1,4 @@
+export 'app_divider_text.dart';
 export 'app_loading_indicator.dart';
 export 'buttons/app_button.dart';
 export 'buttons/app_circle_button.dart';
