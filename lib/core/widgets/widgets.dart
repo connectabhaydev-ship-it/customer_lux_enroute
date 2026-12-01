@@ -8,6 +8,7 @@ export 'bottom_nav_bar/bottom_nav_bar.dart';
 export 'buttons/app_button.dart';
 export 'buttons/app_circle_button.dart';
 export 'checkboxes/checkboxes.dart';
+export 'chips/chips.dart';
 export 'common_divider.dart';
 export 'dialogs/dialogs.dart';
 export 'links/links.dart';

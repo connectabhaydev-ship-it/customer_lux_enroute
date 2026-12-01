@@ -14,6 +14,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `OtpField` | One-time code boxes |
 | `ResendCodeTimer` | "Resend code in 00:30" countdown → "Resend code" link |
 | `AppSegmentedControl<T>` | Equal-width options, one selected (Upcoming/Past, Pickup ↔ Hourly) |
+| `AppChip` | Selectable small option (time slots); selected = yellow |
 | `AppCheckbox` | Checkbox with optional label |
 | `AppTextLink`, `AppRichTextLink` | Text links ("Forgot password?"); text + link ("Don't have an account? Sign Up") |
 | `RouteStops` | Pickup → drop-off timeline (yellow → black dots), `onDark` for dark screens |
