@@ -29,8 +29,8 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | `envied_generator` | 1.3.10 | |
 | `build_runner` | 2.16.2 | Latest is 2.17.x; held back by the generators' constraints |
 | `flutter_gen_runner` | 5.15.0 | Output `lib/generated/assets.gen.dart` |
-| `flutter_launcher_icons` | 0.14.4 | Config pending |
-| `flutter_native_splash` | 2.4.8 | Config pending |
+| `flutter_launcher_icons` | 0.14.4 | `flutter_launcher_icons.yaml`. ⚠️ After running it, revert its `project.pbxproj` change (see decisions) |
+| `flutter_native_splash` | 2.4.8 | `flutter_native_splash.yaml` |
 | `flutter_lints` | 6.0.0 | |
 
 ## Pending (add when needed)

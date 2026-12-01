@@ -174,6 +174,8 @@ dart run build_runner build --delete-conflicting-outputs
 |---|---|
 | Env file changed, assets or fonts added | `dart run build_runner build --delete-conflicting-outputs` |
 | ARB strings changed (also runs on every build) | `flutter gen-l10n` |
+| App icon changed | `dart run flutter_launcher_icons`, then `git checkout ios/Runner.xcodeproj/project.pbxproj` (the tool corrupts one Xcode setting) |
+| Native splash changed | `dart run flutter_native_splash:create` |
 | Widget keys changed (any UI change) | `python3 tool/generate_key_mapping.py` → updates `docs/appium_keys_mapping.md` / `.xlsx` for QA |
 
 Generated files (`lib/generated/`, `lib/config/env/*.g.dart`, `app_localizations*.dart`) are never edited by hand.

@@ -2,6 +2,20 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — App icon and native splash
+
+- **Icon** (`flutter_launcher_icons.yaml`, all flavors): `launcher_icon.png`.
+  - iOS: made opaque, with the palette black filling the transparent corners; iOS masks the corners anyway.
+  - Android adaptive icon: `#0F0F0F` background, with the transparent logo as foreground inset 16 % into the safe zone.
+- **Native splash** (`flutter_native_splash.yaml`): `#0F0F0F` with `app_logo.png` centred.
+  - Android 12+ crops the splash icon to a circle, so it uses `assets/splash/android12_logo.png` (the logo padded to 1152 px; not bundled).
+  - The Flutter `SplashScreen` draws the same logo at `AppSizes.splashLogo` (189 dp = 756 px @4x) on the same black, so the hand-over is seamless. Status bar icons are light.
+- **Generator issues, reviewed before committing:**
+  - `flutter_launcher_icons` 0.14.4 replaced `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES` with `AppIcon` in `project.pbxproj`. That's a tool bug; the file was reverted, since the AppIcon name was already correct.
+  - `flutter_native_splash` reformatted the whole `Info.plist` just to add `UIStatusBarHidden = false`, which is the iOS default. Reverted.
+  - **When re-running either tool, revert those two files.**
+- **Splash widget key:** `splash_splash_appNameText` now sits on the logo's semantics (it's read as the app name). The value is unchanged, so no QA key was renamed.
+
 ## 2026-12-01 — Trip status colours
 
 - The design's blue for "Driver assigned" isn't in the palette. The developer chose **gray (`AppTone.neutral`) for assigned and yellow (`AppTone.warning`) for pending**. No new colour token was added.

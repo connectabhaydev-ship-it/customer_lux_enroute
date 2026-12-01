@@ -1,0 +1,16 @@
+# App icon for all flavors (Android src/main + iOS AppIcon).
+# Regenerate after changing the image:  dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/ic_launcher/launcher_icon.png"
+
+  android: true
+  min_sdk_android: 21
+  # Adaptive icon (Android 8+): palette black + transparent logo inside the safe zone.
+  adaptive_icon_background: "#0F0F0F"
+  adaptive_icon_foreground: "assets/images/app_logo.png"
+  adaptive_icon_foreground_inset: 16
+
+  ios: true
+  # iOS icons must be opaque: transparent corners are filled (and masked by iOS).
+  remove_alpha_ios: true
+  background_color_ios: "#0F0F0F"

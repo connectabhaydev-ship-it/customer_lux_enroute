@@ -39,5 +39,5 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |
 | Auth service implementation | Pending — comes with the authentication feature |
 | Firebase / push notifications | Pending (`flutterfire configure` per flavor) |
-| Launcher icons / splash | Pending (`flutter_launcher_icons.yaml`, `flutter_native_splash.yaml`) |
+| Launcher icons / native splash | Done: logo on black (all flavors); Flutter splash matches |
 | Release signing (Android) | Pending — release still uses the debug key |

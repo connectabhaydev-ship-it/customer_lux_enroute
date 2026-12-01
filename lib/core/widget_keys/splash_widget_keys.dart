@@ -16,6 +16,6 @@ abstract final class SplashWidgetKeys {
   /// Page root | Scaffold | wait
   static const page = ValueKey<String>('splash_splash_page');
 
-  /// App name and flavor label | Text | read
+  /// Logo, read by screen readers as the app name | Semantics | read
   static const appNameText = ValueKey<String>('splash_splash_appNameText');
 }

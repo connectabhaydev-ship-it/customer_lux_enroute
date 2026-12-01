@@ -105,4 +105,4 @@ No new keys yet.
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `splash_splash_page` | `SplashWidgetKeys.page` |
-| App name and flavor label | `Text` | read | `splash_splash_appNameText` | `SplashWidgetKeys.appNameText` |
+| Logo, read by screen readers as the app name | `Semantics` | read | `splash_splash_appNameText` | `SplashWidgetKeys.appNameText` |

@@ -15,6 +15,7 @@ customer_lux_enroute/
 ├── assets/
 │   ├── fonts/               # one subfolder per family: poppins/ (400/500/600/700 + OFL.txt)
 │   ├── ic_launcher/          # launcher_icon.png — provided
+│   ├── splash/               # android12_logo.png (padded logo for Android 12+ splash; not bundled)
 │   ├── images/               # app_logo (Lux Enroute logo), marker_black/yellow, no_history — provided
 │   ├── lottie/
 │   └── svgs/                 # 27 provided icons → Assets.svgs.<name>.svg()
@@ -31,6 +32,8 @@ customer_lux_enroute/
 ├── .vscode/launch.json      # VS Code run configs per flavor
 ├── docs/project/rules.md                # Working rules
 ├── analysis_options.yaml    # flutter_lints + strict typing + extra lints (clean-architecture.md)
+├── flutter_launcher_icons.yaml  # app icon config (all flavors)
+├── flutter_native_splash.yaml   # native splash config
 ├── l10n.yaml
 └── pubspec.yaml             # flutter_gen config lives here
 ```

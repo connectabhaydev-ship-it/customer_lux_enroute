@@ -1,0 +1,18 @@
+# Native splash (design: black screen, Lux Enroute logo centred).
+# Regenerate after changing it:  dart run flutter_native_splash:create
+# The Flutter SplashScreen draws the same logo at AppSizes.splashLogo, so the
+# hand-over from native to Flutter has no visible jump.
+flutter_native_splash:
+  color: "#0F0F0F"            # stylesheet black
+  image: assets/images/app_logo.png
+
+  android_12:
+    color: "#0F0F0F"
+    icon_background_color: "#0F0F0F"
+    # Android 12+ crops the icon to a circle: a padded copy keeps the logo inside it.
+    image: assets/splash/android12_logo.png
+
+  android: true
+  ios: true
+  web: false
+  fullscreen: false
