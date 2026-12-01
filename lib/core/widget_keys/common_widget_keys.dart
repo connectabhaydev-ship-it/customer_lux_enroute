@@ -38,6 +38,11 @@ abstract final class CommonWidgetKeys {
     'common_dialog_cancelButton',
   );
 
+  // ── Screen: Segmented control | lib/core/widgets/segmented/app_segmented_control.dart
+  /// One option ("Upcoming", "Past", "Pickup / Drop Off") by its id | AppSegmentedControl | tap
+  static ValueKey<String> segment(String id) =>
+      ValueKey<String>('common_segmentedControl_option_$id');
+
   // ── Screen: Password field | lib/core/widgets/text_fields/password_field.dart
   /// Show / hide password toggle | PressableContainer | tap
   static const passwordVisibilityToggle = ValueKey<String>(

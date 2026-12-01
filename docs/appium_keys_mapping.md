@@ -2,7 +2,7 @@
 
 Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**11 keys** · 0 of them are key builders that end with an id (shown as `<id>`).
+**12 keys** · 1 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -38,6 +38,14 @@ No new keys yet.
 | Title | `Text` | read | `common_dialog_titleText` | `CommonWidgetKeys.dialogTitle` |
 | Main action ("Yes, Cancel", "Logout") | `AppButton` | tap | `common_dialog_confirmButton` | `CommonWidgetKeys.dialogConfirmButton` |
 | Secondary text action ("Cancel") | `PressableContainer` | tap | `common_dialog_cancelButton` | `CommonWidgetKeys.dialogCancelButton` |
+
+### Segmented control
+
+`lib/core/widgets/segmented/app_segmented_control.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| One option ("Upcoming", "Past", "Pickup / Drop Off") by its id | `AppSegmentedControl` | tap | `common_segmentedControl_option_<id>` | `CommonWidgetKeys.segment(String id)` |
 
 ### Password field
 
