@@ -1,0 +1,19 @@
+# Components catalog
+
+Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.dart`). **Check this list before building UI**: reuse or extend, never duplicate (rules → "Reuse first"). Feature-specific widgets live in their feature.
+
+| Component | Use for |
+|---|---|
+| `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, 56 dp, icon, loading, disabled |
+| `AppCircleButton` (`.close` / `.back`) | Round icon buttons: dialog ✕, back |
+| `AppLoadingIndicator` (`.page`) | Every spinner |
+| `PressableContainer` | Making any custom item tappable (press effect) |
+| `CustomFormField`, `LabeledField` | Base text field; label above a control |
+| `EmailField`, `PasswordField` (`.confirm`), `PhoneField` | Specialised fields |
+| `AppSelectField` | Tap-to-choose field (date/time, hours, lists) |
+| `OtpField` | One-time code boxes |
+| `AppCheckbox` | Checkbox with optional label |
+| `AppTile` (pill / card) | Places, menu rows, payment methods, help options |
+| `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
+| `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
+| `UniversalImage`, `CommonDivider` | Images from any source; divider |

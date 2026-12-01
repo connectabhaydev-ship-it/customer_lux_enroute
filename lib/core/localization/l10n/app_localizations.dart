@@ -375,6 +375,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verification code'**
   String get kVerificationCode;
+
+  /// No description provided for @kPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get kPhoneNumber;
+
+  /// No description provided for @kEnterYourPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number'**
+  String get kEnterYourPhone;
 }
 
 class _AppLocalizationsDelegate

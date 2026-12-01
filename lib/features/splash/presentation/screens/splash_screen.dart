@@ -15,7 +15,7 @@ class SplashScreen extends StatelessWidget {
       key: SplashWidgetKeys.page,
       body: Center(
         child: Text(
-          '${config.appName} (${config.environment.name})',
+          config.appName,
           key: SplashWidgetKeys.appNameText,
         ),
       ),

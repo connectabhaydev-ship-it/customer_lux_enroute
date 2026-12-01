@@ -33,6 +33,8 @@ Before writing anything new or using a raw value, search the code for something 
 - tokens (`core/design_system/tokens/`), extensions, utils, validators, mixins, widgets, services, l10n strings, `ApiEndpoints`;
 - an existing feature that solved the same problem.
 
+For UI, start with the components catalog `docs/project/components.md`.
+
 Then, in order:
 1. **It exists:** use it.
 2. **Something close exists:** extend it. Add a token, a parameter, a method, a variant or an ARB key to the existing file instead of creating a parallel one.
@@ -110,6 +112,12 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
    - the md and xlsx are regenerated.
 
    The final message lists the keys added.
+
+## No hard-coded text
+- Every user-facing string (labels, hints, titles, messages, buttons, errors, screen-reader labels) is an ARB key in `lib/core/localization/l10n/app_en.arb`. Read it with `context.l10n.kKey` in widgets, or `appL10n.kKey` without a context. Run `flutter gen-l10n` after adding keys.
+- `AppStrings` holds only non-translatable symbols (e.g. the OTP dash). Logs, widget keys and exception messages are not UI text.
+- Data from the API or env is passed through as-is. Never write literal UI words, even as placeholders.
+- `test/architecture/no_hardcoded_text_test.dart` fails on literal text in `Text(...)` or in user-facing parameters (`label`, `hintText`, `title`, `message`, `semanticLabel` …).
 
 ## Loading indicators
 - Every spinner is `AppLoadingIndicator` (`core/widgets/app_loading_indicator.dart`): `small` / `medium` / `large`, `.page()` for a screen or section, `color:` on dark backgrounds. Don't build or use another loader (`CircularProgressIndicator` etc.). `test/architecture/single_loader_test.dart` enforces this.

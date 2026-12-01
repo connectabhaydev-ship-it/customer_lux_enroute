@@ -164,4 +164,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kVerificationCode => 'Verification code';
+
+  @override
+  String get kPhoneNumber => 'Phone number';
+
+  @override
+  String get kEnterYourPhone => 'Enter your phone number';
 }

@@ -7,4 +7,5 @@ export 'dialogs/dialogs.dart';
 export 'otp_fields/otp_fields.dart';
 export 'pressable_container.dart';
 export 'text_fields/text_fields.dart';
+export 'tiles/tiles.dart';
 export 'universal_image.dart';

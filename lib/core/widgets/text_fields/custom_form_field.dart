@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../design_system/design_system.dart';
+import 'labeled_field.dart';
 
 /// The app's text field (design: text fields): optional label above, then a
 /// filled pill field with an optional leading icon. Styling comes from the
@@ -124,20 +125,6 @@ class CustomFormField extends StatelessWidget {
       ),
     );
 
-    if (label == null) return field;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          label!,
-          style: AppTextStyles.body.copyWith(
-            color: theme.colorScheme.onSurface,
-          ),
-        ),
-        AppSpacing.vGapSm,
-        field,
-      ],
-    );
+    return LabeledField(label: label, child: field);
   }
 }

@@ -128,7 +128,8 @@ core/
     ├── buttons/app_button   ✅ AppButton: primary / destructive / secondary (+ icon, loading, disabled)
     ├── app_loading_indicator   ✅ the only spinner (small/medium/large, .page())
     ├── otp_fields/    ✅ OtpField (6 boxes, built-in TextField, SMS autofill) + otp_fields.dart barrel
-    ├── text_fields/   ✅ CustomFormField (label + pill field), EmailField, PasswordField + text_fields.dart barrel
+    ├── text_fields/   ✅ CustomFormField, LabeledField, EmailField, PasswordField, PhoneField, AppSelectField + text_fields.dart barrel
+    ├── tiles/         ✅ AppTile (pill / card; leading, title, subtitle, trailing) + tiles.dart barrel
     └── app_bars/ bottom_nav_bar/ bottom_sheets/ checkboxes/ dialogs/ dropdowns/
         otp_fields/ pull_to_refresh/ radio_buttons/   empty — styled widgets come with the design system
 ```

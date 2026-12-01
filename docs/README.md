@@ -16,6 +16,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | [architecture/clean-architecture.md](architecture/clean-architecture.md) | Layers, data flow, code patterns, naming, new-feature checklist |
 | [project/dependencies.md](project/dependencies.md) | Packages and versions, toolchain versions |
 | [project/shared-structure.md](project/shared-structure.md) | How the driver app mirrors this project |
+| [project/components.md](project/components.md) | Catalog of shared UI components (check before building UI) |
 | [project/widget-keys.md](project/widget-keys.md) | Appium widget keys: naming, file format, mapping generator |
 | [project/decisions.md](project/decisions.md) | Decision log (why things are the way they are) |
 | [plans/](plans/) | Feature plans (`<feature>_plan.md`), written before implementation |

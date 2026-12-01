@@ -263,7 +263,15 @@ The only spinner: `AppLoadingIndicator(size: small | medium | large, color:)`, o
 | `EmailField` | Label "Email address", email icon, email keyboard and autofill, `AppValidators.email` |
 | `PasswordField` | Label "Password", lock icon, eye / eye-slash toggle (`ValueNotifier`, key `common_passwordField_visibilityToggle`), password autofill, `AppValidators.loginPassword` (pass `AppValidators.password` + `AutofillHints.newPassword` on sign-up). **Confirm password:** `PasswordField.confirm(passwordController: _password)`, which uses the confirm label/hint, a must-match validator and new-password autofill. |
 
-The screen owns and disposes the `controller` / `focusNode` and passes them in. Build new specialised fields (phone, search …) on `CustomFormField`.
+| `PhoneField` | Label "Phone number", phone icon and keyboard, digits only (max 15), `AppValidators.mobile` |
+| `AppSelectField` | Tap-to-choose field (date/time, hours, lists): shows `value` or `hintText` with ⌄, `onTap` opens the picker, validates `value`. Built on `InputDecorator` with the same theme, so it needs no controller. |
+| `LabeledField` | The label-above wrapper shared by the fields |
+
+Hint-only inputs (Current Location, Pickup / Dropoff) and card inputs (number, holder, expiry, CVV) are plain `CustomFormField`s (`hintText`, `inputFormatters`, `readOnly + onTap` to open a search screen).
+
+The screen owns and disposes the `controller` / `focusNode` and passes them in. Build new specialised fields on `CustomFormField`.
+
+**`AppTile`:** a light-gray tile with optional `leading`, `title`, optional `subtitle` and `trailing`, tappable via `onTap`. `shape: pill` (default; places) or `card` (payment methods, help options). One component for saved/recent places, the profile menu, payment methods and help options.
 
 ## OTP — `OtpField`
 

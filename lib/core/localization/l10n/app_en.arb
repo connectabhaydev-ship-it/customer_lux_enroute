@@ -67,5 +67,7 @@
   "kHidePassword": "Hide password",
   "kConfirmPassword": "Confirm password",
   "kEnterConfirmPassword": "Re-enter your password",
-  "kVerificationCode": "Verification code"
+  "kVerificationCode": "Verification code",
+  "kPhoneNumber": "Phone number",
+  "kEnterYourPhone": "Enter your phone number"
 }

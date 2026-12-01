@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — No hard-coded text (rule + test)
+
+- **All UI text comes from ARB** (`context.l10n` / `appL10n`), so every string is translatable and reviewable in one file. `AppStrings` holds only non-translatable symbols.
+- **`no_hardcoded_text_test.dart`** matches string literals that start with a word in `Text`/`TextSpan`/`SelectableText` and in user-facing named parameters, across lines. Pure interpolation (`'${a} (${b})'`) and symbols are allowed.
+- **Fixed:** the splash placeholder `'${appName} (${flavor})'` became `Text(config.appName)`, since the flavor banner already shows the environment.
+
 ## 2026-12-01 — `AppCircleButton` + `AppDialog`, dialog service contract changed
 
 - **`AppCircleButton`** is the generic round button, so close and back share one look (design: the ✕ in the dialog corner). The presets carry the shared widget keys.
