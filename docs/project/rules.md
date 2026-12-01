@@ -11,6 +11,7 @@ Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the
 - Batch related edits into one step. Run `flutter analyze` / `flutter test` once at the end of a change, not after every edit. Pipe output through `tail` / `grep` to keep it short.
 - Skip exploratory checks whose answer is already in the KB or this file.
 - Planted-violation checks are for **new** rule tests only.
+- **Don't build APKs, app bundles or IPAs.** The developer builds and tests them manually. `flutter analyze` + `flutter test` are the done check.
 - Replies: short. Say what changed, what was verified, and what's open. No restating the request, and no long tables unless asked.
 
 ## Reference projects
