@@ -13,10 +13,9 @@ abstract final class HomeWidgetKeys {
 
   // ══ Feature: Home
 
-  // ── Screen: Home (placeholder) | lib/features/home/presentation/screens/home_screen.dart
+  // ── Screen: Home (empty) | lib/features/home/presentation/screens/home_screen.dart
   /// Page root | Scaffold | wait
   static const page = ValueKey<String>('home_home_page');
 
-  /// "Logout" | AppButton | tap
-  static const logoutButton = ValueKey<String>('home_home_logoutButton');
+  // removed 2026-12-01: home_home_logoutButton (Logout moved to Profile → profile_profile_logoutButton)
 }

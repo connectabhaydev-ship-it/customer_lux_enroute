@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../features/auth/presentation/auth_routes.dart';
 import '../../../features/auth/presentation/screens/welcome_screen.dart';
+import '../../../features/dashboard/presentation/dashboard_routes.dart';
 import '../../../features/home/presentation/screens/home_screen.dart';
 import '../../../features/splash/presentation/screens/splash_screen.dart';
 import '../../../injection_container.dart';
@@ -25,7 +26,7 @@ final GoRouter router = GoRouter(
       builder: (_, _) => const SplashScreen(),
     ),
     ...AuthRoutes.routes,
-    appRoute(path: HomeScreen.routeName, builder: (_, _) => const HomeScreen()),
+    DashboardRoutes.shell,
   ],
 );
 

@@ -2,7 +2,7 @@
 
 Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**55 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
+**58 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -21,6 +21,11 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-01 | added | `common_toast_titleText` | Common | Toast | Title (or the message when there is no title) | `Text` | read | `CommonWidgetKeys.toastTitle` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_messageText` | Common | Toast | Message under the title | `Text` | read | `CommonWidgetKeys.toastMessage` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_closeButton` | Common | Toast | Close (✕) | `IconButton` | tap | `CommonWidgetKeys.toastCloseButton` | `lib/core/widgets/status/app_toast.dart` |
+| 2026-12-01 | added | `dashboard_shell_page` | Dashboard | Dashboard shell | Page root | `Scaffold` | wait | `DashboardWidgetKeys.page` | `lib/features/dashboard/presentation/screens/dashboard_shell.dart` |
+| 2026-12-01 | added | `profile_profile_page` | Profile | Profile | Page root | `Scaffold` | wait | `ProfileWidgetKeys.page` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | renamed from home_home_logoutButton | `profile_profile_logoutButton` | Profile | Profile | "Logout" | `AppButton` | tap | `ProfileWidgetKeys.logoutButton` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-01 | added | `tripHistory_tripHistory_page` | Trip History | Trip History (empty) | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.page` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-01 | removed (Logout moved to Profile → profile_profile_logoutButton) | `home_home_logoutButton` | Home | Home (empty) |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
 
 ## Common
 
@@ -189,16 +194,36 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Confirm password | `PasswordField.confirm` | type | `auth_resetPassword_confirmField` | `AuthWidgetKeys.resetPasswordConfirmField` |
 | "Reset Password" | `AppButton` | tap | `auth_resetPassword_resetButton` | `AuthWidgetKeys.resetPasswordButton` |
 
+## Dashboard
+
+### Dashboard shell
+
+`lib/features/dashboard/presentation/screens/dashboard_shell.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `dashboard_shell_page` | `DashboardWidgetKeys.page` |
+
 ## Home
 
-### Home (placeholder)
+### Home (empty)
 
 `lib/features/home/presentation/screens/home_screen.dart`
 
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `home_home_page` | `HomeWidgetKeys.page` |
-| "Logout" | `AppButton` | tap | `home_home_logoutButton` | `HomeWidgetKeys.logoutButton` |
+
+## Profile
+
+### Profile
+
+`lib/features/profile/presentation/screens/profile_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `profile_profile_page` | `ProfileWidgetKeys.page` |
+| "Logout" | `AppButton` | tap | `profile_profile_logoutButton` | `ProfileWidgetKeys.logoutButton` |
 
 ## Splash
 
@@ -210,3 +235,13 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `splash_splash_page` | `SplashWidgetKeys.page` |
 | Logo, read by screen readers as the app name | `Semantics` | read | `splash_splash_appNameText` | `SplashWidgetKeys.appNameText` |
+
+## Trip History
+
+### Trip History (empty)
+
+`lib/features/trip_history/presentation/screens/trip_history_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `tripHistory_tripHistory_page` | `TripHistoryWidgetKeys.page` |

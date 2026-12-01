@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../generated/assets.gen.dart';
@@ -5,6 +7,7 @@ import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 import '../../widget_keys/widget_keys.dart';
 import '../pressable_container.dart';
+import '../universal_image.dart';
 
 /// One tab of [AppBottomNavBar].
 @immutable
@@ -19,8 +22,13 @@ class AppNavItem {
   final String id;
 }
 
-/// Bottom navigation (design: Home / Trip History / Profile). The active tab
-/// is yellow with an indicator bar on top; others are black.
+/// Bottom navigation (design: Home / Trip History / Profile). Muted surface
+/// with rounded top corners and a hairline border; the active tab is yellow
+/// with an indicator bar hanging from the top edge, the others are black.
+///
+/// Height is [AppSizes.navigationBarHeight] including the system bottom
+/// inset, growing only if the inset leaves less than
+/// [AppSizes.navigationBarContentHeight] for the tabs.
 class AppBottomNavBar extends StatelessWidget {
   const AppBottomNavBar({
     required this.items,
@@ -36,13 +44,23 @@ class AppBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return ColoredBox(
-      color: colors.surfaceContainerHighest,
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: AppSizes.navigationBarHeight,
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final side = BorderSide(color: colors.outlineVariant);
+    return SizedBox(
+      height: math.max(
+        AppSizes.navigationBarHeight,
+        bottomInset + AppSizes.navigationBarContentHeight,
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: colors.surfaceContainerHighest,
+          borderRadius: AppRadius.navigationBar,
+          border: Border(top: side, left: side, right: side),
+        ),
+        child: Padding(
+          padding: EdgeInsets.only(bottom: bottomInset),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (final (i, item) in items.indexed)
                 Expanded(
@@ -51,11 +69,7 @@ class AppBottomNavBar extends StatelessWidget {
                     child: PressableContainer(
                       key: CommonWidgetKeys.bottomNavTab(item.id),
                       onTap: () => onTap(i),
-                      child: _Tab(
-                        item: item,
-                        active: i == currentIndex,
-                        colors: colors,
-                      ),
+                      child: _Tab(item: item, active: i == currentIndex),
                     ),
                   ),
                 ),
@@ -68,42 +82,47 @@ class AppBottomNavBar extends StatelessWidget {
 }
 
 class _Tab extends StatelessWidget {
-  const _Tab({required this.item, required this.active, required this.colors});
+  const _Tab({required this.item, required this.active});
 
   final AppNavItem item;
   final bool active;
-  final ColorScheme colors;
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     final color = active ? colors.tertiary : colors.onSurface;
-    return Column(
-      children: [
-        AnimatedContainer(
-          duration: AppMotion.fast,
-          width: AppSizes.navIndicatorWidth,
-          height: AppSizes.navIndicatorHeight,
-          decoration: BoxDecoration(
-            color: active ? colors.tertiary : Colors.transparent,
-            borderRadius: const BorderRadius.vertical(
-              bottom: AppRadius.radiusXs,
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedContainer(
+            duration: AppMotion.fast,
+            width: AppSizes.navIndicatorWidth,
+            height: AppSizes.navIndicatorHeight,
+            decoration: BoxDecoration(
+              color: active ? colors.tertiary : Colors.transparent,
+              borderRadius: const BorderRadius.vertical(
+                bottom: AppRadius.radiusXs,
+              ),
             ),
           ),
-        ),
-        const Spacer(),
-        SizedBox.square(
-          dimension: AppSizes.iconMd,
-          child: item.icon.svg(
-            colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+          AppSpacing.vGapSm,
+          UniversalImage(
+            path: item.icon.path,
+            width: AppSizes.iconMd,
+            height: AppSizes.iconMd,
+            color: color,
           ),
-        ),
-        AppSpacing.vGapXs,
-        Text(
-          item.label,
-          style: context.text.labelMedium?.copyWith(color: color),
-        ),
-        const Spacer(),
-      ],
+          AppSpacing.vGapXs,
+          Text(
+            item.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.text.labelLarge?.copyWith(color: color),
+          ),
+        ],
+      ),
     );
   }
 }

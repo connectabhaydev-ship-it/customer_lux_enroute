@@ -116,6 +116,8 @@
   "kResetPasswordFootnote": "After resetting, sign in with your new password.",
   "kPasswordResetDone": "Your password has been reset. Please sign in.",
   "kHome": "Home",
+  "kTripHistory": "Trip History",
+  "kProfile": "Profile",
   "kLogout": "Logout",
   "@kEnterCodeSentTo": {
     "placeholders": {
