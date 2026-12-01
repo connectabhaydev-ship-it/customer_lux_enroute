@@ -1,4 +1,5 @@
 import 'package:customer_lux_enroute/core/services/auth_service/base_auth_service.dart';
+import 'package:flutter/foundation.dart';
 
 /// In-memory [BaseAuthService] with controllable refresh behaviour.
 class FakeAuthService implements BaseAuthService {
@@ -9,6 +10,9 @@ class FakeAuthService implements BaseAuthService {
 
   /// Token set by [refreshToken]; null makes refresh fail.
   String? refreshedToken;
+
+  @override
+  final ValueNotifier<bool> authState = ValueNotifier(false);
 
   int refreshCalls = 0;
   int clearSessionCalls = 0;

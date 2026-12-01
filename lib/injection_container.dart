@@ -6,6 +6,7 @@ import 'package:meta/meta.dart';
 import 'core/localization/app_l10n.dart';
 import 'core/network/network.dart';
 import 'core/services/services.dart';
+import 'features/auth/inject_auth.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -57,7 +58,7 @@ class ServiceLocator {
     // BaseAuthService: registered by the authentication feature (inject_authentication.dart).
 
     // ── Features ──
-    // inject<Feature>();
+    injectAuth();
 
     await getIt.allReady();
   }

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// Session contract used by the network layer and routing.
 ///
 /// The implementation (`AuthService`) belongs with the authentication feature:
@@ -5,6 +7,9 @@
 /// decides where to route after login / logout. Add entity-specific members
 /// (user, saveLoginData …) when that feature is built.
 abstract class BaseAuthService {
+  /// Signed-in state; the router listens to it to redirect on sign-in / out.
+  ValueListenable<bool> get authState;
+
   /// Loads a persisted session. Called once during DI setup.
   Future<void> init();
 

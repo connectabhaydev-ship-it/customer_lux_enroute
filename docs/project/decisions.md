@@ -2,6 +2,15 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — Auth domain + data, AuthService
+
+- **Session:** `AuthService` (in the feature, `data/services/`) holds it in memory and persists it in **secure** storage (`KeyConstants.authSession`). It exposes `authState` (`ValueListenable<bool>`, added to `BaseAuthService`) so the router can redirect; the service never imports screens.
+- **Refresh:** `refreshToken()` posts to `ApiEndpoints.refreshToken` with a **bare Dio** (not `ApiService`). `UnauthorizedInterceptor` retries on success and signs out on failure.
+- **Logout:** a best-effort server call, then always `clearSession()` → `storageService.clearUserData()`.
+- **DI:** `injectAuth()` registers `AuthService` and aliases it as `BaseAuthService`, which turns on Bearer tokens. The class-shape test now also allows service construction in `lib/features/*/inject_*.dart`.
+- **Structure:** checked against pcs's auth **file layout** only (no code copied): one file per param and per request model, and blocs one folder per flow. Unlike pcs, `AuthService` lives in the feature, not `core/`, so core never imports features.
+- **Endpoints** are placeholders (no backend yet), and responses accept `{data: {...}}` or a flat body.
+
 ## 2026-12-01 — App icon and native splash
 
 - **Icon** (`flutter_launcher_icons.yaml`, all flavors): generated from `assets/ic_launcher/launcher_icon.png` **as-is**, per the package docs.

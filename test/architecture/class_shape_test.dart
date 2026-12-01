@@ -72,7 +72,9 @@ void main() {
     );
     final violations = <String>[];
     for (final file in files) {
-      if (allowedFiles.contains(file.path)) continue;
+      final isFeatureDi = RegExp(r'^lib/features/\w+/inject_\w+\.dart$')
+          .hasMatch(file.path);
+      if (allowedFiles.contains(file.path) || isFeatureDi) continue;
       for (final match in creation.allMatches(file.source)) {
         final name = match[1]!;
         // A class's own file may declare its constructor.

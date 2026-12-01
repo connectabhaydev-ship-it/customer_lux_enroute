@@ -5,6 +5,11 @@ import 'package:meta/meta.dart';
 abstract final class KeyConstants {
   const KeyConstants._();
 
+  // ── Secure storage keys ──
+
+  /// Signed-in session (tokens + user) as JSON.
+  static const String authSession = 'auth_session';
+
   // ── Local storage folders (under the app-support directory) ──
 
   /// Hive files backing `HiveStorageService` (local box).
