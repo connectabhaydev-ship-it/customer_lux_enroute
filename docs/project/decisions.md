@@ -363,3 +363,7 @@ Requested by the developer: copy everything in `pcs/lib/core` that isn't project
 - **Firebase deferred** until a Firebase project exists per flavor.
 
 - **2026-12-02 — Own blocking loader.** `AppLoadingOverlay` / `AppLoadingOverlayListener` (`core/widgets/dialogs/`) replace the unused `loading_overlay` package (removed): themed, blurs, blocks the back button, no dependency.
+
+- **2026-12-02 — Per-field password toggle keys.** `PasswordField.toggleKey` (default `common_passwordField_visibilityToggle`). Screens with several password fields (reset password, change password) pass a per-field key so each eye toggle is unique for Appium.
+
+- **2026-12-02 — Card add / view / edit.** One `CardDetailsScreen(card:, editing:)` under `/profile/payment` (`add`, `card`, `card/edit`); the saved card travels as go_router `extra` (no card → add mode). A saved card shows only its masked number (full number and CVV are never returned), so the number is editable only when adding. Network detection uses `credit_card_type_detector` behind `CardUtils` (empty input returns every network there, so it's normalised to null); validators check the network's lengths, Luhn and its CVV size. `GroupedDigitsFormatter` formats card number and expiry. Card logos are a `TODO(icon)`.

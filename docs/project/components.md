@@ -11,7 +11,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `CustomFormField` | Base text field (no built-in title) |
 | `FieldTitle` | Title above a field, with the gap below (fields never carry titles) |
 | `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 24 from the edge, 8 to the text; `onTap` for a tappable icon |
-| `NameField`, `EmailField`, `PasswordField` (`.confirm`), `PhoneField` | Specialised fields |
+| `NameField`, `EmailField`, `PasswordField` (`.confirm`; `toggleKey:` per field when a screen has several), `PhoneField` | Specialised fields |
 | `UrlLauncherUtils.open` (`core/utils`) | Open Terms / Privacy / any external link |
 | `AppSelectField` | Tap-to-choose field (date/time, hours, lists) |
 | `OtpField` | One-time code boxes |
@@ -24,7 +24,8 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppStatusLabel` + `AppTone` | Dot + status text: assigned = `neutral` (gray), pending = `warning` (yellow), completed = `success`, cancelled = `error` |
 | `AppInfoBanner` | Tinted notice box with title + message ("Driver assignment pending") |
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
-| `AppTile` (pill / card) | Places, menu rows, payment methods, help options |
+| `AppTile` (pill / card; `leadingSize:` for a bigger leading box) | Places, menu rows, payment methods, help options |
+| `AppIconBox` | White rounded box (border + card shadow) around an icon or logo: profile menu icons, card logos |
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
 | `AppLoadingOverlay` (`.show` → hide callback) / `AppLoadingOverlayListener<B, S>` | Blocking full-screen loader (blur + white card, app logo in a yellow ring, "Please wait"); back button and taps blocked. Use the listener to drive it from bloc state |
 | `AppToast` (via `alertService.showSuccessMessage` / `showErrorMessage` / `showAlert`) | Toasts: white outlined card (max 360) with a rounded 4 dp tone bar on the start side (success green, error red, info yellow), bold title + gray message; swipe or ✕ to dismiss, hold to pause. Never build it directly |

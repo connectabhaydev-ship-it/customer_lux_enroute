@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**74 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
+**99 keys** · 4 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -18,6 +18,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-02 | added | `common_loadingOverlay_page` | Common | Loading overlay | Blocking loading overlay | `AppLoadingOverlay` | wait | `CommonWidgetKeys.loadingOverlay` | `lib/core/widgets/dialogs/app_loading_overlay.dart` |
+| 2026-12-02 | added | `auth_resetPassword_passwordToggle` | Auth | Reset password | New password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
+| 2026-12-02 | added | `auth_resetPassword_confirmToggle` | Auth | Reset password | Confirm password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordConfirmToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
 | 2026-12-02 | added | `profile_personalDetails_page` | Profile | Personal Details | Page root (view mode) | `Scaffold` | wait | `ProfileWidgetKeys.personalDetailsPage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_personalDetails_editButton` | Profile | Personal Details | "Edit" action (view mode) | `AppTextLink` | tap | `ProfileWidgetKeys.personalDetailsEditButton` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_personalDetails_avatarImage` | Profile | Personal Details | Profile photo with the edit-photo badge (both modes) | `AppAvatar` | read | `ProfileWidgetKeys.personalDetailsAvatarImage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
@@ -26,6 +28,29 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `profile_personalDetails_phoneField` | Profile | Personal Details | Phone number (both modes; editable in Edit Profile) | `PhoneField` | type | `ProfileWidgetKeys.personalDetailsPhoneField` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_editProfile_page` | Profile | Personal Details | Page root (Edit Profile mode) | `Scaffold` | wait | `ProfileWidgetKeys.editProfilePage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_editProfile_saveButton` | Profile | Personal Details | "Save Changes" (Edit Profile mode) | `AppButton` | tap | `ProfileWidgetKeys.editProfileSaveButton` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_changePassword_page` | Profile | Change Password | Page root | `Scaffold` | wait | `ProfileWidgetKeys.changePasswordPage` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
+| 2026-12-02 | added | `profile_changePassword_currentField` | Profile | Change Password | Current password | `PasswordField` | type | `ProfileWidgetKeys.changePasswordCurrentField` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
+| 2026-12-02 | added | `profile_changePassword_currentToggle` | Profile | Change Password | Current password show / hide toggle | `PressableContainer` | tap | `ProfileWidgetKeys.changePasswordCurrentToggle` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
+| 2026-12-02 | added | `profile_changePassword_newField` | Profile | Change Password | New password | `PasswordField` | type | `ProfileWidgetKeys.changePasswordNewField` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
+| 2026-12-02 | added | `profile_changePassword_newToggle` | Profile | Change Password | New password show / hide toggle | `PressableContainer` | tap | `ProfileWidgetKeys.changePasswordNewToggle` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
+| 2026-12-02 | added | `profile_changePassword_confirmField` | Profile | Change Password | Confirm new password | `PasswordField` | type | `ProfileWidgetKeys.changePasswordConfirmField` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
+| 2026-12-02 | added | `profile_changePassword_confirmToggle` | Profile | Change Password | Confirm new password show / hide toggle | `PressableContainer` | tap | `ProfileWidgetKeys.changePasswordConfirmToggle` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
+| 2026-12-02 | added | `profile_changePassword_saveButton` | Profile | Change Password | "Save Changes" | `AppButton` | tap | `ProfileWidgetKeys.changePasswordSaveButton` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
+| 2026-12-02 | added | `profile_payment_page` | Profile | Payment | Page root | `Scaffold` | wait | `ProfileWidgetKeys.paymentPage` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-02 | added | `profile_payment_addButton` | Profile | Payment | "+" add card | `AppCircleButton` | tap | `ProfileWidgetKeys.paymentAddButton` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-02 | added | `profile_payment_emptyState` | Profile | Payment | "No saved cards" | `AppEmptyState` | read | `ProfileWidgetKeys.paymentEmptyState` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-02 | added | `profile_payment_cardTile_<id>` | Profile | Payment | Saved card row by card id | `AppTile` | read | `ProfileWidgetKeys.paymentCardTile(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-02 | added | `profile_payment_cardDeleteButton_<id>` | Profile | Payment | Delete (bin) on a card row by card id | `PressableContainer` | tap | `ProfileWidgetKeys.paymentCardDeleteButton(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-02 | added | `profile_addCard_page` | Profile | Card Details (add / view / edit) | Page root, add mode | `Scaffold` | wait | `ProfileWidgetKeys.addCardPage` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `profile_cardDetails_page` | Profile | Card Details (add / view / edit) | Page root, read-only mode | `Scaffold` | wait | `ProfileWidgetKeys.cardDetailsPage` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `profile_editCard_page` | Profile | Card Details (add / view / edit) | Page root, edit mode | `Scaffold` | wait | `ProfileWidgetKeys.editCardPage` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `profile_cardDetails_editButton` | Profile | Card Details (add / view / edit) | "Edit" action (read-only mode) | `AppTextLink` | tap | `ProfileWidgetKeys.cardDetailsEditButton` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `profile_cardDetails_numberField` | Profile | Card Details (add / view / edit) | Card number | `CustomFormField` | type | `ProfileWidgetKeys.cardDetailsNumberField` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `profile_cardDetails_holderNameField` | Profile | Card Details (add / view / edit) | Card holder name | `CustomFormField` | type | `ProfileWidgetKeys.cardDetailsHolderNameField` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `profile_cardDetails_expiryField` | Profile | Card Details (add / view / edit) | Expiry date (MM-YYYY) | `CustomFormField` | type | `ProfileWidgetKeys.cardDetailsExpiryField` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `profile_cardDetails_cvvField` | Profile | Card Details (add / view / edit) | CVV | `CustomFormField` | type | `ProfileWidgetKeys.cardDetailsCvvField` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `profile_addCard_submitButton` | Profile | Card Details (add / view / edit) | "Add Account" (add mode) | `AppButton` | tap | `ProfileWidgetKeys.addCardSubmitButton` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `profile_editCard_saveButton` | Profile | Card Details (add / view / edit) | "Save Changes" (edit mode) | `AppButton` | tap | `ProfileWidgetKeys.editCardSaveButton` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
 | 2026-12-01 | added | `common_toast_page` | Common | Toast | Toast card root (swipe to dismiss, hold to pause) | `AppToast` | wait | `CommonWidgetKeys.toast` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_titleText` | Common | Toast | Title (or the message when there is no title) | `Text` | read | `CommonWidgetKeys.toastTitle` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_messageText` | Common | Toast | Message under the title | `Text` | read | `CommonWidgetKeys.toastMessage` | `lib/core/widgets/status/app_toast.dart` |
@@ -215,7 +240,9 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `auth_resetPassword_page` | `AuthWidgetKeys.resetPasswordPage` |
 | New password | `PasswordField` | type | `auth_resetPassword_passwordField` | `AuthWidgetKeys.resetPasswordField` |
+| New password show / hide toggle | `PressableContainer` | tap | `auth_resetPassword_passwordToggle` | `AuthWidgetKeys.resetPasswordToggle` |
 | Confirm password | `PasswordField.confirm` | type | `auth_resetPassword_confirmField` | `AuthWidgetKeys.resetPasswordConfirmField` |
+| Confirm password show / hide toggle | `PressableContainer` | tap | `auth_resetPassword_confirmToggle` | `AuthWidgetKeys.resetPasswordConfirmToggle` |
 | "Reset Password" | `AppButton` | tap | `auth_resetPassword_resetButton` | `AuthWidgetKeys.resetPasswordButton` |
 
 ## Dashboard
@@ -270,6 +297,50 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Phone number (both modes; editable in Edit Profile) | `PhoneField` | type | `profile_personalDetails_phoneField` | `ProfileWidgetKeys.personalDetailsPhoneField` |
 | Page root (Edit Profile mode) | `Scaffold` | wait | `profile_editProfile_page` | `ProfileWidgetKeys.editProfilePage` |
 | "Save Changes" (Edit Profile mode) | `AppButton` | tap | `profile_editProfile_saveButton` | `ProfileWidgetKeys.editProfileSaveButton` |
+
+### Change Password
+
+`lib/features/profile/presentation/screens/change_password_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `profile_changePassword_page` | `ProfileWidgetKeys.changePasswordPage` |
+| Current password | `PasswordField` | type | `profile_changePassword_currentField` | `ProfileWidgetKeys.changePasswordCurrentField` |
+| Current password show / hide toggle | `PressableContainer` | tap | `profile_changePassword_currentToggle` | `ProfileWidgetKeys.changePasswordCurrentToggle` |
+| New password | `PasswordField` | type | `profile_changePassword_newField` | `ProfileWidgetKeys.changePasswordNewField` |
+| New password show / hide toggle | `PressableContainer` | tap | `profile_changePassword_newToggle` | `ProfileWidgetKeys.changePasswordNewToggle` |
+| Confirm new password | `PasswordField` | type | `profile_changePassword_confirmField` | `ProfileWidgetKeys.changePasswordConfirmField` |
+| Confirm new password show / hide toggle | `PressableContainer` | tap | `profile_changePassword_confirmToggle` | `ProfileWidgetKeys.changePasswordConfirmToggle` |
+| "Save Changes" | `AppButton` | tap | `profile_changePassword_saveButton` | `ProfileWidgetKeys.changePasswordSaveButton` |
+
+### Payment
+
+`lib/features/profile/presentation/screens/payment_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `profile_payment_page` | `ProfileWidgetKeys.paymentPage` |
+| "+" add card | `AppCircleButton` | tap | `profile_payment_addButton` | `ProfileWidgetKeys.paymentAddButton` |
+| "No saved cards" | `AppEmptyState` | read | `profile_payment_emptyState` | `ProfileWidgetKeys.paymentEmptyState` |
+| Saved card row by card id | `AppTile` | read | `profile_payment_cardTile_<id>` | `ProfileWidgetKeys.paymentCardTile(String id)` |
+| Delete (bin) on a card row by card id | `PressableContainer` | tap | `profile_payment_cardDeleteButton_<id>` | `ProfileWidgetKeys.paymentCardDeleteButton(String id)` |
+
+### Card Details (add / view / edit)
+
+`lib/features/profile/presentation/screens/card_details_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root, add mode | `Scaffold` | wait | `profile_addCard_page` | `ProfileWidgetKeys.addCardPage` |
+| Page root, read-only mode | `Scaffold` | wait | `profile_cardDetails_page` | `ProfileWidgetKeys.cardDetailsPage` |
+| Page root, edit mode | `Scaffold` | wait | `profile_editCard_page` | `ProfileWidgetKeys.editCardPage` |
+| "Edit" action (read-only mode) | `AppTextLink` | tap | `profile_cardDetails_editButton` | `ProfileWidgetKeys.cardDetailsEditButton` |
+| Card number | `CustomFormField` | type | `profile_cardDetails_numberField` | `ProfileWidgetKeys.cardDetailsNumberField` |
+| Card holder name | `CustomFormField` | type | `profile_cardDetails_holderNameField` | `ProfileWidgetKeys.cardDetailsHolderNameField` |
+| Expiry date (MM-YYYY) | `CustomFormField` | type | `profile_cardDetails_expiryField` | `ProfileWidgetKeys.cardDetailsExpiryField` |
+| CVV | `CustomFormField` | type | `profile_cardDetails_cvvField` | `ProfileWidgetKeys.cardDetailsCvvField` |
+| "Add Account" (add mode) | `AppButton` | tap | `profile_addCard_submitButton` | `ProfileWidgetKeys.addCardSubmitButton` |
+| "Save Changes" (edit mode) | `AppButton` | tap | `profile_editCard_saveButton` | `ProfileWidgetKeys.editCardSaveButton` |
 
 ## Splash
 

@@ -81,6 +81,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               FieldTitle(l10n.kPassword),
               PasswordField(
                 key: AuthWidgetKeys.resetPasswordField,
+                toggleKey: AuthWidgetKeys.resetPasswordToggle,
                 controller: _password,
                 focusNode: _passwordFocus,
                 nextFocusNode: _confirmFocus,
@@ -91,6 +92,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               FieldTitle(l10n.kConfirmPassword),
               PasswordField.confirm(
                 key: AuthWidgetKeys.resetPasswordConfirmField,
+                toggleKey: AuthWidgetKeys.resetPasswordConfirmToggle,
                 passwordController: _password,
                 controller: _confirm,
                 focusNode: _confirmFocus,

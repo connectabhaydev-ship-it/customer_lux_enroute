@@ -19,4 +19,12 @@ abstract final class AppConstants {
   /// Wait before "Resend code" is enabled, and the countdown tick.
   static const Duration otpResendWait = Duration(seconds: 30);
   static const Duration countdownTick = Duration(seconds: 1);
+
+  // Payment cards
+  /// Digit groups of a card number (`1234-5678-9012-3456`) and an expiry
+  /// (`MM-YYYY`).
+  static const List<int> cardNumberGroups = [4, 4, 4, 4];
+  static const List<int> cardExpiryGroups = [2, 4];
+  static const int cvvMinLength = 3;
+  static const int cvvMaxLength = 4;
 }

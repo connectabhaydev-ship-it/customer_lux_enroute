@@ -28,14 +28,18 @@ class AppTile extends StatelessWidget {
     this.trailing,
     this.onTap,
     this.shape = AppTileShape.pill,
+    this.leadingSize = AppSizes.iconMd,
     super.key,
   });
 
   final String title;
   final String? subtitle;
 
-  /// A provided asset widget or image, in an [AppSizes.iconMd] box.
+  /// A provided asset widget or image, in a [leadingSize] box.
   final Widget? leading;
+
+  /// Box size for [leading] (e.g. [AppSizes.menuIconBox] for a card logo).
+  final double leadingSize;
   final Widget? trailing;
   final VoidCallback? onTap;
   final AppTileShape shape;
@@ -67,10 +71,7 @@ class AppTile extends StatelessWidget {
                 color: colors.onSurface,
                 size: AppSizes.iconMd,
               ),
-              child: SizedBox.square(
-                dimension: AppSizes.iconMd,
-                child: leading,
-              ),
+              child: SizedBox.square(dimension: leadingSize, child: leading),
             ),
             AppSpacing.hGapMd,
           ],

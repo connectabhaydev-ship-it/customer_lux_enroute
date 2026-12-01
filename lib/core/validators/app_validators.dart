@@ -1,7 +1,9 @@
 import 'package:meta/meta.dart';
 
 import '../constants/app_constants.dart';
+import '../constants/app_strings.dart';
 import '../localization/app_l10n.dart';
+import '../utils/card_utils.dart';
 
 /// `TextFormField` validators. Each returns null when valid, otherwise a
 /// localized message: `validator: AppValidators.email`.
@@ -26,6 +28,10 @@ abstract final class AppValidators {
   static final _usernameRegex = RegExp(r'^[A-Za-z0-9_-]+$');
   static final _mobileRegex = RegExp(r'^\d{7,15}$');
   static final _digitsRegex = RegExp(r'^\d+$');
+  static final _nonDigitsRegex = RegExp(r'\D');
+  static final _expiryRegex = RegExp(
+    '^(\\d{2})${RegExp.escape(AppStrings.groupSeparator)}(\\d{4})\$',
+  );
 
   static String? required(String? value) =>
       _isBlank(value) ? appL10n.kFieldRequired : null;
@@ -95,6 +101,74 @@ abstract final class AppValidators {
     if (!_digitsRegex.hasMatch(v)) return appL10n.kOtpDigitsOnly;
     if (v.length != length) return appL10n.kOtpWrongLength(length);
     return null;
+  }
+
+  /// Card number of a known network ([CardUtils.detect]) with one of its
+  /// lengths, Luhn-valid. Separators are ignored.
+  static String? cardNumber(String? value) {
+    final digits = (value ?? '').replaceAll(_nonDigitsRegex, '');
+    if (digits.isEmpty) return appL10n.kCardNumberRequired;
+    final network = CardUtils.detect(digits);
+    if (network == null ||
+        !network.lengths.contains(digits.length) ||
+        !_passesLuhn(digits)) {
+      return appL10n.kInvalidCardNumber;
+    }
+    return null;
+  }
+
+  static String? cardHolderName(String? value) => _name(
+    value,
+    appL10n.kCardHolderNameRequired,
+    appL10n.kInvalidCardHolderName,
+  );
+
+  /// `MM-YYYY`, a real month, not before the current month ([now] for tests).
+  static String? cardExpiry(String? value, {DateTime? now}) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return appL10n.kExpiryDateRequired;
+    final match = _expiryRegex.firstMatch(v);
+    if (match == null) return appL10n.kInvalidExpiryDate;
+    final month = int.parse(match.group(1)!);
+    final year = int.parse(match.group(2)!);
+    if (month < DateTime.january || month > DateTime.december) {
+      return appL10n.kInvalidExpiryDate;
+    }
+    final today = now ?? DateTime.now();
+    if (year < today.year || (year == today.year && month < today.month)) {
+      return appL10n.kCardExpired;
+    }
+    return null;
+  }
+
+  /// CVV with the length of [cardNumber]'s network (Amex 4, most others 3);
+  /// any of 3–4 digits when the network is unknown.
+  static String? cvv(String? value, {String? cardNumber}) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return appL10n.kCvvRequired;
+    final expected = cardNumber == null
+        ? null
+        : CardUtils.detect(cardNumber)?.cvvLength;
+    final validLength = expected == null
+        ? v.length >= AppConstants.cvvMinLength &&
+              v.length <= AppConstants.cvvMaxLength
+        : v.length == expected;
+    if (!_digitsRegex.hasMatch(v) || !validLength) return appL10n.kInvalidCvv;
+    return null;
+  }
+
+  /// Luhn checksum over [digits].
+  static bool _passesLuhn(String digits) {
+    var sum = 0;
+    for (var i = 0; i < digits.length; i++) {
+      var d = int.parse(digits[digits.length - 1 - i]);
+      if (i.isOdd) {
+        d *= 2;
+        if (d > 9) d -= 9;
+      }
+      sum += d;
+    }
+    return sum % 10 == 0;
   }
 
   static bool _isBlank(String? value) => value == null || value.trim().isEmpty;

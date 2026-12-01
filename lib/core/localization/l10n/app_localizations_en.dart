@@ -344,10 +344,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kSaveChanges => 'Save Changes';
 
   @override
+  String get kAddAccount => 'Add Account';
+
+  @override
+  String get kCardNumber => 'Card Number';
+
+  @override
+  String get kCardNumberHint => 'xxxx-xxxx-xxxx-xxxx';
+
+  @override
+  String get kCardHolderName => 'Card Holder Name';
+
+  @override
+  String get kEnterCardHolderName => 'Enter Card Holder Name';
+
+  @override
+  String get kExpiryDate => 'Expiry Date';
+
+  @override
+  String get kExpiryDateHint => 'MM-YYYY';
+
+  @override
+  String get kCvv => 'CVV';
+
+  @override
+  String get kCvvHint => 'xxx';
+
+  @override
+  String get kCardNumberRequired => 'Card number is required';
+
+  @override
+  String get kInvalidCardNumber => 'Please enter a valid card number';
+
+  @override
+  String get kCardHolderNameRequired => 'Card holder name is required';
+
+  @override
+  String get kInvalidCardHolderName => 'Please enter a valid card holder name';
+
+  @override
+  String get kExpiryDateRequired => 'Expiry date is required';
+
+  @override
+  String get kInvalidExpiryDate => 'Please enter the expiry date as MM-YYYY';
+
+  @override
+  String get kCardExpired => 'This card has expired';
+
+  @override
+  String get kCvvRequired => 'CVV is required';
+
+  @override
+  String get kInvalidCvv => 'Please enter a valid CVV';
+
+  @override
   String get kChangePassword => 'Change Password';
 
   @override
+  String get kCurrentPassword => 'Current Password';
+
+  @override
+  String get kNewPassword => 'New Password';
+
+  @override
+  String get kConfirmNewPassword => 'Confirm New Password';
+
+  @override
   String get kPayment => 'Payment';
+
+  @override
+  String get kAddCard => 'Add card';
+
+  @override
+  String get kNoSavedCards => 'No saved cards';
+
+  @override
+  String get kNoSavedCardsMessage => 'Add a card to pay for your rides faster.';
+
+  @override
+  String get kRemove => 'Remove';
+
+  @override
+  String get kRemoveCard => 'Remove card';
+
+  @override
+  String get kRemoveCardTitle => 'Remove Card?';
+
+  @override
+  String get kRemoveCardMessage => 'Are you sure you want to remove this card?';
 
   @override
   String get kDeleteAccount => 'Delete Account';

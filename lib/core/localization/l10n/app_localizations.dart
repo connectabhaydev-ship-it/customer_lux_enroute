@@ -712,17 +712,185 @@ abstract class AppLocalizations {
   /// **'Save Changes'**
   String get kSaveChanges;
 
+  /// No description provided for @kAddAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Account'**
+  String get kAddAccount;
+
+  /// No description provided for @kCardNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Card Number'**
+  String get kCardNumber;
+
+  /// No description provided for @kCardNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'xxxx-xxxx-xxxx-xxxx'**
+  String get kCardNumberHint;
+
+  /// No description provided for @kCardHolderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Card Holder Name'**
+  String get kCardHolderName;
+
+  /// No description provided for @kEnterCardHolderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Card Holder Name'**
+  String get kEnterCardHolderName;
+
+  /// No description provided for @kExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry Date'**
+  String get kExpiryDate;
+
+  /// No description provided for @kExpiryDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'MM-YYYY'**
+  String get kExpiryDateHint;
+
+  /// No description provided for @kCvv.
+  ///
+  /// In en, this message translates to:
+  /// **'CVV'**
+  String get kCvv;
+
+  /// No description provided for @kCvvHint.
+  ///
+  /// In en, this message translates to:
+  /// **'xxx'**
+  String get kCvvHint;
+
+  /// No description provided for @kCardNumberRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Card number is required'**
+  String get kCardNumberRequired;
+
+  /// No description provided for @kInvalidCardNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid card number'**
+  String get kInvalidCardNumber;
+
+  /// No description provided for @kCardHolderNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Card holder name is required'**
+  String get kCardHolderNameRequired;
+
+  /// No description provided for @kInvalidCardHolderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid card holder name'**
+  String get kInvalidCardHolderName;
+
+  /// No description provided for @kExpiryDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date is required'**
+  String get kExpiryDateRequired;
+
+  /// No description provided for @kInvalidExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the expiry date as MM-YYYY'**
+  String get kInvalidExpiryDate;
+
+  /// No description provided for @kCardExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This card has expired'**
+  String get kCardExpired;
+
+  /// No description provided for @kCvvRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'CVV is required'**
+  String get kCvvRequired;
+
+  /// No description provided for @kInvalidCvv.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid CVV'**
+  String get kInvalidCvv;
+
   /// No description provided for @kChangePassword.
   ///
   /// In en, this message translates to:
   /// **'Change Password'**
   String get kChangePassword;
 
+  /// No description provided for @kCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get kCurrentPassword;
+
+  /// No description provided for @kNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get kNewPassword;
+
+  /// No description provided for @kConfirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm New Password'**
+  String get kConfirmNewPassword;
+
   /// No description provided for @kPayment.
   ///
   /// In en, this message translates to:
   /// **'Payment'**
   String get kPayment;
+
+  /// No description provided for @kAddCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Add card'**
+  String get kAddCard;
+
+  /// No description provided for @kNoSavedCards.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved cards'**
+  String get kNoSavedCards;
+
+  /// No description provided for @kNoSavedCardsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a card to pay for your rides faster.'**
+  String get kNoSavedCardsMessage;
+
+  /// No description provided for @kRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get kRemove;
+
+  /// No description provided for @kRemoveCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove card'**
+  String get kRemoveCard;
+
+  /// No description provided for @kRemoveCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Card?'**
+  String get kRemoveCardTitle;
+
+  /// No description provided for @kRemoveCardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to remove this card?'**
+  String get kRemoveCardMessage;
 
   /// No description provided for @kDeleteAccount.
   ///
