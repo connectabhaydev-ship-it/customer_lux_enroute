@@ -46,4 +46,43 @@ abstract final class ProfileWidgetKeys {
 
   /// "Logout" row | ProfileMenuTile | tap | added 2026-12-01, renamed from home_home_logoutButton
   static const logoutButton = ValueKey<String>('profile_profile_logoutButton');
+
+  // ── Screen: Personal Details | lib/features/profile/presentation/screens/personal_details_screen.dart
+  /// Page root (view mode) | Scaffold | wait | added 2026-12-02
+  static const personalDetailsPage = ValueKey<String>(
+    'profile_personalDetails_page',
+  );
+
+  /// "Edit" action (view mode) | AppTextLink | tap | added 2026-12-02
+  static const personalDetailsEditButton = ValueKey<String>(
+    'profile_personalDetails_editButton',
+  );
+
+  /// Profile photo with the edit-photo badge (both modes) | AppAvatar | read | added 2026-12-02
+  static const personalDetailsAvatarImage = ValueKey<String>(
+    'profile_personalDetails_avatarImage',
+  );
+
+  /// Full name (both modes; editable in Edit Profile) | CustomFormField | type | added 2026-12-02
+  static const personalDetailsNameField = ValueKey<String>(
+    'profile_personalDetails_nameField',
+  );
+
+  /// Email (both modes; editable in Edit Profile) | EmailField | type | added 2026-12-02
+  static const personalDetailsEmailField = ValueKey<String>(
+    'profile_personalDetails_emailField',
+  );
+
+  /// Phone number (both modes; editable in Edit Profile) | PhoneField | type | added 2026-12-02
+  static const personalDetailsPhoneField = ValueKey<String>(
+    'profile_personalDetails_phoneField',
+  );
+
+  /// Page root (Edit Profile mode) | Scaffold | wait | added 2026-12-02
+  static const editProfilePage = ValueKey<String>('profile_editProfile_page');
+
+  /// "Save Changes" (Edit Profile mode) | AppButton | tap | added 2026-12-02
+  static const editProfileSaveButton = ValueKey<String>(
+    'profile_editProfile_saveButton',
+  );
 }

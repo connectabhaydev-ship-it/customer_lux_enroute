@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
@@ -15,6 +16,7 @@ import '../../../auth/presentation/bloc/logout/logout_cubit.dart';
 import '../bloc/profile_cubit.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_menu_tile.dart';
+import 'personal_details_screen.dart';
 
 /// Profile tab: dark header with the photo, name, email and the menu.
 class ProfileScreen extends StatelessWidget {
@@ -48,7 +50,7 @@ class _ProfileView extends StatelessWidget {
         ProfileWidgetKeys.personalDetailsTile,
         Assets.svgs.profile1.path,
         l10n.kPersonalDetails,
-        () {},
+        () => context.push(PersonalDetailsScreen.routeName),
       ),
       (
         ProfileWidgetKeys.changePasswordTile,

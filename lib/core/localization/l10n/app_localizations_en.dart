@@ -335,6 +335,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kPersonalDetails => 'Personal Details';
 
   @override
+  String get kEdit => 'Edit';
+
+  @override
+  String get kEditProfile => 'Edit Profile';
+
+  @override
+  String get kSaveChanges => 'Save Changes';
+
+  @override
   String get kChangePassword => 'Change Password';
 
   @override

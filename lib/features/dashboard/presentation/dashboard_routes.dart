@@ -3,6 +3,7 @@ import 'package:meta/meta.dart';
 
 import '../../../core/services/navigation_service/router.dart';
 import '../../home/presentation/screens/home_screen.dart';
+import '../../profile/presentation/profile_routes.dart';
 import '../../profile/presentation/screens/profile_screen.dart';
 import '../../trip_history/presentation/screens/trip_history_screen.dart';
 import 'screens/dashboard_shell.dart';
@@ -38,6 +39,7 @@ abstract final class DashboardRoutes {
           appRoute(
             path: ProfileScreen.routeName,
             builder: (_, _) => const ProfileScreen(),
+            routes: ProfileRoutes.routes,
           ),
         ],
       ),
