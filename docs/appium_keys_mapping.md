@@ -2,7 +2,7 @@
 
 Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**49 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
+**51 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -172,6 +172,17 @@ No new keys yet.
 | New password | `PasswordField` | type | `auth_resetPassword_passwordField` | `AuthWidgetKeys.resetPasswordField` |
 | Confirm password | `PasswordField.confirm` | type | `auth_resetPassword_confirmField` | `AuthWidgetKeys.resetPasswordConfirmField` |
 | "Reset Password" | `AppButton` | tap | `auth_resetPassword_resetButton` | `AuthWidgetKeys.resetPasswordButton` |
+
+## Home
+
+### Home (placeholder)
+
+`lib/features/home/presentation/screens/home_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `home_home_page` | `HomeWidgetKeys.page` |
+| "Logout" | `AppButton` | tap | `home_home_logoutButton` | `HomeWidgetKeys.logoutButton` |
 
 ## Splash
 

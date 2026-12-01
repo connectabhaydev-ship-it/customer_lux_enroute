@@ -1,0 +1,133 @@
+import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/otp_purpose.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/args/reset_password_args.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/args/verify_otp_args.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/screens/forgot_password_screen.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/screens/login_screen.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/screens/reset_password_screen.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/screens/sign_up_screen.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/screens/verify_otp_screen.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/screens/welcome_screen.dart';
+import 'package:customer_lux_enroute/injection_container.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../../support/auth_test_harness.dart';
+
+void main() {
+  setUp(setUpAuthScreens);
+  tearDown(getIt.reset);
+
+  Future<void> expectKeys(
+    WidgetTester tester,
+    Widget screen,
+    List<Key> keys,
+  ) async {
+    await tester.pumpWidget(authApp(screen));
+    await tester.pump();
+    for (final key in keys) {
+      await tester.dragUntilVisible(
+        find.byKey(key),
+        find.byType(Scrollable).first,
+        const Offset(0, -200),
+      );
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+  }
+
+  testWidgets(
+    'AuthWidgetKeys are wired: Welcome',
+    (tester) => expectKeys(tester, const WelcomeScreen(), const [
+      AuthWidgetKeys.welcomePage,
+      AuthWidgetKeys.welcomeEmailButton,
+      AuthWidgetKeys.welcomeAppleButton,
+      AuthWidgetKeys.welcomeGoogleButton,
+      AuthWidgetKeys.welcomeSignUpLink,
+    ]),
+  );
+
+  testWidgets(
+    'AuthWidgetKeys are wired: Login',
+    (tester) => expectKeys(tester, const LoginScreen(), const [
+      AuthWidgetKeys.loginPage,
+      AuthWidgetKeys.loginEmailField,
+      AuthWidgetKeys.loginPasswordField,
+      AuthWidgetKeys.loginForgotPasswordLink,
+      AuthWidgetKeys.loginButton,
+      AuthWidgetKeys.loginAppleButton,
+      AuthWidgetKeys.loginGoogleButton,
+      AuthWidgetKeys.loginSignUpLink,
+      AuthWidgetKeys.termsLink,
+      AuthWidgetKeys.privacyLink,
+    ]),
+  );
+
+  testWidgets(
+    'AuthWidgetKeys are wired: Sign up',
+    (tester) => expectKeys(tester, const SignUpScreen(), const [
+      AuthWidgetKeys.signUpPage,
+      AuthWidgetKeys.signUpFullNameField,
+      AuthWidgetKeys.signUpEmailField,
+      AuthWidgetKeys.signUpPhoneField,
+      AuthWidgetKeys.signUpPasswordField,
+      AuthWidgetKeys.signUpTermsCheckbox,
+      AuthWidgetKeys.signUpCreateAccountButton,
+      AuthWidgetKeys.signUpLoginLink,
+    ]),
+  );
+
+  testWidgets(
+    'AuthWidgetKeys are wired: Verify code',
+    (tester) => expectKeys(
+      tester,
+      const VerifyOtpScreen(
+        args: VerifyOtpArgs(email: 'a@b.co', purpose: OtpPurpose.signUp),
+      ),
+      const [
+        AuthWidgetKeys.verifyOtpPage,
+        AuthWidgetKeys.verifyOtpVerifyButton,
+        AuthWidgetKeys.verifyOtpChangeLink,
+      ],
+    ),
+  );
+
+  testWidgets(
+    'AuthWidgetKeys are wired: Forgot password',
+    (tester) => expectKeys(tester, const ForgotPasswordScreen(), const [
+      AuthWidgetKeys.forgotPasswordPage,
+      AuthWidgetKeys.forgotPasswordEmailField,
+      AuthWidgetKeys.forgotPasswordSendButton,
+    ]),
+  );
+
+  testWidgets(
+    'AuthWidgetKeys are wired: Reset password',
+    (tester) => expectKeys(
+      tester,
+      const ResetPasswordScreen(args: ResetPasswordArgs(resetToken: 't')),
+      const [
+        AuthWidgetKeys.resetPasswordPage,
+        AuthWidgetKeys.resetPasswordField,
+        AuthWidgetKeys.resetPasswordConfirmField,
+        AuthWidgetKeys.resetPasswordButton,
+      ],
+    ),
+  );
+
+  testWidgets('Login: empty submit shows validation errors and calls nothing', (
+    tester,
+  ) async {
+    final repo = await setUpAuthScreens();
+    await tester.pumpWidget(authApp(const LoginScreen()));
+    await tester.dragUntilVisible(
+      find.byKey(AuthWidgetKeys.loginButton),
+      find.byType(Scrollable).first,
+      const Offset(0, -200),
+    );
+    await tester.tap(find.byKey(AuthWidgetKeys.loginButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Email is required'), findsOneWidget);
+    expect(find.text('Password is required'), findsOneWidget);
+    expect(repo.calls, isEmpty);
+  });
+}

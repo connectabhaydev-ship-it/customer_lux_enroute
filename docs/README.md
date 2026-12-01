@@ -35,6 +35,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Appium widget keys (`CommonWidgetKeys` + `<Feature>WidgetKeys`, all in `core/widget_keys/` with one barrel, mapping generator) | Done — splash keyed; every new UI adds keys |
 | Offline-first (HydratedBloc cache, Hive storage, secure tokens) | Done — rule enforced by test; feature blocs adopt it as they're built |
 | Animations (Flutter built-ins, `core/motion`, themed page transitions) | Done |
+| Auth (screens, session, refresh, routing) | UI + logic done against **placeholder endpoints** (no backend yet); Apple/Google sign-in pending packages |
 | Interceptor chain + `AppLogger` logging service | Done — raw logging is blocked by an architecture test |
 | Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |
 | Auth service implementation | Pending — comes with the authentication feature |

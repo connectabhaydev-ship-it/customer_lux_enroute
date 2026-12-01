@@ -8,6 +8,7 @@ import 'domain/repositories/auth_repository.dart';
 import 'domain/use_cases/auth_use_case.dart';
 import 'presentation/bloc/forgot_password/forgot_password_bloc.dart';
 import 'presentation/bloc/login/login_bloc.dart';
+import 'presentation/bloc/logout/logout_cubit.dart';
 import 'presentation/bloc/reset_password/reset_password_bloc.dart';
 import 'presentation/bloc/sign_up/sign_up_bloc.dart';
 import 'presentation/bloc/verify_otp/verify_otp_bloc.dart';
@@ -40,5 +41,6 @@ void injectAuth() {
     ..registerFactory(() => SignUpBloc(authUseCase: getIt()))
     ..registerFactory(() => VerifyOtpBloc(authUseCase: getIt()))
     ..registerFactory(() => ForgotPasswordBloc(authUseCase: getIt()))
-    ..registerFactory(() => ResetPasswordBloc(authUseCase: getIt()));
+    ..registerFactory(() => ResetPasswordBloc(authUseCase: getIt()))
+    ..registerFactory(() => LogoutCubit(authUseCase: getIt()));
 }

@@ -114,6 +114,13 @@ Enforced by `test/architecture/offline_first_test.dart`. Network images use Flut
 - Performance: animate opacity / transforms (no layout), keep it short, play once, and respect `MediaQuery.disableAnimationsOf` (the `core/motion` widgets do). Write an `AnimationController` only when no built-in or `core/motion` widget fits.
 - No animation packages (`animations`, `flutter_animate`, …), by decision.
 
+## Routing
+
+- Each feature exposes its routes (`AuthRoutes.routes`, plus `AuthRoutes.public` for the signed-out set). `core/services/navigation_service/router.dart` composes them.
+- Redirects follow the session: `refreshListenable: BaseAuthService.authState` plus `authRedirect()`. Signed out → only public routes (else Welcome); signed in → never public routes (else Home). `/splash` forwards at once, since the native splash covers start-up and the session is restored before `runApp`.
+- Screens never navigate after login or logout themselves: starting or clearing the session moves the app.
+- Route arguments are `@immutable` classes in the feature (`presentation/args/`), passed as `extra`.
+
 ## Design tokens
 
 All layout values come from tokens in `core/design_system/tokens/` (import `design_system.dart`). Never use a raw number for spacing, radius, size, duration or opacity in UI. If no token fits, add one.

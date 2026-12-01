@@ -2,6 +2,14 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — Auth screens and routing
+
+- **Screens are built only from shared components**, plus a DRY `AuthFormLayout` (back, logo, header, scrollable form). One common `VerifyOtpScreen` for sign-up and reset.
+- **Router:** features expose their routes and the router composes them. The session drives redirects (`authState` + `authRedirect`). Login and email verification never navigate themselves; starting the session triggers the redirect to Home.
+- **Splash:** `/splash` forwards immediately, because the native splash already covers start-up.
+- **Home is a placeholder** (title + Logout via `LogoutCubit`, marked `cache: off`) until the Home feature exists.
+- **Apple / Google:** buttons show "coming soon" until the sign-in packages are approved. Terms/Privacy open the env URLs via `UrlLauncherUtils.open`.
+
 ## 2026-12-01 — Auth domain + data, AuthService
 
 - **Session:** `AuthService` (in the feature, `data/services/`) holds it in memory and persists it in **secure** storage (`KeyConstants.authSession`). It exposes `authState` (`ValueListenable<bool>`, added to `BaseAuthService`) so the router can redirect; the service never imports screens.

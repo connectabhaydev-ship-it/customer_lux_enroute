@@ -1,6 +1,6 @@
 # Authentication plan
 
-Date: 2026-12-01 · Branch: `feature/2026-12-01-app-icons-splash-auth` · Status: **Approved** (2026-12-01)
+Date: 2026-12-01 · Branch: `feature/2026-12-01-app-icons-splash-auth` · Status: **Done** (2026-12-01): built against placeholder endpoints
 
 Design: `assets/design_reference/01_auth.png`.
 

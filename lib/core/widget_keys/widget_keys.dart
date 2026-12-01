@@ -5,4 +5,5 @@ library;
 
 export 'auth_widget_keys.dart';
 export 'common_widget_keys.dart';
+export 'home_widget_keys.dart';
 export 'splash_widget_keys.dart';

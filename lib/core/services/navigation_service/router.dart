@@ -1,22 +1,47 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../features/auth/presentation/auth_routes.dart';
+import '../../../features/auth/presentation/screens/welcome_screen.dart';
+import '../../../features/home/presentation/screens/home_screen.dart';
 import '../../../features/splash/presentation/screens/splash_screen.dart';
 import '../../../injection_container.dart';
+import '../auth_service/base_auth_service.dart';
 
-/// Single app router. Register every screen route here.
+/// Single app router. Features expose their routes (e.g. [AuthRoutes]);
+/// they're composed here. Redirects follow the session
+/// (`BaseAuthService.authState`): signed out → Welcome, signed in → Home.
 final GoRouter router = GoRouter(
   navigatorKey: navigationService.navigatorStateKey,
   initialLocation: SplashScreen.routeName,
+  refreshListenable: getIt<BaseAuthService>().authState,
+  redirect: (_, state) => authRedirect(
+    location: state.matchedLocation,
+    signedIn: getIt<BaseAuthService>().isAuthenticated,
+  ),
   routes: [
     appRoute(
       path: SplashScreen.routeName,
       builder: (_, _) => const SplashScreen(),
     ),
+    ...AuthRoutes.routes,
+    appRoute(path: HomeScreen.routeName, builder: (_, _) => const HomeScreen()),
   ],
 );
 
-/// Shared route helper — add the common page transition here.
+/// Where to go for [location]; null = stay. The native splash covers start-up,
+/// so `/splash` forwards at once (the session is restored before `runApp`).
+String? authRedirect({required String location, required bool signedIn}) {
+  if (location == SplashScreen.routeName) {
+    return signedIn ? HomeScreen.routeName : WelcomeScreen.routeName;
+  }
+  final isPublic = AuthRoutes.public.contains(location);
+  if (!signedIn && !isPublic) return WelcomeScreen.routeName;
+  if (signedIn && isPublic) return HomeScreen.routeName;
+  return null;
+}
+
+/// Shared route helper — page transitions come from the theme.
 GoRoute appRoute({
   required String path,
   required Widget Function(BuildContext, GoRouterState) builder,

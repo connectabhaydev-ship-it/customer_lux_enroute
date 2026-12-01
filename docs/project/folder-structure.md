@@ -158,4 +158,7 @@ features/<feature>/
     └── widgets/
 ```
 
-Current features: `splash` (placeholder screen that shows the app name and flavor).
+Current features:
+- `splash`: launch screen; `/splash` forwards to Home or Welcome by session.
+- `auth`: Welcome, Login, Sign up, common Verify code, Forgot password, Reset password; `AuthService` (`data/services/`); `presentation/auth_routes.dart` (routes + public set); `args/`, `widgets/` (`AuthFormLayout`, `AuthLogo`, `SocialSignInButtons`, `LegalLinks`).
+- `home`: placeholder screen (title + Logout) until the Home feature is built.
