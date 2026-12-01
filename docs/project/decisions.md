@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-01 — Logo, edit icon, backend images
+
+- **Logo:** the transparent launcher icon is the Lux Enroute logo, so it was moved and renamed to `assets/images/app_logo.png` (`Assets.images.appLogo`). The launcher icon stays in `ic_launcher/`.
+- **Edit icon:** `profile_image_edit.svg` (provided) powers `AppAvatar`'s edit badge.
+- **Car images and bank/card logos come from the backend.** Show them with `UniversalImage.network(url)`, never as bundled assets.
+
 ## 2026-12-01 — No hard-coded text (rule + test)
 
 - **All UI text comes from ARB** (`context.l10n` / `appL10n`), so every string is translatable and reviewable in one file. `AppStrings` holds only non-translatable symbols.

@@ -14,10 +14,10 @@ customer_lux_enroute/
 │   └── scripts/             # write_dart_defines_xcconfig.sh (scheme pre-action)
 ├── assets/
 │   ├── fonts/               # one subfolder per family: poppins/ (400/500/600/700 + OFL.txt)
-│   ├── ic_launcher/          # launcher_icon(.png, _transparent) — provided
-│   ├── images/               # marker_black/yellow, no_history — provided
+│   ├── ic_launcher/          # launcher_icon.png — provided
+│   ├── images/               # app_logo (Lux Enroute logo), marker_black/yellow, no_history — provided
 │   ├── lottie/
-│   └── svgs/                 # 26 provided icons → Assets.svgs.<name>.svg()
+│   └── svgs/                 # 27 provided icons → Assets.svgs.<name>.svg()
 ├── docs/                    # Knowledge base (this folder); appium_keys_mapping.md/.xlsx are generated
 ├── tool/                    # run.sh, build_flavor.sh (+ flavor_common.sh), generate_key_mapping.py — scripts ported from the Zippiee driver app
 ├── env/

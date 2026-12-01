@@ -20,16 +20,15 @@ class $AssetsIcLauncherGen {
   /// File path: assets/ic_launcher/launcher_icon.png
   AssetGenImage get launcherIcon => const AssetGenImage('assets/ic_launcher/launcher_icon.png');
 
-  /// File path: assets/ic_launcher/launcher_icon_transparent.png
-  AssetGenImage get launcherIconTransparent =>
-      const AssetGenImage('assets/ic_launcher/launcher_icon_transparent.png');
-
   /// List of all assets
-  List<AssetGenImage> get values => [launcherIcon, launcherIconTransparent];
+  List<AssetGenImage> get values => [launcherIcon];
 }
 
 class $AssetsImagesGen {
   const $AssetsImagesGen();
+
+  /// File path: assets/images/app_logo.png
+  AssetGenImage get appLogo => const AssetGenImage('assets/images/app_logo.png');
 
   /// File path: assets/images/marker_black.png
   AssetGenImage get markerBlack => const AssetGenImage('assets/images/marker_black.png');
@@ -41,7 +40,7 @@ class $AssetsImagesGen {
   AssetGenImage get noHistory => const AssetGenImage('assets/images/no_history.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [markerBlack, markerYellow, noHistory];
+  List<AssetGenImage> get values => [appLogo, markerBlack, markerYellow, noHistory];
 }
 
 class $AssetsLottieGen {
@@ -135,6 +134,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/profile_1.svg
   SvgGenImage get profile1 => const SvgGenImage('assets/svgs/profile_1.svg');
 
+  /// File path: assets/svgs/profile_image_edit.svg
+  SvgGenImage get profileImageEdit => const SvgGenImage('assets/svgs/profile_image_edit.svg');
+
   /// List of all assets
   List<SvgGenImage> get values => [
     add,
@@ -163,6 +165,7 @@ class $AssetsSvgsGen {
     phone,
     profile,
     profile1,
+    profileImageEdit,
   ];
 }
 
