@@ -3,6 +3,7 @@ export 'app_divider_text.dart';
 export 'app_loading_indicator.dart';
 export 'app_scaffold.dart';
 export 'app_screen_header.dart';
+export 'bottom_nav_bar/bottom_nav_bar.dart';
 export 'buttons/app_button.dart';
 export 'buttons/app_circle_button.dart';
 export 'checkboxes/checkboxes.dart';

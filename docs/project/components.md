@@ -19,6 +19,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
 | `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav |
+| `AppBottomNavBar` | Bottom tabs (Home / Trip History / Profile), yellow active + indicator |
 | `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit") |
 | `AppScreenHeader` | Screen title + gray subtitle ("Welcome back" / "Sign in to …") |
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |

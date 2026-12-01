@@ -35,6 +35,10 @@ abstract final class AppSizes {
   static const double otpCursorHeight = 24;
   static const double appBarHeight = 64;
   static const double navigationBarHeight = 80;
+
+  /// Active-tab indicator bar at the top of the bottom nav item.
+  static const double navIndicatorWidth = 48;
+  static const double navIndicatorHeight = 4;
   static const double listTileHeight = 56;
   static const double listTileHeightLg = 72;
   static const double chipHeight = 32;

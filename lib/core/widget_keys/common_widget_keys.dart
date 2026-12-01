@@ -38,6 +38,11 @@ abstract final class CommonWidgetKeys {
     'common_dialog_cancelButton',
   );
 
+  // ── Screen: Bottom navigation | lib/core/widgets/bottom_nav_bar/app_bottom_nav_bar.dart
+  /// Tab by id ("home", "tripHistory", "profile") | AppBottomNavBar | tap
+  static ValueKey<String> bottomNavTab(String id) =>
+      ValueKey<String>('common_bottomNav_tab_$id');
+
   // ── Screen: Segmented control | lib/core/widgets/segmented/app_segmented_control.dart
   /// One option ("Upcoming", "Past", "Pickup / Drop Off") by its id | AppSegmentedControl | tap
   static ValueKey<String> segment(String id) =>
