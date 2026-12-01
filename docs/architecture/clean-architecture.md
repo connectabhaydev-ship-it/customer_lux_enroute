@@ -269,6 +269,10 @@ The screen owns and disposes the `controller` / `focusNode` and passes them in. 
 
 `OtpField(controller:, focusNode:, onCompleted:)` shows `AppConstants.otpLength` boxes. The active box gets a yellow outline and cursor, empty boxes show a dash, and the error state is red. It's one hidden `TextField`, so keyboard, paste, backspace and SMS autofill (`oneTimeCode`) are native. It validates with `AppValidators.otp` inside a `Form`. Appium key: `common_otpField_input` (type the whole code). The resend timer below it is a separate component (to do).
 
+## Checkbox — `AppCheckbox`
+
+`AppCheckbox(value:, onChanged:, label:)`: a 24 dp rounded square. Off: light outline. On: black outline with a filled inner square (no tick, per the design). The whole row is tappable with a 48 dp minimum; `onChanged: null` disables it. The value lives in a bloc/cubit. Screen readers get the checked state and label.
+
 ## Round buttons and dialogs
 
 - **`AppCircleButton`:** a white circle with a soft shadow and a provided icon. `.close()` (red ✕, key `common_shared_closeButton`) closes dialogs and sheets; `.back()` (←, key `common_shared_backButton`) is the app's back button. Screen-reader labels default to the platform's "Close" / "Back".

@@ -123,6 +123,7 @@ core/
     ├── common_divider, universal_image   ✅ (theme-driven)
     ├── pressable_container   ✅ the only tap wrapper for custom items (press scale, feedback, semantics)
     ├── buttons/app_circle_button   ✅ AppCircleButton: round icon button (.close() / .back() + keys)
+    ├── checkboxes/   ✅ AppCheckbox (rounded square, inner fill, optional label) + checkboxes.dart barrel
     ├── dialogs/   ✅ AppDialog: confirmation dialog (tone, ringed badge) + dialogs.dart barrel
     ├── buttons/app_button   ✅ AppButton: primary / destructive / secondary (+ icon, loading, disabled)
     ├── app_loading_indicator   ✅ the only spinner (small/medium/large, .page())

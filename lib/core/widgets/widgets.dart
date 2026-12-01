@@ -1,6 +1,7 @@
 export 'app_loading_indicator.dart';
 export 'buttons/app_button.dart';
 export 'buttons/app_circle_button.dart';
+export 'checkboxes/checkboxes.dart';
 export 'common_divider.dart';
 export 'dialogs/dialogs.dart';
 export 'otp_fields/otp_fields.dart';

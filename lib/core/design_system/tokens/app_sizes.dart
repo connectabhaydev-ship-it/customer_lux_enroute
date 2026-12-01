@@ -40,6 +40,9 @@ abstract final class AppSizes {
   static const double chipHeight = 32;
   static const double fabSize = 56;
 
+  /// Checkbox box (design: rounded square, inner fill when checked).
+  static const double checkbox = iconMd;
+
   /// Round icon button (close / back): the minimum touch target.
   static const double circleButton = minTouchTarget;
 
