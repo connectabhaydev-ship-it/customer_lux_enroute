@@ -8,12 +8,12 @@ import '../../widget_keys/widget_keys.dart';
 import '../pressable_container.dart';
 import 'custom_form_field.dart';
 
-/// Password field: "Password" label, lock icon, hidden text with an eye
+/// Password field: lock icon, hidden text with an eye
 /// toggle, password autofill. Validates with [AppValidators.loginPassword]
 /// unless [validator] is given (use `AppValidators.password` on sign-up).
 ///
 /// Confirm password: `PasswordField.confirm(passwordController: _password)`
-/// uses the confirm label/hint, validates that it matches, and autofills as a
+/// uses the confirm hint, validates that it matches, and autofills as a
 /// new password.
 ///
 /// Visibility is widget-local visual state, so it lives in a [ValueNotifier]
@@ -23,7 +23,6 @@ class PasswordField extends StatefulWidget {
     this.controller,
     this.focusNode,
     this.nextFocusNode,
-    this.label,
     this.hintText,
     this.validator,
     this.onChanged,
@@ -39,7 +38,6 @@ class PasswordField extends StatefulWidget {
     this.controller,
     this.focusNode,
     this.nextFocusNode,
-    this.label,
     this.hintText,
     this.validator,
     this.onChanged,
@@ -55,7 +53,6 @@ class PasswordField extends StatefulWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final FocusNode? nextFocusNode;
-  final String? label;
   final String? hintText;
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
@@ -97,9 +94,6 @@ class _PasswordFieldState extends State<PasswordField> {
         controller: widget.controller,
         focusNode: widget.focusNode,
         nextFocusNode: widget.nextFocusNode,
-        label:
-            widget.label ??
-            (_isConfirm ? l10n.kConfirmPassword : l10n.kPassword),
         hintText:
             widget.hintText ??
             (_isConfirm ? l10n.kEnterConfirmPassword : l10n.kEnterYourPassword),

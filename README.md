@@ -86,7 +86,7 @@ Add `--release` or `--profile` to run those modes on a device. IDE run configura
 - Android Studio: `.idea/runConfigurations/` (pick *development*, *staging* or *production*)
 - VS Code: `.vscode/launch.json`
 
-Development and staging show a corner banner (**DEV** green, **STAGING** yellow), so testers always know which backend they're on. Production shows no banner.
+Development and staging show a corner banner (**DEV** / **STAGING**, yellow, bottom-right), so testers always know which backend they're on. Production shows no banner.
 
 In debug and profile builds the console shows a **startup report**: each service's status and init time, and the total startup time (tag `Startup`).
 

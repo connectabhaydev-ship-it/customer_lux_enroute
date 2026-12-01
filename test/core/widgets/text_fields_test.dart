@@ -24,7 +24,6 @@ void main() {
     tester,
   ) async {
     await _pump(tester, const EmailField());
-    expect(find.text('Email address'), findsOneWidget);
     expect(find.text('Enter your email address'), findsOneWidget);
     expect(_editable(tester).keyboardType, TextInputType.emailAddress);
 
@@ -39,7 +38,6 @@ void main() {
     tester,
   ) async {
     await _pump(tester, const PasswordField());
-    expect(find.text('Password'), findsOneWidget);
     expect(_editable(tester).obscureText, isTrue);
 
     await tester.tap(find.byKey(CommonWidgetKeys.passwordVisibilityToggle));
@@ -100,7 +98,6 @@ void main() {
           controller: confirm,
         ),
       );
-      expect(find.text('Confirm password'), findsOneWidget);
       expect(find.text('Re-enter your password'), findsOneWidget);
 
       final form = tester.state<FormState>(find.byType(Form));
@@ -113,4 +110,15 @@ void main() {
       expect(form.validate(), isTrue);
     },
   );
+
+  testWidgets('FieldTitle is a separate title with the gap below', (
+    tester,
+  ) async {
+    await _pump(tester, const FieldTitle('Email address'));
+    expect(find.text('Email address'), findsOneWidget);
+    expect(
+      tester.widget<Padding>(find.byType(Padding).first).padding,
+      const EdgeInsets.only(bottom: AppSpacing.sm),
+    );
+  });
 }

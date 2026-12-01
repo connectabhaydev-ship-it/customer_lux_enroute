@@ -20,7 +20,6 @@ void main() {
     tester,
   ) async {
     await _pump(tester, const PhoneField());
-    expect(find.text('Phone number'), findsOneWidget);
     expect(
       tester.widget<EditableText>(find.byType(EditableText)).keyboardType,
       TextInputType.phone,

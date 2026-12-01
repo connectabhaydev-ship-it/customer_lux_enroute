@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../design_system/design_system.dart';
-import 'labeled_field.dart';
 
-/// The app's text field (design: text fields): optional label above, then a
-/// filled pill field with an optional leading icon. Styling comes from the
+/// The app's text field (design: text fields): a filled pill field with an optional leading icon. Styling comes from the
 /// theme's `inputDecorationTheme`; specialised fields ([EmailField],
 /// `PasswordField`) are built on it.
 ///
@@ -18,7 +16,6 @@ class CustomFormField extends StatelessWidget {
     this.controller,
     this.focusNode,
     this.nextFocusNode,
-    this.label,
     this.hintText,
     this.prefixIcon,
     this.suffixIcon,
@@ -45,8 +42,6 @@ class CustomFormField extends StatelessWidget {
   /// Focused when this field is submitted.
   final FocusNode? nextFocusNode;
 
-  /// Shown above the field.
-  final String? label;
   final String? hintText;
 
   /// Leading icon: a provided asset widget (tinted to the hint colour).
@@ -91,7 +86,7 @@ class CustomFormField extends StatelessWidget {
             ),
           );
 
-    final field = TextFormField(
+    return TextFormField(
       controller: controller,
       focusNode: focusNode,
       validator: validator,
@@ -124,7 +119,5 @@ class CustomFormField extends StatelessWidget {
         ),
       ),
     );
-
-    return LabeledField(label: label, child: field);
   }
 }

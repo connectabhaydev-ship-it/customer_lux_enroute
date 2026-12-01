@@ -6,7 +6,7 @@ import '../../extensions/context_extensions.dart';
 import '../../validators/app_validators.dart';
 import 'custom_form_field.dart';
 
-/// Phone number field: "Phone number" label, phone icon, phone keyboard,
+/// Phone number field: phone icon, phone keyboard,
 /// digits only (max 15), autofill, validated with [AppValidators.mobile]
 /// unless [validator] is given.
 class PhoneField extends StatelessWidget {
@@ -14,7 +14,6 @@ class PhoneField extends StatelessWidget {
     this.controller,
     this.focusNode,
     this.nextFocusNode,
-    this.label,
     this.hintText,
     this.validator,
     this.onChanged,
@@ -28,7 +27,6 @@ class PhoneField extends StatelessWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final FocusNode? nextFocusNode;
-  final String? label;
   final String? hintText;
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
@@ -40,7 +38,6 @@ class PhoneField extends StatelessWidget {
     controller: controller,
     focusNode: focusNode,
     nextFocusNode: nextFocusNode,
-    label: label ?? context.l10n.kPhoneNumber,
     hintText: hintText ?? context.l10n.kEnterYourPhone,
     prefixIcon: Assets.svgs.phone.svg(
       colorFilter: ColorFilter.mode(

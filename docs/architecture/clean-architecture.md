@@ -265,7 +265,7 @@ The only spinner: `AppLoadingIndicator(size: small | medium | large, color:)`, o
 
 | `PhoneField` | Label "Phone number", phone icon and keyboard, digits only (max 15), `AppValidators.mobile` |
 | `AppSelectField` | Tap-to-choose field (date/time, hours, lists): shows `value` or `hintText` with ⌄, `onTap` opens the picker, validates `value`. Built on `InputDecorator` with the same theme, so it needs no controller. |
-| `LabeledField` | The label-above wrapper shared by the fields |
+| `FieldTitle` | Separate title above a field; screens place it, fields have no title |
 
 Hint-only inputs (Current Location, Pickup / Dropoff) and card inputs (number, holder, expiry, CVV) are plain `CustomFormField`s (`hintText`, `inputFormatters`, `readOnly + onTap` to open a search screen).
 

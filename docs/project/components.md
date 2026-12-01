@@ -8,8 +8,10 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppCircleButton` (`.close` / `.back`) | Round icon buttons: dialog ✕, back |
 | `AppLoadingIndicator` (`.page`) | Every spinner |
 | `PressableContainer` | Making any custom item tappable (press effect) |
-| `CustomFormField`, `LabeledField` | Base text field; label above a control |
+| `CustomFormField` | Base text field (no built-in title) |
+| `FieldTitle` | Title above a field, with the gap below (fields never carry titles) |
 | `EmailField`, `PasswordField` (`.confirm`), `PhoneField` | Specialised fields |
+| `UrlLauncherUtils.open` (`core/utils`) | Open Terms / Privacy / any external link |
 | `AppSelectField` | Tap-to-choose field (date/time, hours, lists) |
 | `OtpField` | One-time code boxes |
 | `ResendCodeTimer` | "Resend code in 00:30" countdown → "Resend code" link |

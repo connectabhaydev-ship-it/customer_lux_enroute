@@ -8,7 +8,7 @@
 | staging | `com.luxenroute.customer.staging` | `Lux Enroute Stg` | `lib/main_staging.dart` | `env/.env.staging` |
 | production | `com.luxenroute.customer` | `Lux Enroute` | `lib/main_production.dart` | `env/.env.production` |
 
-Development and staging show a corner **banner** (`DEV` green / `STAGING` yellow; `AppEnvironment.bannerLabel`, `lib/app/flavor_banner.dart`). Production shows none, and Flutter's DEBUG banner is disabled.
+Development and staging show a corner **banner** (`DEV` / `STAGING`, yellow, bottom-right; `AppEnvironment.bannerLabel`, `lib/app/flavor_banner.dart`). Production shows none, and Flutter's DEBUG banner is disabled.
 
 Run and build with `tool/run.sh` / `tool/build_flavor.sh` (they check the env file and regenerate env classes first). See README §4–5.
 

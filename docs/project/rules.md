@@ -28,6 +28,14 @@ Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the
   - rule violations (raw values, `setState`, icons …).
 - Fix the bugs, adapt the code to this project's rules, and list what was fixed in the reply (and in `decisions.md` if it's significant). Never copy code verbatim just because it works elsewhere.
 
+## Design principles: DRY and SOLID
+Every change follows **DRY** (one source of truth for each piece of logic, value or widget; extract instead of copying) and **SOLID**:
+- **S, single responsibility:** a class or module has one job and one reason to change (a screen renders, a bloc holds state, a repository maps data, a service owns one concern).
+- **O, open/closed:** extend behaviour by adding (a parameter, a variant, a subclass, an interceptor) without editing working code.
+- **L, Liskov substitution:** every implementation can stand in for its contract (`BaseStorageService`, `BaseAuthService`, `ApiService` …) without callers noticing.
+- **I, interface segregation:** keep contracts small and focused; split a large interface rather than forcing clients to depend on methods they don't use.
+- **D, dependency inversion:** depend on abstractions (`Base…` contracts, abstract repositories and data sources), not concrete classes. Concrete types are wired only in DI.
+
 ## Reuse first: check before you create
 Before writing anything new or using a raw value, search the code for something that already does it:
 - tokens (`core/design_system/tokens/`), extensions, utils, validators, mixins, widgets, services, l10n strings, `ApiEndpoints`;
@@ -119,6 +127,9 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - Data from the API or env is passed through as-is. Never write literal UI words, even as placeholders.
 - `test/architecture/no_hardcoded_text_test.dart` fails on literal text in `Text(...)` or in user-facing parameters (`label`, `hintText`, `title`, `message`, `semanticLabel` …).
 
+## Form field titles
+- A field's title is a separate `FieldTitle` widget placed by the screen above the field. Fields (`CustomFormField`, `EmailField`, `PasswordField`, `PhoneField`, `AppSelectField`) never carry their own title.
+
 ## Loading indicators
 - Every spinner is `AppLoadingIndicator` (`core/widgets/app_loading_indicator.dart`): `small` / `medium` / `large`, `.page()` for a screen or section, `color:` on dark backgrounds. Don't build or use another loader (`CircularProgressIndicator` etc.). `test/architecture/single_loader_test.dart` enforces this.
 - Content placeholders use `skeletonize()`, not spinners.
@@ -146,6 +157,8 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - Keep cached state small: the first page of a list, not every page loaded.
 - UI: show the cached data whenever it exists. A full-screen loader appears only when there is no data. If a refresh fails while data is shown, keep the data and show an alert (offline / error).
 - Forms, login/OTP, payment and anything sensitive are **not** cached: plain `Bloc`/`Cubit` with `// cache: off — <reason>` directly above the class.
+- **Silent refresh:** when data is already on screen, refreshing (pull to refresh, returning to a screen, retry after reconnect) never clears it and never shows a full-screen loader. The data stays; it's replaced when the new response arrives; a failure shows an alert. A loader shows only when there is no data at all.
+- **Tabs load once:** switching between tabs (bottom nav, segmented tabs) never refetches or rebuilds a tab from scratch. Keep tab pages alive (go_router `StatefulShellRoute` / `IndexedStack`), provide each tab's bloc above the tab so it outlives the switch, and fetch on first open only. Refetching happens only on pull to refresh (silently) or when the data is known to be stale.
 - Logout: `AuthService.clearSession()` calls `storageService.clearUserData()` (tokens + all cached screen data). Theme/locale use a separate preferences storage and survive logout.
 - `test/architecture/offline_first_test.dart` enforces the HydratedBloc / `cache: off` rule.
 

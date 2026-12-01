@@ -15,13 +15,16 @@ Future<void> _pump(WidgetTester tester, AppEnvironment environment) =>
     );
 
 void main() {
-  testWidgets('development shows a green DEV banner', (tester) async {
+  testWidgets('development shows a yellow DEV banner, bottom-right', (
+    tester,
+  ) async {
     await _pump(tester, AppEnvironment.development);
     final banner = tester.widget<Banner>(
       find.byKey(CommonWidgetKeys.flavorBanner),
     );
     expect(banner.message, 'DEV');
-    expect(banner.color, AppColors.success);
+    expect(banner.color, AppColors.warning);
+    expect(banner.location, BannerLocation.bottomEnd);
     expect(find.text('Home'), findsOneWidget);
   });
 

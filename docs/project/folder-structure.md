@@ -116,7 +116,7 @@ core/
 │   └── file_picker_service, download_service   stubs (need file_picker / file saver packages)
 ├── utils/              utils.dart barrel
 │   ├── date_time_utils, enum_utils, svg_utils, ui_utils   ✅
-│   └── url_launcher_utils                                 stub (needs url_launcher)
+│   └── url_launcher_utils                                 ✅ UrlLauncherUtils.open (external links)
 ├── validators/         ✅ app_validators (localized) + validators.dart barrel
 ├── widget_keys/        ✅ ALL Appium widget keys, one file per feature (see widget-keys.md)
 │   ├── widget_keys.dart          barrel — the one import
@@ -131,7 +131,7 @@ core/
     ├── buttons/app_button   ✅ AppButton: primary / destructive / secondary (+ icon, loading, disabled)
     ├── app_loading_indicator   ✅ the only spinner (small/medium/large, .page())
     ├── otp_fields/    ✅ OtpField (6 boxes, built-in TextField, SMS autofill) + otp_fields.dart barrel
-    ├── text_fields/   ✅ CustomFormField, LabeledField, EmailField, PasswordField, PhoneField, AppSelectField + text_fields.dart barrel
+    ├── text_fields/   ✅ CustomFormField, FieldTitle, EmailField, PasswordField, PhoneField, AppSelectField + text_fields.dart barrel
     ├── tiles/         ✅ AppTile (pill / card; leading, title, subtitle, trailing) + tiles.dart barrel
     └── app_bars/ bottom_nav_bar/ bottom_sheets/ checkboxes/ dialogs/ dropdowns/
         otp_fields/ pull_to_refresh/ radio_buttons/   empty — styled widgets come with the design system

@@ -88,7 +88,7 @@ Newest first. One entry per decision: what, why, date.
 ## 2026-12-01 — Build scripts, flavor banner, startup report, focus-node rule
 
 - **`tool/run.sh` and `tool/build_flavor.sh`** (+ `flavor_common.sh`) are ported from the Zippiee driver app. They accept short flavor names (`dev`/`prod`), check the env file (it exists, `FLAVOR` matches, `API_BASE_URL` isn't the placeholder) without printing values, and run `build_runner` first, because `envied` bakes values in at codegen time and a stale build would ship old env values. Extra args pass through to Flutter. Zippiee's iOS env scripts weren't needed: our scheme pre-action already writes `DartDefines.xcconfig`.
-- **Flavor banner:** Flutter's `Banner` with DEV (green, `secondary`) or STAGING (yellow, `tertiary`), from the palette via the theme. Production shows nothing. Flutter's DEBUG ribbon is off, since it occupied the same corner. Widget key `common_shared_flavorBanner`.
+- **Flavor banner:** Flutter's `Banner`, DEV or STAGING, yellow (`tertiary`) at the bottom-right for both (the developer's choice). Production shows nothing. Flutter's DEBUG ribbon is off, since it occupied the same corner. Widget key `common_shared_flavorBanner`.
 - **Startup report:** `ServiceLocator.logStatus()` (see clean-architecture → Logging). The lazy-instance check is wrapped, because GetIt throws for services registered eagerly.
 - **Focus nodes and controllers:** owned by the screen's `State`, passed down, always disposed. `disposables_test.dart` enforces this.
 - **Orientation:** nothing is added (no lock, no rule), at the developer's request.
