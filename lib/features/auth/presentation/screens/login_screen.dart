@@ -90,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   onTap: () => context.push(ForgotPasswordScreen.routeName),
                 ),
               ),
-              AppSpacing.vGapLg,
+              AppSpacing.vGapMd,
               BlocBuilder<LoginBloc, LoginState>(
                 builder: (context, state) => AppButton.primary(
                   key: AuthWidgetKeys.loginButton,

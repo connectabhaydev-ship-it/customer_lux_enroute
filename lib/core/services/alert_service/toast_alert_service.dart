@@ -1,59 +1,55 @@
 import 'package:flutter/material.dart';
 import 'package:toastification/toastification.dart';
 
-import '../../design_system/tokens/app_motion.dart';
+import '../../design_system/design_system.dart';
+import '../../widgets/status/app_toast.dart';
 import 'base_alert_service.dart';
 
-/// [BaseAlertService] backed by `toastification`. Needs a
+/// [BaseAlertService] that shows the app's [AppToast] through
+/// `toastification` (overlay, stacking, enter/exit animation). Needs a
 /// `ToastificationWrapper` above `MaterialApp` (see `app.dart`).
-/// Colours come from toastification's built-in type styles until the design
-/// system defines alert colours.
+///
+/// One toast at a time: a new one replaces the current. The countdown lives
+/// in [AppToast] (it pauses while held), so no package timer is set.
 class ToastAlertService implements BaseAlertService {
   @override
   void showAlert(String message, {String? title}) =>
-      _show(message: message, title: title, type: ToastificationType.info);
+      _show(message: message, title: title, tone: AppTone.warning);
 
   @override
   void showErrorMessage(
     String message, {
     Duration? duration,
     DismissDirection? dismissDirection,
-  }) => _show(
-    message: message,
-    type: ToastificationType.error,
-    duration: duration,
-  );
+  }) => _show(message: message, tone: AppTone.error, duration: duration);
 
   @override
   void showSuccessMessage(
     String message, {
     Duration? duration,
     DismissDirection? dismissDirection,
-  }) => _show(
-    message: message,
-    type: ToastificationType.success,
-    duration: duration,
-  );
+  }) => _show(message: message, tone: AppTone.success, duration: duration);
 
   void _show({
     required String message,
-    required ToastificationType type,
+    required AppTone tone,
     String? title,
     Duration? duration,
   }) {
     toastification.dismissAll();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      toastification.show(
-        type: type,
-        style: ToastificationStyle.minimal,
-        showIcon: false,
-        autoCloseDuration: duration ?? AppMotion.toastDuration,
-        title: Text(
-          title ?? message,
-          maxLines: 3,
-          overflow: TextOverflow.ellipsis,
+      toastification.showCustom(
+        alignment: Alignment.topCenter,
+        animationDuration: AppMotion.normal,
+        builder: (_, item) => AppToast(
+          dismissibleKey: ObjectKey(item),
+          message: message,
+          title: title,
+          tone: tone,
+          duration: duration ?? AppMotion.toastDuration,
+          onDismiss: (animate) =>
+              toastification.dismiss(item, showRemoveAnimation: animate),
         ),
-        description: title == null ? null : Text(message),
       );
     });
   }

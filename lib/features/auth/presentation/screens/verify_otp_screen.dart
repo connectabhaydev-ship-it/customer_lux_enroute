@@ -100,7 +100,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                   ),
                 ),
               ),
-              AppSpacing.vGapLg,
+              AppSpacing.vGapMd,
               BlocBuilder<VerifyOtpBloc, VerifyOtpState>(
                 builder: (context, state) => AppButton.primary(
                   key: AuthWidgetKeys.verifyOtpVerifyButton,

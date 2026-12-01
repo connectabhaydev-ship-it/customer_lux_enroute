@@ -25,6 +25,19 @@ abstract final class CommonWidgetKeys {
   /// Close (✕) button of dialogs and sheets | AppCircleButton.close | tap
   static const closeButton = ValueKey<String>('common_shared_closeButton');
 
+  // ── Screen: Toast | lib/core/widgets/status/app_toast.dart
+  /// Toast card root (swipe to dismiss, hold to pause) | AppToast | wait | added 2026-12-01
+  static const toast = ValueKey<String>('common_toast_page');
+
+  /// Title (or the message when there is no title) | Text | read | added 2026-12-01
+  static const toastTitle = ValueKey<String>('common_toast_titleText');
+
+  /// Message under the title | Text | read | added 2026-12-01
+  static const toastMessage = ValueKey<String>('common_toast_messageText');
+
+  /// Close (✕) | IconButton | tap | added 2026-12-01
+  static const toastCloseButton = ValueKey<String>('common_toast_closeButton');
+
   // ── Screen: Confirmation dialog | lib/core/widgets/dialogs/app_dialog.dart
   /// Dialog card root | AppDialog | wait
   static const dialog = ValueKey<String>('common_dialog_page');

@@ -36,6 +36,7 @@ env/.env.<flavor>
 | `TERMS_URL` | `EnvironmentConfig.termsUrl` | — | — |
 | `PRIVACY_URL` | `EnvironmentConfig.privacyUrl` | — | — |
 | `API_BASE_URL` | `EnvironmentConfig.apiBaseUrl` → Dio `baseUrl` (set in `DioApiService`) | — | — |
+| `MUTE_API` | `EnvironmentConfig.muteApi` (`true` = offline mock data sources, no API calls; always off in production) | — | — |
 
 ## Android
 

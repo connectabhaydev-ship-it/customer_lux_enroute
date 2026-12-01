@@ -29,9 +29,9 @@ class AuthFormLayout extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const AuthLogo(),
-        AppSpacing.vGapLg,
+        AppSpacing.vGapXl,
         AppScreenHeader(title: title, subtitle: subtitle),
-        AppSpacing.vGapLg,
+        AppSpacing.vGapXl,
         ...children,
         AppSpacing.vGapLg,
       ],

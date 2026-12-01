@@ -39,12 +39,7 @@ class PhoneField extends StatelessWidget {
     focusNode: focusNode,
     nextFocusNode: nextFocusNode,
     hintText: hintText ?? context.l10n.kEnterYourPhone,
-    prefixIcon: Assets.svgs.phone.svg(
-      colorFilter: ColorFilter.mode(
-        context.colors.onSurfaceVariant,
-        BlendMode.srcIn,
-      ),
-    ),
+    prefixIcon: Assets.svgs.phone.path,
     keyboardType: TextInputType.phone,
     autofillHints: const [AutofillHints.telephoneNumber],
     inputFormatters: [

@@ -9,4 +9,5 @@ abstract final class EnvKeys {
   static const apiBaseUrl = 'API_BASE_URL';
   static const termsUrl = 'TERMS_URL';
   static const privacyUrl = 'PRIVACY_URL';
+  static const muteApi = 'MUTE_API';
 }

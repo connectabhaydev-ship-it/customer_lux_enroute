@@ -261,10 +261,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kEnterFullName => 'Enter your full name';
 
   @override
-  String get kPasswordRuleHint =>
-      'Use at least 8 characters with a capital letter, a number and a symbol.';
-
-  @override
   String get kAgreeToTerms =>
       'I agree to the Terms of Service and Privacy Policy.';
 

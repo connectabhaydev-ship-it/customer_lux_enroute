@@ -5,11 +5,12 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | Component | Use for |
 |---|---|
 | `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, 72 dp default (`height:` → 42 for social sign-in), label 16/500 (`AppTextStyles.button`), 20 dp icon, loading, disabled |
-| `AppCircleButton` (`.close` / `.back`) | Round icon buttons: dialog ✕, back |
+| `AppCircleButton` (`.close` / `.back`) | Round icon buttons (44 dp, gradient + neumorphic shadow): dialog ✕, back |
 | `AppLoadingIndicator` (`.page`) | Every spinner |
-| `PressableContainer` | Making any custom item tappable (press effect) |
+| `PressableContainer` | Making any custom item tappable (press effect; `pressedScale: PressableContainer.noScale` to turn the shrink off) |
 | `CustomFormField` | Base text field (no built-in title) |
 | `FieldTitle` | Title above a field, with the gap below (fields never carry titles) |
+| `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 24 from the edge, 8 to the text; `onTap` for a tappable icon |
 | `EmailField`, `PasswordField` (`.confirm`), `PhoneField` | Specialised fields |
 | `UrlLauncherUtils.open` (`core/utils`) | Open Terms / Privacy / any external link |
 | `AppSelectField` | Tap-to-choose field (date/time, hours, lists) |
@@ -17,7 +18,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `ResendCodeTimer` | "Resend code in 00:30" countdown → "Resend code" link |
 | `AppSegmentedControl<T>` | Equal-width options, one selected (Upcoming/Past, Pickup ↔ Hourly) |
 | `AppChip` | Selectable small option (time slots); selected = yellow |
-| `AppCheckbox` | Checkbox with optional label |
+| `AppCheckbox` | Checkbox with optional label (`captionRelaxed` 12/400/18; no press-scale) |
 | `AppTextLink`, `AppRichTextLink` | Text links ("Forgot password?"); text + link ("Don't have an account? Sign Up") |
 | `RouteStops` | Pickup → drop-off timeline (yellow → black dots), `onDark` for dark screens |
 | `AppStatusLabel` + `AppTone` | Dot + status text: assigned = `neutral` (gray), pending = `warning` (yellow), completed = `success`, cancelled = `error` |
@@ -25,6 +26,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
 | `AppTile` (pill / card) | Places, menu rows, payment methods, help options |
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
+| `AppToast` (via `alertService.showSuccessMessage` / `showErrorMessage` / `showAlert`) | Toasts: white outlined card (max 360) with a rounded 4 dp tone bar on the start side (success green, error red, info yellow), bold title + gray message; swipe or ✕ to dismiss, hold to pause. Never build it directly |
 | Calendar (`CalendarDatePicker` / `showDatePicker`) | Themed by `CustomDatePickerTheme`: selected day black square. No package. |
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
 | `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav |

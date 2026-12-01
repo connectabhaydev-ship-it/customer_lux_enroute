@@ -83,7 +83,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   onFieldSubmitted: (_) => _submit(context),
                 ),
               ),
-              AppSpacing.vGapLg,
+              AppSpacing.vGapMd,
               BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
                 builder: (context, state) => AppButton.primary(
                   key: AuthWidgetKeys.forgotPasswordSendButton,

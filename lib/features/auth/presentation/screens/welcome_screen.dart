@@ -32,6 +32,8 @@ class WelcomeScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // Equal spacers above and below centre the content.
+                  const Spacer(),
                   const AuthLogo(),
                   AppSpacing.vGapXl,
                   // Design intro (title, subtitle, illustration) as one provided
@@ -43,34 +45,35 @@ class WelcomeScreen extends StatelessWidget {
                     child: ExcludeSemantics(
                       child: AspectRatio(
                         aspectRatio: AppSizes.welcomeIntroAspectRatio,
-                        child: Assets.svgs.welcomeIntro.svg(),
+                        child: UniversalImage(
+                          path: Assets.svgs.welcomeIntro.path,
+                        ),
                       ),
                     ),
                   ),
-                  const Spacer(flex: 3),
-                  AppSpacing.vGapXl,
+                  AppSpacing.vGapXxxl,
                   AppButton.secondary(
                     key: AuthWidgetKeys.welcomeEmailButton,
                     label: l10n.kContinueWithEmail,
-                    icon: Assets.svgs.email.svg(),
+                    icon: UniversalImage(path: Assets.svgs.email.path),
                     height: AppSizes.socialButtonHeight,
                     onPressed: () => context.push(LoginScreen.routeName),
                   ),
-                  AppSpacing.vGapSm,
+                  AppSpacing.vGapSmd,
                   AppDividerText(text: l10n.kOr, showLines: false),
-                  AppSpacing.vGapSm,
+                  AppSpacing.vGapSmd,
                   const SocialSignInButtons(
                     appleKey: AuthWidgetKeys.welcomeAppleButton,
                     googleKey: AuthWidgetKeys.welcomeGoogleButton,
                   ),
-                  AppSpacing.vGapLg,
+                  AppSpacing.vGapMd,
                   AppRichTextLink(
                     key: AuthWidgetKeys.welcomeSignUpLink,
                     text: l10n.kNoAccount,
                     linkText: l10n.kSignUp,
                     onTap: () => context.push(SignUpScreen.routeName),
                   ),
-                  const Spacer(flex: 2),
+                  const Spacer(),
                 ],
               ),
             ),

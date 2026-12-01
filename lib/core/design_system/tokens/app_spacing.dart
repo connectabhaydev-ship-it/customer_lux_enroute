@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import 'app_sizes.dart';
+
 /// Spacing scale on a 4 dp grid (Material 3 layout).
 /// Never use raw numbers for padding, margins or gaps — use these tokens.
 ///
@@ -74,6 +76,21 @@ abstract final class AppSpacing {
     vertical: md,
   );
   static const EdgeInsets card = EdgeInsets.all(cardPadding);
+
+  /// Compact toast content (the small ✕ sits close to the end edge).
+  static const EdgeInsetsDirectional toast = EdgeInsetsDirectional.fromSTEB(
+    smd,
+    sm,
+    xs,
+    sm,
+  );
+
+  /// Text field content: 24 start/end; top/bottom fill the field to exactly
+  /// [AppSizes.inputHeight] (52) around one line of text.
+  static const EdgeInsets input = EdgeInsets.symmetric(
+    horizontal: lg,
+    vertical: (AppSizes.inputHeight - AppSizes.inputTextLine) / 2,
+  );
 
   // ── Gaps: vertical (between children of a Column) ──
   static const SizedBox vGapXxs = SizedBox(height: xxs);

@@ -26,6 +26,11 @@ final class EnvironmentConfig {
 
   bool get isProduction => environment.isProduction;
 
+  /// Whether API calls are muted: `MUTE_API=true` in `env/.env.<flavor>`
+  /// makes features use their offline mock data sources (no network calls).
+  /// Always off in production, whatever the env file says.
+  bool get muteApi => values.muteApi && !isProduction;
+
   String get appName => values.appName;
   String get apiBaseUrl => values.apiBaseUrl;
   String get termsUrl => values.termsUrl;

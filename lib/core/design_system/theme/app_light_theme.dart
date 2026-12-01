@@ -67,6 +67,7 @@ abstract final class AppLightTheme {
     titleMedium: AppTextStyles.largeText,
     bodyLarge: AppTextStyles.body,
     bodyMedium: AppTextStyles.body,
+    bodySmall: AppTextStyles.caption,
     labelLarge: AppTextStyles.smallText,
   );
 
@@ -84,6 +85,14 @@ abstract final class AppLightTheme {
           .apply(bodyColor: colors.onSurface, displayColor: colors.onSurface),
       appBarTheme: CustomAppBarTheme.light(colors),
       inputDecorationTheme: CustomInputDecorationTheme.light(colors),
+      // Accent (yellow) cursor and handles in every text field.
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: colors.tertiary,
+        selectionHandleColor: colors.tertiary,
+        selectionColor: colors.tertiary.withValues(
+          alpha: AppOpacity.mediumEmphasis,
+        ),
+      ),
       dialogTheme: CustomDialogTheme.light(colors),
       switchTheme: CustomSwitchTheme.light(
         colors,

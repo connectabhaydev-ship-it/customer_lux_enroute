@@ -99,7 +99,6 @@
   "kCreateAccountSubtitle": "A few details, then you're ready to ride.",
   "kFullName": "Full name",
   "kEnterFullName": "Enter your full name",
-  "kPasswordRuleHint": "Use at least 8 characters with a capital letter, a number and a symbol.",
   "kAgreeToTerms": "I agree to the Terms of Service and Privacy Policy.",
   "kAcceptTermsRequired": "Please accept the Terms of Service and Privacy Policy.",
   "kCreateAccount": "Create Account",

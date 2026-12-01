@@ -46,7 +46,8 @@ class AppTextLink extends StatelessWidget {
   }
 }
 
-/// Plain text followed by a link (design: "Don't have an account? Sign Up").
+/// Plain text followed by a link (design: "Don't have an account? Sign Up"),
+/// both in Caption (12 / 400, letter spacing -0.5), centred.
 /// Wraps onto two lines on narrow screens.
 class AppRichTextLink extends StatelessWidget {
   const AppRichTextLink({
@@ -63,23 +64,25 @@ class AppRichTextLink extends StatelessWidget {
   final bool underline;
 
   @override
-  Widget build(BuildContext context) => Wrap(
-    alignment: WrapAlignment.center,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    spacing: AppSpacing.xs,
-    children: [
-      Text(
-        text,
-        style: context.text.bodyMedium?.copyWith(
-          color: context.colors.onSurface,
+  Widget build(BuildContext context) {
+    final style = context.text.bodyMedium;
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.xs,
+      children: [
+        Text(
+          text,
+          textAlign: TextAlign.center,
+          style: style?.copyWith(color: context.colors.onSurface),
         ),
-      ),
-      AppTextLink(
-        text: linkText,
-        onTap: onTap,
-        underline: underline,
-        style: context.text.bodyMedium,
-      ),
-    ],
-  );
+        AppTextLink(
+          text: linkText,
+          onTap: onTap,
+          underline: underline,
+          style: style,
+        ),
+      ],
+    );
+  }
 }

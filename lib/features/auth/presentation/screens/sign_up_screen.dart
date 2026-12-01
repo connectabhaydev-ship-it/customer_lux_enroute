@@ -90,7 +90,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final hintColor = context.colors.onSurfaceVariant;
     return BlocProvider(
       create: (_) => getIt<SignUpBloc>(),
       child: BlocListener<SignUpBloc, SignUpState>(
@@ -110,9 +109,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 focusNode: _nameFocus,
                 nextFocusNode: _emailFocus,
                 hintText: l10n.kEnterFullName,
-                prefixIcon: Assets.svgs.person.svg(
-                  colorFilter: ColorFilter.mode(hintColor, BlendMode.srcIn),
-                ),
+                prefixIcon: Assets.svgs.person.path,
                 textCapitalization: TextCapitalization.words,
                 autofillHints: const [AutofillHints.name],
                 validator: AppValidators.name,
@@ -142,14 +139,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 validator: AppValidators.password,
                 autofillHints: const [AutofillHints.newPassword],
               ),
-              AppSpacing.vGapXs,
-              Text(
-                l10n.kPasswordRuleHint,
-                style: context.text.labelSmall?.copyWith(
-                  color: context.colors.tertiary,
-                ),
-              ),
-              AppSpacing.vGapSm,
+              AppSpacing.vGapMd,
               ValueListenableBuilder<bool>(
                 valueListenable: _acceptedTerms,
                 builder: (_, accepted, _) => AppCheckbox(
@@ -159,7 +149,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   onChanged: (value) => _acceptedTerms.value = value,
                 ),
               ),
-              AppSpacing.vGapLg,
+              AppSpacing.vGapMd,
               BlocBuilder<SignUpBloc, SignUpState>(
                 builder: (context, state) => AppButton.primary(
                   key: AuthWidgetKeys.signUpCreateAccountButton,

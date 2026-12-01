@@ -21,6 +21,9 @@ final class EnvDevelopment implements EnvValues {
   @EnviedField(varName: EnvKeys.privacyUrl)
   static final String _privacyUrl = _EnvDevelopment._privacyUrl;
 
+  @EnviedField(varName: EnvKeys.muteApi)
+  static final bool _muteApi = _EnvDevelopment._muteApi;
+
   @override
   String get appName => _appName;
 
@@ -32,4 +35,7 @@ final class EnvDevelopment implements EnvValues {
 
   @override
   String get privacyUrl => _privacyUrl;
+
+  @override
+  bool get muteApi => _muteApi;
 }

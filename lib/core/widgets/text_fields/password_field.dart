@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../generated/assets.gen.dart';
-import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 import '../../validators/app_validators.dart';
 import '../../widget_keys/widget_keys.dart';
-import '../pressable_container.dart';
 import 'custom_form_field.dart';
+import 'field_icon.dart';
 
 /// Password field: lock icon, hidden text with an eye
 /// toggle, password autofill. Validates with [AppValidators.loginPassword]
@@ -84,10 +83,6 @@ class _PasswordFieldState extends State<PasswordField> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final tint = ColorFilter.mode(
-      context.colors.onSurfaceVariant,
-      BlendMode.srcIn,
-    );
     return ValueListenableBuilder<bool>(
       valueListenable: _obscured,
       builder: (context, obscured, _) => CustomFormField(
@@ -97,23 +92,12 @@ class _PasswordFieldState extends State<PasswordField> {
         hintText:
             widget.hintText ??
             (_isConfirm ? l10n.kEnterConfirmPassword : l10n.kEnterYourPassword),
-        prefixIcon: Assets.svgs.lock.svg(colorFilter: tint),
-        suffixIcon: PressableContainer(
+        prefixIcon: Assets.svgs.lock.path,
+        suffixIcon: FieldIcon.trailing(
+          (obscured ? Assets.svgs.eyeSlash : Assets.svgs.eye).path,
           key: CommonWidgetKeys.passwordVisibilityToggle,
           onTap: () => _obscured.value = !obscured,
           semanticLabel: obscured ? l10n.kShowPassword : l10n.kHidePassword,
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: AppSpacing.smd,
-              end: AppSpacing.mlg,
-            ),
-            child: SizedBox.square(
-              dimension: AppSizes.iconMd,
-              child: (obscured ? Assets.svgs.eyeSlash : Assets.svgs.eye).svg(
-                colorFilter: tint,
-              ),
-            ),
-          ),
         ),
         obscureText: obscured,
         keyboardType: TextInputType.visiblePassword,

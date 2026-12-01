@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../design_system/design_system.dart';
+import 'field_icon.dart';
 
 /// The app's text field (design: text fields): a filled pill field with an optional leading icon. Styling comes from the
 /// theme's `inputDecorationTheme`; specialised fields ([EmailField],
@@ -44,9 +45,11 @@ class CustomFormField extends StatelessWidget {
 
   final String? hintText;
 
-  /// Leading icon: a provided asset widget (tinted to the hint colour).
-  final Widget? prefixIcon;
-  final Widget? suffixIcon;
+  /// Leading icon asset path (drawn by [FieldIcon]).
+  final String? prefixIcon;
+
+  /// Trailing icon, e.g. `FieldIcon.trailing(path, onTap: …)`.
+  final FieldIcon? suffixIcon;
 
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
@@ -71,20 +74,6 @@ class CustomFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final iconColor = theme.colorScheme.onSurfaceVariant;
-
-    Widget? icon(Widget? child) => child == null
-        ? null
-        : Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: AppSpacing.mlg,
-              end: AppSpacing.smd,
-            ),
-            child: IconTheme(
-              data: IconThemeData(color: iconColor, size: AppSizes.iconMd),
-              child: SizedBox.square(dimension: AppSizes.iconMd, child: child),
-            ),
-          );
 
     return TextFormField(
       controller: controller,
@@ -105,19 +94,17 @@ class CustomFormField extends StatelessWidget {
       enabled: enabled,
       maxLines: obscureText ? 1 : maxLines,
       maxLength: maxLength,
-      style: AppTextStyles.body.copyWith(color: theme.colorScheme.onSurface),
+      style: AppTextStyles.input.copyWith(color: theme.colorScheme.onSurface),
       decoration: InputDecoration(
         hintText: hintText,
-        prefixIcon: icon(prefixIcon),
+        prefixIcon: prefixIcon == null ? null : FieldIcon.leading(prefixIcon!),
         prefixIconConstraints: const BoxConstraints(
           minHeight: AppSizes.minTouchTarget,
+          maxHeight: AppSizes.minTouchTarget,
         ),
         suffixIcon: suffixIcon,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.mlg,
-          vertical: AppSpacing.md,
-        ),
       ),
+      autovalidateMode: AutovalidateMode.onUserInteraction,
     );
   }
 }

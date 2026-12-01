@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_neumorphism_ui/flutter_neumorphism_ui.dart';
 
 import '../../../generated/assets.gen.dart';
 import '../../design_system/design_system.dart';
@@ -7,7 +8,9 @@ import '../../widget_keys/widget_keys.dart';
 import '../pressable_container.dart';
 
 /// Round icon button (design: dialog close ✕, also the app's back button):
-/// a white circle with a soft shadow and a provided icon in the middle.
+/// a 44 dp circle with a faint top-left → bottom-right gradient, a thin white
+/// rim, a raised neumorphic shadow (dark bottom-right, light top-left) and the icon in the middle (preset icons at their
+/// own drawn size, custom icons at [AppSizes.iconMd]).
 ///
 /// ```dart
 /// AppCircleButton.close(onTap: () => Navigator.pop(context))
@@ -63,16 +66,42 @@ class AppCircleButton extends StatelessWidget {
             _Preset.back => MaterialLocalizations.of(context).backButtonTooltip,
             null => null,
           },
-      child: Container(
+      // Taps stay on PressableContainer; the package only paints the shadows.
+      child: FlutterNeumorphism(
         width: AppSizes.circleButton,
         height: AppSizes.circleButton,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
+        padding: EdgeInsets.zero,
+        style: NeumorphismStyle(
           color: colors.surface,
           shape: BoxShape.circle,
-          boxShadow: AppElevation.shadows(AppElevation.level2, colors.shadow),
+          depth: AppElevation.level4,
+          darkShadow: colors.shadow.withValues(alpha: AppOpacity.dragged),
+          lightShadow: colors.surface,
         ),
-        child: SizedBox.square(dimension: AppSizes.iconMd, child: icon),
+        child: Container(
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.alphaBlend(
+                  colors.onSurface.withValues(alpha: AppOpacity.faintTint),
+                  colors.surface,
+                ),
+                colors.surface,
+              ],
+            ),
+            border: Border.all(
+              color: colors.surface,
+              width: AppSizes.borderThin,
+            ),
+          ),
+          child: _preset == null
+              ? SizedBox.square(dimension: AppSizes.iconMd, child: icon)
+              : icon,
+        ),
       ),
     );
   }

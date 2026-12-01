@@ -35,8 +35,14 @@ abstract final class AppSizes {
   static const double buttonHeightLg = 72;
 
   /// Social sign-in buttons (Continue with email / Apple / Google).
-  static const double socialButtonHeight = 42;
-  static const double inputHeight = 56;
+  static const double socialButtonHeight = 52;
+  static const double inputHeight = 52; // design: text fields
+
+  /// One line of field text (`AppTextStyles.input`: 14 px, line height 100%).
+  static const double inputTextLine = 14;
+
+  /// Leading / trailing icon inside a text field.
+  static const double fieldIcon = iconSm;
   static const double otpBoxHeight = 56;
 
   /// Height of the typing cursor drawn in the active OTP box.
@@ -72,7 +78,12 @@ abstract final class AppSizes {
   static const double checkbox = iconMd;
 
   /// Round icon button (close / back): the minimum touch target.
-  static const double circleButton = minTouchTarget;
+  static const double circleButton = 44;
+
+  /// Toast: max width, ✕ button size, tone edge width.
+  static const double toastMaxWidth = 360;
+  static const Size toastCloseSize = Size.square(iconMd);
+  static const double toastEdge = 4;
 
   /// Dialog icon badge: outer circle, inner ring, icon.
   static const double dialogBadge = 96;
