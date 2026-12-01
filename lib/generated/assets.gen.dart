@@ -74,6 +74,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/arrow_right.svg
   SvgGenImage get arrowRight => const SvgGenImage('assets/svgs/arrow_right.svg');
 
+  /// File path: assets/svgs/auth_form_logo.svg
+  SvgGenImage get authFormLogo => const SvgGenImage('assets/svgs/auth_form_logo.svg');
+
   /// File path: assets/svgs/bell.svg
   SvgGenImage get bell => const SvgGenImage('assets/svgs/bell.svg');
 
@@ -148,6 +151,7 @@ class $AssetsSvgsGen {
     arrowBack,
     arrowDown,
     arrowRight,
+    authFormLogo,
     bell,
     bin,
     calendar,
