@@ -87,13 +87,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 validator: AppValidators.password,
                 autofillHints: const [AutofillHints.newPassword],
               ),
-              AppSpacing.vGapXs,
-              Text(
-                l10n.kPasswordRuleHint,
-                style: context.text.labelSmall?.copyWith(
-                  color: context.colors.tertiary,
-                ),
-              ),
               AppSpacing.vGapMd,
               FieldTitle(l10n.kConfirmPassword),
               PasswordField.confirm(
@@ -102,7 +95,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 controller: _confirm,
                 focusNode: _confirmFocus,
               ),
-              AppSpacing.vGapLg,
+              AppSpacing.vGapMd,
               BlocBuilder<ResetPasswordBloc, ResetPasswordState>(
                 builder: (context, state) => AppButton.primary(
                   key: AuthWidgetKeys.resetPasswordButton,

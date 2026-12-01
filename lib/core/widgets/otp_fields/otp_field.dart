@@ -118,6 +118,8 @@ class OtpField extends StatelessWidget {
               AppSpacing.vGapSm,
               Text(
                 state.errorText!,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.body.copyWith(color: context.colors.error),
               ),
             ],

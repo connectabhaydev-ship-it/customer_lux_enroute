@@ -4,6 +4,7 @@ import '../../../generated/assets.gen.dart';
 import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 import '../pressable_container.dart';
+import 'field_icon.dart';
 
 /// A field you tap to choose a value (date / time, hours, any list): looks
 /// like the text fields, shows [value] (or [hintText]) with a ⌄ on the right,
@@ -34,19 +35,14 @@ class AppSelectField extends StatelessWidget {
   final String? value;
   final String? hintText;
 
-  /// Optional leading icon (a provided asset widget).
-  final Widget? prefixIcon;
+  /// Leading icon asset path.
+  final String? prefixIcon;
   final FormFieldValidator<String>? validator;
   final bool enabled;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final tint = ColorFilter.mode(colors.onSurfaceVariant, BlendMode.srcIn);
-    Widget icon(Widget child, EdgeInsetsGeometry padding) => Padding(
-      padding: padding,
-      child: SizedBox.square(dimension: AppSizes.iconMd, child: child),
-    );
 
     return FormField<String>(
       // Re-validate against the current value, not a stale copy.
@@ -61,32 +57,16 @@ class AppSelectField extends StatelessWidget {
               hintText: hintText,
               errorText: state.errorText,
               enabled: enabled,
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.mlg,
-                vertical: AppSpacing.md,
-              ),
               prefixIcon: prefixIcon == null
                   ? null
-                  : icon(
-                      prefixIcon!,
-                      const EdgeInsetsDirectional.only(
-                        start: AppSpacing.mlg,
-                        end: AppSpacing.smd,
-                      ),
-                    ),
-              suffixIcon: icon(
-                Assets.svgs.arrowDown.svg(colorFilter: tint),
-                const EdgeInsetsDirectional.only(
-                  start: AppSpacing.smd,
-                  end: AppSpacing.mlg,
-                ),
-              ),
+                  : FieldIcon.leading(prefixIcon!),
+              suffixIcon: FieldIcon.trailing(Assets.svgs.arrowDown.path),
             ),
             child: Text(
               value ?? '',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: context.text.bodyMedium?.copyWith(color: colors.onSurface),
+              style: AppTextStyles.input.copyWith(color: colors.onSurface),
             ),
           ),
         ),

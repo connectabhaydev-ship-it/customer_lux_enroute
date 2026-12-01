@@ -2,7 +2,7 @@
 
 Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**51 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
+**55 keys** · 2 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -15,7 +15,12 @@ Generated 2026-12-01 from the widget-keys classes in `lib/core/widget_keys/` by 
 
 Keys added, renamed or removed after the first rollout (2026-12-01), newest first. New keys also appear in their normal screen table below.
 
-No new keys yet.
+| Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | added | `common_toast_page` | Common | Toast | Toast card root (swipe to dismiss, hold to pause) | `AppToast` | wait | `CommonWidgetKeys.toast` | `lib/core/widgets/status/app_toast.dart` |
+| 2026-12-01 | added | `common_toast_titleText` | Common | Toast | Title (or the message when there is no title) | `Text` | read | `CommonWidgetKeys.toastTitle` | `lib/core/widgets/status/app_toast.dart` |
+| 2026-12-01 | added | `common_toast_messageText` | Common | Toast | Message under the title | `Text` | read | `CommonWidgetKeys.toastMessage` | `lib/core/widgets/status/app_toast.dart` |
+| 2026-12-01 | added | `common_toast_closeButton` | Common | Toast | Close (✕) | `IconButton` | tap | `CommonWidgetKeys.toastCloseButton` | `lib/core/widgets/status/app_toast.dart` |
 
 ## Common
 
@@ -35,6 +40,17 @@ No new keys yet.
 |---|---|---|---|---|
 | Back button (default; a screen with two passes its own) | `AppCircleButton.back` | tap | `common_shared_backButton` | `CommonWidgetKeys.backButton` |
 | Close (✕) button of dialogs and sheets | `AppCircleButton.close` | tap | `common_shared_closeButton` | `CommonWidgetKeys.closeButton` |
+
+### Toast
+
+`lib/core/widgets/status/app_toast.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Toast card root (swipe to dismiss, hold to pause) | `AppToast` | wait | `common_toast_page` | `CommonWidgetKeys.toast` |
+| Title (or the message when there is no title) | `Text` | read | `common_toast_titleText` | `CommonWidgetKeys.toastTitle` |
+| Message under the title | `Text` | read | `common_toast_messageText` | `CommonWidgetKeys.toastMessage` |
+| Close (✕) | `IconButton` | tap | `common_toast_closeButton` | `CommonWidgetKeys.toastCloseButton` |
 
 ### Confirmation dialog
 

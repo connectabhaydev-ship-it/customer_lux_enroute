@@ -5,6 +5,8 @@ import '../extensions/context_extensions.dart';
 
 /// Screen title with an optional gray subtitle (design: "Welcome back" /
 /// "Sign in to plan your next ride", "Verify your email" …).
+///
+/// Subtitle: Body (14 / 400), line height 100%, letter spacing 0.
 class AppScreenHeader extends StatelessWidget {
   const AppScreenHeader({required this.title, this.subtitle, super.key});
 
@@ -22,6 +24,7 @@ class AppScreenHeader extends StatelessWidget {
         Text(
           subtitle!,
           style: context.text.bodyMedium?.copyWith(
+            height: AppTextStyles.solidLineHeight,
             color: context.colors.onSurfaceVariant,
           ),
         ),

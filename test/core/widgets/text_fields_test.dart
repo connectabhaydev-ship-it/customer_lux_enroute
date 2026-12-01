@@ -20,6 +20,24 @@ EditableText _editable(WidgetTester tester) =>
     tester.widget<EditableText>(find.byType(EditableText));
 
 void main() {
+  testWidgets('fields are ${AppSizes.inputHeight} high by default', (
+    tester,
+  ) async {
+    for (final field in <Widget>[
+      const EmailField(),
+      const PasswordField(),
+      const PhoneField(),
+      AppSelectField(onTap: () {}),
+    ]) {
+      await _pump(tester, field);
+      expect(
+        tester.getSize(find.byType(InputDecorator)).height,
+        AppSizes.inputHeight,
+        reason: field.runtimeType.toString(),
+      );
+    }
+  });
+
   testWidgets('EmailField: label, hint, email keyboard, validation', (
     tester,
   ) async {
@@ -115,7 +133,11 @@ void main() {
     tester,
   ) async {
     await _pump(tester, const FieldTitle('Email address'));
-    expect(find.text('Email address'), findsOneWidget);
+    final style = tester.widget<Text>(find.text('Email address')).style;
+    expect(style?.fontSize, 14);
+    expect(style?.fontWeight, FontWeight.w400);
+    expect(style?.height, AppTextStyles.solidLineHeight);
+    expect(style?.letterSpacing, 0);
     expect(
       tester.widget<Padding>(find.byType(Padding).first).padding,
       const EdgeInsets.only(bottom: AppSpacing.sm),

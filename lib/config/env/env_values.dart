@@ -4,4 +4,5 @@ abstract interface class EnvValues {
   String get apiBaseUrl;
   String get termsUrl;
   String get privacyUrl;
+  bool get muteApi;
 }

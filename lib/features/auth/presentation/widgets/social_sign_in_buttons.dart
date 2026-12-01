@@ -32,7 +32,7 @@ class SocialSignInButtons extends StatelessWidget {
     final apple = AppButton.secondary(
       key: appleKey,
       label: compact ? l10n.kApple : l10n.kContinueWithApple,
-      icon: Assets.svgs.apple.svg(),
+      icon: UniversalImage(path: Assets.svgs.apple.path),
       expand: !compact,
       height: AppSizes.socialButtonHeight,
       onPressed: () => _comingSoon(context),
@@ -40,7 +40,7 @@ class SocialSignInButtons extends StatelessWidget {
     final google = AppButton.secondary(
       key: googleKey,
       label: compact ? l10n.kGoogle : l10n.kContinueWithGoogle,
-      icon: Assets.svgs.google.svg(),
+      icon: UniversalImage(path: Assets.svgs.google.path),
       expand: !compact,
       height: AppSizes.socialButtonHeight,
       onPressed: () => _comingSoon(context),

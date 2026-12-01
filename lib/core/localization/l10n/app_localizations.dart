@@ -562,12 +562,6 @@ abstract class AppLocalizations {
   /// **'Enter your full name'**
   String get kEnterFullName;
 
-  /// No description provided for @kPasswordRuleHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Use at least 8 characters with a capital letter, a number and a symbol.'**
-  String get kPasswordRuleHint;
-
   /// No description provided for @kAgreeToTerms.
   ///
   /// In en, this message translates to:

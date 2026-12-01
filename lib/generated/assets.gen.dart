@@ -30,6 +30,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/app_logo.png
   AssetGenImage get appLogo => const AssetGenImage('assets/images/app_logo.png');
 
+  /// File path: assets/images/auth_form_logo.png
+  AssetGenImage get authFormLogo => const AssetGenImage('assets/images/auth_form_logo.png');
+
   /// File path: assets/images/marker_black.png
   AssetGenImage get markerBlack => const AssetGenImage('assets/images/marker_black.png');
 
@@ -40,7 +43,7 @@ class $AssetsImagesGen {
   AssetGenImage get noHistory => const AssetGenImage('assets/images/no_history.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [appLogo, markerBlack, markerYellow, noHistory];
+  List<AssetGenImage> get values => [appLogo, authFormLogo, markerBlack, markerYellow, noHistory];
 }
 
 class $AssetsLottieGen {
@@ -73,9 +76,6 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/arrow_right.svg
   SvgGenImage get arrowRight => const SvgGenImage('assets/svgs/arrow_right.svg');
-
-  /// File path: assets/svgs/auth_form_logo.svg
-  SvgGenImage get authFormLogo => const SvgGenImage('assets/svgs/auth_form_logo.svg');
 
   /// File path: assets/svgs/bell.svg
   SvgGenImage get bell => const SvgGenImage('assets/svgs/bell.svg');
@@ -151,7 +151,6 @@ class $AssetsSvgsGen {
     arrowBack,
     arrowDown,
     arrowRight,
-    authFormLogo,
     bell,
     bin,
     calendar,

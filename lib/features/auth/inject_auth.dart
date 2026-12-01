@@ -1,6 +1,8 @@
+import '../../config/env/environment_config.dart';
 import '../../core/services/services.dart';
 import '../../injection_container.dart';
 import 'data/data_sources/local/auth_local_data_source.dart';
+import 'data/data_sources/remote/auth_mock_remote_data_source.dart';
 import 'data/data_sources/remote/auth_remote_data_source.dart';
 import 'data/repositories/auth_repository_impl.dart';
 import 'data/services/auth_service.dart';
@@ -30,7 +32,9 @@ void injectAuth() {
       dependsOn: [AuthService],
     )
     ..registerLazySingleton<AuthRemoteDataSource>(
-      () => AuthRemoteDataSourceImpl(getIt()),
+      () => EnvironmentConfig.instance.muteApi
+          ? AuthMockRemoteDataSource()
+          : AuthRemoteDataSourceImpl(getIt()),
     )
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(remote: getIt(), authService: getIt()),

@@ -23,4 +23,7 @@ abstract final class AppOpacity {
 
   /// Secondary / hint text emphasis.
   static const double mediumEmphasis = 0.60;
+
+  /// Faint tint of the text colour over a surface (circle button gradient start).
+  static const double faintTint = 0.06;
 }

@@ -24,6 +24,7 @@ class UniversalImage extends StatelessWidget {
     this.onTap,
     this.bytes,
     this.errorWidget,
+    this.semanticLabel,
     super.key,
   });
 
@@ -36,6 +37,7 @@ class UniversalImage extends StatelessWidget {
     this.borderRadius,
     this.onTap,
     this.errorWidget,
+    this.semanticLabel,
     super.key,
   }) : sourceType = ImageSourceType.network,
        bytes = null;
@@ -49,6 +51,7 @@ class UniversalImage extends StatelessWidget {
     this.borderRadius,
     this.onTap,
     this.errorWidget,
+    this.semanticLabel,
     super.key,
   }) : sourceType = ImageSourceType.memory,
        path = '';
@@ -71,6 +74,12 @@ class UniversalImage extends StatelessWidget {
   /// Shown when loading fails. Defaults to a plain muted box.
   final Widget? errorWidget;
 
+  /// Screen-reader label. Without one the image is decorative and hidden
+  /// from screen readers.
+  final String? semanticLabel;
+
+  bool get _excludeSemantics => semanticLabel == null;
+
   bool get _isSvg => path.toLowerCase().split('?').first.endsWith('.svg');
 
   ColorFilter? get _colorFilter =>
@@ -83,7 +92,11 @@ class UniversalImage extends StatelessWidget {
       image = ClipRRect(borderRadius: borderRadius!, child: image);
     }
     if (onTap != null) {
-      image = PressableContainer(onTap: onTap, child: image);
+      image = PressableContainer(
+        onTap: onTap,
+        semanticLabel: semanticLabel,
+        child: image,
+      );
     }
     return image;
   }
@@ -98,6 +111,9 @@ class UniversalImage extends StatelessWidget {
                 height: height,
                 fit: fit,
                 colorFilter: _colorFilter,
+                semanticsLabel: semanticLabel,
+                excludeFromSemantics: _excludeSemantics,
+                errorBuilder: _onError,
               )
             : Image.asset(
                 path,
@@ -105,6 +121,8 @@ class UniversalImage extends StatelessWidget {
                 height: height,
                 fit: fit,
                 color: color,
+                semanticLabel: semanticLabel,
+                excludeFromSemantics: _excludeSemantics,
                 errorBuilder: _onError,
               );
       case ImageSourceType.network:
@@ -115,6 +133,8 @@ class UniversalImage extends StatelessWidget {
                 height: height,
                 fit: fit,
                 colorFilter: _colorFilter,
+                semanticsLabel: semanticLabel,
+                excludeFromSemantics: _excludeSemantics,
                 placeholderBuilder: (_) => _placeholder(),
                 errorBuilder: _onError,
               )
@@ -124,6 +144,8 @@ class UniversalImage extends StatelessWidget {
                 height: height,
                 fit: fit,
                 color: color,
+                semanticLabel: semanticLabel,
+                excludeFromSemantics: _excludeSemantics,
                 loadingBuilder: (_, child, progress) =>
                     progress == null ? child : _placeholder(),
                 errorBuilder: _onError,
@@ -137,6 +159,9 @@ class UniversalImage extends StatelessWidget {
                 height: height,
                 fit: fit,
                 colorFilter: _colorFilter,
+                semanticsLabel: semanticLabel,
+                excludeFromSemantics: _excludeSemantics,
+                errorBuilder: _onError,
               )
             : Image.file(
                 File(path),
@@ -144,6 +169,8 @@ class UniversalImage extends StatelessWidget {
                 height: height,
                 fit: fit,
                 color: color,
+                semanticLabel: semanticLabel,
+                excludeFromSemantics: _excludeSemantics,
                 errorBuilder: _onError,
               );
       case ImageSourceType.memory:
@@ -155,6 +182,8 @@ class UniversalImage extends StatelessWidget {
           height: height,
           fit: fit,
           color: color,
+          semanticLabel: semanticLabel,
+          excludeFromSemantics: _excludeSemantics,
           errorBuilder: _onError,
         );
     }

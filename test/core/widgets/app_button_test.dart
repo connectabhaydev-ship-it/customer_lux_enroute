@@ -118,17 +118,26 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('height defaults to 72; social buttons pass 42', (tester) async {
-    await _pump(tester, AppButton.primary(label: 'Login', onPressed: () {}));
-    expect(tester.getSize(find.byType(AppButton)).height, 72);
-    await _pump(
-      tester,
-      AppButton.secondary(
-        label: 'Google',
-        onPressed: () {},
-        height: AppSizes.socialButtonHeight,
-      ),
-    );
-    expect(tester.getSize(find.byType(AppButton)).height, 42);
-  });
+  testWidgets(
+    'height defaults to buttonHeightLg; social buttons pass socialButtonHeight',
+    (tester) async {
+      await _pump(tester, AppButton.primary(label: 'Login', onPressed: () {}));
+      expect(
+        tester.getSize(find.byType(AppButton)).height,
+        AppSizes.buttonHeightLg,
+      );
+      await _pump(
+        tester,
+        AppButton.secondary(
+          label: 'Google',
+          onPressed: () {},
+          height: AppSizes.socialButtonHeight,
+        ),
+      );
+      expect(
+        tester.getSize(find.byType(AppButton)).height,
+        AppSizes.socialButtonHeight,
+      );
+    },
+  );
 }

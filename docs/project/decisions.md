@@ -2,11 +2,42 @@
 
 Newest first. One entry per decision: what, why, date.
 
+
+## 2026-12-01 — Mute API switch in env
+- `MUTE_API` (`true`/`false`) in `env/.env.<flavor>` replaces the hard-coded `_muteApiSwitch` in `EnvironmentConfig`. `muteApi` is still forced off in production. Change the env file and rebuild (envied values are compiled in).
+- Driver app follow-up: mirror the key if it gets mock data sources.
+## 2026-12-01 — Temporary API mute for screen testing
+- `EnvironmentConfig.muteApi` (`MUTE_API` in `env/.env.<flavor>`, see the entry above) makes features use offline mock data sources, so every screen can be tested without a backend. It is always off in production, and startup logs a warning while it's on.
+- Auth: `AuthMockRemoteDataSource` implements `AuthRemoteDataSource` (swapped in `inject_auth.dart`). Every call succeeds after `AppMotion.slower`, any email/password/OTP is accepted, and login/verify return a fake session, so routing works end to end.
+- New features with an API follow the same pattern: a `<Feature>MockRemoteDataSource`, chosen in `inject_<feature>.dart` by `muteApi`.
+- **Follow-up:** set `MUTE_API=false` once the backend is ready.
+
+## 2026-12-01 — Themed interactive toast
+- `ToastAlertService` now shows the app's own `AppToast` (`core/widgets/status/`) through `toastification.showCustom` instead of the package's built-in styles (replaces the 2026-12-01 port note that used its type styles).
+- Look (updated 2026-12-01): white card (`colorScheme.surface`, hairline `outlineVariant` border) up to `AppSizes.toastMaxWidth` (360), a rounded 4 dp tone bar inside the padding on the start side, as tall as the text (`AppSizes.toastEdge`; success green, error red, info yellow), bold title in `onSurface`, message in `onSurfaceVariant` (2 lines max each), a 16 dp gray ✕ (24 dp tap area), `AppRadius.rMd`, level-3 shadow, top-centre, one toast at a time. The countdown still runs (hold to pause) but has no bar.
+- Interactive: swipe sideways or ✕ to dismiss; press and hold pauses the countdown (a `Listener` on pointer down/up, so no tap handler is added); closes itself at the end. The countdown is an `AnimationController` in `AppToast`, so no package timer is set; a swipe dismisses without the package's exit animation (the card is already gone).
+- No type icons: none are provided. The tone dot carries the meaning. If icons are wanted, they need to be supplied as assets.
+
+## 2026-12-01 — Field errors in red
+- Updated 2026-12-01: text field error outline (normal and focused) and error message are red (`colorScheme.error`), matching the OTP boxes' error state (border, message). Yellow (`colorScheme.tertiary`) is only the focus outline.
+
+## 2026-12-01 — Neumorphic circle button
+- `AppCircleButton` (back, dialog ✕) is 44 dp and gets its raised look from `flutter_neumorphism_ui` (`FlutterNeumorphism`), added at the developer's request.
+- Review of the package: it defaults to 16 px padding (would shrink the icon), a hard-coded colour (`0xFFE8EDF2`) and a raw `GestureDetector` for taps. We pass `padding: EdgeInsets.zero`, theme colours (surface; shadow at `AppOpacity.dragged`) and depth `AppElevation.level4`, and never pass `onTap`: taps stay on `PressableContainer`.
+- The design's faint gradient and white rim stay as the inner decoration (the package paints a solid colour only).
+
+## 2026-12-01 — Text field default style
+
+- Pill fields, 52 high (`AppSizes.inputHeight`), 1px border, content padding `AppSpacing.input` (24 start/end; top/bottom = (52 − 14 text line) / 2 = 19, so the field box itself is exactly 52), set once in `CustomInputDecorationTheme`. (An earlier `constraints: minHeight 52` only padded the whole decorator: the box stayed 48 and the extra went below it.) `CustomFormField` / `AppSelectField` no longer override it. The design's `padding-right: 158` is Figma filler for the hint width, not real padding, so the end padding matches the start (24).
+- Enabled border is the light outline (`outlineVariant`); only the focused border is the accent yellow (`colors.tertiary`, `AppSizes.focusOutline`). The cursor/selection colours are yellow via `textSelectionTheme`. Error borders are unchanged.
+- Field text and hint use `AppTextStyles.input` (14 / 500, line height 100%). Leading and trailing icons are `FieldIcon` (20px `AppSizes.fieldIcon`, 24 from the edge, 8 gap = the design's `gap`); `CustomFormField.prefixIcon` is an asset path; `suffixIcon` is a `FieldIcon` (with `onTap` for the password eye, so its padding is tappable too).
+- Field icons all go through `FieldIcon(path)`, which draws the asset in a fixed 20×20 box (`BoxFit.scaleDown`, so each asset keeps its designed size; the box sets the size because the SVG renderer derives width from height and wide assets overflowed) in `onSurfaceVariant` grey, so leading and trailing icons always match. The provided `phone`, `lock`, `eye_slash`, `arrow_down` and `person` SVGs had a baked-in 50% fill/stroke opacity that made them lighter than `email`/`eye` under the same tint; it was removed so the tint alone sets the colour (the avatar placeholder uses the same grey).
+
 ## 2026-12-01 — Welcome matches the design; button text and icons
 
 - **Welcome intro:** the provided `welcome_intro.svg` (title, subtitle and illustration in one image) replaces the text title and subtitle, matching the design exactly ("planned" yellow, "ahead" black). It has a screen-reader label built from the existing ARB strings, so it stays accessible and translatable for screen readers.
 - **Button text:** `AppTextStyles.button`, 16/500 (developer spec; the stylesheet had no button style). **Button icon:** 20 dp (`AppSizes.iconSm`).
-- **Auth logo:** the provided `auth_form_logo.svg` (134 × 85, dark text for white screens), height 84 (`AppSizes.authLogo`).
+- **Auth logo:** the provided `auth_form_logo.png` (402 × 255, 3x of 134 × 85; dark text for white screens), height 84 (`AppSizes.authLogo`).
 
 ## 2026-12-01 — Auth screens and routing
 

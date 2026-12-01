@@ -36,7 +36,7 @@ class EmailField extends StatelessWidget {
     focusNode: focusNode,
     nextFocusNode: nextFocusNode,
     hintText: hintText ?? context.l10n.kEnterYourEmail,
-    prefixIcon: Assets.svgs.email.svg(colorFilter: _tint(context)),
+    prefixIcon: Assets.svgs.email.path,
     keyboardType: TextInputType.emailAddress,
     autofillHints: const [AutofillHints.email],
     validator: validator ?? AppValidators.email,
@@ -45,6 +45,3 @@ class EmailField extends StatelessWidget {
     enabled: enabled,
   );
 }
-
-ColorFilter _tint(BuildContext context) =>
-    ColorFilter.mode(context.colors.onSurfaceVariant, BlendMode.srcIn);

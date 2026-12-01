@@ -23,7 +23,7 @@ class AppCheckbox extends StatelessWidget {
   final bool value;
   final ValueChanged<bool>? onChanged;
 
-  /// Text to the right of the box (Body style).
+  /// Text to the right of the box (Caption relaxed: 12 / 400, line height 18).
   final String? label;
 
   bool get _enabled => onChanged != null;
@@ -63,6 +63,8 @@ class AppCheckbox extends StatelessWidget {
           opacity: _enabled ? 1 : AppOpacity.disabledContent,
           child: PressableContainer(
             onTap: _enabled ? () => onChanged!(!value) : null,
+            // No press-scale on the checkbox row (design).
+            pressedScale: PressableContainer.noScale,
             child: ConstrainedBox(
               constraints: const BoxConstraints(
                 minWidth: AppSizes.minTouchTarget,
@@ -77,7 +79,7 @@ class AppCheckbox extends StatelessWidget {
                     Flexible(
                       child: Text(
                         label!,
-                        style: context.text.bodyMedium?.copyWith(
+                        style: AppTextStyles.captionRelaxed.copyWith(
                           color: colors.onSurface,
                         ),
                       ),

@@ -27,7 +27,11 @@ class PressableContainer extends StatefulWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
-  /// Scale while pressed (1 = no shrink).
+  /// [pressedScale] for a tappable item that must not shrink (tap feedback
+  /// and semantics stay).
+  static const double noScale = 1;
+
+  /// Scale while pressed ([noScale] = no shrink).
   final double pressedScale;
 
   /// Screen-reader label when [child] has no readable text (e.g. an icon or image).

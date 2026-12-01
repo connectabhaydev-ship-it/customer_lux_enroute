@@ -13,6 +13,9 @@ Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the
 - Planted-violation checks are for **new** rule tests only.
 - **Don't build APKs, app bundles or IPAs.** The developer builds and tests them manually. `flutter analyze` + `flutter test` are the done check.
 - Replies: short. Say what changed, what was verified, and what's open. No restating the request, and no long tables unless asked.
+- **One task per session.** Every turn re-sends the whole conversation, so long sessions are the biggest cost. Start a fresh session (or clear it) after each committed task, and compact when a session gets long. Durable facts go in the KB, not the chat.
+- Keep tool output small: scripts print only a one-line result (`ok` / counts), never echo file contents. List reference-project folders with `ls`/`grep -l`, not full dumps. Cap noisy commands with `| tail -20`.
+- Prefer `Edit` for small changes; use a script only for many mechanical edits at once.
 
 ## Reference projects
 - **pcs** (the template this app's structure came from): `~/Documents/Personal/pcs`. Use it as a reference **only when the developer asks**, and never copy project-specific code from it.
@@ -134,6 +137,11 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 ## Loading indicators
 - Every spinner is `AppLoadingIndicator` (`core/widgets/app_loading_indicator.dart`): `small` / `medium` / `large`, `.page()` for a screen or section, `color:` on dark backgrounds. Don't build or use another loader (`CircularProgressIndicator` etc.). `test/architecture/single_loader_test.dart` enforces this.
 - Content placeholders use `skeletonize()`, not spinners.
+
+## Images
+- Every image (PNG or SVG; asset, network, file or memory) is shown with `UniversalImage` (`core/widgets/universal_image.dart`). For assets, pass the generated path: `UniversalImage(path: Assets.images.x.path)`.
+- Don't call `Image.asset` / `Image.network` / `Image.file` / `Image.memory`, `SvgPicture.*` or the generated `.image()` / `.svg()` directly, and don't build another image widget. If `UniversalImage` lacks something, extend it.
+- Without a `semanticLabel` the image is decorative and hidden from screen readers. Pass one when the image carries meaning.
 
 ## Tappable items
 - Every custom tappable item (card, tile, list row, image, container, icon) is wrapped in `PressableContainer(onTap: …)`. It gives the press-scale effect, platform tap feedback, button semantics and `onLongPress`.

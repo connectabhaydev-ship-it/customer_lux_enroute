@@ -6,8 +6,9 @@ import '../../tokens/app_sizes.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_text_styles.dart';
 
-/// Filled pill fields on the muted surface with a light outline; primary
-/// outline on focus, error colour on error (design: text fields).
+/// Filled pill fields (52 high) on the muted surface with a 1px light
+/// outline; accent (yellow), thicker outline on focus; the same accent
+/// red (error) outline and message on error (design: text fields).
 @immutable
 abstract final class CustomInputDecorationTheme {
   const CustomInputDecorationTheme._();
@@ -27,22 +28,20 @@ abstract final class CustomInputDecorationTheme {
     return InputDecorationThemeData(
       filled: true,
       fillColor: colors.surfaceContainerHighest,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.smd,
-      ),
+      contentPadding: AppSpacing.input,
       border: border(),
       enabledBorder: border(colors.outlineVariant),
       disabledBorder: border(colors.outlineVariant),
-      focusedBorder: border(colors.primary, AppSizes.focusOutline),
+      focusedBorder: border(colors.tertiary, AppSizes.focusOutline),
       errorBorder: border(colors.error),
       focusedErrorBorder: border(colors.error, AppSizes.focusOutline),
-      hintStyle: AppTextStyles.body.copyWith(color: hint),
+      hintStyle: AppTextStyles.input.copyWith(color: hint),
       labelStyle: AppTextStyles.body.copyWith(color: hint),
       floatingLabelStyle: AppTextStyles.smallText.copyWith(
         color: colors.onSurface,
       ),
       errorStyle: AppTextStyles.body.copyWith(color: colors.error),
+      errorMaxLines: 3,
       prefixIconColor: hint,
       suffixIconColor: hint,
     );

@@ -19,6 +19,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | Alerts | `toastification` | 3.2.2 |
 | Loading UI | `skeletonizer`, `loading_overlay`, `lottie` | 3.0.0, 0.7.0, 3.8.2 |
 | SVG | `flutter_svg` | 2.5.1 |
+| Neumorphic shadow | `flutter_neumorphism_ui` | 1.0.2 (only in `AppCircleButton`; shadows only — taps stay on `PressableContainer`) |
 | Logging | `logger` | 2.8.0 |
 | External links | `url_launcher` | 6.3.3 (only through `UrlLauncherUtils.open`; no native setup since `canLaunchUrl` isn't used) |
 | Annotations | `meta` | 1.19.0 (`@immutable` in pure-Dart files and the domain layer, which must not import Flutter) |
