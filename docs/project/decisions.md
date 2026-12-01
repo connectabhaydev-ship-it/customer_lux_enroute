@@ -6,7 +6,7 @@ Newest first. One entry per decision: what, why, date.
 
 - **Icon** (`flutter_launcher_icons.yaml`, all flavors): `launcher_icon.png`.
   - iOS: made opaque, with the palette black filling the transparent corners; iOS masks the corners anyway.
-  - Android adaptive icon: `#0F0F0F` background, with the transparent logo as foreground inset 16 % into the safe zone.
+  - Android adaptive icon: the same `launcher_icon.png` as foreground on a `#0F0F0F` background. Corrected: a first version wrongly used `app_logo.png`.
 - **Native splash** (`flutter_native_splash.yaml`): `#0F0F0F` with `app_logo.png` centred.
   - Android 12+ crops the splash icon to a circle, so it uses `assets/splash/android12_logo.png` (the logo padded to 1152 px; not bundled).
   - The Flutter `SplashScreen` draws the same logo at `AppSizes.splashLogo` (189 dp = 756 px @4x) on the same black, so the hand-over is seamless. Status bar icons are light.
