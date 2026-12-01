@@ -6,6 +6,11 @@ import 'data/repositories/auth_repository_impl.dart';
 import 'data/services/auth_service.dart';
 import 'domain/repositories/auth_repository.dart';
 import 'domain/use_cases/auth_use_case.dart';
+import 'presentation/bloc/forgot_password/forgot_password_bloc.dart';
+import 'presentation/bloc/login/login_bloc.dart';
+import 'presentation/bloc/reset_password/reset_password_bloc.dart';
+import 'presentation/bloc/sign_up/sign_up_bloc.dart';
+import 'presentation/bloc/verify_otp/verify_otp_bloc.dart';
 
 /// Registers the auth feature. `AuthService` is also registered as
 /// [BaseAuthService], which turns on Bearer tokens and 401 refresh.
@@ -29,5 +34,11 @@ void injectAuth() {
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(remote: getIt(), authService: getIt()),
     )
-    ..registerLazySingleton(() => AuthUseCase(getIt()));
+    ..registerLazySingleton(() => AuthUseCase(getIt()))
+    // Blocs: a new instance per screen.
+    ..registerFactory(() => LoginBloc(authUseCase: getIt()))
+    ..registerFactory(() => SignUpBloc(authUseCase: getIt()))
+    ..registerFactory(() => VerifyOtpBloc(authUseCase: getIt()))
+    ..registerFactory(() => ForgotPasswordBloc(authUseCase: getIt()))
+    ..registerFactory(() => ResetPasswordBloc(authUseCase: getIt()));
 }
