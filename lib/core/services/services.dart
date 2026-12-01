@@ -7,8 +7,6 @@ export 'download_service.dart';
 export 'file_picker_service.dart';
 export 'internet_service.dart';
 export 'logger_service/logger_service.dart';
-export 'navigation_service/bottom_nav_bar_wrapper.dart';
-export 'navigation_service/navigation_args/navigation_args.dart';
 export 'navigation_service/navigation_service.dart';
 export 'notification_service/model/push_notification_model.dart';
 export 'notification_service/navigator/notification_navigator.dart';

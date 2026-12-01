@@ -107,9 +107,7 @@ core/
 │   ├── dialog_service/ ✅ BaseDialogService.confirm + AppDialogService (shows AppDialog) + dialog_service.dart barrel
 │   ├── navigation_service/
 │   │   ├── navigation_service.dart   ✅ BaseNavigationService + global navigatorKey
-│   │   ├── router.dart               ✅ GoRouter + appRoute() helper
-│   │   ├── bottom_nav_bar_wrapper.dart   stub
-│   │   └── navigation_args/          typed `extra` args + navigation_args.dart barrel
+│   │   └── router.dart               ✅ GoRouter + appRoute() helper (route args live in each feature's `presentation/args/`; tab shell is `features/dashboard`)
 │   ├── notification_service/  model/, navigator/, service/ — stubs (after Firebase)
 │   ├── storage_service/ ✅ BaseStorageService + HiveStorageService (Hive local, secure storage, screen-cache clearing) + storage_service.dart barrel
 │   ├── internet_service ✅, permission_service ✅
