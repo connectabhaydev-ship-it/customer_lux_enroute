@@ -109,6 +109,8 @@ void main() {
         AuthWidgetKeys.resetPasswordPage,
         AuthWidgetKeys.resetPasswordField,
         AuthWidgetKeys.resetPasswordConfirmField,
+        AuthWidgetKeys.resetPasswordToggle,
+        AuthWidgetKeys.resetPasswordConfirmToggle,
         AuthWidgetKeys.resetPasswordButton,
       ],
     ),

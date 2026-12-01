@@ -142,9 +142,19 @@ abstract final class AuthWidgetKeys {
     'auth_resetPassword_passwordField',
   );
 
+  /// New password show / hide toggle | PressableContainer | tap | added 2026-12-02
+  static const resetPasswordToggle = ValueKey<String>(
+    'auth_resetPassword_passwordToggle',
+  );
+
   /// Confirm password | PasswordField.confirm | type
   static const resetPasswordConfirmField = ValueKey<String>(
     'auth_resetPassword_confirmField',
+  );
+
+  /// Confirm password show / hide toggle | PressableContainer | tap | added 2026-12-02
+  static const resetPasswordConfirmToggle = ValueKey<String>(
+    'auth_resetPassword_confirmToggle',
   );
 
   /// "Reset Password" | AppButton | tap

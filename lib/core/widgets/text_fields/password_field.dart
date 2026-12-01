@@ -15,6 +15,10 @@ import 'field_icon.dart';
 /// uses the confirm hint, validates that it matches, and autofills as a
 /// new password.
 ///
+/// [toggleKey] keys the eye toggle (defaults to the shared
+/// `CommonWidgetKeys.passwordVisibilityToggle`). Pass a per-field key when a
+/// screen has more than one password field, so each toggle stays unique.
+///
 /// Visibility is widget-local visual state, so it lives in a [ValueNotifier]
 /// (no setState — docs/project/rules.md → "State management").
 class PasswordField extends StatefulWidget {
@@ -28,6 +32,7 @@ class PasswordField extends StatefulWidget {
     this.onFieldSubmitted,
     this.autofillHints = const [AutofillHints.password],
     this.enabled = true,
+    this.toggleKey = CommonWidgetKeys.passwordVisibilityToggle,
     super.key,
   }) : matchController = null;
 
@@ -43,6 +48,7 @@ class PasswordField extends StatefulWidget {
     this.onFieldSubmitted,
     this.autofillHints = const [AutofillHints.newPassword],
     this.enabled = true,
+    this.toggleKey = CommonWidgetKeys.passwordVisibilityToggle,
     super.key,
   }) : matchController = passwordController;
 
@@ -60,6 +66,9 @@ class PasswordField extends StatefulWidget {
   /// Use `[AutofillHints.newPassword]` on sign-up / reset screens.
   final Iterable<String> autofillHints;
   final bool enabled;
+
+  /// Key of the show / hide toggle.
+  final Key toggleKey;
 
   @override
   State<PasswordField> createState() => _PasswordFieldState();
@@ -95,7 +104,7 @@ class _PasswordFieldState extends State<PasswordField> {
         prefixIcon: Assets.svgs.lock.path,
         suffixIcon: FieldIcon.trailing(
           (obscured ? Assets.svgs.eyeSlash : Assets.svgs.eye).path,
-          key: CommonWidgetKeys.passwordVisibilityToggle,
+          key: widget.toggleKey,
           onTap: () => _obscured.value = !obscured,
           semanticLabel: obscured ? l10n.kShowPassword : l10n.kHidePassword,
         ),

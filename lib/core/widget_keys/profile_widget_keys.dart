@@ -85,4 +85,110 @@ abstract final class ProfileWidgetKeys {
   static const editProfileSaveButton = ValueKey<String>(
     'profile_editProfile_saveButton',
   );
+
+  // ── Screen: Change Password | lib/features/profile/presentation/screens/change_password_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-02
+  static const changePasswordPage = ValueKey<String>(
+    'profile_changePassword_page',
+  );
+
+  /// Current password | PasswordField | type | added 2026-12-02
+  static const changePasswordCurrentField = ValueKey<String>(
+    'profile_changePassword_currentField',
+  );
+
+  /// Current password show / hide toggle | PressableContainer | tap | added 2026-12-02
+  static const changePasswordCurrentToggle = ValueKey<String>(
+    'profile_changePassword_currentToggle',
+  );
+
+  /// New password | PasswordField | type | added 2026-12-02
+  static const changePasswordNewField = ValueKey<String>(
+    'profile_changePassword_newField',
+  );
+
+  /// New password show / hide toggle | PressableContainer | tap | added 2026-12-02
+  static const changePasswordNewToggle = ValueKey<String>(
+    'profile_changePassword_newToggle',
+  );
+
+  /// Confirm new password | PasswordField | type | added 2026-12-02
+  static const changePasswordConfirmField = ValueKey<String>(
+    'profile_changePassword_confirmField',
+  );
+
+  /// Confirm new password show / hide toggle | PressableContainer | tap | added 2026-12-02
+  static const changePasswordConfirmToggle = ValueKey<String>(
+    'profile_changePassword_confirmToggle',
+  );
+
+  /// "Save Changes" | AppButton | tap | added 2026-12-02
+  static const changePasswordSaveButton = ValueKey<String>(
+    'profile_changePassword_saveButton',
+  );
+
+  // ── Screen: Payment | lib/features/profile/presentation/screens/payment_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-02
+  static const paymentPage = ValueKey<String>('profile_payment_page');
+
+  /// "+" add card | AppCircleButton | tap | added 2026-12-02
+  static const paymentAddButton = ValueKey<String>('profile_payment_addButton');
+
+  /// "No saved cards" | AppEmptyState | read | added 2026-12-02
+  static const paymentEmptyState = ValueKey<String>(
+    'profile_payment_emptyState',
+  );
+
+  /// Saved card row by card id | AppTile | read | added 2026-12-02
+  static ValueKey<String> paymentCardTile(String id) =>
+      ValueKey<String>('profile_payment_cardTile_$id');
+
+  /// Delete (bin) on a card row by card id | PressableContainer | tap | added 2026-12-02
+  static ValueKey<String> paymentCardDeleteButton(String id) =>
+      ValueKey<String>('profile_payment_cardDeleteButton_$id');
+
+  // ── Screen: Card Details (add / view / edit) | lib/features/profile/presentation/screens/card_details_screen.dart
+  /// Page root, add mode | Scaffold | wait | added 2026-12-02
+  static const addCardPage = ValueKey<String>('profile_addCard_page');
+
+  /// Page root, read-only mode | Scaffold | wait | added 2026-12-02
+  static const cardDetailsPage = ValueKey<String>('profile_cardDetails_page');
+
+  /// Page root, edit mode | Scaffold | wait | added 2026-12-02
+  static const editCardPage = ValueKey<String>('profile_editCard_page');
+
+  /// "Edit" action (read-only mode) | AppTextLink | tap | added 2026-12-02
+  static const cardDetailsEditButton = ValueKey<String>(
+    'profile_cardDetails_editButton',
+  );
+
+  /// Card number | CustomFormField | type | added 2026-12-02
+  static const cardDetailsNumberField = ValueKey<String>(
+    'profile_cardDetails_numberField',
+  );
+
+  /// Card holder name | CustomFormField | type | added 2026-12-02
+  static const cardDetailsHolderNameField = ValueKey<String>(
+    'profile_cardDetails_holderNameField',
+  );
+
+  /// Expiry date (MM-YYYY) | CustomFormField | type | added 2026-12-02
+  static const cardDetailsExpiryField = ValueKey<String>(
+    'profile_cardDetails_expiryField',
+  );
+
+  /// CVV | CustomFormField | type | added 2026-12-02
+  static const cardDetailsCvvField = ValueKey<String>(
+    'profile_cardDetails_cvvField',
+  );
+
+  /// "Add Account" (add mode) | AppButton | tap | added 2026-12-02
+  static const addCardSubmitButton = ValueKey<String>(
+    'profile_addCard_submitButton',
+  );
+
+  /// "Save Changes" (edit mode) | AppButton | tap | added 2026-12-02
+  static const editCardSaveButton = ValueKey<String>(
+    'profile_editCard_saveButton',
+  );
 }

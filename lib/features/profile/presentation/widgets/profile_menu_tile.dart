@@ -34,25 +34,7 @@ class ProfileMenuTile extends StatelessWidget {
         padding: AppSpacing.vMd,
         child: Row(
           children: [
-            Container(
-              width: AppSizes.menuIconBox,
-              height: AppSizes.menuIconBox,
-              alignment: Alignment.center,
-              padding: AppSpacing.allXs,
-              decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: AppRadius.card,
-                border: Border.all(
-                  color: colors.outlineVariant,
-                  width: AppSizes.borderHairline,
-                ),
-                boxShadow: AppElevation.shadows(
-                  AppElevation.card,
-                  colors.shadow,
-                ),
-              ),
-              child: UniversalImage(path: iconPath),
-            ),
+            AppIconBox(child: UniversalImage(path: iconPath)),
             AppSpacing.hGapMd,
             Expanded(
               child: Text(

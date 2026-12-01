@@ -13,4 +13,10 @@ abstract final class AppStrings {
 
   /// Shown when a value is missing (e.g. no user name).
   static const String emptyValue = '--';
+
+  /// Masked card number before the last four digits.
+  static const String maskedCardPrefix = 'xxxx-xxxx-xxxx-';
+
+  /// Between digit groups in a card number or expiry (`1234-5678`, `12-2030`).
+  static const String groupSeparator = '-';
 }

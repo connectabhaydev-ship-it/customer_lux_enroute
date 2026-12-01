@@ -16,6 +16,8 @@ import '../../../auth/presentation/bloc/logout/logout_cubit.dart';
 import '../bloc/profile_cubit.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_menu_tile.dart';
+import 'change_password_screen.dart';
+import 'payment_screen.dart';
 import 'personal_details_screen.dart';
 
 /// Profile tab: dark header with the photo, name, email and the menu.
@@ -56,13 +58,13 @@ class _ProfileView extends StatelessWidget {
         ProfileWidgetKeys.changePasswordTile,
         Assets.svgs.lock1.path,
         l10n.kChangePassword,
-        () {},
+        () => context.push(ChangePasswordScreen.routeName),
       ),
       (
         ProfileWidgetKeys.paymentTile,
         Assets.svgs.moneys.path,
         l10n.kPayment,
-        () {},
+        () => context.push(PaymentScreen.routeName),
       ),
     ];
     return AppLoadingOverlayListener<LogoutCubit, ApiStatus>(

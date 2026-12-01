@@ -19,6 +19,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | Alerts | `toastification` | 3.2.2 |
 | Loading UI | `skeletonizer`, `lottie` | 3.0.0, 3.8.2 |
 | SVG | `flutter_svg` | 2.5.1 |
+| Card network detection | `credit_card_type_detector` (pure Dart; imported only in `core/utils/card_utils.dart`) | 3.0.0 |
 | Neumorphic shadow | `flutter_neumorphism_ui` | 1.0.2 (only in `AppCircleButton`; shadows only — taps stay on `PressableContainer`) |
 | Logging | `logger` | 2.8.0 |
 | External links | `url_launcher` | 6.3.3 (only through `UrlLauncherUtils.open`; no native setup since `canLaunchUrl` isn't used) |

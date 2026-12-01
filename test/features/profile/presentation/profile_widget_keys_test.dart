@@ -1,4 +1,9 @@
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/features/profile/domain/entities/payment_method_entity.dart';
+import 'package:customer_lux_enroute/features/profile/presentation/bloc/payment_methods_cubit.dart';
+import 'package:customer_lux_enroute/features/profile/presentation/screens/card_details_screen.dart';
+import 'package:customer_lux_enroute/features/profile/presentation/screens/change_password_screen.dart';
+import 'package:customer_lux_enroute/features/profile/presentation/screens/payment_screen.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/screens/personal_details_screen.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/screens/profile_screen.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
@@ -48,6 +53,23 @@ void main() {
     });
   }
 
+  testWidgets('Change password keys are wired', (tester) async {
+    await tester.pumpWidget(authApp(const ChangePasswordScreen()));
+    await tester.pumpAndSettle();
+    for (final key in [
+      ProfileWidgetKeys.changePasswordPage,
+      ProfileWidgetKeys.changePasswordCurrentField,
+      ProfileWidgetKeys.changePasswordNewField,
+      ProfileWidgetKeys.changePasswordConfirmField,
+      ProfileWidgetKeys.changePasswordCurrentToggle,
+      ProfileWidgetKeys.changePasswordNewToggle,
+      ProfileWidgetKeys.changePasswordConfirmToggle,
+      ProfileWidgetKeys.changePasswordSaveButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+  });
+
   const fields = [
     ProfileWidgetKeys.personalDetailsAvatarImage,
     ProfileWidgetKeys.personalDetailsNameField,
@@ -87,4 +109,107 @@ void main() {
       expect(find.text('Test User'), findsOneWidget);
     });
   }
+
+  group('Payment', () {
+    const card = PaymentMethodEntity(id: 'c1', bankName: 'Bank', last4: '1234');
+
+    testWidgets('keys are wired; delete asks, confirm removes', (tester) async {
+      getIt.registerFactory(() => PaymentMethodsCubit(const [card]));
+      await tester.pumpWidget(authApp(const PaymentScreen()));
+      await tester.pumpAndSettle();
+      for (final key in [
+        ProfileWidgetKeys.paymentPage,
+        ProfileWidgetKeys.paymentAddButton,
+        ProfileWidgetKeys.paymentCardTile(card.id),
+        ProfileWidgetKeys.paymentCardDeleteButton(card.id),
+      ]) {
+        expect(find.byKey(key), findsOneWidget, reason: '$key');
+      }
+      await tester.tap(
+        find.byKey(ProfileWidgetKeys.paymentCardDeleteButton(card.id)),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(CommonWidgetKeys.dialogConfirmButton));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(ProfileWidgetKeys.paymentCardTile(card.id)),
+        findsNothing,
+      );
+      expect(find.byKey(ProfileWidgetKeys.paymentEmptyState), findsOneWidget);
+    });
+  });
+
+  group('Card details', () {
+    const saved = PaymentMethodEntity(
+      id: 'c1',
+      bankName: 'Bank',
+      last4: '3456',
+      holderName: 'Cameron Williamson',
+      expiryMonth: 12,
+      expiryYear: 2030,
+    );
+    const fields = [
+      ProfileWidgetKeys.cardDetailsNumberField,
+      ProfileWidgetKeys.cardDetailsHolderNameField,
+      ProfileWidgetKeys.cardDetailsExpiryField,
+      ProfileWidgetKeys.cardDetailsCvvField,
+    ];
+    final modes = <(String, CardDetailsScreen, List<Key>, List<Key>)>[
+      (
+        'add',
+        const CardDetailsScreen(),
+        [ProfileWidgetKeys.addCardPage, ProfileWidgetKeys.addCardSubmitButton],
+        [ProfileWidgetKeys.cardDetailsEditButton],
+      ),
+      (
+        'view',
+        const CardDetailsScreen(card: saved),
+        [
+          ProfileWidgetKeys.cardDetailsPage,
+          ProfileWidgetKeys.cardDetailsEditButton,
+        ],
+        [
+          ProfileWidgetKeys.addCardSubmitButton,
+          ProfileWidgetKeys.editCardSaveButton,
+        ],
+      ),
+      (
+        'edit',
+        const CardDetailsScreen(card: saved, editing: true),
+        [ProfileWidgetKeys.editCardPage, ProfileWidgetKeys.editCardSaveButton],
+        [ProfileWidgetKeys.cardDetailsEditButton],
+      ),
+    ];
+    for (final (mode, screen, present, absent) in modes) {
+      testWidgets('keys are wired ($mode)', (tester) async {
+        await tester.pumpWidget(authApp(screen));
+        await tester.pumpAndSettle();
+        for (final key in [...present, ...fields]) {
+          expect(find.byKey(key), findsOneWidget, reason: '$key');
+        }
+        for (final key in absent) {
+          expect(find.byKey(key), findsNothing, reason: '$key');
+        }
+      });
+    }
+
+    testWidgets('saved card shows masked number, name and expiry', (
+      tester,
+    ) async {
+      await tester.pumpWidget(authApp(const CardDetailsScreen(card: saved)));
+      await tester.pumpAndSettle();
+      expect(find.text('xxxx-xxxx-xxxx-3456'), findsOneWidget);
+      expect(find.text('Cameron Williamson'), findsOneWidget);
+      expect(find.text('12-2030'), findsOneWidget);
+    });
+
+    testWidgets('add: empty submit shows errors', (tester) async {
+      await tester.pumpWidget(authApp(const CardDetailsScreen()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(ProfileWidgetKeys.addCardSubmitButton));
+      await tester.pumpAndSettle();
+      expect(find.text('Card number is required'), findsOneWidget);
+      expect(find.text('CVV is required'), findsOneWidget);
+    });
+  });
 }
