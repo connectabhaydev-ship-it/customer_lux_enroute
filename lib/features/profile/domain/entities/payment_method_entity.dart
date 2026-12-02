@@ -1,40 +1,51 @@
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
-/// A saved card: bank name, last four digits and the bank / network logo.
+import '../../../../core/enums/enums.dart';
+
+/// A saved card (`GET /api/card` → `cardList[]`). The full number and CVV
+/// are never returned; only the masked number.
 @immutable
 class PaymentMethodEntity extends Equatable {
   const PaymentMethodEntity({
     required this.id,
-    required this.bankName,
-    required this.last4,
-    this.logoUrl,
+    required this.maskedCard,
+    this.scheme = CardScheme.other,
     this.holderName,
     this.expiryMonth,
     this.expiryYear,
+    this.isDefault = false,
   });
 
   final String id;
-  final String bankName;
-  final String last4;
 
-  /// Bank or card-network logo from the API.
-  final String? logoUrl;
-
-  /// Shown on the card details screen. The full number and CVV are never
-  /// returned, so only [last4] is shown there.
+  /// As sent by the API (e.g. `**** **** **** 4242`).
+  final String maskedCard;
+  final CardScheme scheme;
   final String? holderName;
   final int? expiryMonth;
   final int? expiryYear;
+  final bool isDefault;
+
+  /// The last four digits of [maskedCard] (fewer if it has fewer).
+  String get last4 {
+    final digits = maskedCard.replaceAll(_nonDigits, '');
+    return digits.length <= _last4Length
+        ? digits
+        : digits.substring(digits.length - _last4Length);
+  }
+
+  static const int _last4Length = 4;
+  static final _nonDigits = RegExp(r'\D');
 
   @override
   List<Object?> get props => [
     id,
-    bankName,
-    last4,
-    logoUrl,
+    maskedCard,
+    scheme,
     holderName,
     expiryMonth,
     expiryYear,
+    isDefault,
   ];
 }

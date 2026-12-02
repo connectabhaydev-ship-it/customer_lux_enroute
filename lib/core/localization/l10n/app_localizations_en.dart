@@ -600,10 +600,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kAddCard => 'Add card';
 
   @override
-  String get kNoSavedCards => 'No saved cards';
+  String get kNoSavedCards => 'No Saved Cards';
 
   @override
-  String get kNoSavedCardsMessage => 'Add a card to pay for your rides faster.';
+  String get kNoSavedCardsMessage => 'Add a card to pay for your rides faster';
+
+  @override
+  String get kAddYourCard => 'Add your card';
+
+  @override
+  String get kCardSchemeVisa => 'Visa';
+
+  @override
+  String get kCardSchemeMastercard => 'Mastercard';
+
+  @override
+  String get kCardSchemeAmex => 'American Express';
+
+  @override
+  String get kCardSchemeDiscover => 'Discover';
+
+  @override
+  String get kCardSchemeOther => 'Card';
+
+  @override
+  String get kCardAdded => 'Card added';
+
+  @override
+  String get kCardRemoved => 'Card removed';
 
   @override
   String get kRemove => 'Remove';

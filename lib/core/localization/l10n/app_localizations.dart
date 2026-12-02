@@ -1201,14 +1201,62 @@ abstract class AppLocalizations {
   /// No description provided for @kNoSavedCards.
   ///
   /// In en, this message translates to:
-  /// **'No saved cards'**
+  /// **'No Saved Cards'**
   String get kNoSavedCards;
 
   /// No description provided for @kNoSavedCardsMessage.
   ///
   /// In en, this message translates to:
-  /// **'Add a card to pay for your rides faster.'**
+  /// **'Add a card to pay for your rides faster'**
   String get kNoSavedCardsMessage;
+
+  /// No description provided for @kAddYourCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your card'**
+  String get kAddYourCard;
+
+  /// No description provided for @kCardSchemeVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa'**
+  String get kCardSchemeVisa;
+
+  /// No description provided for @kCardSchemeMastercard.
+  ///
+  /// In en, this message translates to:
+  /// **'Mastercard'**
+  String get kCardSchemeMastercard;
+
+  /// No description provided for @kCardSchemeAmex.
+  ///
+  /// In en, this message translates to:
+  /// **'American Express'**
+  String get kCardSchemeAmex;
+
+  /// No description provided for @kCardSchemeDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get kCardSchemeDiscover;
+
+  /// No description provided for @kCardSchemeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get kCardSchemeOther;
+
+  /// No description provided for @kCardAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Card added'**
+  String get kCardAdded;
+
+  /// No description provided for @kCardRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Card removed'**
+  String get kCardRemoved;
 
   /// No description provided for @kRemove.
   ///

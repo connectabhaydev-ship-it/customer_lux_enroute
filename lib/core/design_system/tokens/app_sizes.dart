@@ -106,7 +106,7 @@ abstract final class AppSizes {
   static const double splashLogo = 231;
 
   /// Empty-state illustration box.
-  static const double emptyStateImage = 200;
+  static const double emptyStateImage = 240;
   static const double vehicleThumbWidth = 120; // design: trip card car image
   static const double vehicleThumbHeight = 80;
   static const double vehicleCardImageWidthFactor =

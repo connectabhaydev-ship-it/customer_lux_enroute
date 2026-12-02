@@ -53,6 +53,7 @@ dependencies:
   package_info_plus: ^10.2.2
   image_picker: ^1.2.4
   image_cropper: ^14.0.0
+  flutter_stripe: ^15.0.0
   
 dev_dependencies:
   flutter_test:

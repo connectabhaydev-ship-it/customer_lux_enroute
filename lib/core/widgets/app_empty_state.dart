@@ -4,7 +4,9 @@ import '../design_system/design_system.dart';
 import '../extensions/context_extensions.dart';
 import '../motion/motion.dart';
 
-/// Centered illustration, title, message and optional action
+/// Centered illustration, title, message and optional action. Sizes and
+/// gaps follow the design (image box 240, image→title 4, title→message 12,
+/// message→action 48).
 /// (design: "No upcoming rides — Plan your next trip …").
 ///
 /// ```dart
@@ -44,7 +46,7 @@ class AppEmptyState extends StatelessWidget {
                 dimension: AppSizes.emptyStateImage,
                 child: image,
               ),
-              AppSpacing.vGapLg,
+              AppSpacing.vGapXs,
             ],
             Text(
               title,
@@ -52,7 +54,7 @@ class AppEmptyState extends StatelessWidget {
               style: context.text.headlineSmall,
             ),
             if (message != null) ...[
-              AppSpacing.vGapSm,
+              AppSpacing.vGapSmd,
               Text(
                 message!,
                 textAlign: TextAlign.center,
@@ -61,7 +63,7 @@ class AppEmptyState extends StatelessWidget {
                 ),
               ),
             ],
-            if (action != null) ...[AppSpacing.vGapLg, action!],
+            if (action != null) ...[AppSpacing.vGapXxxl, action!],
           ],
         ),
       ),

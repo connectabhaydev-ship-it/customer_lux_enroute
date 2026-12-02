@@ -35,6 +35,12 @@ abstract final class ApiEndpoints {
   /// `PUT`: same path as [register].
   static const String updateProfile = register;
 
+  // ── Cards ──
+  /// `GET` lists the rider's cards, `POST` adds one.
+  static const String cards = '/api/card';
+  static const String setDefaultCard = '/api/card/default';
+  static String cardById(String id) => '$cards/$id';
+
   // ── File upload (public) ──
   static const String imageUpload = '/api/s3upload/image-upload';
 

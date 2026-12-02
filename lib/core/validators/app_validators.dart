@@ -1,7 +1,6 @@
 import 'package:meta/meta.dart';
 
 import '../constants/app_constants.dart';
-import '../constants/app_strings.dart';
 import '../constants/country_phone_metadata.dart';
 import '../localization/app_l10n.dart';
 import '../utils/card_utils.dart';
@@ -30,9 +29,6 @@ abstract final class AppValidators {
   static final _mobileRegex = RegExp(r'^\d{7,15}$');
   static final _digitsRegex = RegExp(r'^\d+$');
   static final _nonDigitsRegex = RegExp(r'\D');
-  static final _expiryRegex = RegExp(
-    '^(\\d{2})${RegExp.escape(AppStrings.groupSeparator)}(\\d{4})\$',
-  );
 
   static String? required(String? value) =>
       _isBlank(value) ? appL10n.kFieldRequired : null;
@@ -140,10 +136,9 @@ abstract final class AppValidators {
   static String? cardExpiry(String? value, {DateTime? now}) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return appL10n.kExpiryDateRequired;
-    final match = _expiryRegex.firstMatch(v);
-    if (match == null) return appL10n.kInvalidExpiryDate;
-    final month = int.parse(match.group(1)!);
-    final year = int.parse(match.group(2)!);
+    final expiry = CardUtils.parseExpiry(v);
+    if (expiry == null) return appL10n.kInvalidExpiryDate;
+    final (:month, :year) = expiry;
     if (month < DateTime.january || month > DateTime.december) {
       return appL10n.kInvalidExpiryDate;
     }

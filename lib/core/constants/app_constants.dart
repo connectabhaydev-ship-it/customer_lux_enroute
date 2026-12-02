@@ -35,6 +35,9 @@ abstract final class AppConstants {
   static const int cvvMinLength = 3;
   static const int cvvMaxLength = 4;
 
+  /// Skeleton rows shown while a list (saved cards …) first loads.
+  static const int skeletonItemCount = 2;
+
   // Phone
   /// ISO code of the country the phone field starts on (see
   /// `CountryPhones.defaultCountry`).

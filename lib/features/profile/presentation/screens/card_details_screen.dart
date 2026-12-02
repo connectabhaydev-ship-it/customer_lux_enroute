@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/network/network.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/validators/app_validators.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../../injection_container.dart';
+import '../../domain/entities/add_card_param.dart';
 import '../../domain/entities/payment_method_entity.dart';
+import '../bloc/add_card/add_card_cubit.dart';
 import 'payment_screen.dart';
 
 /// Add Card ([card] null, "Add Account"), Card Details (read-only, "Edit")
@@ -95,15 +100,51 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
   void _openEdit() =>
       context.push(CardDetailsScreen.editRouteName, extra: widget.card);
 
-  void _submit() {
+  /// [context] is below the [AddCardCubit] provider.
+  void _submit(BuildContext context) {
     context.unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    // TODO(payment): send to the add-card / update-card API once it's
-    // available, refresh the saved cards, then pop.
+    // TODO(payment): the cards API has no update endpoint; Edit Card can't
+    // save until one exists.
+    if (!_adding) return;
+    final expiry = CardUtils.parseExpiry(_expiry.text);
+    if (expiry == null) return;
+    context.read<AddCardCubit>().addCard(
+      AddCardParams(
+        number: CardUtils.digitsOnly(_number.text),
+        cvc: _cvv.text,
+        expiryMonth: expiry.month,
+        expiryYear: expiry.year,
+        holderName: _holderName.text.trim(),
+      ),
+    );
+  }
+
+  /// Toasts the result; on success returns `true` so Payment reloads.
+  void _onStatus(BuildContext context, AddCardState state) {
+    if (state.apiStatus.isError) {
+      alertService.showErrorMessage(state.errorMessage ?? '');
+    }
+    if (state.apiStatus.isSuccess) {
+      final message = state.successMessage ?? '';
+      alertService.showSuccessMessage(
+        message.isEmpty ? context.l10n.kCardAdded : message,
+      );
+      context.pop(true);
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => getIt<AddCardCubit>(),
+    child: BlocListener<AddCardCubit, AddCardState>(
+      listenWhen: (a, b) => a != b,
+      listener: _onStatus,
+      child: Builder(builder: _buildPage),
+    ),
+  );
+
+  Widget _buildPage(BuildContext context) {
     final l10n = context.l10n;
     final editable = !_readOnly;
     return AppScaffold(
@@ -126,12 +167,15 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
       scrollable: true,
       bottomAction: _readOnly
           ? null
-          : AppButton.primary(
-              key: _adding
-                  ? ProfileWidgetKeys.addCardSubmitButton
-                  : ProfileWidgetKeys.editCardSaveButton,
-              label: _adding ? l10n.kAddAccount : l10n.kSaveChanges,
-              onPressed: _submit,
+          : BlocBuilder<AddCardCubit, AddCardState>(
+              builder: (context, state) => AppButton.primary(
+                key: _adding
+                    ? ProfileWidgetKeys.addCardSubmitButton
+                    : ProfileWidgetKeys.editCardSaveButton,
+                label: _adding ? l10n.kAddAccount : l10n.kSaveChanges,
+                isLoading: state.apiStatus.isLoading,
+                onPressed: () => _submit(context),
+              ),
             ),
       body: Form(
         key: _formKey,
@@ -224,7 +268,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
                           cardNumber: _adding ? _number.text : null,
                         ),
                         enabled: editable,
-                        onFieldSubmitted: (_) => _submit(),
+                        onFieldSubmitted: (_) => _submit(context),
                       ),
                     ],
                   ),
