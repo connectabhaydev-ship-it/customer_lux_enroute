@@ -8,26 +8,29 @@ import '../../../features/home/presentation/screens/home_screen.dart';
 import '../../../features/splash/presentation/screens/splash_screen.dart';
 import '../../../injection_container.dart';
 import '../auth_service/base_auth_service.dart';
+import 'route_logger.dart';
 
 /// Single app router. Features expose their routes (e.g. [AuthRoutes]);
 /// they're composed here. Redirects follow the session
 /// (`BaseAuthService.authState`): signed out → Welcome, signed in → Home.
-final GoRouter router = GoRouter(
-  navigatorKey: navigationService.navigatorStateKey,
-  initialLocation: SplashScreen.routeName,
-  refreshListenable: getIt<BaseAuthService>().authState,
-  redirect: (_, state) => authRedirect(
-    location: state.matchedLocation,
-    signedIn: getIt<BaseAuthService>().isAuthenticated,
-  ),
-  routes: [
-    appRoute(
-      path: SplashScreen.routeName,
-      builder: (_, _) => const SplashScreen(),
+final GoRouter router = RouteLogger.attach(
+  GoRouter(
+    navigatorKey: navigationService.navigatorStateKey,
+    initialLocation: SplashScreen.routeName,
+    refreshListenable: getIt<BaseAuthService>().authState,
+    redirect: (_, state) => authRedirect(
+      location: state.matchedLocation,
+      signedIn: getIt<BaseAuthService>().isAuthenticated,
     ),
-    ...AuthRoutes.routes,
-    DashboardRoutes.shell,
-  ],
+    routes: [
+      appRoute(
+        path: SplashScreen.routeName,
+        builder: (_, _) => const SplashScreen(),
+      ),
+      ...AuthRoutes.routes,
+      DashboardRoutes.shell,
+    ],
+  ),
 );
 
 /// Where to go for [location]; null = stay. The native splash covers start-up,
