@@ -35,7 +35,8 @@ final class EnvDevelopment implements EnvValues {
       _EnvDevelopment._googleMapsApiKeyAndroid;
 
   @EnviedField(varName: EnvKeys.googleMapsApiKeyIos)
-  static final String _googleMapsApiKeyIos = _EnvDevelopment._googleMapsApiKeyIos;
+  static final String _googleMapsApiKeyIos =
+      _EnvDevelopment._googleMapsApiKeyIos;
 
   @override
   String get appName => _appName;

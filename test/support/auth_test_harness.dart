@@ -11,9 +11,11 @@ import 'package:customer_lux_enroute/features/auth/presentation/bloc/logout/logo
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/reset_password/reset_password_bloc.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/sign_up/sign_up_bloc.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/verify_otp/verify_otp_bloc.dart';
+import 'package:customer_lux_enroute/features/booking/data/fake/fake_vehicle_options.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/booking_request_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_location_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_on_map_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
 import 'package:customer_lux_enroute/features/home/presentation/bloc/home_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
@@ -94,6 +96,12 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     )
     ..registerFactory(
       () => ChooseOnMapCubit(locationService: getIt(), mapsService: getIt()),
+    )
+    ..registerFactory(
+      () => ChooseVehicleCubit(
+        options: FakeVehicleOptions.options,
+        distanceKm: FakeVehicleOptions.distanceKm,
+      ),
     );
   return repo;
 }

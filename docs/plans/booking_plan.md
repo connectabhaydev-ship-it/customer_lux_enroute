@@ -11,3 +11,12 @@ Date: 2026-12-02 · Branch: `feature/2026-12-02-home` · Status: **Where to? scr
 - Choose Locations (`/booking/location`): pickup → drop-off fields with route dots, "Map" button, debounced Google place search, recent destinations; returns when every needed place is set.
 - Choose on map (`/booking/location/map`): centre pin, address under it (Geocoding), Change → back to search, "Select Pickup / Drop".
 - Services: `BaseLocationService`, `BaseMapsService` (Google). Open: recent destinations API, hours / date pickers, Continue step.
+
+## Choose your Ride (2026-12-02)
+- `/booking/vehicle` (`ChooseVehicleScreen`, `ChooseVehicleArgs`), opened by Continue on Where to?: route summary pill, vehicle cards (selected = black), Book Now.
+- `ChooseVehicleCubit` (cache: off); `VehicleOption` entity; debug builds show `FakeVehicleOptions` until the fare API exists.
+- Open: fare / vehicle API (distance comes with it), car images, Book Now, full-form check before Continue.
+
+## Booking confirmation (2026-12-02)
+- `/booking/vehicle/confirmation` (`BookingConfirmationScreen`, `BookingConfirmationArgs`), opened by Book Now: black panel (title, `RouteStops` on dark, pickup time + "Driver pending", car), Share Ride, Cancel Ride.
+- Open: booking API, date & time from the picker, car image, Share / Cancel actions, where back goes.

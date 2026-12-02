@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -10,9 +12,11 @@ import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
 import '../args/choose_location_args.dart';
+import '../args/choose_vehicle_args.dart';
 import '../bloc/booking_request_cubit.dart';
 import '../bloc/booking_request_state.dart';
 import 'choose_location_screen.dart';
+import 'choose_vehicle_screen.dart';
 
 /// "Where to?" booking form, opened from the Home drop-off field: full-bleed
 /// map, Pickup / Drop Off ↔ Hourly switch on top, and the form in a sheet.
@@ -264,13 +268,31 @@ class _FormSheet extends StatelessWidget {
                 AppButton.primary(
                   key: BookingWidgetKeys.continueButton,
                   label: l10n.kContinue,
-                  // TODO(booking): open the vehicle / fare step once it exists.
-                  onPressed: () {},
+                  onPressed: () => _chooseVehicle(context),
                 ),
                 AppSpacing.vGapMd,
               ],
             ).withPadding(AppSpacing.screen),
           ),
+        ),
+      ),
+    );
+  }
+
+  /// Opens Choose your Ride for the chosen places.
+  // TODO(booking): require the full form (hours, date & time) before
+  // continuing.
+  void _chooseVehicle(BuildContext context) {
+    final state = context.read<BookingRequestCubit>().state;
+    final pickup = state.pickup;
+    if (pickup == null) return;
+    unawaited(
+      context.push<void>(
+        ChooseVehicleScreen.routeName,
+        extra: ChooseVehicleArgs(
+          pickup: pickup,
+          dropOff: state.type.isHourly ? null : state.dropOff,
+          scheduledAt: state.scheduledAt,
         ),
       ),
     );

@@ -1312,6 +1312,48 @@ abstract class AppLocalizations {
   /// **'Choose Locations'**
   String get kChooseLocations;
 
+  /// No description provided for @kChooseRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Ride'**
+  String get kChooseRide;
+
+  /// No description provided for @kChooseYourRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose\nyour Ride'**
+  String get kChooseYourRide;
+
+  /// No description provided for @kRouteSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to} | {distance}km'**
+  String kRouteSummary(String from, String to, String distance);
+
+  /// No description provided for @kEstimatedFare.
+  ///
+  /// In en, this message translates to:
+  /// **'(Estimated Fare)'**
+  String get kEstimatedFare;
+
+  /// No description provided for @kBookNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Now'**
+  String get kBookNow;
+
+  /// No description provided for @kRideBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {vehicle} Ride is booked.'**
+  String kRideBooked(String vehicle);
+
+  /// No description provided for @kShareRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Ride'**
+  String get kShareRide;
+
   /// No description provided for @kCurrentLocation.
   ///
   /// In en, this message translates to:

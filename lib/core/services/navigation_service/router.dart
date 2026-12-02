@@ -64,3 +64,12 @@ GoRoute appRoute({
   parentNavigatorKey: parentNavigatorKey,
   redirect: redirect,
 );
+
+/// Route-level guard: a screen opened without its `extra` of type [T] (e.g.
+/// a restored deep link) goes to [fallback]. go_router also runs a parent's
+/// redirect when one of its child routes opens, with the child's `extra`, so
+/// the guard only checks when the route itself is the destination.
+GoRouterRedirect requireExtra<T>(String fallback) =>
+    (_, state) => state.uri.path != state.matchedLocation || state.extra is T
+    ? null
+    : fallback;

@@ -3,10 +3,14 @@ import 'package:meta/meta.dart';
 
 import '../../../core/services/navigation_service/router.dart';
 import '../../../injection_container.dart';
+import 'args/booking_confirmation_args.dart';
 import 'args/choose_location_args.dart';
+import 'args/choose_vehicle_args.dart';
+import 'screens/booking_confirmation_screen.dart';
 import 'screens/booking_request_screen.dart';
 import 'screens/choose_location_screen.dart';
 import 'screens/choose_on_map_screen.dart';
+import 'screens/choose_vehicle_screen.dart';
 
 /// Booking flow. Opens on the root navigator, above the bottom nav.
 @immutable
@@ -22,20 +26,41 @@ abstract final class BookingRoutes {
         appRoute(
           path: ChooseLocationScreen.path,
           parentNavigatorKey: navigationService.navigatorStateKey,
-          redirect: (_, state) => state.extra is ChooseLocationArgs
-              ? null
-              : BookingRequestScreen.routeName,
+          redirect: requireExtra<ChooseLocationArgs>(
+            BookingRequestScreen.routeName,
+          ),
           builder: (_, state) =>
               ChooseLocationScreen(args: state.extra! as ChooseLocationArgs),
           routes: [
             appRoute(
               path: ChooseOnMapScreen.path,
               parentNavigatorKey: navigationService.navigatorStateKey,
-              redirect: (_, state) => state.extra is ChooseOnMapArgs
-                  ? null
-                  : BookingRequestScreen.routeName,
+              redirect: requireExtra<ChooseOnMapArgs>(
+                BookingRequestScreen.routeName,
+              ),
               builder: (_, state) =>
                   ChooseOnMapScreen(args: state.extra! as ChooseOnMapArgs),
+            ),
+          ],
+        ),
+        appRoute(
+          path: ChooseVehicleScreen.path,
+          parentNavigatorKey: navigationService.navigatorStateKey,
+          redirect: requireExtra<ChooseVehicleArgs>(
+            BookingRequestScreen.routeName,
+          ),
+          builder: (_, state) =>
+              ChooseVehicleScreen(args: state.extra! as ChooseVehicleArgs),
+          routes: [
+            appRoute(
+              path: BookingConfirmationScreen.path,
+              parentNavigatorKey: navigationService.navigatorStateKey,
+              redirect: requireExtra<BookingConfirmationArgs>(
+                BookingRequestScreen.routeName,
+              ),
+              builder: (_, state) => BookingConfirmationScreen(
+                args: state.extra! as BookingConfirmationArgs,
+              ),
             ),
           ],
         ),

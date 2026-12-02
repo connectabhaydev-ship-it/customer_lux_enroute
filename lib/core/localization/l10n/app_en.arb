@@ -244,6 +244,33 @@
   "kIsAirportPickupLocation": "Is it Airport Pickup Location",
   "kContinue": "Continue",
   "kChooseLocations": "Choose Locations",
+  "kChooseRide": "Choose Ride",
+  "kChooseYourRide": "Choose\nyour Ride",
+  "kRouteSummary": "{from} → {to} | {distance}km",
+  "@kRouteSummary": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "kEstimatedFare": "(Estimated Fare)",
+  "kBookNow": "Book Now",
+  "kRideBooked": "Your {vehicle} Ride is booked.",
+  "@kRideBooked": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "kShareRide": "Share Ride",
   "kCurrentLocation": "Current Location",
   "kWhereAreYouGoing": "Where are you going?",
   "kRecentDestinations": "Recent Destinations",
