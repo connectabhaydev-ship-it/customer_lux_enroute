@@ -8,13 +8,16 @@ import 'package:customer_lux_enroute/features/booking/data/fake/fake_vehicle_opt
 import 'package:customer_lux_enroute/features/booking/presentation/args/booking_confirmation_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/choose_location_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/choose_vehicle_args.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/args/pickup_date_time_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_location_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/pickup_date_time_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/booking_confirmation_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/booking_request_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_location_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_on_map_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_vehicle_screen.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/screens/pickup_date_time_screen.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -236,5 +239,54 @@ void main() {
     }
     expect(find.text('Your SUV Ride is booked.'), findsOneWidget);
     expect(find.text('Tue, 13 Oct · 9:00 AM'), findsOneWidget);
+  });
+
+  testWidgets('Pickup date keys are wired; picking a day and slot', (
+    tester,
+  ) async {
+    await setUpAuthScreens();
+    final now = DateTime(2026, 7, 18, 10, 10);
+    if (getIt.isRegistered<PickupDateTimeCubit>()) {
+      await getIt.unregister<PickupDateTimeCubit>();
+    }
+    getIt.registerFactory(() => PickupDateTimeCubit(now: () => now));
+    await tester.pumpWidget(
+      authApp(
+        PickupDateTimeScreen(
+          args: PickupDateTimeArgs(initial: DateTime(2026, 7, 20, 11)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    for (final key in [
+      BookingWidgetKeys.pickupDateTimePage,
+      BookingWidgetKeys.pickupDateTimeCalendar,
+      BookingWidgetKeys.pickupDateTimeEventText,
+      BookingWidgetKeys.pickupDateTimeScheduleButton,
+      BookingWidgetKeys.pickupTimeSlot('11:00'),
+      CommonWidgetKeys.calendarMonthText,
+      CommonWidgetKeys.calendarPreviousMonthButton,
+      CommonWidgetKeys.calendarNextMonthButton,
+      CommonWidgetKeys.calendarDay('2026-07-20'),
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+    expect(find.text('July 2026'), findsOneWidget);
+    expect(find.text('Mon'), findsOneWidget);
+
+    final cubit = BlocProvider.of<PickupDateTimeCubit>(
+      tester.element(find.byKey(BookingWidgetKeys.pickupDateTimeCalendar)),
+    );
+    expect(cubit.state.selected, DateTime(2026, 7, 20, 11));
+
+    // Today offers only future slots; the past days can't be picked.
+    await tester.tap(find.byKey(CommonWidgetKeys.calendarDay('2026-07-18')));
+    await tester.pumpAndSettle();
+    expect(cubit.state.slots.first, DateTime(2026, 7, 18, 10, 30));
+    expect(cubit.state.selected, DateTime(2026, 7, 18, 11));
+    await tester.tap(find.byKey(CommonWidgetKeys.calendarDay('2026-07-17')));
+    await tester.pumpAndSettle();
+    expect(cubit.state.day, DateTime(2026, 7, 18));
   });
 }

@@ -20,3 +20,7 @@ Date: 2026-12-02 · Branch: `feature/2026-12-02-home` · Status: **Where to? scr
 ## Booking confirmation (2026-12-02)
 - `/booking/vehicle/confirmation` (`BookingConfirmationScreen`, `BookingConfirmationArgs`), opened by Book Now: black panel (title, `RouteStops` on dark, pickup time + "Driver pending", car), Share Ride, Cancel Ride.
 - Open: booking API, date & time from the picker, car image, Share / Cancel actions, where back goes.
+
+## Pickup date (2026-12-02)
+- `/booking/date-time` (`PickupDateTimeScreen`, `PickupDateTimeArgs`), opened by the Where to? date field: "Book a Car" card, `AppCalendar`, time-slot chips (`AppConstants.pickupSlotInterval`, future only), Event line, Schedule → returns the `DateTime`; the field shows it. `FakePickupTime` removed.
+- `PickupDateTimeCubit` (cache: off). Open: booking window limit (`lastDate`), slot availability from the API.

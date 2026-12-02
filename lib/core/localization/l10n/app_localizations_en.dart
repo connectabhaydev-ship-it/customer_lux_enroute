@@ -682,6 +682,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kShareRide => 'Share Ride';
 
   @override
+  String get kPickupDate => 'Pickup date';
+
+  @override
+  String get kBookACar => 'Book a Car';
+
+  @override
+  String get kScheduleYourRideNow => 'Schedule your ride now';
+
+  @override
+  String get kEvent => 'Event:';
+
+  @override
+  String kDateAtTime(String date, String time) {
+    return '$date at $time';
+  }
+
+  @override
+  String get kSchedule => 'Schedule';
+
+  @override
+  String get kPreviousMonth => 'Previous month';
+
+  @override
+  String get kNextMonth => 'Next month';
+
+  @override
   String get kCurrentLocation => 'Current Location';
 
   @override

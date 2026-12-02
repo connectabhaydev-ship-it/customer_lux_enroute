@@ -1354,6 +1354,54 @@ abstract class AppLocalizations {
   /// **'Share Ride'**
   String get kShareRide;
 
+  /// No description provided for @kPickupDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup date'**
+  String get kPickupDate;
+
+  /// No description provided for @kBookACar.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a Car'**
+  String get kBookACar;
+
+  /// No description provided for @kScheduleYourRideNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule your ride now'**
+  String get kScheduleYourRideNow;
+
+  /// No description provided for @kEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event:'**
+  String get kEvent;
+
+  /// No description provided for @kDateAtTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} at {time}'**
+  String kDateAtTime(String date, String time);
+
+  /// No description provided for @kSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get kSchedule;
+
+  /// No description provided for @kPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get kPreviousMonth;
+
+  /// No description provided for @kNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get kNextMonth;
+
   /// No description provided for @kCurrentLocation.
   ///
   /// In en, this message translates to:

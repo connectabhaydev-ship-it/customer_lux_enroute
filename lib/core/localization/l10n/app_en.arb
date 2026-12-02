@@ -271,6 +271,24 @@
     }
   },
   "kShareRide": "Share Ride",
+  "kPickupDate": "Pickup date",
+  "kBookACar": "Book a Car",
+  "kScheduleYourRideNow": "Schedule your ride now",
+  "kEvent": "Event:",
+  "kDateAtTime": "{date} at {time}",
+  "@kDateAtTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kSchedule": "Schedule",
+  "kPreviousMonth": "Previous month",
+  "kNextMonth": "Next month",
   "kCurrentLocation": "Current Location",
   "kWhereAreYouGoing": "Where are you going?",
   "kRecentDestinations": "Recent Destinations",
