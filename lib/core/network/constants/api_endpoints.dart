@@ -20,6 +20,7 @@ abstract final class ApiEndpoints {
   static const String login = '/api/auth/login';
   static const String logout = '/api/auth/logout';
   static const String resetPassword = '/api/auth/password/reset/mobile';
+  static const String changePassword = '/api/auth/password/change';
 
   // ── OTP ──
   static const String otpCreate = '/api/otp/create';

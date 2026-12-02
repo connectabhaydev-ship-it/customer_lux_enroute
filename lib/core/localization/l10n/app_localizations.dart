@@ -718,6 +718,12 @@ abstract class AppLocalizations {
   /// **'Your password has been reset. Please sign in.'**
   String get kPasswordResetDone;
 
+  /// No description provided for @kPasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password has been changed.'**
+  String get kPasswordChanged;
+
   /// No description provided for @kHome.
   ///
   /// In en, this message translates to:

@@ -4,6 +4,7 @@ import 'data/repositories/profile_repository_impl.dart';
 import 'domain/repositories/profile_repository.dart';
 import 'domain/use_cases/profile_use_case.dart';
 import 'presentation/bloc/change_contact/change_contact_cubit.dart';
+import 'presentation/bloc/change_password/change_password_cubit.dart';
 import 'presentation/bloc/payment_methods_cubit.dart';
 import 'presentation/bloc/profile/profile_cubit.dart';
 
@@ -28,5 +29,6 @@ void injectProfile() {
     ..registerFactory(
       () => ChangeContactCubit(profileUseCase: getIt(), authUseCase: getIt()),
     )
+    ..registerFactory(() => ChangePasswordCubit(authUseCase: getIt()))
     ..registerFactory(PaymentMethodsCubit.new);
 }

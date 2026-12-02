@@ -220,6 +220,9 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - Android compiles and targets the highest installed SDK (currently 37). Keep AGP/Gradle versions that officially support it; don't suppress SDK warnings.
 - Before using a package, read its pub.dev README (native setup) and check the API in `~/.pub-cache/hosted/pub.dev/<package>-<version>/`.
 
+## API integration
+- **Always read the API doc first.** Before integrating an endpoint, read its request in `docs/api/lux_livery.postman_collection.json`: method, URL, access/auth, body fields with required flags and limits, the description, and any response examples. Build the request model, endpoint and parsing from that doc, not from guesses or another endpoint. Note anything the doc leaves open (no response example, unclear fields) in the reply and in `decisions.md`.
+
 ## Git
 - Branches: `feature/YYYY-MM-DD-<name>`, `fix/YYYY-MM-DD-<name>`, branched from `main`.
 
