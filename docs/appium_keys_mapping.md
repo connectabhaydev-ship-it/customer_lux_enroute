@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**135 keys** · 6 of them are key builders that end with an id (shown as `<id>`).
+**139 keys** · 7 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -87,6 +87,10 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `tripHistory_cancelRide_keepRideButton` | Trip History | Cancel Ride / Cancelled Ride | "Keep my ride" (back to details) | `AppButton` | tap | `TripHistoryWidgetKeys.cancelKeepRideButton` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
 | 2026-12-02 | added | `tripHistory_cancelRide_confirmButton` | Trip History | Cancel Ride / Cancelled Ride | "Confirm Cancellation" (opens the confirm dialog) | `AppButton` | tap | `TripHistoryWidgetKeys.cancelConfirmButton` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
 | 2026-12-02 | added | `tripHistory_cancelRide_backToPastButton` | Trip History | Cancel Ride / Cancelled Ride | "Back to past rides" (cancelled view; Trip History, Past tab) | `AppButton` | tap | `TripHistoryWidgetKeys.cancelBackToPastButton` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
+| 2026-12-02 | added | `tripHistory_rideSupport_page` | Trip History | Ride Support | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.supportPage` | `lib/features/trip_history/presentation/screens/ride_support_screen.dart` |
+| 2026-12-02 | added | `tripHistory_rideSupport_titleText` | Trip History | Ride Support | "How can we help?" | `Text` | read | `TripHistoryWidgetKeys.supportTitleText` | `lib/features/trip_history/presentation/screens/ride_support_screen.dart` |
+| 2026-12-02 | added | `tripHistory_rideSupport_topicTile_<topic>` | Trip History | Ride Support | Help option by topic name | `AppTile` | tap | `TripHistoryWidgetKeys.supportTopicTile(String topic)` | `lib/features/trip_history/presentation/screens/ride_support_screen.dart` |
+| 2026-12-02 | added | `tripHistory_rideSupport_backButton` | Trip History | Ride Support | "Back to trip details" | `AppButton` | tap | `TripHistoryWidgetKeys.supportBackButton` | `lib/features/trip_history/presentation/screens/ride_support_screen.dart` |
 | 2026-12-01 | added | `common_toast_page` | Common | Toast | Toast card root (swipe to dismiss, hold to pause) | `AppToast` | wait | `CommonWidgetKeys.toast` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_titleText` | Common | Toast | Title (or the message when there is no title) | `Text` | read | `CommonWidgetKeys.toastTitle` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_messageText` | Common | Toast | Message under the title | `Text` | read | `CommonWidgetKeys.toastMessage` | `lib/core/widgets/status/app_toast.dart` |
@@ -462,3 +466,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Keep my ride" (back to details) | `AppButton` | tap | `tripHistory_cancelRide_keepRideButton` | `TripHistoryWidgetKeys.cancelKeepRideButton` |
 | "Confirm Cancellation" (opens the confirm dialog) | `AppButton` | tap | `tripHistory_cancelRide_confirmButton` | `TripHistoryWidgetKeys.cancelConfirmButton` |
 | "Back to past rides" (cancelled view; Trip History, Past tab) | `AppButton` | tap | `tripHistory_cancelRide_backToPastButton` | `TripHistoryWidgetKeys.cancelBackToPastButton` |
+
+### Ride Support
+
+`lib/features/trip_history/presentation/screens/ride_support_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `tripHistory_rideSupport_page` | `TripHistoryWidgetKeys.supportPage` |
+| "How can we help?" | `Text` | read | `tripHistory_rideSupport_titleText` | `TripHistoryWidgetKeys.supportTitleText` |
+| Help option by topic name | `AppTile` | tap | `tripHistory_rideSupport_topicTile_<topic>` | `TripHistoryWidgetKeys.supportTopicTile(String topic)` |
+| "Back to trip details" | `AppButton` | tap | `tripHistory_rideSupport_backButton` | `TripHistoryWidgetKeys.supportBackButton` |

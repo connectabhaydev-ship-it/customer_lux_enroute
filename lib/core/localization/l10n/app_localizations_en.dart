@@ -435,6 +435,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kGetHelpWithRide => 'Get help with this ride';
 
   @override
+  String get kRideSupport => 'Ride Support';
+
+  @override
+  String get kHowCanWeHelp => 'How can we help?';
+
+  @override
+  String get kSupportPickupOrDriver => 'Pickup or driver issue';
+
+  @override
+  String get kSupportPickupOrDriverHint => 'Get help with your scheduled ride.';
+
+  @override
+  String get kSupportFarePayment => 'Fare, payment or cancellation';
+
+  @override
+  String get kSupportFarePaymentHint =>
+      'Include the booking reference with your support request.';
+
+  @override
+  String get kBackToTripDetails => 'Back to trip details';
+
+  @override
   String get kMoreOptions => 'More options';
 
   @override

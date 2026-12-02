@@ -95,7 +95,7 @@ class _CardTile extends StatelessWidget {
       subtitle: '${AppStrings.maskedCardPrefix}${card.last4}',
       trailing: PressableContainer(
         key: ProfileWidgetKeys.paymentCardDeleteButton(card.id),
-        semanticLabel: context.l10n.kRemoveCard,
+        tooltip: context.l10n.kRemoveCard,
         onTap: () => _confirmRemove(context),
         child: Padding(
           padding: AppSpacing.allXs,

@@ -5,6 +5,7 @@ import '../../../core/services/navigation_service/router.dart';
 import '../../../injection_container.dart';
 import '../domain/entities/trip_entity.dart';
 import 'screens/cancel_trip_screen.dart';
+import 'screens/ride_support_screen.dart';
 import 'screens/trip_details_screen.dart';
 import 'screens/trip_history_screen.dart';
 import 'screens/trip_receipt_screen.dart';
@@ -40,6 +41,12 @@ abstract final class TripHistoryRoutes {
           parentNavigatorKey: navigationService.navigatorStateKey,
           redirect: _requireTrip,
           builder: (_, state) => CancelTripScreen(trip: _trip(state)),
+        ),
+        appRoute(
+          path: RideSupportScreen.path,
+          parentNavigatorKey: navigationService.navigatorStateKey,
+          redirect: _requireTrip,
+          builder: (_, state) => RideSupportScreen(trip: _trip(state)),
         ),
       ],
     ),

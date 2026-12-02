@@ -63,7 +63,7 @@ class AppAvatar extends StatelessWidget {
             : PressableContainer(
                 key: CommonWidgetKeys.avatarEditButton,
                 onTap: onEdit,
-                semanticLabel: context.l10n.kEditPhoto,
+                tooltip: context.l10n.kEditPhoto,
                 child: SizedBox.square(
                   dimension: AppSizes.avatarBadge,
                   child: Assets.svgs.profileImageEdit.svg(),

@@ -5,9 +5,9 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | Component | Use for |
 |---|---|
 | `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, 72 dp default (`height:` → 42 for social sign-in), label 16/500 (`AppTextStyles.button`), 20 dp icon, loading, disabled |
-| `AppCircleButton` (`.close` / `.back`) | Round icon buttons (44 dp, gradient + neumorphic shadow): dialog ✕, back |
+| `AppCircleButton` (`.close` / `.back`) | Round icon buttons (44 dp, gradient + neumorphic shadow): dialog ✕, back; `semanticLabel` doubles as the tooltip |
 | `AppLoadingIndicator` (`.page`) | Every spinner: `small` / `medium` / `large` / `extraLarge` (overlay ring); optional `trackColor` |
-| `PressableContainer` | Making any custom item tappable (press effect; `pressedScale: PressableContainer.noScale` to turn the shrink off) |
+| `PressableContainer` | Making any custom item tappable (press effect; `pressedScale: PressableContainer.noScale` to turn the shrink off; `tooltip:` for icon-only items) |
 | `CustomFormField` | Base text field (no built-in title) |
 | `FieldTitle` | Title above a field, with the gap below (fields never carry titles) |
 | `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 24 from the edge, 8 to the text; `onTap` for a tappable icon |

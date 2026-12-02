@@ -69,6 +69,7 @@ class AppBottomNavBar extends StatelessWidget {
                     child: PressableContainer(
                       key: CommonWidgetKeys.bottomNavTab(item.id),
                       onTap: () => onTap(i),
+                      tooltip: item.label,
                       child: _Tab(item: item, active: i == currentIndex),
                     ),
                   ),

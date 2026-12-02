@@ -8,6 +8,7 @@ import '../design_system/tokens/app_motion.dart';
 /// images, containers): scales [child] down while pressed, then calls [onTap].
 ///
 /// - Announced as a button to screen readers ([semanticLabel] optional).
+/// - [tooltip] shows on long-press / hover; pass one for icon-only items.
 /// - Plays the platform tap feedback (Android click / haptic), like Material buttons.
 /// - `onTap: null` and no [onLongPress] = disabled: no animation, no semantics action.
 ///
@@ -20,6 +21,7 @@ class PressableContainer extends StatefulWidget {
     this.onLongPress,
     this.pressedScale = 0.95,
     this.semanticLabel,
+    this.tooltip,
     super.key,
   });
 
@@ -36,6 +38,11 @@ class PressableContainer extends StatefulWidget {
 
   /// Screen-reader label when [child] has no readable text (e.g. an icon or image).
   final String? semanticLabel;
+
+  /// Tooltip on long-press / hover for icon-only items (back, close, nav
+  /// tabs …). Not re-announced: screen readers read [semanticLabel], which
+  /// defaults to this text.
+  final String? tooltip;
 
   @override
   State<PressableContainer> createState() => _PressableContainerState();
@@ -97,10 +104,10 @@ class _PressableContainerState extends State<PressableContainer>
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
+    final pressable = Semantics(
       button: true,
       enabled: _enabled,
-      label: widget.semanticLabel,
+      label: widget.semanticLabel ?? widget.tooltip,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: _enabled ? (_) => _controller.forward() : null,
@@ -110,5 +117,13 @@ class _PressableContainerState extends State<PressableContainer>
         child: ScaleTransition(scale: _scale, child: widget.child),
       ),
     );
+    final tooltip = widget.tooltip;
+    return tooltip == null
+        ? pressable
+        : Tooltip(
+            message: tooltip,
+            excludeFromSemantics: true,
+            child: pressable,
+          );
   }
 }
