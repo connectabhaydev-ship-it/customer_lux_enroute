@@ -22,6 +22,8 @@ class App extends StatelessWidget {
         BlocProvider(create: (_) => LocaleCubit(storage: preferencesStorage)),
       ],
       child: ToastificationWrapper(
+        // Full width: the toast sets its own side margin.
+        config: const ToastificationConfig(itemWidth: double.infinity),
         child: Builder(
           builder: (context) {
             final themeMode = context.watch<ThemeCubit>().state;

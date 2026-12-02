@@ -124,10 +124,9 @@ abstract final class AppSizes {
   /// Round icon button (close / back): the minimum touch target.
   static const double circleButton = 44;
 
-  /// Toast: max width, ✕ button size, tone edge width.
-  static const double toastMaxWidth = 360;
+  /// Toast: ✕ tap area and its (smaller, quieter) glyph.
   static const Size toastCloseSize = Size.square(iconMd);
-  static const double toastEdge = 4;
+  static const double toastCloseGlyph = 12;
 
   /// Dialog icon badge: outer circle, inner ring, icon.
   static const double dialogBadge = 96;

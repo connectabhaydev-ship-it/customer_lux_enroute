@@ -27,6 +27,12 @@ abstract final class AppOpacity {
   /// Faint tint of the text colour over a surface (circle button gradient start).
   static const double faintTint = 0.06;
 
+  /// Tone-tinted container fill (toast background over the surface).
+  static const double toneContainer = 0.08;
+
+  /// Soft tone border around a tone-tinted container.
+  static const double toneBorder = 0.24;
+
   /// Fully see-through (keeps layout, e.g. the not-yet-typed part of `TypewriterText`).
   static const double invisible = 0;
 }
