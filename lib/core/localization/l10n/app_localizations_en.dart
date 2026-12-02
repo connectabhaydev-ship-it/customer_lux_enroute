@@ -351,6 +351,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your password has been reset. Please sign in.';
 
   @override
+  String get kPasswordChanged => 'Your password has been changed.';
+
+  @override
   String get kHome => 'Home';
 
   @override

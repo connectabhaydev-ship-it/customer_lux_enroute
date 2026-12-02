@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 
+import '../entities/change_password_param.dart';
 import '../entities/login_param.dart';
 import '../entities/resend_otp_param.dart';
 import '../entities/reset_password_param.dart';
@@ -35,6 +36,9 @@ abstract class AuthRepository {
   Future<Either<Exception, String>> forgotPassword(String mobile);
 
   Future<Either<Exception, String>> resetPassword(ResetPasswordParams params);
+
+  /// Changes the signed-in user's password; returns the readable message.
+  Future<Either<Exception, String>> changePassword(ChangePasswordParams params);
 
   /// Tells the server (best effort), then clears the local session.
   Future<Either<Exception, void>> logout();

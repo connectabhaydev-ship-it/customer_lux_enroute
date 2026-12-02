@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/network/network.dart';
 
+import '../../domain/entities/change_password_param.dart';
 import '../../domain/entities/login_param.dart';
 import '../../domain/entities/resend_otp_param.dart';
 import '../../domain/entities/reset_password_param.dart';
@@ -75,6 +76,11 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<Exception, String>> resetPassword(ResetPasswordParams params) =>
       guardCall(() => _remote.resetPassword(params));
+
+  @override
+  Future<Either<Exception, String>> changePassword(
+    ChangePasswordParams params,
+  ) => guardCall(() => _remote.changePassword(params));
 
   /// Best effort on the server; always clears the local session.
   @override

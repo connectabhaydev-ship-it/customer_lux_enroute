@@ -23,6 +23,7 @@ import 'package:customer_lux_enroute/features/profile/domain/entities/update_pro
 import 'package:customer_lux_enroute/features/profile/domain/repositories/profile_repository.dart';
 import 'package:customer_lux_enroute/features/profile/domain/use_cases/profile_use_case.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/change_contact/change_contact_cubit.dart';
+import 'package:customer_lux_enroute/features/profile/presentation/bloc/change_password/change_password_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile/profile_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
@@ -188,6 +189,7 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
         authUseCase: AuthUseCase(OtpAuthRepository()),
       ),
     )
+    ..registerFactory(() => ChangePasswordCubit(authUseCase: useCase))
     ..registerFactory(
       () => HomeCubit(authUseCase: useCase, locationService: getIt()),
     )

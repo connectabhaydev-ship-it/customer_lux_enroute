@@ -132,6 +132,7 @@
   "kResetPassword": "Reset Password",
   "kResetPasswordFootnote": "After resetting, sign in with your new password.",
   "kPasswordResetDone": "Your password has been reset. Please sign in.",
+  "kPasswordChanged": "Your password has been changed.",
   "kHome": "Home",
   "kTripHistory": "Trip History",
   "kUpcoming": "Upcoming",
