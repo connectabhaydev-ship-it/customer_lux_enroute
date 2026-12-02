@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
-import '../../domain/entities/otp_purpose.dart';
 import '../args/verify_otp_args.dart';
 import '../bloc/forgot_password/forgot_password_bloc.dart';
 import '../widgets/auth_form_layout.dart';

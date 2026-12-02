@@ -4,17 +4,16 @@ import 'package:flutter/material.dart';
 /// palette through the theme. No extra colours: trip statuses use these four
 /// (assigned = neutral, pending = warning, completed = success, cancelled = error).
 enum AppTone {
-  /// Gray: driver pending, informational.
+  /// Gray: driver assigned, neutral states.
   neutral,
 
-  /// Driver assigned.
-  // TODO(color): the design uses blue, which isn't in the stylesheet yet; gray until it's added.
+  /// Informational (gray until a blue is added to the stylesheet).
   info,
 
   /// Green: completed, confirmed.
   success,
 
-  /// Yellow: pending (e.g. driver pending), needs attention.
+  /// Yellow: driver pending, needs attention.
   warning,
 
   /// Red: cancelled, failed.

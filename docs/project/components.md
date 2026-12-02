@@ -22,7 +22,8 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppCheckbox` | Checkbox with optional label (`captionRelaxed` 12/400/18; no press-scale) |
 | `AppTextLink`, `AppRichTextLink` | Text links ("Forgot password?"); text + link ("Don't have an account? Sign Up"); `trailing:` for an arrow ("View trip details ›") |
 | `RouteStops` | Pickup → drop-off timeline (yellow → black dots, dashed yellow connector), `onDark` for dark screens; `accentCaptions` + `divided` for trip cards |
-| `AppStatusLabel` + `AppTone` | Small dot + Caption Medium (12/500) status text: pending = `neutral` (gray), assigned = `info` (blue in design, gray until the colour is added), completed = `success`, cancelled = `error`, `warning` (yellow) = needs attention |
+| `AppStatusLabel` + `AppTone` | Small dot + Caption Medium (12/500) status text: trip statuses via `TripStatusX.tone`: pending = `warning` (yellow), assigned = `neutral` (gray), completed = `success` (green), cancelled = `error` (red), `warning` (yellow) = needs attention; `style:` for a larger label (trip details) |
+| `AppMoreMenu` + `AppMenuItem` | ⋮ circle button opening a small menu (`MenuAnchor`); hovered/focused row is a black pill. Default key `common_moreMenu_moreButton` |
 | `AppInfoBanner` | Tinted notice box with title + message ("Driver assignment pending") |
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
 | `AppTile` (pill / card; `leadingSize:` for a bigger leading box) | Places, menu rows, payment methods, help options |

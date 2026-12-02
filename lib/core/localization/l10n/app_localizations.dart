@@ -754,6 +754,144 @@ abstract class AppLocalizations {
   /// **'Cancelled'**
   String get kTripCancelled;
 
+  /// No description provided for @kTripDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Details'**
+  String get kTripDetails;
+
+  /// No description provided for @kCancelRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Ride'**
+  String get kCancelRide;
+
+  /// No description provided for @kCancelRideMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel this ride?'**
+  String get kCancelRideMessage;
+
+  /// No description provided for @kYesCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Cancel'**
+  String get kYesCancel;
+
+  /// No description provided for @kCancelRideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this scheduled ride?'**
+  String get kCancelRideTitle;
+
+  /// No description provided for @kCancelRideSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review any cancellation fee before confirming.'**
+  String get kCancelRideSubtitle;
+
+  /// No description provided for @kKeepMyRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my ride'**
+  String get kKeepMyRide;
+
+  /// No description provided for @kConfirmCancellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Cancellation'**
+  String get kConfirmCancellation;
+
+  /// No description provided for @kCancelledRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled Ride'**
+  String get kCancelledRide;
+
+  /// No description provided for @kRideWasCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This ride was cancelled'**
+  String get kRideWasCancelled;
+
+  /// No description provided for @kNoCancellationCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'No cancellation charge'**
+  String get kNoCancellationCharge;
+
+  /// No description provided for @kBackToPastRides.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to past rides'**
+  String get kBackToPastRides;
+
+  /// No description provided for @kViewReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'View Receipt'**
+  String get kViewReceipt;
+
+  /// No description provided for @kAmountPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get kAmountPaid;
+
+  /// No description provided for @kTripCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'TRIP'**
+  String get kTripCaption;
+
+  /// No description provided for @kRideFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride fare'**
+  String get kRideFare;
+
+  /// No description provided for @kTotalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total paid'**
+  String get kTotalPaid;
+
+  /// No description provided for @kReceiptHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help with this charge? Contact support from your trip details.'**
+  String get kReceiptHelp;
+
+  /// No description provided for @kBookRouteAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Book this route again'**
+  String get kBookRouteAgain;
+
+  /// No description provided for @kDriverAssignmentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver assignment pending'**
+  String get kDriverAssignmentPending;
+
+  /// No description provided for @kDriverAssignmentPendingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is received. We will notify you when a driver is assigned.'**
+  String get kDriverAssignmentPendingMessage;
+
+  /// No description provided for @kGetHelpWithRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help with this ride'**
+  String get kGetHelpWithRide;
+
+  /// No description provided for @kMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get kMoreOptions;
+
   /// No description provided for @kTripDurationDistance.
   ///
   /// In en, this message translates to:

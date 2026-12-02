@@ -58,16 +58,28 @@ class _PressableContainerState extends State<PressableContainer>
 
   bool get _enabled => widget.onTap != null || widget.onLongPress != null;
 
-  Future<void> _onTapUp(TapUpDetails _) async {
+  /// False once disposed, so a cancelled press never touches the controller.
+  bool _alive = true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // A tap that opened another screen: drop the press at once. Otherwise
+    // the covered route's muted ticker would replay it on coming back.
+    if (ModalRoute.isCurrentOf(context) == false) _controller.value = 0;
+  }
+
+  void _onTapUp(TapUpDetails _) {
     if (widget.onTap == null) {
-      await _controller.reverse();
+      unawaited(_controller.reverse());
       return;
     }
     unawaited(Feedback.forTap(context));
     widget.onTap!();
     // Keep the pressed state visible briefly even on a quick tap.
-    await _controller.forward();
-    if (mounted) await _controller.reverse();
+    _controller.forward().whenCompleteOrCancel(() {
+      if (_alive) unawaited(_controller.reverse());
+    });
   }
 
   void _onLongPress() {
@@ -78,6 +90,7 @@ class _PressableContainerState extends State<PressableContainer>
 
   @override
   void dispose() {
+    _alive = false;
     _controller.dispose();
     super.dispose();
   }

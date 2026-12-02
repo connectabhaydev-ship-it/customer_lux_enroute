@@ -2,8 +2,8 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:meta/meta.dart';
 
+import '../../../../../core/enums/enums.dart';
 import '../../../../../core/network/network.dart';
-import '../../../domain/entities/otp_purpose.dart';
 import '../../../domain/entities/resend_otp_param.dart';
 import '../../../domain/entities/verify_otp_param.dart';
 import '../../../domain/use_cases/auth_use_case.dart';

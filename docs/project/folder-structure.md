@@ -77,7 +77,7 @@ core/
 │                               custom_button_theme (filled/elevated/outlined/text), custom_card_theme,
 │                               custom_bottom_sheet_theme, custom_input_decoration_theme, custom_dialog_theme,
 │                               custom_switch_theme, custom_tab_bar_theme
-├── enums/              one enum per file + enums.dart barrel
+├── enums/              ✅ app enums (TripStatus, TripHistoryTab, OtpPurpose, OtpChannel), one per file with its UI extension + enums.dart barrel
 ├── extensions/         ✅ context_ (theme, l10n, media query), map_ (removeNullOrEmpty),
 │                          widget_ (skeletonize, pull-to-refresh, withPadding(EdgeInsets)) + extensions.dart barrel
 ├── global/             global.dart barrel
@@ -161,5 +161,5 @@ Current features:
 - `auth`: Welcome, Login, Sign up, common Verify code, Forgot password, Reset password; `AuthService` (`data/services/`); `presentation/auth_routes.dart` (routes + public set); `args/`, `widgets/` (`AuthFormLayout`, `AuthLogo`, `SocialSignInButtons`, `LegalLinks`).
 - `dashboard`: signed-in shell (`DashboardShell` + `AppBottomNavBar`), `presentation/dashboard_routes.dart` (`StatefulShellRoute.indexedStack`, one branch per tab).
 - `home`: empty tab screen until built.
-- `trip_history`: Trip History tab (Upcoming / Past); `domain/entities/TripEntity` + `TripStatus`, `data/models/TripModel` (JSON for API and cache), `TripHistoryCubit` (HydratedCubit, both lists), `widgets/TripCard`; `inject_trip_history.dart`.
+- `trip_history`: Trip History tab (Upcoming / Past); `domain/entities/TripEntity` (status: `core/enums/TripStatus`), `data/models/TripModel` (JSON for API and cache), `TripHistoryCubit` (HydratedCubit, both lists), `TripDetailsScreen`, `TripReceiptScreen`, `CancelTripScreen` (cancel + cancelled view), all status-driven with the trip passed as route `extra`, `trip_history_routes.dart`, `widgets/` (`TripCard` plus the shared `TripSection`, `TripVehicleRow`, `TripRouteBox`, `TripRideSummary`, `TripStatusLabel`, `TripRouteMap`, `confirmCancelRide`); `inject_trip_history.dart`.
 - `profile`: Profile tab (header + photo, name, email, menu, Logout); `ProfileCubit` reads the session user; Personal Details / Edit Profile (`PersonalDetailsScreen(editing:)`); Change Password; Payment (`PaymentScreen`, `PaymentMethodsCubit`, `domain/entities/PaymentMethodEntity`); `presentation/profile_routes.dart` (sub-routes on the root navigator, over the bottom nav); `widgets/` (`ProfileHeader`, `ProfileMenuTile`); `inject_profile.dart`.

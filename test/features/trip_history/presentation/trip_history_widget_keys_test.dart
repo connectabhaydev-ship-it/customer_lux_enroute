@@ -1,9 +1,13 @@
+import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/trip_history/data/models/trip_model.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_state.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/screens/cancel_trip_screen.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_details_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_history_screen.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_receipt_screen.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -11,7 +15,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import '../../../support/auth_test_harness.dart';
 import '../../../support/in_memory_hydrated_storage.dart';
 
-TripEntity trip(String id, TripStatus status) => TripEntity(
+TripEntity trip(String id, TripStatus status, {num? amountPaid}) => TripEntity(
   id: id,
   vehicleType: 'Sedan',
   durationMinutes: 12,
@@ -22,6 +26,7 @@ TripEntity trip(String id, TripStatus status) => TripEntity(
   dropOffAddress: 'Drop-off address',
   scheduledAt: DateTime(2026, 10, 13, 9),
   status: status,
+  amountPaid: amountPaid,
 );
 
 Future<void> pumpScreen(WidgetTester tester, TripHistoryState state) async {
@@ -88,5 +93,185 @@ void main() {
     final cubit = TripHistoryCubit();
     expect(cubit.fromJson(cubit.toJson(state)!), state);
     expect(cubit.fromJson({'upcoming': 'bad'}), isNull);
+  });
+
+  group('TripDetails', () {
+    Future<void> pumpDetails(WidgetTester tester, TripStatus status) async {
+      await tester.pumpWidget(
+        authApp(TripDetailsScreen(trip: trip('t1', status))),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('TripHistoryWidgetKeys are wired (details)', (tester) async {
+      await pumpDetails(tester, TripStatus.driverAssigned);
+      for (final key in [
+        TripHistoryWidgetKeys.detailsPage,
+        TripHistoryWidgetKeys.detailsMoreButton,
+        TripHistoryWidgetKeys.detailsMap,
+        TripHistoryWidgetKeys.detailsDateTimeText,
+        TripHistoryWidgetKeys.detailsStatusLabel,
+        TripHistoryWidgetKeys.detailsVehicleRow,
+        TripHistoryWidgetKeys.detailsRouteBox,
+        TripHistoryWidgetKeys.detailsCancelRideButton,
+      ]) {
+        expect(find.byKey(key), findsOneWidget, reason: '$key');
+      }
+      expect(find.text('Driver assigned'), findsOneWidget);
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsPendingBanner),
+        findsNothing,
+      );
+      expect(find.text('Tue, 13 Oct · 9:00 AM'), findsOneWidget);
+
+      await tester.tap(find.byKey(TripHistoryWidgetKeys.detailsMoreButton));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsGetHelpMenuItem),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('pending trips show the notice and Cancel Ride', (
+      tester,
+    ) async {
+      await pumpDetails(tester, TripStatus.driverPending);
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsPendingBanner),
+        findsOneWidget,
+      );
+      expect(find.text('Driver pending'), findsOneWidget);
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsCancelRideButton),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('completed trips show amount paid, receipt and book again', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        authApp(
+          TripDetailsScreen(
+            trip: trip('t1', TripStatus.completed, amountPaid: 70.99),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsCancelRideButton),
+        findsNothing,
+      );
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsPendingBanner),
+        findsNothing,
+      );
+      expect(find.text(r'$70.99'), findsOneWidget);
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsBookAgainButton),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byKey(TripHistoryWidgetKeys.detailsMoreButton));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsViewReceiptMenuItem),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsGetHelpMenuItem),
+        findsOneWidget,
+      );
+    });
+  });
+
+  testWidgets('TripHistoryWidgetKeys are wired (receipt)', (tester) async {
+    await tester.pumpWidget(
+      authApp(
+        TripReceiptScreen(
+          trip: trip('t1', TripStatus.completed, amountPaid: 70.99),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final key in [
+      TripHistoryWidgetKeys.receiptPage,
+      TripHistoryWidgetKeys.receiptDateTimeText,
+      TripHistoryWidgetKeys.receiptPickupText,
+      TripHistoryWidgetKeys.receiptDropOffText,
+      TripHistoryWidgetKeys.receiptRideFareText,
+      TripHistoryWidgetKeys.receiptTotalPaidText,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+    expect(find.text(r'$70.99'), findsNWidgets(2));
+  });
+
+  testWidgets('TripHistoryWidgetKeys are wired (cancel ride)', (tester) async {
+    await tester.pumpWidget(
+      authApp(CancelTripScreen(trip: trip('t1', TripStatus.driverAssigned))),
+    );
+    await tester.pumpAndSettle();
+    for (final key in [
+      TripHistoryWidgetKeys.cancelPage,
+      TripHistoryWidgetKeys.cancelMap,
+      TripHistoryWidgetKeys.cancelTitleText,
+      TripHistoryWidgetKeys.cancelSubtitleText,
+      TripHistoryWidgetKeys.cancelVehicleRow,
+      TripHistoryWidgetKeys.cancelRouteBox,
+      TripHistoryWidgetKeys.cancelKeepRideButton,
+      TripHistoryWidgetKeys.cancelConfirmButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+
+    final confirm = find.byKey(TripHistoryWidgetKeys.cancelConfirmButton);
+    await tester.ensureVisible(confirm);
+    await tester.pumpAndSettle();
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    expect(find.byKey(CommonWidgetKeys.dialog), findsOneWidget);
+    expect(find.text('Yes, Cancel'), findsOneWidget);
+  });
+
+  testWidgets('cancelled trip shows the cancelled view', (tester) async {
+    await tester.pumpWidget(
+      authApp(CancelTripScreen(trip: trip('t1', TripStatus.cancelled))),
+    );
+    await tester.pumpAndSettle();
+    for (final key in [
+      TripHistoryWidgetKeys.cancelPage,
+      TripHistoryWidgetKeys.cancelTitleText,
+      TripHistoryWidgetKeys.cancelSubtitleText,
+      TripHistoryWidgetKeys.cancelBackToPastButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+    expect(find.text('This ride was cancelled'), findsOneWidget);
+    expect(find.byKey(TripHistoryWidgetKeys.cancelConfirmButton), findsNothing);
+    expect(
+      find.byKey(TripHistoryWidgetKeys.cancelKeepRideButton),
+      findsNothing,
+    );
+  });
+
+  testWidgets('a ?tab= update switches the Trip History tab', (tester) async {
+    await getIt.reset();
+    HydratedBloc.storage = InMemoryHydratedStorage();
+    getIt.registerFactory(() => TripHistoryCubit(const TripHistoryState()));
+    await tester.pumpWidget(authApp(const TripHistoryScreen()));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(TripHistoryWidgetKeys.upcomingEmptyState),
+      findsOneWidget,
+    );
+
+    await tester.pumpWidget(
+      authApp(const TripHistoryScreen(initialTab: TripHistoryTab.past)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(TripHistoryWidgetKeys.pastEmptyState), findsOneWidget);
+    expect(TripHistoryTab.tryParse('past'), TripHistoryTab.past);
+    expect(TripHistoryTab.tryParse('nope'), isNull);
   });
 }

@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**106 keys** · 6 of them are key builders that end with an id (shown as `<id>`).
+**135 keys** · 6 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-02 | added | `common_moreMenu_moreButton` | Common | More menu | ⋮ button (default; a screen passes its own) | `AppMoreMenu` | tap | `CommonWidgetKeys.moreButton` | `lib/core/widgets/dropdowns/app_more_menu.dart` |
 | 2026-12-02 | added | `common_loadingOverlay_page` | Common | Loading overlay | Blocking loading overlay | `AppLoadingOverlay` | wait | `CommonWidgetKeys.loadingOverlay` | `lib/core/widgets/dialogs/app_loading_overlay.dart` |
 | 2026-12-02 | added | `auth_resetPassword_passwordToggle` | Auth | Reset password | New password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
 | 2026-12-02 | added | `auth_resetPassword_confirmToggle` | Auth | Reset password | Confirm password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordConfirmToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
@@ -58,6 +59,34 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `tripHistory_tripHistory_pastList` | Trip History | Trip History | Past trips list | `ListView` | scroll | `TripHistoryWidgetKeys.pastList` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
 | 2026-12-02 | added | `tripHistory_tripHistory_tripCard_<id>` | Trip History | Trip History | Trip card by trip id | `TripCard` | read | `TripHistoryWidgetKeys.tripCard(String id)` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
 | 2026-12-02 | added | `tripHistory_tripHistory_viewDetailsLink_<id>` | Trip History | Trip History | "View trip details ›" on a card by trip id | `AppTextLink` | tap | `TripHistoryWidgetKeys.viewDetailsLink(String id)` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_page` | Trip History | Trip Details | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.detailsPage` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_moreButton` | Trip History | Trip Details | ⋮ menu button | `AppMoreMenu` | tap | `TripHistoryWidgetKeys.detailsMoreButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_viewReceiptMenuItem` | Trip History | Trip Details | "View Receipt" menu row (completed trips) | `MenuItemButton` | tap | `TripHistoryWidgetKeys.detailsViewReceiptMenuItem` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_getHelpMenuItem` | Trip History | Trip Details | "Get help with this ride" menu row | `MenuItemButton` | tap | `TripHistoryWidgetKeys.detailsGetHelpMenuItem` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_map` | Trip History | Trip Details | Route map | `TripRouteMap` | read | `TripHistoryWidgetKeys.detailsMap` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_dateTimeText` | Trip History | Trip Details | "Tue, 13 Oct · 9:00 AM" | `Text` | read | `TripHistoryWidgetKeys.detailsDateTimeText` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_statusLabel` | Trip History | Trip Details | Trip status ("Driver assigned") | `TripStatusLabel` | read | `TripHistoryWidgetKeys.detailsStatusLabel` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_vehicleRow` | Trip History | Trip Details | Vehicle type, time, distance and fare | `TripVehicleRow` | read | `TripHistoryWidgetKeys.detailsVehicleRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_routeBox` | Trip History | Trip Details | Pickup / drop-off | `TripRouteBox` | read | `TripHistoryWidgetKeys.detailsRouteBox` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_pendingBanner` | Trip History | Trip Details | "Driver assignment pending" notice (pending trips) | `AppInfoBanner` | read | `TripHistoryWidgetKeys.detailsPendingBanner` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_amountPaidText` | Trip History | Trip Details | "$70.99" amount paid (completed trips) | `Text` | read | `TripHistoryWidgetKeys.detailsAmountPaidText` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_bookAgainButton` | Trip History | Trip Details | "Book this route again" (completed trips) | `AppButton` | tap | `TripHistoryWidgetKeys.detailsBookAgainButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripDetails_cancelRideButton` | Trip History | Trip Details | "Cancel Ride" | `AppButton` | tap | `TripHistoryWidgetKeys.detailsCancelRideButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripReceipt_page` | Trip History | Trip Receipt | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.receiptPage` | `lib/features/trip_history/presentation/screens/trip_receipt_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripReceipt_dateTimeText` | Trip History | Trip Receipt | Trip date and time | `Text` | read | `TripHistoryWidgetKeys.receiptDateTimeText` | `lib/features/trip_history/presentation/screens/trip_receipt_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripReceipt_pickupText` | Trip History | Trip Receipt | Pickup address | `Text` | read | `TripHistoryWidgetKeys.receiptPickupText` | `lib/features/trip_history/presentation/screens/trip_receipt_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripReceipt_dropOffText` | Trip History | Trip Receipt | Drop-off address | `Text` | read | `TripHistoryWidgetKeys.receiptDropOffText` | `lib/features/trip_history/presentation/screens/trip_receipt_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripReceipt_rideFareText` | Trip History | Trip Receipt | Ride fare amount | `Text` | read | `TripHistoryWidgetKeys.receiptRideFareText` | `lib/features/trip_history/presentation/screens/trip_receipt_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripReceipt_totalPaidText` | Trip History | Trip Receipt | Total paid amount | `Text` | read | `TripHistoryWidgetKeys.receiptTotalPaidText` | `lib/features/trip_history/presentation/screens/trip_receipt_screen.dart` |
+| 2026-12-02 | added | `tripHistory_cancelRide_page` | Trip History | Cancel Ride / Cancelled Ride | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.cancelPage` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
+| 2026-12-02 | added | `tripHistory_cancelRide_map` | Trip History | Cancel Ride / Cancelled Ride | Route map | `TripRouteMap` | read | `TripHistoryWidgetKeys.cancelMap` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
+| 2026-12-02 | added | `tripHistory_cancelRide_titleText` | Trip History | Cancel Ride / Cancelled Ride | "Cancel this scheduled ride?" / "This ride was cancelled" | `Text` | read | `TripHistoryWidgetKeys.cancelTitleText` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
+| 2026-12-02 | added | `tripHistory_cancelRide_subtitleText` | Trip History | Cancel Ride / Cancelled Ride | "Review any cancellation fee…" / "No cancellation charge" | `Text` | read | `TripHistoryWidgetKeys.cancelSubtitleText` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
+| 2026-12-02 | added | `tripHistory_cancelRide_vehicleRow` | Trip History | Cancel Ride / Cancelled Ride | Vehicle type, time, distance and fare | `TripVehicleRow` | read | `TripHistoryWidgetKeys.cancelVehicleRow` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
+| 2026-12-02 | added | `tripHistory_cancelRide_routeBox` | Trip History | Cancel Ride / Cancelled Ride | Pickup / drop-off | `TripRouteBox` | read | `TripHistoryWidgetKeys.cancelRouteBox` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
+| 2026-12-02 | added | `tripHistory_cancelRide_keepRideButton` | Trip History | Cancel Ride / Cancelled Ride | "Keep my ride" (back to details) | `AppButton` | tap | `TripHistoryWidgetKeys.cancelKeepRideButton` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
+| 2026-12-02 | added | `tripHistory_cancelRide_confirmButton` | Trip History | Cancel Ride / Cancelled Ride | "Confirm Cancellation" (opens the confirm dialog) | `AppButton` | tap | `TripHistoryWidgetKeys.cancelConfirmButton` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
+| 2026-12-02 | added | `tripHistory_cancelRide_backToPastButton` | Trip History | Cancel Ride / Cancelled Ride | "Back to past rides" (cancelled view; Trip History, Past tab) | `AppButton` | tap | `TripHistoryWidgetKeys.cancelBackToPastButton` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
 | 2026-12-01 | added | `common_toast_page` | Common | Toast | Toast card root (swipe to dismiss, hold to pause) | `AppToast` | wait | `CommonWidgetKeys.toast` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_titleText` | Common | Toast | Title (or the message when there is no title) | `Text` | read | `CommonWidgetKeys.toastTitle` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_messageText` | Common | Toast | Message under the title | `Text` | read | `CommonWidgetKeys.toastMessage` | `lib/core/widgets/status/app_toast.dart` |
@@ -93,6 +122,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|
 | Back button (default; a screen with two passes its own) | `AppCircleButton.back` | tap | `common_shared_backButton` | `CommonWidgetKeys.backButton` |
 | Close (✕) button of dialogs and sheets | `AppCircleButton.close` | tap | `common_shared_closeButton` | `CommonWidgetKeys.closeButton` |
+
+### More menu
+
+`lib/core/widgets/dropdowns/app_more_menu.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| ⋮ button (default; a screen passes its own) | `AppMoreMenu` | tap | `common_moreMenu_moreButton` | `CommonWidgetKeys.moreButton` |
 
 ### Toast
 
@@ -376,3 +413,52 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Past trips list | `ListView` | scroll | `tripHistory_tripHistory_pastList` | `TripHistoryWidgetKeys.pastList` |
 | Trip card by trip id | `TripCard` | read | `tripHistory_tripHistory_tripCard_<id>` | `TripHistoryWidgetKeys.tripCard(String id)` |
 | "View trip details ›" on a card by trip id | `AppTextLink` | tap | `tripHistory_tripHistory_viewDetailsLink_<id>` | `TripHistoryWidgetKeys.viewDetailsLink(String id)` |
+
+### Trip Details
+
+`lib/features/trip_history/presentation/screens/trip_details_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `tripHistory_tripDetails_page` | `TripHistoryWidgetKeys.detailsPage` |
+| ⋮ menu button | `AppMoreMenu` | tap | `tripHistory_tripDetails_moreButton` | `TripHistoryWidgetKeys.detailsMoreButton` |
+| "View Receipt" menu row (completed trips) | `MenuItemButton` | tap | `tripHistory_tripDetails_viewReceiptMenuItem` | `TripHistoryWidgetKeys.detailsViewReceiptMenuItem` |
+| "Get help with this ride" menu row | `MenuItemButton` | tap | `tripHistory_tripDetails_getHelpMenuItem` | `TripHistoryWidgetKeys.detailsGetHelpMenuItem` |
+| Route map | `TripRouteMap` | read | `tripHistory_tripDetails_map` | `TripHistoryWidgetKeys.detailsMap` |
+| "Tue, 13 Oct · 9:00 AM" | `Text` | read | `tripHistory_tripDetails_dateTimeText` | `TripHistoryWidgetKeys.detailsDateTimeText` |
+| Trip status ("Driver assigned") | `TripStatusLabel` | read | `tripHistory_tripDetails_statusLabel` | `TripHistoryWidgetKeys.detailsStatusLabel` |
+| Vehicle type, time, distance and fare | `TripVehicleRow` | read | `tripHistory_tripDetails_vehicleRow` | `TripHistoryWidgetKeys.detailsVehicleRow` |
+| Pickup / drop-off | `TripRouteBox` | read | `tripHistory_tripDetails_routeBox` | `TripHistoryWidgetKeys.detailsRouteBox` |
+| "Driver assignment pending" notice (pending trips) | `AppInfoBanner` | read | `tripHistory_tripDetails_pendingBanner` | `TripHistoryWidgetKeys.detailsPendingBanner` |
+| "$70.99" amount paid (completed trips) | `Text` | read | `tripHistory_tripDetails_amountPaidText` | `TripHistoryWidgetKeys.detailsAmountPaidText` |
+| "Book this route again" (completed trips) | `AppButton` | tap | `tripHistory_tripDetails_bookAgainButton` | `TripHistoryWidgetKeys.detailsBookAgainButton` |
+| "Cancel Ride" | `AppButton` | tap | `tripHistory_tripDetails_cancelRideButton` | `TripHistoryWidgetKeys.detailsCancelRideButton` |
+
+### Trip Receipt
+
+`lib/features/trip_history/presentation/screens/trip_receipt_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `tripHistory_tripReceipt_page` | `TripHistoryWidgetKeys.receiptPage` |
+| Trip date and time | `Text` | read | `tripHistory_tripReceipt_dateTimeText` | `TripHistoryWidgetKeys.receiptDateTimeText` |
+| Pickup address | `Text` | read | `tripHistory_tripReceipt_pickupText` | `TripHistoryWidgetKeys.receiptPickupText` |
+| Drop-off address | `Text` | read | `tripHistory_tripReceipt_dropOffText` | `TripHistoryWidgetKeys.receiptDropOffText` |
+| Ride fare amount | `Text` | read | `tripHistory_tripReceipt_rideFareText` | `TripHistoryWidgetKeys.receiptRideFareText` |
+| Total paid amount | `Text` | read | `tripHistory_tripReceipt_totalPaidText` | `TripHistoryWidgetKeys.receiptTotalPaidText` |
+
+### Cancel Ride / Cancelled Ride
+
+`lib/features/trip_history/presentation/screens/cancel_trip_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `tripHistory_cancelRide_page` | `TripHistoryWidgetKeys.cancelPage` |
+| Route map | `TripRouteMap` | read | `tripHistory_cancelRide_map` | `TripHistoryWidgetKeys.cancelMap` |
+| "Cancel this scheduled ride?" / "This ride was cancelled" | `Text` | read | `tripHistory_cancelRide_titleText` | `TripHistoryWidgetKeys.cancelTitleText` |
+| "Review any cancellation fee…" / "No cancellation charge" | `Text` | read | `tripHistory_cancelRide_subtitleText` | `TripHistoryWidgetKeys.cancelSubtitleText` |
+| Vehicle type, time, distance and fare | `TripVehicleRow` | read | `tripHistory_cancelRide_vehicleRow` | `TripHistoryWidgetKeys.cancelVehicleRow` |
+| Pickup / drop-off | `TripRouteBox` | read | `tripHistory_cancelRide_routeBox` | `TripHistoryWidgetKeys.cancelRouteBox` |
+| "Keep my ride" (back to details) | `AppButton` | tap | `tripHistory_cancelRide_keepRideButton` | `TripHistoryWidgetKeys.cancelKeepRideButton` |
+| "Confirm Cancellation" (opens the confirm dialog) | `AppButton` | tap | `tripHistory_cancelRide_confirmButton` | `TripHistoryWidgetKeys.cancelConfirmButton` |
+| "Back to past rides" (cancelled view; Trip History, Past tab) | `AppButton` | tap | `tripHistory_cancelRide_backToPastButton` | `TripHistoryWidgetKeys.cancelBackToPastButton` |

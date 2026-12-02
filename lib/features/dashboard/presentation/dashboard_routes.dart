@@ -1,11 +1,13 @@
 import 'package:go_router/go_router.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/enums/enums.dart';
 import '../../../core/services/navigation_service/router.dart';
 import '../../home/presentation/screens/home_screen.dart';
 import '../../profile/presentation/profile_routes.dart';
 import '../../profile/presentation/screens/profile_screen.dart';
 import '../../trip_history/presentation/screens/trip_history_screen.dart';
+import '../../trip_history/presentation/trip_history_routes.dart';
 import 'screens/dashboard_shell.dart';
 
 /// Signed-in tabs. `indexedStack` keeps every tab alive, so switching tabs
@@ -30,7 +32,12 @@ abstract final class DashboardRoutes {
         routes: [
           appRoute(
             path: TripHistoryScreen.routeName,
-            builder: (_, _) => const TripHistoryScreen(),
+            builder: (_, state) => TripHistoryScreen(
+              initialTab: TripHistoryTab.tryParse(
+                state.uri.queryParameters[TripHistoryScreen.tabParam],
+              ),
+            ),
+            routes: TripHistoryRoutes.routes,
           ),
         ],
       ),

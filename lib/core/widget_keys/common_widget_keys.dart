@@ -25,6 +25,10 @@ abstract final class CommonWidgetKeys {
   /// Close (✕) button of dialogs and sheets | AppCircleButton.close | tap
   static const closeButton = ValueKey<String>('common_shared_closeButton');
 
+  // ── Screen: More menu | lib/core/widgets/dropdowns/app_more_menu.dart
+  /// ⋮ button (default; a screen passes its own) | AppMoreMenu | tap | added 2026-12-02
+  static const moreButton = ValueKey<String>('common_moreMenu_moreButton');
+
   // ── Screen: Toast | lib/core/widgets/status/app_toast.dart
   /// Toast card root (swipe to dismiss, hold to pause) | AppToast | wait | added 2026-12-01
   static const toast = ValueKey<String>('common_toast_page');

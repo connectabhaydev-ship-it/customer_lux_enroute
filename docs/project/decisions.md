@@ -2,6 +2,16 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-02 — `PressableContainer` drops the press when its route is covered
+
+- A tap that pushed a screen left the press animation paused (covered routes mute their tickers), so it replayed on coming back. The press now resets instantly once the route isn't current, and the tap handler no longer awaits a cancellable animation.
+- Follow-up (driver app): same fix in its `PressableContainer`.
+
+## 2026-12-02 — App enums in `core/enums`
+
+- App enums (`TripStatus`, `TripHistoryTab`, `OtpPurpose`, `OtpChannel`) moved to `core/enums/`; each enum's UI text/tone/colour extension lives in the enum's own file (developer's call), so `core/enums` imports Flutter and l10n. `ApiStatus` stays in `core/network` (developer's call); widget-variant and token enums stay with their owner.
+- Follow-up (driver app): same rule and `enums_location_test.dart`.
+
 
 
 

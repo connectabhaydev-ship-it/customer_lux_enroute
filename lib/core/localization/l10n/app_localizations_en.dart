@@ -366,6 +366,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kTripCancelled => 'Cancelled';
 
   @override
+  String get kTripDetails => 'Trip Details';
+
+  @override
+  String get kCancelRide => 'Cancel Ride';
+
+  @override
+  String get kCancelRideMessage => 'Are you sure you want to cancel this ride?';
+
+  @override
+  String get kYesCancel => 'Yes, Cancel';
+
+  @override
+  String get kCancelRideTitle => 'Cancel this scheduled ride?';
+
+  @override
+  String get kCancelRideSubtitle =>
+      'Review any cancellation fee before confirming.';
+
+  @override
+  String get kKeepMyRide => 'Keep my ride';
+
+  @override
+  String get kConfirmCancellation => 'Confirm Cancellation';
+
+  @override
+  String get kCancelledRide => 'Cancelled Ride';
+
+  @override
+  String get kRideWasCancelled => 'This ride was cancelled';
+
+  @override
+  String get kNoCancellationCharge => 'No cancellation charge';
+
+  @override
+  String get kBackToPastRides => 'Back to past rides';
+
+  @override
+  String get kViewReceipt => 'View Receipt';
+
+  @override
+  String get kAmountPaid => 'Amount paid';
+
+  @override
+  String get kTripCaption => 'TRIP';
+
+  @override
+  String get kRideFare => 'Ride fare';
+
+  @override
+  String get kTotalPaid => 'Total paid';
+
+  @override
+  String get kReceiptHelp =>
+      'Need help with this charge? Contact support from your trip details.';
+
+  @override
+  String get kBookRouteAgain => 'Book this route again';
+
+  @override
+  String get kDriverAssignmentPending => 'Driver assignment pending';
+
+  @override
+  String get kDriverAssignmentPendingMessage =>
+      'Your request is received. We will notify you when a driver is assigned.';
+
+  @override
+  String get kGetHelpWithRide => 'Get help with this ride';
+
+  @override
+  String get kMoreOptions => 'More options';
+
+  @override
   String kTripDurationDistance(int minutes, String distance) {
     return '$minutes min - $distance Km';
   }

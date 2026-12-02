@@ -1,6 +1,6 @@
 import 'package:meta/meta.dart';
 
-import 'otp_purpose.dart';
+import '../../../../core/enums/enums.dart';
 
 @immutable
 class ResendOtpParams {

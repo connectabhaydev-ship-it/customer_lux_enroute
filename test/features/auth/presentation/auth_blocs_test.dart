@@ -1,6 +1,6 @@
+import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/login_param.dart';
-import 'package:customer_lux_enroute/features/auth/domain/entities/otp_purpose.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/session_entity.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/user_entity.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/verify_otp_param.dart';

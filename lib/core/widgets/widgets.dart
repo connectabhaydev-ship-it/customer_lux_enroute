@@ -13,6 +13,7 @@ export 'checkboxes/checkboxes.dart';
 export 'chips/chips.dart';
 export 'common_divider.dart';
 export 'dialogs/dialogs.dart';
+export 'dropdowns/dropdowns.dart';
 export 'links/links.dart';
 export 'otp_fields/otp_fields.dart';
 export 'pressable_container.dart';

@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/design_system/design_system.dart';
-import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/enums/enums.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
-import '../../domain/entities/otp_purpose.dart';
 import '../args/reset_password_args.dart';
 import '../args/verify_otp_args.dart';
 import '../bloc/verify_otp/verify_otp_bloc.dart';
@@ -68,7 +68,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final isEmail = widget.args.channel == OtpChannel.email;
+    final channel = widget.args.channel;
     return BlocProvider(
       create: (_) => getIt<VerifyOtpBloc>(),
       child: BlocListener<VerifyOtpBloc, VerifyOtpState>(
@@ -79,7 +79,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
           key: _formKey,
           child: AuthFormLayout(
             pageKey: AuthWidgetKeys.verifyOtpPage,
-            title: isEmail ? l10n.kVerifyYourEmail : l10n.kVerifyYourPhone,
+            title: channel.verifyTitle(l10n),
             subtitle: l10n.kEnterCodeSentTo(widget.args.email),
             children: [
               Builder(
@@ -113,7 +113,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
               Center(
                 child: AppTextLink(
                   key: AuthWidgetKeys.verifyOtpChangeLink,
-                  text: isEmail ? l10n.kChangeEmail : l10n.kChangePhoneNumber,
+                  text: channel.changeLabel(l10n),
                   onTap: () => context.pop(),
                 ),
               ),

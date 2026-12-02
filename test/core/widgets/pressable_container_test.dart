@@ -98,4 +98,47 @@ void main() {
     await gesture.up();
     semantics.dispose();
   });
+
+  testWidgets('a tap that opens a screen leaves no press to replay on return', (
+    tester,
+  ) async {
+    final nav = GlobalKey<NavigatorState>();
+    const key = ValueKey('pressable');
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: nav,
+        home: Scaffold(
+          body: Center(
+            child: PressableContainer(
+              key: key,
+              onTap: () => nav.currentState!.push(
+                MaterialPageRoute<void>(builder: (_) => const Scaffold()),
+              ),
+              child: const SizedBox.square(dimension: 50),
+            ),
+          ),
+        ),
+      ),
+    );
+    double scale() => tester
+        .widget<ScaleTransition>(
+          find.descendant(
+            of: find.byKey(key, skipOffstage: false),
+            matching: find.byType(ScaleTransition, skipOffstage: false),
+          ),
+        )
+        .scale
+        .value;
+
+    await tester.tap(find.byKey(key));
+    await tester.pump();
+    expect(scale(), 1, reason: 'press dropped once the route is covered');
+
+    await tester.pumpAndSettle();
+    nav.currentState!.pop();
+    await tester.pump();
+    expect(scale(), 1);
+    await tester.pumpAndSettle();
+    expect(scale(), 1);
+  });
 }

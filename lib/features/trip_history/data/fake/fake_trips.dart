@@ -1,5 +1,6 @@
 import 'package:meta/meta.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../../domain/entities/trip_entity.dart';
 import '../../presentation/bloc/trip_history_state.dart';
 
@@ -22,6 +23,7 @@ abstract final class FakeTrips {
         dropOffAddress: '24W, 24th Street, New York',
         scheduledAt: DateTime(2026, 10, 13 + dayOffset, 9),
         status: status,
+        amountPaid: status == TripStatus.completed ? 70.99 : null,
       );
 
   static TripHistoryState get state => TripHistoryState(
