@@ -82,6 +82,15 @@ class AuthRepositoryImpl implements AuthRepository {
     ChangePasswordParams params,
   ) => guardCall(() => _remote.changePassword(params));
 
+  /// The server soft-deletes the rider and ends the session, so the local
+  /// session is cleared only once the call succeeds.
+  @override
+  Future<Either<Exception, String>> deleteAccount() => guardCall(() async {
+    final message = await _remote.deleteAccount();
+    await _authService.clearSession();
+    return message;
+  });
+
   /// Best effort on the server; always clears the local session.
   @override
   Future<Either<Exception, void>> logout() async {

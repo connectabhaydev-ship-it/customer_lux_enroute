@@ -18,6 +18,7 @@ import 'package:customer_lux_enroute/features/auth/domain/entities/reset_passwor
 import 'package:customer_lux_enroute/features/auth/domain/entities/sign_up_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/user_availability_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/verify_otp_param.dart';
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,6 +60,12 @@ class _FakeRemote implements AuthRemoteDataSource {
   Future<SessionModel> login(LoginParams params) async {
     if (error != null) throw error!;
     return _session;
+  }
+
+  @override
+  Future<String> deleteAccount() async {
+    if (error != null) throw error!;
+    return 'Account deleted';
   }
 
   @override
@@ -404,6 +411,21 @@ void main() {
       },
     );
 
+    test(
+      'deleteAccount puts to the endpoint and returns the message',
+      () async {
+        final adapter = FakeHttpAdapter.fixed(200, {
+          'statusCode': 200,
+          'message': 'Success',
+          'data': 'Account deleted',
+        });
+        final message = await remote(adapter).deleteAccount();
+        expect(adapter.requests.single.method, 'PUT');
+        expect(adapter.requests.single.path, ApiEndpoints.deleteMyAccount);
+        expect(message, 'Account deleted');
+      },
+    );
+
     test('fails when the token header is missing', () {
       expect(
         remote(FakeHttpAdapter.fixed(200, body)).login(params),
@@ -426,4 +448,27 @@ void main() {
       expect(await local.readSession(), isNull);
     },
   );
+
+  test('repository: deleteAccount clears the session on success', () async {
+    final auth = service(FakeHttpAdapter.fixed(200, {}));
+    final repo = AuthRepositoryImpl(remote: _FakeRemote(), authService: auth);
+    await auth.startSession(_session);
+
+    expect(
+      await repo.deleteAccount(),
+      const Right<Exception, String>('Account deleted'),
+    );
+    expect(auth.isAuthenticated, isFalse);
+    expect(await local.readSession(), isNull);
+  });
+
+  test('repository: a failed deleteAccount keeps the session', () async {
+    final auth = service(FakeHttpAdapter.fixed(200, {}));
+    final remote = _FakeRemote()..error = const UnAuthorizedException('No');
+    final repo = AuthRepositoryImpl(remote: remote, authService: auth);
+    await auth.startSession(_session);
+
+    expect((await repo.deleteAccount()).isLeft(), isTrue);
+    expect(auth.isAuthenticated, isTrue);
+  });
 }

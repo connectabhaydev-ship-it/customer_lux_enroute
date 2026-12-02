@@ -1252,6 +1252,12 @@ abstract class AppLocalizations {
   /// **'Are you sure you want to delete your account?'**
   String get kDeleteAccountMessage;
 
+  /// No description provided for @kAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get kAccountDeleted;
+
   /// No description provided for @kLogoutTitle.
   ///
   /// In en, this message translates to:

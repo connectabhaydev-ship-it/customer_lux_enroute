@@ -40,6 +40,10 @@ abstract class AuthRepository {
   /// Changes the signed-in user's password; returns the readable message.
   Future<Either<Exception, String>> changePassword(ChangePasswordParams params);
 
+  /// Soft-deletes the signed-in rider, then clears the local session;
+  /// returns the readable message.
+  Future<Either<Exception, String>> deleteAccount();
+
   /// Tells the server (best effort), then clears the local session.
   Future<Either<Exception, void>> logout();
 

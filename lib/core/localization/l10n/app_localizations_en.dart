@@ -628,6 +628,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Are you sure you want to delete your account?';
 
   @override
+  String get kAccountDeleted => 'Your account has been deleted.';
+
+  @override
   String get kLogoutTitle => 'Leaving Already?';
 
   @override
