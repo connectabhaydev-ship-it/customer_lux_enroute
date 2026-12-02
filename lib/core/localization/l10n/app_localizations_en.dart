@@ -326,6 +326,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kTripHistory => 'Trip History';
 
   @override
+  String get kUpcoming => 'Upcoming';
+
+  @override
+  String get kPast => 'Past';
+
+  @override
+  String get kNoUpcomingRides => 'No upcoming rides';
+
+  @override
+  String get kNoUpcomingRidesMessage =>
+      'Plan your next trip at least 2 hours ahead. Your scheduled rides will appear here.';
+
+  @override
+  String get kNoPastRides => 'No past rides';
+
+  @override
+  String get kNoPastRidesMessage => 'Your completed trips will appear here.';
+
+  @override
+  String get kPickupCaption => 'PICKUP';
+
+  @override
+  String get kDropOffCaption => 'DROP-OFF';
+
+  @override
+  String get kViewTripDetails => 'View trip details';
+
+  @override
+  String get kDriverPending => 'Driver pending';
+
+  @override
+  String get kDriverAssigned => 'Driver assigned';
+
+  @override
+  String get kTripCompleted => 'Completed';
+
+  @override
+  String get kTripCancelled => 'Cancelled';
+
+  @override
+  String kTripDurationDistance(int minutes, String distance) {
+    return '$minutes min - $distance Km';
+  }
+
+  @override
+  String kTripDateTime(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
   String get kProfile => 'Profile';
 
   @override

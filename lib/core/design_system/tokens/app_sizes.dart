@@ -14,6 +14,9 @@ abstract final class AppSizes {
 
   // ── Icons ──
   static const double iconXs = 16;
+
+  /// Chevron glyph height inside an [iconXs] frame ("View trip details ›").
+  static const double chevronGlyph = 10;
   static const double iconSm = 20;
   static const double iconMd = 24;
   static const double iconLg = 32;
@@ -80,6 +83,9 @@ abstract final class AppSizes {
   /// Route timeline: stop dot diameter and connector width.
   static const double routeDot = 10;
   static const double routeLine = borderThin;
+  static const double routeDash = 4; // dashed connector: dash / gap
+  static const double routeDashGap = 3;
+  static const double statusDot = 6;
 
   /// Logo at the top of auth screens.
   static const double authLogo = 84;
@@ -92,6 +98,8 @@ abstract final class AppSizes {
 
   /// Empty-state illustration box.
   static const double emptyStateImage = 200;
+  static const double vehicleThumbWidth = 120; // design: trip card car image
+  static const double vehicleThumbHeight = 80;
 
   /// Checkbox box (design: rounded square, inner fill when checked).
   static const double checkbox = iconMd;

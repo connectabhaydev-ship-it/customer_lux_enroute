@@ -18,11 +18,11 @@ class AppStatusLabel extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: AppSizes.routeDot,
-          height: AppSizes.routeDot,
+          width: AppSizes.statusDot,
+          height: AppSizes.statusDot,
           decoration: BoxDecoration(shape: BoxShape.circle, color: color),
         ),
-        AppSpacing.hGapXs,
+        AppSpacing.hGapSm,
         Flexible(
           child: Text(
             text,

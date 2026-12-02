@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
+import '../common_divider.dart';
 
 /// One stop of [RouteStops].
 @immutable
@@ -14,14 +15,26 @@ class RouteStop {
 }
 
 /// Vertical route (design: trip cards, details, confirmation): the first stop
-/// has a yellow dot, the others black, joined by a thin line.
+/// has a yellow dot, the others black, joined by a dashed yellow line.
 class RouteStops extends StatelessWidget {
-  const RouteStops({required this.stops, this.onDark = false, super.key});
+  const RouteStops({
+    required this.stops,
+    this.onDark = false,
+    this.accentCaptions = false,
+    this.divided = false,
+    super.key,
+  });
 
   final List<RouteStop> stops;
 
   /// White text / dots for the dark confirmation screen.
   final bool onDark;
+
+  /// Yellow captions (design: trip history cards).
+  final bool accentCaptions;
+
+  /// A divider under every stop but the last (design: trip history cards).
+  final bool divided;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -33,6 +46,8 @@ class RouteStops extends StatelessWidget {
           isFirst: i == 0,
           isLast: i == stops.length - 1,
           onDark: onDark,
+          accentCaption: accentCaptions,
+          divided: divided,
         ),
     ],
   );
@@ -44,12 +59,16 @@ class _StopRow extends StatelessWidget {
     required this.isFirst,
     required this.isLast,
     required this.onDark,
+    required this.accentCaption,
+    required this.divided,
   });
 
   final RouteStop stop;
   final bool isFirst;
   final bool isLast;
   final bool onDark;
+  final bool accentCaption;
+  final bool divided;
 
   @override
   Widget build(BuildContext context) {
@@ -77,9 +96,9 @@ class _StopRow extends StatelessWidget {
                 ),
                 if (!isLast)
                   Expanded(
-                    child: Container(
-                      width: AppSizes.routeLine,
-                      color: colors.outline,
+                    child: CustomPaint(
+                      size: const Size.fromWidth(AppSizes.routeLine),
+                      painter: _DashedLinePainter(colors.tertiary),
                     ),
                   ),
               ],
@@ -96,16 +115,23 @@ class _StopRow extends StatelessWidget {
                 children: [
                   Text(
                     stop.caption,
-                    style: context.text.labelSmall?.copyWith(
-                      color: onDark
-                          ? colors.onInverseSurface
-                          : colors.onSurfaceVariant,
+                    style: context.text.bodySmall?.copyWith(
+                      color: accentCaption
+                          ? colors.tertiary
+                          : (onDark
+                                ? colors.onInverseSurface
+                                : colors.onSurfaceVariant),
                     ),
                   ),
+                  AppSpacing.vGapXxs,
                   Text(
                     stop.address,
-                    style: context.text.labelLarge?.copyWith(color: textColor),
+                    style: context.text.bodyMedium?.copyWith(color: textColor),
                   ),
+                  if (divided && !isLast) ...[
+                    AppSpacing.vGapSm,
+                    const CommonDivider(),
+                  ],
                 ],
               ),
             ),
@@ -114,4 +140,31 @@ class _StopRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Vertical dashed line filling its height.
+class _DashedLinePainter extends CustomPainter {
+  const _DashedLinePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = AppSizes.routeLine;
+    final x = size.width / 2;
+    for (
+      var y = 0.0;
+      y < size.height;
+      y += AppSizes.routeDash + AppSizes.routeDashGap
+    ) {
+      final end = (y + AppSizes.routeDash).clamp(0.0, size.height);
+      canvas.drawLine(Offset(x, y), Offset(x, end), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedLinePainter oldDelegate) =>
+      oldDelegate.color != color;
 }

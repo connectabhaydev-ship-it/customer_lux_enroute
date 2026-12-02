@@ -13,6 +13,7 @@ class AppTextLink extends StatelessWidget {
     this.color,
     this.underline = false,
     this.style,
+    this.trailing,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class AppTextLink extends StatelessWidget {
   /// Defaults to Small Text (14/500).
   final TextStyle? style;
 
+  /// Optional widget after the text, e.g. a "›" arrow ("View trip details ›").
+  final Widget? trailing;
+
   @override
   Widget build(BuildContext context) {
     final linkColor = color ?? context.colors.tertiary;
@@ -33,13 +37,21 @@ class AppTextLink extends StatelessWidget {
       onTap: onTap,
       child: Padding(
         padding: AppSpacing.vXs,
-        child: Text(
-          text,
-          style: (style ?? context.text.labelLarge)?.copyWith(
-            color: linkColor,
-            decoration: underline ? TextDecoration.underline : null,
-            decorationColor: linkColor,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                text,
+                style: (style ?? context.text.labelLarge)?.copyWith(
+                  color: linkColor,
+                  decoration: underline ? TextDecoration.underline : null,
+                  decorationColor: linkColor,
+                ),
+              ),
+            ),
+            if (trailing != null) ...[AppSpacing.hGapXs, trailing!],
+          ],
         ),
       ),
     );

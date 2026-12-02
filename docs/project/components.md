@@ -13,19 +13,20 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 24 from the edge, 8 to the text; `onTap` for a tappable icon |
 | `NameField`, `EmailField`, `PasswordField` (`.confirm`; `toggleKey:` per field when a screen has several), `PhoneField` | Specialised fields |
 | `UrlLauncherUtils.open` (`core/utils`) | Open Terms / Privacy / any external link |
+| `CurrencyUtils.format` (`core/utils`) | Fares: `80, USD` → `$80` (decimals only when needed) |
 | `AppSelectField` | Tap-to-choose field (date/time, hours, lists) |
 | `OtpField` | One-time code boxes |
 | `ResendCodeTimer` | "Resend code in 00:30" countdown → "Resend code" link |
 | `AppSegmentedControl<T>` | Equal-width options, one selected (Upcoming/Past, Pickup ↔ Hourly) |
 | `AppChip` | Selectable small option (time slots); selected = yellow |
 | `AppCheckbox` | Checkbox with optional label (`captionRelaxed` 12/400/18; no press-scale) |
-| `AppTextLink`, `AppRichTextLink` | Text links ("Forgot password?"); text + link ("Don't have an account? Sign Up") |
-| `RouteStops` | Pickup → drop-off timeline (yellow → black dots), `onDark` for dark screens |
-| `AppStatusLabel` + `AppTone` | Dot + status text: assigned = `neutral` (gray), pending = `warning` (yellow), completed = `success`, cancelled = `error` |
+| `AppTextLink`, `AppRichTextLink` | Text links ("Forgot password?"); text + link ("Don't have an account? Sign Up"); `trailing:` for an arrow ("View trip details ›") |
+| `RouteStops` | Pickup → drop-off timeline (yellow → black dots, dashed yellow connector), `onDark` for dark screens; `accentCaptions` + `divided` for trip cards |
+| `AppStatusLabel` + `AppTone` | Small dot + Caption Medium (12/500) status text: pending = `neutral` (gray), assigned = `info` (blue in design, gray until the colour is added), completed = `success`, cancelled = `error`, `warning` (yellow) = needs attention |
 | `AppInfoBanner` | Tinted notice box with title + message ("Driver assignment pending") |
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
 | `AppTile` (pill / card; `leadingSize:` for a bigger leading box) | Places, menu rows, payment methods, help options |
-| `AppIconBox` | White rounded box (border + card shadow) around an icon or logo: profile menu icons, card logos |
+| `AppIconBox` | White rounded box (border + card shadow) around an icon or logo: profile menu icons, card logos; `height:` for a wide box, `elevated: false` for no shadow (trip card car image) |
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
 | `AppLoadingOverlay` (`.show` → hide callback) / `AppLoadingOverlayListener<B, S>` | Blocking full-screen loader (blur + white card, app logo in a yellow ring, "Please wait"); back button and taps blocked. Use the listener to drive it from bloc state |
 | `AppToast` (via `alertService.showSuccessMessage` / `showErrorMessage` / `showAlert`) | Toasts: white outlined card (max 360) with a rounded 4 dp tone bar on the start side (success green, error red, info yellow), bold title + gray message; swipe or ✕ to dismiss, hold to pause. Never build it directly |
@@ -33,7 +34,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
 | `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav |
 | `AppBottomNavBar` | Bottom tabs (Home / Trip History / Profile), yellow active + indicator |
-| `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit") |
+| `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit"); `centerTitle` for tab screens |
 | `AppScreenHeader` | Screen title + gray subtitle ("Welcome back" / "Sign in to …") |
 | `AppEmptyState` | Illustration + title + message + optional action ("No upcoming rides") |
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
