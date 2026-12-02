@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/enums/enums.dart';
@@ -6,7 +5,6 @@ import '../../../../core/services/location_service/base_location_service.dart';
 import '../../../../core/services/logger_service/logger_service.dart';
 import '../../../../core/services/maps_service/base_maps_service.dart';
 import '../../../../core/services/maps_service/place_address.dart';
-import '../../data/fake/fake_pickup_time.dart';
 import 'booking_request_state.dart';
 
 /// The "Where to?" booking form: ride type, places (pickup starts at the
@@ -18,13 +16,7 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
     required BaseMapsService mapsService,
   }) : _location = locationService,
        _maps = mapsService,
-       // TODO(booking): the date & time picker sets this; debug builds start
-       // with FakePickupTime until then.
-       super(
-         BookingRequestState(
-           scheduledAt: kDebugMode ? FakePickupTime.at : null,
-         ),
-       );
+       super(const BookingRequestState());
 
   final BaseLocationService _location;
   final BaseMapsService _maps;
@@ -66,6 +58,8 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
     emit(state.copyWith(type: type));
     await _loadRoute();
   }
+
+  void setScheduledAt(DateTime at) => emit(state.copyWith(scheduledAt: at));
 
   void setBoosterSeat(bool value) => emit(state.copyWith(boosterSeat: value));
 

@@ -11,6 +11,7 @@ class AppIconBox extends StatelessWidget {
     this.size = AppSizes.menuIconBox,
     this.height,
     this.elevated = true,
+    this.circle = false,
     super.key,
   });
 
@@ -23,6 +24,9 @@ class AppIconBox extends StatelessWidget {
   /// False = no card shadow, border only (trip card car image).
   final bool elevated;
 
+  /// True = round box (Pickup date "Book a Car" icon).
+  final bool circle;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -33,7 +37,8 @@ class AppIconBox extends StatelessWidget {
       padding: AppSpacing.allXs,
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: AppRadius.card,
+        shape: circle ? BoxShape.circle : BoxShape.rectangle,
+        borderRadius: circle ? null : AppRadius.card,
         border: Border.all(
           color: colors.outlineVariant,
           width: AppSizes.borderHairline,

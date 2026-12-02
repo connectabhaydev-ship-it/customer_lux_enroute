@@ -13,10 +13,12 @@ import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
 import '../args/choose_location_args.dart';
 import '../args/choose_vehicle_args.dart';
+import '../args/pickup_date_time_args.dart';
 import '../bloc/booking_request_cubit.dart';
 import '../bloc/booking_request_state.dart';
 import 'choose_location_screen.dart';
 import 'choose_vehicle_screen.dart';
+import 'pickup_date_time_screen.dart';
 
 /// "Where to?" booking form, opened from the Home drop-off field: full-bleed
 /// map, Pickup / Drop Off ↔ Hourly switch on top, and the form in a sheet.
@@ -247,9 +249,11 @@ class _FormSheet extends StatelessWidget {
                 AppSelectField(
                   key: BookingWidgetKeys.dateTimeField,
                   hintText: l10n.kSelectDateTime,
+                  value: state.scheduledAt == null
+                      ? null
+                      : context.pickupDateTime(state.scheduledAt!),
                   contentPadding: AppSpacing.inputLg,
-                  // TODO(booking): pickup date & time picker; shows the chosen value.
-                  onTap: () {},
+                  onTap: () => _pickDateTime(context),
                 ),
                 AppSpacing.vGapMd,
                 AppCheckbox(
@@ -296,6 +300,16 @@ class _FormSheet extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Opens Pickup date; keeps the chosen date and time.
+  Future<void> _pickDateTime(BuildContext context) async {
+    final cubit = context.read<BookingRequestCubit>();
+    final at = await context.push<DateTime>(
+      PickupDateTimeScreen.routeName,
+      extra: PickupDateTimeArgs(initial: cubit.state.scheduledAt),
+    );
+    if (at != null && !cubit.isClosed) cubit.setScheduledAt(at);
   }
 
   /// Opens Choose Locations on [field]; fills both fields from the result.

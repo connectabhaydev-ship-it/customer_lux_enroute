@@ -6,11 +6,13 @@ import '../../../injection_container.dart';
 import 'args/booking_confirmation_args.dart';
 import 'args/choose_location_args.dart';
 import 'args/choose_vehicle_args.dart';
+import 'args/pickup_date_time_args.dart';
 import 'screens/booking_confirmation_screen.dart';
 import 'screens/booking_request_screen.dart';
 import 'screens/choose_location_screen.dart';
 import 'screens/choose_on_map_screen.dart';
 import 'screens/choose_vehicle_screen.dart';
+import 'screens/pickup_date_time_screen.dart';
 
 /// Booking flow. Opens on the root navigator, above the bottom nav.
 @immutable
@@ -42,6 +44,15 @@ abstract final class BookingRoutes {
                   ChooseOnMapScreen(args: state.extra! as ChooseOnMapArgs),
             ),
           ],
+        ),
+        appRoute(
+          path: PickupDateTimeScreen.path,
+          parentNavigatorKey: navigationService.navigatorStateKey,
+          redirect: requireExtra<PickupDateTimeArgs>(
+            BookingRequestScreen.routeName,
+          ),
+          builder: (_, state) =>
+              PickupDateTimeScreen(args: state.extra! as PickupDateTimeArgs),
         ),
         appRoute(
           path: ChooseVehicleScreen.path,

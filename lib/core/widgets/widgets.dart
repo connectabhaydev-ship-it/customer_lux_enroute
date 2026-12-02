@@ -10,6 +10,7 @@ export 'bottom_nav_bar/bottom_nav_bar.dart';
 export 'bottom_sheets/bottom_sheets.dart';
 export 'buttons/app_button.dart';
 export 'buttons/app_circle_button.dart';
+export 'calendar/calendar.dart';
 export 'checkboxes/checkboxes.dart';
 export 'chips/chips.dart';
 export 'common_divider.dart';

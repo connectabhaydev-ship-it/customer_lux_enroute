@@ -153,6 +153,31 @@ abstract final class BookingWidgetKeys {
     'booking_chooseVehicle_bookNowButton',
   );
 
+  // ── Screen: Pickup date | lib/features/booking/presentation/screens/pickup_date_time_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-02
+  static const pickupDateTimePage = ValueKey<String>(
+    'booking_pickupDateTime_page',
+  );
+
+  /// Calendar | AppCalendar | tap | added 2026-12-02
+  static const pickupDateTimeCalendar = ValueKey<String>(
+    'booking_pickupDateTime_calendar',
+  );
+
+  /// Time slot by time (HH:mm) | AppChip | tap | added 2026-12-02
+  static ValueKey<String> pickupTimeSlot(String id) =>
+      ValueKey<String>('booking_pickupDateTime_timeSlot_$id');
+
+  /// "Event: July 20 at 11:00 am" | Text | read | added 2026-12-02
+  static const pickupDateTimeEventText = ValueKey<String>(
+    'booking_pickupDateTime_eventText',
+  );
+
+  /// "Schedule" | AppButton | tap | added 2026-12-02
+  static const pickupDateTimeScheduleButton = ValueKey<String>(
+    'booking_pickupDateTime_scheduleButton',
+  );
+
   // ── Screen: Booking confirmation | lib/features/booking/presentation/screens/booking_confirmation_screen.dart
   /// Page root | Scaffold | wait | added 2026-12-02
   static const confirmationPage = ValueKey<String>('booking_confirmation_page');

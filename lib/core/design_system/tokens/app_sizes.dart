@@ -78,6 +78,9 @@ abstract final class AppSizes {
   static const double listTileHeight = 56;
   static const double listTileHeightLg = 72;
   static const double chipHeight = 40; // design: time slots
+
+  /// Calendar day cell (selected = black rounded square).
+  static const double calendarDay = 40;
   static const double fabSize = 56;
 
   /// Route timeline: stop dot diameter and connector width.

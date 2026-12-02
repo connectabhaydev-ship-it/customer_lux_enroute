@@ -97,4 +97,24 @@ abstract final class CommonWidgetKeys {
   // ── Screen: Loading overlay | lib/core/widgets/dialogs/app_loading_overlay.dart
   /// Blocking loading overlay | AppLoadingOverlay | wait | added 2026-12-02
   static const loadingOverlay = ValueKey<String>('common_loadingOverlay_page');
+
+  // ── Screen: Calendar | lib/core/widgets/calendar/app_calendar.dart
+  /// "July 2025" month title | Text | read | added 2026-12-02
+  static const calendarMonthText = ValueKey<String>(
+    'common_calendar_monthText',
+  );
+
+  /// ‹ previous month | PressableContainer | tap | added 2026-12-02
+  static const calendarPreviousMonthButton = ValueKey<String>(
+    'common_calendar_previousMonthButton',
+  );
+
+  /// › next month | PressableContainer | tap | added 2026-12-02
+  static const calendarNextMonthButton = ValueKey<String>(
+    'common_calendar_nextMonthButton',
+  );
+
+  /// Day of the shown month by date (yyyy-MM-dd) | PressableContainer | tap | added 2026-12-02
+  static ValueKey<String> calendarDay(String id) =>
+      ValueKey<String>('common_calendar_day_$id');
 }

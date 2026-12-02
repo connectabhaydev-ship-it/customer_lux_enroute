@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**184 keys** · 11 of them are key builders that end with an id (shown as `<id>`).
+**193 keys** · 13 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -19,6 +19,10 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-02 | added | `common_moreMenu_moreButton` | Common | More menu | ⋮ button (default; a screen passes its own) | `AppMoreMenu` | tap | `CommonWidgetKeys.moreButton` | `lib/core/widgets/dropdowns/app_more_menu.dart` |
 | 2026-12-02 | added | `common_loadingOverlay_page` | Common | Loading overlay | Blocking loading overlay | `AppLoadingOverlay` | wait | `CommonWidgetKeys.loadingOverlay` | `lib/core/widgets/dialogs/app_loading_overlay.dart` |
+| 2026-12-02 | added | `common_calendar_monthText` | Common | Calendar | "July 2025" month title | `Text` | read | `CommonWidgetKeys.calendarMonthText` | `lib/core/widgets/calendar/app_calendar.dart` |
+| 2026-12-02 | added | `common_calendar_previousMonthButton` | Common | Calendar | ‹ previous month | `PressableContainer` | tap | `CommonWidgetKeys.calendarPreviousMonthButton` | `lib/core/widgets/calendar/app_calendar.dart` |
+| 2026-12-02 | added | `common_calendar_nextMonthButton` | Common | Calendar | › next month | `PressableContainer` | tap | `CommonWidgetKeys.calendarNextMonthButton` | `lib/core/widgets/calendar/app_calendar.dart` |
+| 2026-12-02 | added | `common_calendar_day_<yyyy-MM-dd>` | Common | Calendar | Day of the shown month by date (yyyy-MM-dd) | `PressableContainer` | tap | `CommonWidgetKeys.calendarDay(String id)` | `lib/core/widgets/calendar/app_calendar.dart` |
 | 2026-12-02 | added | `auth_resetPassword_passwordToggle` | Auth | Reset password | New password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
 | 2026-12-02 | added | `auth_resetPassword_confirmToggle` | Auth | Reset password | Confirm password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordConfirmToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
 | 2026-12-02 | added | `booking_whereTo_page` | Booking | Where to | Page root | `Scaffold` | wait | `BookingWidgetKeys.page` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
@@ -52,6 +56,11 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `booking_chooseVehicle_titleText` | Booking | Choose vehicle | "Choose your Ride" title | `Text` | read | `BookingWidgetKeys.chooseVehicleTitleText` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
 | 2026-12-02 | added | `booking_chooseVehicle_vehicleCard_<id>` | Booking | Choose vehicle | Vehicle card by vehicle id (tap selects) | `PressableContainer` | tap | `BookingWidgetKeys.vehicleCard(String id)` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
 | 2026-12-02 | added | `booking_chooseVehicle_bookNowButton` | Booking | Choose vehicle | "Book Now" | `AppButton` | tap | `BookingWidgetKeys.chooseVehicleBookNowButton` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
+| 2026-12-02 | added | `booking_pickupDateTime_page` | Booking | Pickup date | Page root | `Scaffold` | wait | `BookingWidgetKeys.pickupDateTimePage` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
+| 2026-12-02 | added | `booking_pickupDateTime_calendar` | Booking | Pickup date | Calendar | `AppCalendar` | tap | `BookingWidgetKeys.pickupDateTimeCalendar` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
+| 2026-12-02 | added | `booking_pickupDateTime_timeSlot_<id>` | Booking | Pickup date | Time slot by time (HH:mm) | `AppChip` | tap | `BookingWidgetKeys.pickupTimeSlot(String id)` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
+| 2026-12-02 | added | `booking_pickupDateTime_eventText` | Booking | Pickup date | "Event: July 20 at 11:00 am" | `Text` | read | `BookingWidgetKeys.pickupDateTimeEventText` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
+| 2026-12-02 | added | `booking_pickupDateTime_scheduleButton` | Booking | Pickup date | "Schedule" | `AppButton` | tap | `BookingWidgetKeys.pickupDateTimeScheduleButton` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_page` | Booking | Booking confirmation | Page root | `Scaffold` | wait | `BookingWidgetKeys.confirmationPage` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_titleText` | Booking | Booking confirmation | "Your SUV Ride is booked." | `Text` | read | `BookingWidgetKeys.confirmationTitleText` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_route` | Booking | Booking confirmation | Pickup → drop-off | `RouteStops` | read | `BookingWidgetKeys.confirmationRoute` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
@@ -258,6 +267,17 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|
 | Blocking loading overlay | `AppLoadingOverlay` | wait | `common_loadingOverlay_page` | `CommonWidgetKeys.loadingOverlay` |
 
+### Calendar
+
+`lib/core/widgets/calendar/app_calendar.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| "July 2025" month title | `Text` | read | `common_calendar_monthText` | `CommonWidgetKeys.calendarMonthText` |
+| ‹ previous month | `PressableContainer` | tap | `common_calendar_previousMonthButton` | `CommonWidgetKeys.calendarPreviousMonthButton` |
+| › next month | `PressableContainer` | tap | `common_calendar_nextMonthButton` | `CommonWidgetKeys.calendarNextMonthButton` |
+| Day of the shown month by date (yyyy-MM-dd) | `PressableContainer` | tap | `common_calendar_day_<yyyy-MM-dd>` | `CommonWidgetKeys.calendarDay(String id)` |
+
 ## Auth
 
 ### Welcome
@@ -398,6 +418,18 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Home → TechHub | `3.4km" route summary` | Container | read | added 2026-12-02 | `booking_chooseVehicle_routeSummary` | `BookingWidgetKeys.chooseVehicleRouteSummary` |
 | Vehicle card by vehicle id (tap selects) | `PressableContainer` | tap | `booking_chooseVehicle_vehicleCard_<id>` | `BookingWidgetKeys.vehicleCard(String id)` |
 | "Book Now" | `AppButton` | tap | `booking_chooseVehicle_bookNowButton` | `BookingWidgetKeys.chooseVehicleBookNowButton` |
+
+### Pickup date
+
+`lib/features/booking/presentation/screens/pickup_date_time_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `booking_pickupDateTime_page` | `BookingWidgetKeys.pickupDateTimePage` |
+| Calendar | `AppCalendar` | tap | `booking_pickupDateTime_calendar` | `BookingWidgetKeys.pickupDateTimeCalendar` |
+| Time slot by time (HH:mm) | `AppChip` | tap | `booking_pickupDateTime_timeSlot_<id>` | `BookingWidgetKeys.pickupTimeSlot(String id)` |
+| "Event: July 20 at 11:00 am" | `Text` | read | `booking_pickupDateTime_eventText` | `BookingWidgetKeys.pickupDateTimeEventText` |
+| "Schedule" | `AppButton` | tap | `booking_pickupDateTime_scheduleButton` | `BookingWidgetKeys.pickupDateTimeScheduleButton` |
 
 ### Booking confirmation
 

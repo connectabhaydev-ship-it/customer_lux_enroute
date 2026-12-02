@@ -30,11 +30,12 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppInfoBanner` | Tinted notice box with title + message ("Driver assignment pending") |
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
 | `AppTile` (pill = places, 14/500 title + 14/400 gray subtitle / card; `leadingSize:` for a bigger leading box; `minHeight:` → `listTileHeightLg` 72 on Home) | Places, menu rows, payment methods, help options |
-| `AppIconBox` | White rounded box (border + card shadow) around an icon or logo: profile menu icons, card logos; `height:` for a wide box, `elevated: false` for no shadow (trip card car image) |
+| `AppIconBox` | White rounded box (border + card shadow) around an icon or logo: profile menu icons, card logos; `height:` for a wide box, `elevated: false` for no shadow (trip card car image), `circle: true` for a round box (Pickup date icon) |
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
 | `AppLoadingOverlay` (`.show` → hide callback) / `AppLoadingOverlayListener<B, S>` | Blocking full-screen loader (blur + white card, app logo in a yellow ring, "Please wait"); back button and taps blocked. Use the listener to drive it from bloc state |
 | `AppToast` (via `alertService.showSuccessMessage` / `showErrorMessage` / `showAlert`) | Toasts: white outlined card (max 360) with a rounded 4 dp tone bar on the start side (success green, error red, info yellow), bold title + gray message; swipe or ✕ to dismiss, hold to pause. Never build it directly |
-| Calendar (`CalendarDatePicker` / `showDatePicker`) | Themed by `CustomDatePickerTheme`: selected day black square. No package. |
+| `AppCalendar` (`core/widgets/calendar`) | Inline month calendar from the design: ‹ month › header, Mon-first weekday names, other-month days gray, selected day black square; `firstDate` / `lastDate`; state held by the screen's bloc |
+| `showDatePicker` | Dialog date picker, themed by `CustomDatePickerTheme`. No package. |
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
 | `TypewriterText` (`core/motion`) | Text typed in once, character by character, no layout jump (Home greeting) |
 | `VerticalTextCycler` (`core/motion`) | Texts that slide up one after another on a loop (rotating hints); pauses offstage, static with reduce motion |
