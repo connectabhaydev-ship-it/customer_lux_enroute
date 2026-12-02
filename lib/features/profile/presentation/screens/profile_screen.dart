@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
-import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -13,7 +13,7 @@ import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../../../auth/domain/entities/user_entity.dart';
 import '../../../auth/presentation/bloc/logout/logout_cubit.dart';
-import '../bloc/profile_cubit.dart';
+import '../bloc/profile/profile_cubit.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_menu_tile.dart';
 import 'change_password_screen.dart';
@@ -28,11 +28,9 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => getIt<ProfileCubit>()),
-        BlocProvider(create: (_) => getIt<LogoutCubit>()),
-      ],
+    // ProfileCubit comes from DashboardShell (synced once at dashboard start).
+    return BlocProvider(
+      create: (_) => getIt<LogoutCubit>(),
       child: const _ProfileView(),
     );
   }
@@ -45,7 +43,7 @@ class _ProfileView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
-    final user = context.watch<ProfileCubit>().state;
+    final user = context.watch<ProfileCubit>().state.user;
     // TODO(profile): open each screen once it's built.
     final items = <(Key, String, String, VoidCallback?)>[
       (
@@ -67,58 +65,73 @@ class _ProfileView extends StatelessWidget {
         () => context.push(PaymentScreen.routeName),
       ),
     ];
-    return AppLoadingOverlayListener<LogoutCubit, ApiStatus>(
-      isLoading: (status) => status.isLoading,
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
-        child: Scaffold(
-          key: ProfileWidgetKeys.page,
-          body: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ProfileHeader(title: l10n.kProfile),
-                Padding(
-                  padding: AppSpacing.screen,
+    return BlocListener<ProfileCubit, ProfileState>(
+      // The cached user stays on screen; a failed refresh only alerts.
+      listenWhen: (previous, current) =>
+          previous.apiStatus != current.apiStatus && current.apiStatus.isError,
+      listener: (_, state) =>
+          alertService.showErrorMessage(state.errorMessage ?? ''),
+      child: AppLoadingOverlayListener<LogoutCubit, ApiStatus>(
+        isLoading: (status) => status.isLoading,
+        child: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.light,
+          child: Scaffold(
+            key: ProfileWidgetKeys.page,
+            body:
+                SingleChildScrollView(
+                  key: ProfileWidgetKeys.scrollView,
+                  physics: const AlwaysScrollableScrollPhysics(),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      AppSpacing.vGapLg,
-                      _UserInfo(user: user),
-                      AppSpacing.vGapMd,
-                      for (final (key, icon, title, onTap) in items) ...[
-                        ProfileMenuTile(
-                          key: key,
-                          iconPath: icon,
-                          title: title,
-                          onTap: onTap,
+                      ProfileHeader(
+                        title: l10n.kProfile,
+                        imageUrl: user?.profilePic,
+                      ),
+                      Padding(
+                        padding: AppSpacing.screen,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            AppSpacing.vGapLg,
+                            _UserInfo(user: user),
+                            AppSpacing.vGapMd,
+                            for (final (key, icon, title, onTap) in items) ...[
+                              ProfileMenuTile(
+                                key: key,
+                                iconPath: icon,
+                                title: title,
+                                onTap: onTap,
+                              ),
+                              const CommonDivider(),
+                            ],
+                            ProfileMenuTile(
+                              key: ProfileWidgetKeys.deleteAccountTile,
+                              iconPath: Assets.svgs.bin.path,
+                              title: l10n.kDeleteAccount,
+                              showChevron: false,
+                              onTap: () => _confirmDeleteAccount(context),
+                            ),
+                            const CommonDivider(),
+                            ProfileMenuTile(
+                              key: ProfileWidgetKeys.logoutButton,
+                              iconPath: Assets.svgs.logout.path,
+                              title: l10n.kLogout,
+                              showChevron: false,
+                              destructive: true,
+                              onTap: () => _confirmLogout(context),
+                            ),
+                            AppSpacing.vGapLg,
+                          ],
                         ),
-                        const CommonDivider(),
-                      ],
-                      ProfileMenuTile(
-                        key: ProfileWidgetKeys.deleteAccountTile,
-                        iconPath: Assets.svgs.bin.path,
-                        title: l10n.kDeleteAccount,
-                        showChevron: false,
-                        onTap: () => _confirmDeleteAccount(context),
                       ),
-                      const CommonDivider(),
-                      ProfileMenuTile(
-                        key: ProfileWidgetKeys.logoutButton,
-                        iconPath: Assets.svgs.logout.path,
-                        title: l10n.kLogout,
-                        showChevron: false,
-                        destructive: true,
-                        onTap: () => _confirmLogout(context),
-                      ),
-                      AppSpacing.vGapLg,
                     ],
                   ),
+                ).withPullToRefresh(
+                  onRefresh: context.read<ProfileCubit>().refresh,
                 ),
-              ],
-            ),
+            backgroundColor: colors.surface,
           ),
-          backgroundColor: colors.surface,
         ),
       ),
     );

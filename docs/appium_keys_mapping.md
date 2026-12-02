@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**197 keys** · 14 of them are key builders that end with an id (shown as `<id>`).
+**198 keys** · 14 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -79,6 +79,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `home_home_whereToText` | Home | Home | "Where to?" title | `Text` | read | `HomeWidgetKeys.whereToText` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-02 | added | `home_home_dropOffField` | Home | Home | "Enter DropOff Location" field (read-only, rotating hints) | `AnimatedHintField` | tap | `HomeWidgetKeys.dropOffField` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-02 | added | `home_home_savedPlaceTile_<id>` | Home | Home | Saved place by place id | `AppTile` | tap | `HomeWidgetKeys.savedPlaceTile(String id)` | `lib/features/home/presentation/screens/home_screen.dart` |
+| 2026-12-02 | added | `profile_profile_scrollView` | Profile | Profile | Scrollable content, pull down to refresh the profile | `SingleChildScrollView` | swipe | `ProfileWidgetKeys.scrollView` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-02 | added | `profile_personalDetails_page` | Profile | Personal Details | Page root (view mode) | `Scaffold` | wait | `ProfileWidgetKeys.personalDetailsPage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_personalDetails_editButton` | Profile | Personal Details | "Edit" action (view mode) | `AppTextLink` | tap | `ProfileWidgetKeys.personalDetailsEditButton` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_personalDetails_avatarImage` | Profile | Personal Details | Profile photo with the edit-photo badge (both modes) | `AppAvatar` | read | `ProfileWidgetKeys.personalDetailsAvatarImage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
@@ -503,6 +504,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `profile_profile_page` | `ProfileWidgetKeys.page` |
+| Scrollable content, pull down to refresh the profile | `SingleChildScrollView` | swipe | `profile_profile_scrollView` | `ProfileWidgetKeys.scrollView` |
 | Profile photo | `AppAvatar` | read | `profile_profile_avatarImage` | `ProfileWidgetKeys.avatarImage` |
 | User's full name | `Text` | read | `profile_profile_nameText` | `ProfileWidgetKeys.nameText` |
 | User's email | `Text` | read | `profile_profile_emailText` | `ProfileWidgetKeys.emailText` |

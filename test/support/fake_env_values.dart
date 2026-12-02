@@ -7,7 +7,6 @@ class FakeEnvValues implements EnvValues {
     this.apiBaseUrl = 'https://test.invalid',
     this.termsUrl = 'https://test.invalid/terms',
     this.privacyUrl = 'https://test.invalid/privacy',
-    this.muteApi = false,
     this.debugEmail = '',
     this.debugPassword = '',
     this.googleMapsApiKeyAndroid = '',
@@ -25,9 +24,6 @@ class FakeEnvValues implements EnvValues {
 
   @override
   final String privacyUrl;
-
-  @override
-  final bool muteApi;
 
   @override
   final String debugEmail;

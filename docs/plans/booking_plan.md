@@ -14,7 +14,7 @@ Date: 2026-12-02 · Branch: `feature/2026-12-02-home` · Status: **Where to? scr
 
 ## Choose your Ride (2026-12-02)
 - `/booking/vehicle` (`ChooseVehicleScreen`, `ChooseVehicleArgs`), opened by Continue on Where to?: route summary pill, vehicle cards (selected = black), Book Now.
-- `ChooseVehicleCubit` (cache: off); `VehicleOption` entity; debug builds show `FakeVehicleOptions` until the fare API exists.
+- `ChooseVehicleCubit` (cache: off); `VehicleOption` entity. Empty until the fare API is wired.
 - Open: fare / vehicle API (distance comes with it), car images, Book Now, full-form check before Continue.
 
 ## Booking confirmation (2026-12-02)

@@ -1,6 +1,7 @@
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/payment_method_entity.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/payment_methods_cubit.dart';
+import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile/profile_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/screens/card_details_screen.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/screens/change_password_screen.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/screens/payment_screen.dart';
@@ -8,6 +9,7 @@ import 'package:customer_lux_enroute/features/profile/presentation/screens/perso
 import 'package:customer_lux_enroute/features/profile/presentation/screens/profile_screen.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/auth_test_harness.dart';
@@ -17,10 +19,18 @@ void main() {
   tearDown(getIt.reset);
 
   testWidgets('ProfileWidgetKeys are wired', (tester) async {
-    await tester.pumpWidget(authApp(const ProfileScreen()));
+    await tester.pumpWidget(
+      authApp(
+        BlocProvider(
+          create: (_) => getIt<ProfileCubit>(),
+          child: const ProfileScreen(),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
     for (final key in [
       ProfileWidgetKeys.page,
+      ProfileWidgetKeys.scrollView,
       ProfileWidgetKeys.avatarImage,
       ProfileWidgetKeys.nameText,
       ProfileWidgetKeys.emailText,
@@ -39,7 +49,14 @@ void main() {
     ProfileWidgetKeys.logoutButton,
   ]) {
     testWidgets('$row asks for confirmation; close dismisses', (tester) async {
-      await tester.pumpWidget(authApp(const ProfileScreen()));
+      await tester.pumpWidget(
+        authApp(
+          BlocProvider(
+            create: (_) => getIt<ProfileCubit>(),
+            child: const ProfileScreen(),
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.byKey(row));
       await tester.pumpAndSettle();

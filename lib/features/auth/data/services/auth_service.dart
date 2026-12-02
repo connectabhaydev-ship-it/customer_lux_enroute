@@ -5,6 +5,7 @@ import '../../../../config/env/environment_config.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/services/services.dart';
 import '../../domain/entities/session_entity.dart';
+import '../../domain/entities/user_entity.dart';
 import '../data_sources/local/auth_local_data_source.dart';
 
 /// [BaseAuthService] for the app: holds the session in memory, persists it
@@ -52,6 +53,18 @@ class AuthService implements BaseAuthService {
     _session = session;
     await _local.saveSession(session);
     _authState.value = true;
+  }
+
+  /// Merges [user] (e.g. the profile response) into the session user and
+  /// persists it, so the login and profile data stay one record. Returns the
+  /// merged user, or null when signed out.
+  Future<UserEntity?> updateUser(UserEntity user) async {
+    final current = _session;
+    if (current == null) return null;
+    final updated = current.copyWith(user: current.user.mergedWith(user));
+    _session = updated;
+    await _local.saveSession(updated);
+    return updated.user;
   }
 
   // TODO(auth): the backend has no refresh endpoint yet. Login stores an empty

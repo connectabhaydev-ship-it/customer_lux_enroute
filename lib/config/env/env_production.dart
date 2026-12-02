@@ -21,9 +21,6 @@ final class EnvProduction implements EnvValues {
   @EnviedField(varName: EnvKeys.privacyUrl)
   static final String _privacyUrl = _EnvProduction._privacyUrl;
 
-  @EnviedField(varName: EnvKeys.muteApi)
-  static final bool _muteApi = _EnvProduction._muteApi;
-
   @EnviedField(varName: EnvKeys.debugEmail)
   static final String _debugEmail = _EnvProduction._debugEmail;
 
@@ -49,9 +46,6 @@ final class EnvProduction implements EnvValues {
 
   @override
   String get privacyUrl => _privacyUrl;
-
-  @override
-  bool get muteApi => _muteApi;
 
   @override
   String get debugEmail => _debugEmail;

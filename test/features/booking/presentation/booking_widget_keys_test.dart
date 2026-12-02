@@ -5,7 +5,6 @@ import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/localization/l10n/app_localizations.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
-import 'package:customer_lux_enroute/features/booking/data/fake/fake_vehicle_options.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/booking_confirmation_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/choose_location_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/choose_vehicle_args.dart';
@@ -28,6 +27,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../support/auth_test_harness.dart';
 import '../../../support/fake_map_services.dart';
+import '../../../support/fake_vehicle_options.dart';
 
 void main() {
   testWidgets(

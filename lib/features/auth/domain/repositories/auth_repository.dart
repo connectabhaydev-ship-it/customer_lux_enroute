@@ -34,4 +34,9 @@ abstract class AuthRepository {
 
   /// The signed-in user from the current session, or null when signed out.
   UserEntity? get currentUser;
+
+  /// Merges [user] into the stored session user (see
+  /// [UserEntity.mergedWith]); returns the merged user, or null when signed
+  /// out.
+  Future<UserEntity?> updateCurrentUser(UserEntity user);
 }

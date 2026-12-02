@@ -36,7 +36,6 @@ env/.env.<flavor>
 | `TERMS_URL` | `EnvironmentConfig.termsUrl` | — | — |
 | `PRIVACY_URL` | `EnvironmentConfig.privacyUrl` | — | — |
 | `API_BASE_URL` | `EnvironmentConfig.apiBaseUrl` → Dio `baseUrl` (set in `DioApiService`) | — | — |
-| `MUTE_API` | `EnvironmentConfig.muteApi` (`true` = offline mock data sources, no API calls; always off in production) | — | — |
 | `GOOGLE_MAPS_API_KEY_ANDROID` | `EnvironmentConfig.googleMapsApiKey` on Android → `GoogleMapsService` (Geocoding, Places (New), Routes; masked in logs) | `manifestPlaceholders["googleMapsApiKey"]` → `com.google.android.geo.API_KEY` meta-data | — |
 | `GOOGLE_MAPS_API_KEY_IOS` | `EnvironmentConfig.googleMapsApiKey` on iOS → `GoogleMapsService` | — | `NATIVE_KEYS` → `GMSApiKey = $(GOOGLE_MAPS_API_KEY_IOS)` in Info.plist → `GMSServices.provideAPIKey` in `AppDelegate` |
 | `DEBUG_EMAIL`, `DEBUG_PASSWORD` | `EnvironmentConfig.debugEmail` / `debugPassword`: test login prefilled on Login; debug builds only, empty in production | — | — |

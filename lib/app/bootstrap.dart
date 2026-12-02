@@ -21,12 +21,6 @@ Future<void> bootstrap(AppEnvironment environment, EnvValues values) async {
   EnvironmentConfig.initialize(environment: environment, values: values);
   _registerGlobalErrorHandlers();
   AppLogger.info('App flavor: ${environment.name}', tag: 'Bootstrap');
-  if (EnvironmentConfig.instance.muteApi) {
-    AppLogger.warning(
-      'API muted: mock data sources, no network calls',
-      tag: 'Bootstrap',
-    );
-  }
 
   Bloc.observer = AppBlocObserver();
 

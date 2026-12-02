@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/enums/enums.dart';
+import '../../../../core/network/network.dart';
 
 import '../../domain/entities/login_param.dart';
 import '../../domain/entities/resend_otp_param.dart';
@@ -19,17 +20,9 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remote;
   final AuthService _authService;
 
-  Future<Either<Exception, T>> _guard<T>(Future<T> Function() call) async {
-    try {
-      return Right(await call());
-    } on Exception catch (e) {
-      return Left(e);
-    }
-  }
-
   @override
   Future<Either<Exception, SessionEntity>> login(LoginParams params) =>
-      _guard(() async {
+      guardCall(() async {
         final session = await _remote.login(params);
         await _authService.startSession(session);
         return session;
@@ -38,7 +31,7 @@ class AuthRepositoryImpl implements AuthRepository {
   /// Checks the email and mobile are free, then sends the `UR` code.
   @override
   Future<Either<Exception, String>> requestSignUpOtp(SignUpParams params) =>
-      _guard(() async {
+      guardCall(() async {
         await _remote.checkUserAvailability(params);
         return _remote.resendOtp(
           ResendOtpParams(mobile: params.phone, purpose: OtpPurpose.signUp),
@@ -47,7 +40,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Exception, SessionEntity>> signUp(SignUpParams params) =>
-      _guard(() async {
+      guardCall(() async {
         final session = await _remote.register(params);
         await _authService.startSession(session);
         return session;
@@ -55,19 +48,19 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Exception, String>> verifyOtp(VerifyOtpParams params) =>
-      _guard(() => _remote.verifyOtp(params));
+      guardCall(() => _remote.verifyOtp(params));
 
   @override
   Future<Either<Exception, String>> resendOtp(ResendOtpParams params) =>
-      _guard(() => _remote.resendOtp(params));
+      guardCall(() => _remote.resendOtp(params));
 
   @override
   Future<Either<Exception, String>> forgotPassword(String mobile) =>
-      _guard(() => _remote.forgotPassword(mobile));
+      guardCall(() => _remote.forgotPassword(mobile));
 
   @override
   Future<Either<Exception, String>> resetPassword(ResetPasswordParams params) =>
-      _guard(() => _remote.resetPassword(params));
+      guardCall(() => _remote.resetPassword(params));
 
   /// Best effort on the server; always clears the local session.
   @override
@@ -83,4 +76,8 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   UserEntity? get currentUser => _authService.session?.user;
+
+  @override
+  Future<UserEntity?> updateCurrentUser(UserEntity user) =>
+      _authService.updateUser(user);
 }

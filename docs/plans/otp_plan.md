@@ -26,7 +26,7 @@ Backend rules (documented collection, 2026-12-02):
 - Move `VerifyOtpScreen` and its bloc from `auth` to `otp`. The bloc only sends, resends and verifies the code, and then returns the `otpToken`. It no longer knows about sign-up or reset password.
 - The screen returns the token to its caller (`context.pop(otpToken)`). The caller then makes its own API call (register, reset password…) in its own step.
 - Add an `apiCode` (`UR`/`FP`/`UU`) and an `updateUser` value to `OtpPurpose`. Remove the old placeholder endpoints `verifyEmail`, `resendOtp` and `verifyResetOtp`, along with their auth model, use-case and repository methods.
-- The mock data source stays as a flag-switched fallback, like auth.
+- No mock data source: real API only (see decisions 2026-12-02).
 - Keep the existing widget keys (`auth_verifyOtp_*`). Renaming them to `otp_*` needs your approval.
 
 ## Open questions

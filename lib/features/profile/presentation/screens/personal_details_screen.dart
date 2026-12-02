@@ -8,7 +8,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
-import '../bloc/profile_cubit.dart';
+import '../bloc/profile/profile_cubit.dart';
 
 /// Personal Details (read-only, "Edit" action) and Edit Profile
 /// ([editing], "Save Changes") — one screen so the form is defined once.
@@ -53,7 +53,7 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
   @override
   void initState() {
     super.initState();
-    final user = context.read<ProfileCubit>().state;
+    final user = context.read<ProfileCubit>().state.user;
     _name = TextEditingController(text: user?.fullName);
     _email = TextEditingController(text: user?.email);
     final phone = CountryPhones.split(user?.phone);

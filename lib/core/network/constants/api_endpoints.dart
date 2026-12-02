@@ -28,6 +28,7 @@ abstract final class ApiEndpoints {
   // ── Users ──
   static const String register = '/api/users';
   static const String checkUserAvailability = '/api/users/verify';
+  static const String userProfile = '/api/users/profile';
 
   // ── Auth (placeholder until integrated — docs/plans/auth_plan.md) ──
   static const String refreshToken = '/auth/refresh';

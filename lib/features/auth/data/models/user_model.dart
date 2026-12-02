@@ -9,6 +9,7 @@ class UserModel extends UserEntity {
     required super.fullName,
     required super.email,
     super.phone,
+    super.profilePic,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
@@ -16,15 +17,26 @@ class UserModel extends UserEntity {
     fullName: json['firstName'] as String? ?? '',
     email: json['email'] as String? ?? '',
     phone: json['mobile'] as String?,
+    profilePic: _nonEmpty(json['profilePic']),
   );
 
-  factory UserModel.fromEntity(UserEntity e) =>
-      UserModel(id: e.id, fullName: e.fullName, email: e.email, phone: e.phone);
+  /// The API sends `""` for "no photo".
+  static String? _nonEmpty(Object? value) =>
+      value is String && value.trim().isNotEmpty ? value : null;
+
+  factory UserModel.fromEntity(UserEntity e) => UserModel(
+    id: e.id,
+    fullName: e.fullName,
+    email: e.email,
+    phone: e.phone,
+    profilePic: e.profilePic,
+  );
 
   Map<String, dynamic> toJson() => {
     'userId': id,
     'firstName': fullName,
     'email': email,
     'mobile': phone,
+    'profilePic': profilePic,
   };
 }
