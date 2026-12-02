@@ -175,7 +175,7 @@ class _Badge extends StatelessWidget {
         ? colors.error
         : colors.onSurface;
     final tintedIcon = SizedBox.square(
-      dimension: AppSizes.iconMd,
+      dimension: ringed ? AppSizes.iconMd : AppSizes.iconLg,
       child: ColorFiltered(
         colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
         child: icon,
