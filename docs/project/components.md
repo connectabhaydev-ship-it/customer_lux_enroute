@@ -12,7 +12,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AnimatedHintField` | Search-style field whose placeholder rotates (slide up + fade); cycles only while empty and unfocused; `contentPadding: AppSpacing.inputLg` for a 72 dp field; `readOnly` + `onTap` for a tap-to-open field (Home drop-off) |
 | `FieldTitle` | Title above a field, with the gap below (fields never carry titles) |
 | `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 24 from the edge, 8 to the text; `onTap` for a tappable icon |
-| `NameField`, `EmailField`, `PasswordField` (`.confirm`; `toggleKey:` per field when a screen has several), `PhoneField` | Specialised fields |
+| `NameField`, `EmailField`, `PasswordField` (`.confirm`; `toggleKey:` per field when a screen has several), `PhoneField` (country prefix: screen owns `country` notifier, send `country.value.fullNumber(text)`) | Specialised fields |
 | `UrlLauncherUtils.open` (`core/utils`) | Open Terms / Privacy / any external link |
 | `CurrencyUtils.format` (`core/utils`) | Fares: `80, USD` → `$80` (decimals only when needed) |
 | `AppSelectField` | Tap-to-choose field (date/time, hours, lists); `contentPadding: AppSpacing.inputLg` for a 72 dp field |
@@ -40,6 +40,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `TypewriterText` (`core/motion`) | Text typed in once, character by character, no layout jump (Home greeting) |
 | `VerticalTextCycler` (`core/motion`) | Texts that slide up one after another on a loop (rotating hints); pauses offstage, static with reduce motion |
 | `AppSheetHandle` (`core/widgets/bottom_sheets`) | Drag handle for custom sheets: black 134 × 4 pill from the bottom-sheet theme (same as modal sheets). Draggable sheets over a map use `DraggableScrollableSheet` with `AppSizes.draggableSheetMin/Initial/Max` |
+| `CountryPickerSheet.show` (`core/widgets/bottom_sheets`) | Searchable country list from `CountryPhones` (`core/constants`); opened by `PhoneField` |
 | `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav |
 | `AppBottomNavBar` | Bottom tabs (Home / Trip History / Profile), yellow active + indicator |
 | `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit"); `centerTitle` for tab screens |

@@ -47,6 +47,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     if (!_formKey.currentState!.validate()) return;
     context.read<ResetPasswordBloc>().add(
       ResetPasswordSubmitted(
+        mobile: widget.args.mobile,
         resetToken: widget.args.resetToken,
         password: _password.text,
       ),
@@ -58,7 +59,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       alertService.showErrorMessage(state.errorMessage ?? '');
     }
     if (state.apiStatus.isSuccess) {
-      alertService.showSuccessMessage(context.l10n.kPasswordResetDone);
+      final message = state.successMessage ?? '';
+      alertService.showSuccessMessage(
+        message.isEmpty ? context.l10n.kPasswordResetDone : message,
+      );
       context.go(LoginScreen.routeName);
     }
   }

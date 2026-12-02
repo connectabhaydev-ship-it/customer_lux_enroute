@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 
 import '../constants/app_constants.dart';
 import '../constants/app_strings.dart';
+import '../constants/country_phone_metadata.dart';
 import '../localization/app_l10n.dart';
 import '../utils/card_utils.dart';
 
@@ -94,6 +95,18 @@ abstract final class AppValidators {
     if (!_mobileRegex.hasMatch(v)) return appL10n.kInvalidMobileNumber;
     return null;
   }
+
+  /// Mobile number (digits only, no dial code) valid for [country]:
+  /// one of its lengths and, when known, its leading digits.
+  static String? Function(String?) mobileFor(CountryPhoneMetadata country) =>
+      (value) {
+        final v = value?.trim() ?? '';
+        if (v.isEmpty) return appL10n.kMobileNumberRequired;
+        if (!country.isValidNationalNumber(v)) {
+          return appL10n.kInvalidMobileForCountry(country.name);
+        }
+        return null;
+      };
 
   static String? otp(String? value, {int length = AppConstants.otpLength}) {
     final v = value?.trim() ?? '';

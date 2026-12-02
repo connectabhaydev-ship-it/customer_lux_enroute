@@ -117,4 +117,25 @@ abstract final class CommonWidgetKeys {
   /// Day of the shown month by date (yyyy-MM-dd) | PressableContainer | tap | added 2026-12-02
   static ValueKey<String> calendarDay(String id) =>
       ValueKey<String>('common_calendar_day_$id');
+
+  // ── Screen: Phone field | lib/core/widgets/text_fields/phone_field.dart
+  /// Country code "🇺🇸 +1 ⌄" prefix (opens the picker; locked in production) | PressableContainer | tap | added 2026-12-02
+  static const phoneFieldCountryCodeButton = ValueKey<String>(
+    'common_phoneField_countryCodeButton',
+  );
+
+  // ── Screen: Country picker | lib/core/widgets/bottom_sheets/country_picker_sheet.dart
+  /// Country picker sheet root | Column | wait | added 2026-12-02
+  static const countryPickerSheet = ValueKey<String>(
+    'common_countryPicker_page',
+  );
+
+  /// Search by name or dial code | CustomFormField | type | added 2026-12-02
+  static const countryPickerSearchField = ValueKey<String>(
+    'common_countryPicker_searchField',
+  );
+
+  /// Country row by ISO code (e.g. US) | PressableContainer | tap | added 2026-12-02
+  static ValueKey<String> countryPickerItem(String isoCode) =>
+      ValueKey<String>('common_countryPicker_item_$isoCode');
 }

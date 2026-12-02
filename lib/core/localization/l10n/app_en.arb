@@ -50,6 +50,16 @@
   "kUsernameInvalidChars": "Username can contain only letters, numbers, _ and -",
   "kMobileNumberRequired": "Phone number is required",
   "kInvalidMobileNumber": "Phone number must contain only digits and be 7 to 15 digits long",
+  "kInvalidMobileForCountry": "Enter a valid {country} phone number",
+  "@kInvalidMobileForCountry": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "kSelectCountry": "Select country",
+  "kSearchCountry": "Search country or code",
   "kOtpRequired": "OTP is required",
   "kOtpWrongLength": "OTP must be {length} digits long",
   "@kOtpWrongLength": {
@@ -105,11 +115,11 @@
   "kCreateAccount": "Create Account",
   "kVerifyYourEmail": "Verify your email",
   "kVerifyYourPhone": "Verify your phone",
-  "kEnterCodeSentTo": "Enter the 6-digit code sent to {destination}",
+  "kEnterCodeSentTo": "Enter the {length}-digit code sent to {destination}",
   "kVerify": "Verify",
   "kChangeEmail": "Change email",
   "kChangePhoneNumber": "Change phone number",
-  "kForgotPasswordSubtitle": "Enter your account email and we'll send you a verification code.",
+  "kForgotPasswordSubtitle": "Enter your account phone number and we'll send you a verification code.",
   "kSendVerificationCode": "Send Verification Code",
   "kSetNewPassword": "Set a new password",
   "kSetNewPasswordSubtitle": "Choose a password you haven't used before.",
@@ -311,6 +321,9 @@
   },
   "@kEnterCodeSentTo": {
     "placeholders": {
+      "length": {
+        "type": "int"
+      },
       "destination": {
         "type": "String"
       }

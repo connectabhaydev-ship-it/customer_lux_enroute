@@ -23,10 +23,11 @@ class ForgotPasswordBloc
     Emitter<ForgotPasswordState> emit,
   ) async {
     emit(state.copyWith(apiStatus: ApiStatus.loading, clearError: true));
-    final result = await _authUseCase.forgotPassword(event.email);
+    final result = await _authUseCase.forgotPassword(event.mobile);
     result.fold(
       (e) => _fail(e, emit),
-      (_) => emit(state.copyWith(apiStatus: ApiStatus.success)),
+      (message) =>
+          emit(state.copyWith(apiStatus: ApiStatus.success, message: message)),
     );
   }
 

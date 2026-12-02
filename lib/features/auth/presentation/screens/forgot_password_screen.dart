@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -14,7 +15,7 @@ import '../bloc/forgot_password/forgot_password_bloc.dart';
 import '../widgets/auth_form_layout.dart';
 import 'verify_otp_screen.dart';
 
-/// Request a reset code by email, then verify it.
+/// Request a reset code by phone number, then verify it.
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
@@ -26,13 +27,15 @@ class ForgotPasswordScreen extends StatefulWidget {
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _email = TextEditingController();
-  final _emailFocus = FocusNode();
+  final _phone = TextEditingController();
+  final _phoneFocus = FocusNode();
+  final _country = ValueNotifier(CountryPhones.defaultCountry);
 
   @override
   void dispose() {
-    _email.dispose();
-    _emailFocus.dispose();
+    _phone.dispose();
+    _phoneFocus.dispose();
+    _country.dispose();
     super.dispose();
   }
 
@@ -40,7 +43,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     context.unfocus();
     if (!_formKey.currentState!.validate()) return;
     context.read<ForgotPasswordBloc>().add(
-      ForgotPasswordSubmitted(email: _email.text),
+      ForgotPasswordSubmitted(mobile: _country.value.fullNumber(_phone.text)),
     );
   }
 
@@ -49,11 +52,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       alertService.showErrorMessage(state.errorMessage ?? '');
     }
     if (state.apiStatus.isSuccess) {
+      final message = state.message ?? '';
+      if (message.isNotEmpty) alertService.showSuccessMessage(message);
       context.push(
         VerifyOtpScreen.routeName,
         extra: VerifyOtpArgs(
-          email: _email.text.trim(),
+          recipient: _country.value.fullNumber(_phone.text),
           purpose: OtpPurpose.resetPassword,
+          channel: OtpChannel.phone,
         ),
       );
     }
@@ -74,12 +80,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             title: l10n.kForgotPassword,
             subtitle: l10n.kForgotPasswordSubtitle,
             children: [
-              FieldTitle(l10n.kEmailAddress),
+              FieldTitle(l10n.kPhoneNumber),
               Builder(
-                builder: (context) => EmailField(
-                  key: AuthWidgetKeys.forgotPasswordEmailField,
-                  controller: _email,
-                  focusNode: _emailFocus,
+                builder: (context) => PhoneField(
+                  key: AuthWidgetKeys.forgotPasswordPhoneField,
+                  country: _country,
+                  controller: _phone,
+                  focusNode: _phoneFocus,
                   onFieldSubmitted: (_) => _submit(context),
                 ),
               ),

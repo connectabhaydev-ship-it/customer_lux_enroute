@@ -131,6 +131,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Phone number must contain only digits and be 7 to 15 digits long';
 
   @override
+  String kInvalidMobileForCountry(String country) {
+    return 'Enter a valid $country phone number';
+  }
+
+  @override
+  String get kSelectCountry => 'Select country';
+
+  @override
+  String get kSearchCountry => 'Search country or code';
+
+  @override
   String get kOtpRequired => 'OTP is required';
 
   @override
@@ -281,8 +292,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kVerifyYourPhone => 'Verify your phone';
 
   @override
-  String kEnterCodeSentTo(String destination) {
-    return 'Enter the 6-digit code sent to $destination';
+  String kEnterCodeSentTo(int length, String destination) {
+    return 'Enter the $length-digit code sent to $destination';
   }
 
   @override
@@ -296,7 +307,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kForgotPasswordSubtitle =>
-      'Enter your account email and we\'ll send you a verification code.';
+      'Enter your account phone number and we\'ll send you a verification code.';
 
   @override
   String get kSendVerificationCode => 'Send Verification Code';

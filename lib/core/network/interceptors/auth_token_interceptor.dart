@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 
 import '../constants/network_constants.dart';
 
-/// Adds `Authorization: Bearer <token>` when a token is available.
+/// Adds `Authorization: <token>` (raw JWT) when a token is available.
 /// The token is read on every request, so a refreshed token is picked up
 /// automatically (including by retried requests).
 class AuthTokenInterceptor extends Interceptor {
@@ -14,8 +14,7 @@ class AuthTokenInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final token = _token();
     if (token != null && token.isNotEmpty) {
-      options.headers[NetworkConstants.authorizationHeader] =
-          NetworkConstants.bearer(token);
+      options.headers[NetworkConstants.authorizationHeader] = token;
     }
     handler.next(options);
   }

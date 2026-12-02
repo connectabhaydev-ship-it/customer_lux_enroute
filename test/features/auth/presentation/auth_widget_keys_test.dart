@@ -81,7 +81,7 @@ void main() {
     (tester) => expectKeys(
       tester,
       const VerifyOtpScreen(
-        args: VerifyOtpArgs(email: 'a@b.co', purpose: OtpPurpose.signUp),
+        args: VerifyOtpArgs(recipient: 'a@b.co', purpose: OtpPurpose.signUp),
       ),
       const [
         AuthWidgetKeys.verifyOtpPage,
@@ -95,7 +95,7 @@ void main() {
     'AuthWidgetKeys are wired: Forgot password',
     (tester) => expectKeys(tester, const ForgotPasswordScreen(), const [
       AuthWidgetKeys.forgotPasswordPage,
-      AuthWidgetKeys.forgotPasswordEmailField,
+      AuthWidgetKeys.forgotPasswordPhoneField,
       AuthWidgetKeys.forgotPasswordSendButton,
     ]),
   );
@@ -104,7 +104,9 @@ void main() {
     'AuthWidgetKeys are wired: Reset password',
     (tester) => expectKeys(
       tester,
-      const ResetPasswordScreen(args: ResetPasswordArgs(resetToken: 't')),
+      const ResetPasswordScreen(
+        args: ResetPasswordArgs(mobile: '+15551234567', resetToken: 't'),
+      ),
       const [
         AuthWidgetKeys.resetPasswordPage,
         AuthWidgetKeys.resetPasswordField,

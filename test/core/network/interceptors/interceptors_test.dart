@@ -36,9 +36,9 @@ _build({
   return (api: api, adapter: adapter, expiredMessages: expired);
 }
 
-/// Accepts only `Bearer valid`, otherwise 401.
+/// Accepts only the raw token `valid`, otherwise 401.
 FakeResponse _acceptsValidToken(RequestOptions o) =>
-    o.headers['Authorization'] == 'Bearer valid'
+    o.headers['Authorization'] == 'valid'
     ? (status: 200, body: {'ok': true})
     : (status: 401, body: {'message': 'Token expired'});
 
@@ -73,16 +73,13 @@ void main() {
   });
 
   group('AuthTokenInterceptor', () {
-    test('adds the bearer token', () async {
+    test('adds the raw token', () async {
       final setup = _build(
         auth: FakeAuthService(token: 'valid'),
         backend: _acceptsValidToken,
       );
       expect(await setup.api.getApiService(url: '/a'), {'ok': true});
-      expect(
-        setup.adapter.requests.single.headers['Authorization'],
-        'Bearer valid',
-      );
+      expect(setup.adapter.requests.single.headers['Authorization'], 'valid');
     });
 
     test('sends no header without an auth service', () async {
@@ -104,8 +101,8 @@ void main() {
       expect(auth.refreshCalls, 1);
       expect(auth.clearSessionCalls, 0);
       expect(setup.adapter.sentHeaders.map((h) => h['Authorization']), [
-        'Bearer old',
-        'Bearer valid',
+        'old',
+        'valid',
       ]);
     });
 
@@ -169,8 +166,8 @@ void main() {
   group('LoggingInterceptor', () {
     test('logs through AppLogger and masks secrets', () async {
       final setup = _build(
-        auth: FakeAuthService(token: 'valid'),
-        backend: _acceptsValidToken,
+        auth: FakeAuthService(token: 'jwt-secret-9'),
+        backend: (_) => (status: 200, body: {'ok': true}),
       );
       await setup.api.postApiService(
         url: '/a',
@@ -186,7 +183,7 @@ void main() {
       expect(text, contains('a@b.co'));
       expect(text, isNot(contains('Secret#1')));
       expect(text, isNot(contains('rt-123')));
-      expect(text, isNot(contains('Bearer valid')));
+      expect(text, isNot(contains('jwt-secret-9')));
     });
   });
 }

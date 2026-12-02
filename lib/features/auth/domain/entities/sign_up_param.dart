@@ -7,9 +7,23 @@ class SignUpParams {
     required this.email,
     required this.phone,
     required this.password,
+    this.otpToken = '',
   });
   final String fullName;
   final String email;
+
+  /// With country code.
   final String phone;
   final String password;
+
+  /// Single-use token from verifying the sign-up (`UR`) code; empty until then.
+  final String otpToken;
+
+  SignUpParams withOtpToken(String token) => SignUpParams(
+    fullName: fullName,
+    email: email,
+    phone: phone,
+    password: password,
+    otpToken: token,
+  );
 }

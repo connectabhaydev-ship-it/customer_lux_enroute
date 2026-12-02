@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -10,6 +11,7 @@ import '../../../../core/validators/validators.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
+import '../../domain/entities/sign_up_param.dart';
 import '../args/verify_otp_args.dart';
 import '../bloc/sign_up/sign_up_bloc.dart';
 import '../widgets/auth_form_layout.dart';
@@ -36,6 +38,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _emailFocus = FocusNode();
   final _phoneFocus = FocusNode();
   final _passwordFocus = FocusNode();
+  final _country = ValueNotifier(CountryPhones.defaultCountry);
 
   /// Terms checkbox: widget-local form input (no setState).
   final _acceptedTerms = ValueNotifier<bool>(false);
@@ -50,6 +53,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     _emailFocus.dispose();
     _phoneFocus.dispose();
     _passwordFocus.dispose();
+    _country.dispose();
     _acceptedTerms.dispose();
     super.dispose();
   }
@@ -61,26 +65,31 @@ class _SignUpScreenState extends State<SignUpScreen> {
       alertService.showErrorMessage(context.l10n.kAcceptTermsRequired);
       return;
     }
-    context.read<SignUpBloc>().add(
-      SignUpSubmitted(
-        fullName: _name.text,
-        email: _email.text,
-        phone: _phone.text,
-        password: _password.text,
-      ),
-    );
+    context.read<SignUpBloc>().add(SignUpSubmitted(_params));
   }
+
+  SignUpParams get _params => SignUpParams(
+    fullName: _name.text,
+    email: _email.text,
+    phone: _country.value.fullNumber(_phone.text),
+    password: _password.text,
+  );
 
   void _onStatus(BuildContext context, SignUpState state) {
     if (state.apiStatus.isError) {
       alertService.showErrorMessage(state.errorMessage ?? '');
     }
     if (state.apiStatus.isSuccess) {
+      final message = state.message ?? '';
+      if (message.isNotEmpty) alertService.showSuccessMessage(message);
+      final params = _params;
       context.push(
         VerifyOtpScreen.routeName,
         extra: VerifyOtpArgs(
-          email: _email.text.trim(),
+          recipient: params.phone,
           purpose: OtpPurpose.signUp,
+          channel: OtpChannel.phone,
+          signUp: params,
         ),
       );
     }
@@ -120,6 +129,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               FieldTitle(l10n.kPhoneNumber),
               PhoneField(
                 key: AuthWidgetKeys.signUpPhoneField,
+                country: _country,
                 controller: _phone,
                 focusNode: _phoneFocus,
                 nextFocusNode: _passwordFocus,

@@ -62,7 +62,7 @@ class UnauthorizedInterceptor extends Interceptor {
       final tokenAlreadyRefreshed =
           currentToken != null &&
           currentToken.isNotEmpty &&
-          sentAuthHeader != NetworkConstants.bearer(currentToken);
+          sentAuthHeader != currentToken;
 
       if (tokenAlreadyRefreshed || await _refreshOnce(auth)) {
         options.extra[_retriedKey] = true;

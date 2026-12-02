@@ -16,7 +16,7 @@ class AuthMockRemoteDataSource implements AuthRemoteDataSource {
   /// Fake values, not secrets.
   static const _accessToken = 'mock-access-token';
   static const _refreshToken = 'mock-refresh-token';
-  static const _resetToken = 'mock-reset-token';
+  static const _otpToken = 'mock-otp-token';
   static const _userId = 'mock-user';
 
   Future<void> _wait() => Future<void>.delayed(AppMotion.slower);
@@ -34,21 +34,21 @@ class AuthMockRemoteDataSource implements AuthRemoteDataSource {
   }
 
   @override
-  Future<String> signUp(SignUpParams params) async {
+  Future<String> checkUserAvailability(SignUpParams params) async {
     await _wait();
     return '';
   }
 
   @override
-  Future<SessionModel> verifyEmail(VerifyOtpParams params) async {
+  Future<SessionModel> register(SignUpParams params) async {
     await _wait();
-    return _session(params.email);
+    return _session(params.email, fullName: params.fullName);
   }
 
   @override
-  Future<String> verifyResetOtp(VerifyOtpParams params) async {
+  Future<String> verifyOtp(VerifyOtpParams params) async {
     await _wait();
-    return _resetToken;
+    return _otpToken;
   }
 
   @override
@@ -58,7 +58,7 @@ class AuthMockRemoteDataSource implements AuthRemoteDataSource {
   }
 
   @override
-  Future<String> forgotPassword(String email) async {
+  Future<String> forgotPassword(String mobile) async {
     await _wait();
     return '';
   }

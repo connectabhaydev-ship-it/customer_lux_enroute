@@ -19,4 +19,7 @@ abstract final class AppStrings {
 
   /// Between digit groups in a card number or expiry (`1234-5678`, `12-2030`).
   static const String groupSeparator = '-';
+
+  /// International prefix the API expects before a mobile number (`+1555…`).
+  static const String phonePlus = '+';
 }

@@ -1,3 +1,4 @@
+import 'package:customer_lux_enroute/core/constants/constants.dart';
 import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/localization/localization.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
@@ -19,7 +20,13 @@ void main() {
   testWidgets('PhoneField: label, phone keyboard, digits only, validation', (
     tester,
   ) async {
-    await _pump(tester, const PhoneField());
+    await _pump(
+      tester,
+      PhoneField(
+        country: ValueNotifier(CountryPhones.defaultCountry),
+        countryPickerEnabled: false,
+      ),
+    );
     expect(
       tester.widget<EditableText>(find.byType(EditableText)).keyboardType,
       TextInputType.phone,

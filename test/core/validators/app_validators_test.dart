@@ -50,10 +50,10 @@ void main() {
     });
 
     test('otp checks digits and length', () {
-      expect(AppValidators.otp('12ab56'), 'OTP must contain digits only');
-      expect(AppValidators.otp('1234'), 'OTP must be 6 digits long');
-      expect(AppValidators.otp('123456'), isNull);
-      expect(AppValidators.otp('1234', length: 4), isNull);
+      expect(AppValidators.otp('12ab'), 'OTP must contain digits only');
+      expect(AppValidators.otp('12'), 'OTP must be 4 digits long');
+      expect(AppValidators.otp('1234'), isNull);
+      expect(AppValidators.otp('123456', length: 6), isNull);
     });
 
     test('required', () {

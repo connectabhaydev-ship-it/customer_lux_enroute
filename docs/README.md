@@ -19,6 +19,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | [project/components.md](project/components.md) | Catalog of shared UI components (check before building UI) |
 | [project/widget-keys.md](project/widget-keys.md) | Appium widget keys: naming, file format, mapping generator |
 | [project/decisions.md](project/decisions.md) | Decision log (why things are the way they are) |
+| [api/lux_livery.postman_collection.json](api/lux_livery.postman_collection.json) | Backend API reference (Postman, with docs per request): import into Postman and set `baseUrl` |
 | [plans/](plans/) | Feature plans (`<feature>_plan.md`), written before implementation |
 | [templates/plan-template.md](templates/plan-template.md) | Template for a feature plan |
 

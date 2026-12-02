@@ -12,18 +12,20 @@ abstract class AuthRepository {
   /// Signs in and starts the session.
   Future<Either<Exception, SessionEntity>> login(LoginParams params);
 
-  /// Creates the account; a code is emailed. Returns the server message.
-  Future<Either<Exception, String>> signUp(SignUpParams params);
+  /// Sign-up step 1: fails if the email or mobile is taken, otherwise texts
+  /// the sign-up code. Returns the server message.
+  Future<Either<Exception, String>> requestSignUpOtp(SignUpParams params);
 
-  /// Verifies the sign-up code and starts the session.
-  Future<Either<Exception, SessionEntity>> verifyEmail(VerifyOtpParams params);
+  /// Sign-up last step: creates the account (with [SignUpParams.otpToken])
+  /// and starts the session.
+  Future<Either<Exception, SessionEntity>> signUp(SignUpParams params);
 
-  /// Verifies the reset code; returns the reset token.
-  Future<Either<Exception, String>> verifyResetOtp(VerifyOtpParams params);
+  /// Verifies a code; returns the single-use `otpToken`.
+  Future<Either<Exception, String>> verifyOtp(VerifyOtpParams params);
 
   Future<Either<Exception, String>> resendOtp(ResendOtpParams params);
 
-  Future<Either<Exception, String>> forgotPassword(String email);
+  Future<Either<Exception, String>> forgotPassword(String mobile);
 
   Future<Either<Exception, String>> resetPassword(ResetPasswordParams params);
 

@@ -123,9 +123,9 @@ abstract final class AuthWidgetKeys {
     'auth_forgotPassword_page',
   );
 
-  /// Email | EmailField | type
-  static const forgotPasswordEmailField = ValueKey<String>(
-    'auth_forgotPassword_emailField',
+  /// Phone number | PhoneField | type | added 2026-12-02, renamed from auth_forgotPassword_emailField
+  static const forgotPasswordPhoneField = ValueKey<String>(
+    'auth_forgotPassword_phoneField',
   );
 
   /// "Send Verification Code" | AppButton | tap

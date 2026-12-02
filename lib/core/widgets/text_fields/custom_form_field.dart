@@ -21,6 +21,7 @@ class CustomFormField extends StatelessWidget {
     this.hint,
     this.contentPadding,
     this.prefixIcon,
+    this.prefix,
     this.suffixIcon,
     this.validator,
     this.onChanged,
@@ -56,6 +57,9 @@ class CustomFormField extends StatelessWidget {
 
   /// Leading icon asset path (drawn by [FieldIcon]).
   final String? prefixIcon;
+
+  /// Custom leading widget (e.g. the phone country code); wins over [prefixIcon].
+  final Widget? prefix;
 
   /// Trailing icon, e.g. `FieldIcon.trailing(path, onTap: …)`.
   final FieldIcon? suffixIcon;
@@ -113,7 +117,9 @@ class CustomFormField extends StatelessWidget {
                 style: theme.inputDecorationTheme.hintStyle,
                 child: hint!,
               ),
-        prefixIcon: prefixIcon == null ? null : FieldIcon.leading(prefixIcon!),
+        prefixIcon:
+            prefix ??
+            (prefixIcon == null ? null : FieldIcon.leading(prefixIcon!)),
         prefixIconConstraints: const BoxConstraints(
           minHeight: AppSizes.minTouchTarget,
           maxHeight: AppSizes.minTouchTarget,

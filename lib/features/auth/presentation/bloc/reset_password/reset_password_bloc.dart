@@ -22,16 +22,25 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
     ResetPasswordSubmitted event,
     Emitter<ResetPasswordState> emit,
   ) async {
-    emit(state.copyWith(apiStatus: ApiStatus.loading, clearError: true));
+    emit(
+      state.copyWith(
+        apiStatus: ApiStatus.loading,
+        clearError: true,
+        clearSuccessMessage: true,
+      ),
+    );
     final result = await _authUseCase.resetPassword(
       ResetPasswordParams(
+        mobile: event.mobile,
         resetToken: event.resetToken,
         password: event.password,
       ),
     );
     result.fold(
       (e) => _fail(e, emit),
-      (_) => emit(state.copyWith(apiStatus: ApiStatus.success)),
+      (message) => emit(
+        state.copyWith(apiStatus: ApiStatus.success, successMessage: message),
+      ),
     );
   }
 

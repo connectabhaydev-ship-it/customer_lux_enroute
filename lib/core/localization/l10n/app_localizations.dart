@@ -310,6 +310,24 @@ abstract class AppLocalizations {
   /// **'Phone number must contain only digits and be 7 to 15 digits long'**
   String get kInvalidMobileNumber;
 
+  /// No description provided for @kInvalidMobileForCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid {country} phone number'**
+  String kInvalidMobileForCountry(String country);
+
+  /// No description provided for @kSelectCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Select country'**
+  String get kSelectCountry;
+
+  /// No description provided for @kSearchCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Search country or code'**
+  String get kSearchCountry;
+
   /// No description provided for @kOtpRequired.
   ///
   /// In en, this message translates to:
@@ -601,8 +619,8 @@ abstract class AppLocalizations {
   /// No description provided for @kEnterCodeSentTo.
   ///
   /// In en, this message translates to:
-  /// **'Enter the 6-digit code sent to {destination}'**
-  String kEnterCodeSentTo(String destination);
+  /// **'Enter the {length}-digit code sent to {destination}'**
+  String kEnterCodeSentTo(int length, String destination);
 
   /// No description provided for @kVerify.
   ///
@@ -625,7 +643,7 @@ abstract class AppLocalizations {
   /// No description provided for @kForgotPasswordSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter your account email and we\'ll send you a verification code.'**
+  /// **'Enter your account phone number and we\'ll send you a verification code.'**
   String get kForgotPasswordSubtitle;
 
   /// No description provided for @kSendVerificationCode.

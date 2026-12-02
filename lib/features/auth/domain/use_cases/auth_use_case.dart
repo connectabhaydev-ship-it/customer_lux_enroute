@@ -17,21 +17,20 @@ class AuthUseCase {
   Future<Either<Exception, SessionEntity>> login(LoginParams params) =>
       _repository.login(params);
 
-  Future<Either<Exception, String>> signUp(SignUpParams params) =>
+  Future<Either<Exception, String>> requestSignUpOtp(SignUpParams params) =>
+      _repository.requestSignUpOtp(params);
+
+  Future<Either<Exception, SessionEntity>> signUp(SignUpParams params) =>
       _repository.signUp(params);
 
-  Future<Either<Exception, SessionEntity>> verifyEmail(
-    VerifyOtpParams params,
-  ) => _repository.verifyEmail(params);
-
-  Future<Either<Exception, String>> verifyResetOtp(VerifyOtpParams params) =>
-      _repository.verifyResetOtp(params);
+  Future<Either<Exception, String>> verifyOtp(VerifyOtpParams params) =>
+      _repository.verifyOtp(params);
 
   Future<Either<Exception, String>> resendOtp(ResendOtpParams params) =>
       _repository.resendOtp(params);
 
-  Future<Either<Exception, String>> forgotPassword(String email) =>
-      _repository.forgotPassword(email);
+  Future<Either<Exception, String>> forgotPassword(String mobile) =>
+      _repository.forgotPassword(mobile);
 
   Future<Either<Exception, String>> resetPassword(ResetPasswordParams params) =>
       _repository.resetPassword(params);

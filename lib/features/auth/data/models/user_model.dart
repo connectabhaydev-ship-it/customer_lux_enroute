@@ -12,19 +12,19 @@ class UserModel extends UserEntity {
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
-    id: '${json['id'] ?? ''}',
-    fullName: json['fullName'] as String? ?? '',
+    id: '${json['userId'] ?? ''}',
+    fullName: json['firstName'] as String? ?? '',
     email: json['email'] as String? ?? '',
-    phone: json['phone'] as String?,
+    phone: json['mobile'] as String?,
   );
 
   factory UserModel.fromEntity(UserEntity e) =>
       UserModel(id: e.id, fullName: e.fullName, email: e.email, phone: e.phone);
 
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'fullName': fullName,
+    'userId': id,
+    'firstName': fullName,
     'email': email,
-    'phone': phone,
+    'mobile': phone,
   };
 }

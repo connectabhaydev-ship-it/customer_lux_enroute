@@ -52,6 +52,12 @@ class ServiceLocator {
       ..registerSingletonAsync<BaseStorageService>(
         () => _timed(_ServiceLabel.storage, () => HiveStorageService().init()),
       )
+      ..registerSingletonAsync<BaseAppInfoService>(
+        () => _timed(
+          _ServiceLabel.appInfo,
+          () => PackageInfoAppInfoService().init(),
+        ),
+      )
       ..registerSingletonAsync<InternetService>(
         () => _timed(
           _ServiceLabel.internet,
@@ -93,6 +99,10 @@ class ServiceLocator {
       _line<BaseNavigationService>(_ServiceLabel.navigation, lazy: true),
       _line<BaseAlertService>(_ServiceLabel.alerts, lazy: true),
       _line<BaseStorageService>(_ServiceLabel.storage),
+      _line<BaseAppInfoService>(
+        _ServiceLabel.appInfo,
+        detail: (s) => 'v${s.version}',
+      ),
       _line<InternetService>(
         _ServiceLabel.internet,
         detail: (s) => s.isConnected ? 'online' : 'offline',
@@ -174,7 +184,7 @@ class ServiceLocator {
 
   /// Interceptor chain, run in this order on every request:
   /// 1. connectivity  – fail fast when offline
-  /// 2. auth token    – add `Authorization: Bearer …`
+  /// 2. auth token    – add `Authorization: <token>`
   /// 3. unauthorized  – on 401: refresh token + retry, else sign out
   /// 4. logging       – last, so it logs the final request
   /// Add a new interceptor in `core/network/interceptors/` and insert it here.
@@ -220,6 +230,7 @@ abstract final class _ServiceLabel {
   static const String navigation = 'Navigation';
   static const String alerts = 'Alerts';
   static const String storage = 'Storage';
+  static const String appInfo = 'App info';
   static const String internet = 'Internet';
   static const String permissions = 'Permissions';
   static const String api = 'API client';

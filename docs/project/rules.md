@@ -145,6 +145,11 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 ## Form field titles
 - A field's title is a separate `FieldTitle` widget placed by the screen above the field. Fields (`CustomFormField`, `EmailField`, `PasswordField`, `PhoneField`, `AppSelectField`) never carry their own title.
 
+## Toasts
+- A user-triggered action that succeeds (send/resend code, reset password, save, submit …) shows `alertService.showSuccessMessage(...)` wherever it fits the UX. Failures show `showErrorMessage`.
+- Use the server's readable message when it has one (a string `data`, else `message`). When the API returns only "Success", use an ARB string.
+- No toasts for OTP verification success, silent refreshes, background loads or plain navigation. A repeated identical message must still show (clear it in state first), and a toast must not re-fire on an unrelated state change.
+
 ## Loading indicators
 - Every spinner is `AppLoadingIndicator` (`core/widgets/app_loading_indicator.dart`): `small` / `medium` / `large`, `.page()` for a screen or section, `color:` on dark backgrounds. Don't build or use another loader (`CircularProgressIndicator` etc.). `test/architecture/single_loader_test.dart` enforces this.
 - Content placeholders use `skeletonize()`, not spinners.

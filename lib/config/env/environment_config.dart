@@ -33,6 +33,10 @@ final class EnvironmentConfig {
   /// Always off in production, whatever the env file says.
   bool get muteApi => values.muteApi && !isProduction;
 
+  /// Whether the phone field's country picker is enabled. Production is
+  /// locked to the default country (United States).
+  bool get canChangePhoneCountry => !isProduction;
+
   /// Test login prefilled on Login (`DEBUG_EMAIL` / `DEBUG_PASSWORD`).
   /// Empty outside debug builds and in production, whatever the env file says.
   String get debugEmail => _debugOnly(values.debugEmail);

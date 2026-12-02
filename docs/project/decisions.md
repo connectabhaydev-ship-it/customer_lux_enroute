@@ -2,6 +2,26 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-02 — Sign-up: availability → OTP by mobile → register
+
+- Submit: `POST /api/users/verify` `{email, mobile}` (400 with the reason if taken), then `POST /api/otp/create` type `UR` (`AuthRepository.requestSignUpOtp`). The verify screen gets the form through `VerifyOtpArgs.signUp`; after `/api/otp/verify` it calls `POST /api/users` with the `otpToken`, which starts the session.
+- Register returns the token in the `Authorization` header like login (shared parsing; no token is an error). `VerifyOtpState.otpToken` is kept so a failed register retries without re-verifying the used code.
+- Removed the placeholder `verifyEmail` endpoint; `verifyResetOtp` is now `verifyOtp` (all purposes).
+
+## 2026-12-02 — Forgot password uses the OTP APIs by mobile
+
+- As in the collection: send code `POST /api/otp/create` `{mobile, type: "FP"}`, verify `POST /api/otp/verify` `{mobile, otp, type}` (`data.token` is the `otpToken`), reset `POST /api/auth/password/reset/mobile` `{mobile, newPassword, otpToken}`. `otp` and `otpToken` are sent as numbers. `OtpPurpose.apiCode` holds the customer types `UR`, `UU`, `FP` (the driver app uses `DR` / `DU` / `DFP`).
+- Every `mobile` sent to the API starts with `+`: the phone field takes digits only (country code included) and request models use `String.toApiMobile` (`AppStrings.phonePlus`).
+- The forgot-password screen asks for a phone number. `VerifyOtpArgs.recipient` holds the number, and the OTP params/events carry `mobile`.
+- Kept inside `auth` (no separate `otp` feature yet). `AppConstants.otpLength` is 4. Resend for every purpose hits `/api/otp/create`. Sign-up uses the same flow by mobile (entry above).
+
+## 2026-12-02 — Login token comes from the `Authorization` response header
+
+- `POST /api/auth/login` returns the user in `data` and the raw JWT in the `Authorization` response header. The app sends it back as `Authorization: <token>`, with no `Bearer` prefix, which is what the backend expects. `ApiService.postWithHeadersApiService` returns the body together with the headers (`ApiRawResponse`).
+- There is no refresh endpoint, so the stored refresh token is empty, `refreshToken()` returns false, and a 401 signs the user out. `deviceToken` is a TODO.
+- `version` comes from the new `BaseAppInfoService` (`package_info_plus`, approved by the developer). It is read once at startup (`registerSingletonAsync`) and shown in the startup report.
+- Follow-up (driver app): send the raw token the same way, and add `postWithHeadersApiService` and `BaseAppInfoService`.
+
 ## 2026-12-02 — `PressableContainer` drops the press when its route is covered
 
 - A tap that pushed a screen left the press animation paused (covered routes mute their tickers), so it replayed on coming back. The press now resets instantly once the route isn't current, and the tap handler no longer awaits a cancellable animation.
@@ -399,3 +419,5 @@ Requested by the developer: copy everything in `pcs/lib/core` that isn't project
 - **2026-12-02 — Route guards use `requireExtra<T>`.** go_router also runs a parent route's `redirect` when a child opens, passing the child's `extra`, so a plain `state.extra is T` guard on a parent rejected its children (Book Now → confirmation was redirected). `requireExtra<T>(fallback)` (`router.dart`) checks only when the route itself is the destination. Follow-up: mirror in the driver app if it has extra-based guards.
 - **2026-12-02 — Own calendar widget (`AppCalendar`).** Flutter's `CalendarDatePicker` can't show the design's Mon-first full weekday names, the neighbouring months' days or the centred ‹ month › header, so the inline calendar is a small built-in-widgets grid in `core/widgets/calendar` (no package). Follow-up: mirror in the driver app when it needs a calendar.
 - **2026-12-02 — Booking reuses the trip Cancel Ride page.** Cancel Ride on the booking confirmation opens trip history's `CancelTripScreen` under a booking route, so there is one cancel page. The booking is mapped to a `TripEntity` until the booking API returns a real trip; until then the id is empty and the duration shows 0 min.
+- **2026-12-02 — Reset password toast.** `POST /api/auth/password/reset/mobile` (`mobile` with `+`, `newPassword`, numeric `otpToken` from the `FP` verify). Its toast shows the server's message, or `kPasswordResetDone` when the server says only "Success" (`NetworkConstants.genericSuccessMessage`). Follow-up: mirror for the driver's `/api/auth/driver/password/reset/mobile`.
+- **2026-12-02 — Phone country picker.** `PhoneField` shows a flag (emoji from the ISO code, no assets for 245 countries) · dial code ⌄ prefix; data in `CountryPhones` (ported from the Zippiee driver app). Default US; production is locked to it (`EnvironmentConfig.canChangePhoneCountry`). Validation uses the list's lengths and leading digits instead of adding `phone_numbers_parser`. Screens send `+<dial><national>`. Follow-up: mirror in the driver app.
