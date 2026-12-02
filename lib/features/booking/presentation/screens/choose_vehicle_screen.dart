@@ -91,6 +91,7 @@ class ChooseVehicleScreen extends StatelessWidget {
           pickup: args.pickup,
           dropOff: args.dropOff,
           scheduledAt: args.scheduledAt,
+          distanceKm: state.distanceKm,
         ),
       ),
     );
