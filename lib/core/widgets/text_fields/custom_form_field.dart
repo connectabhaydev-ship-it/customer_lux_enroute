@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../design_system/design_system.dart';
+import '../../extensions/context_extensions.dart';
 import 'field_icon.dart';
 
 /// The app's text field (design: text fields): a filled pill field with an optional leading icon. Styling comes from the
@@ -23,6 +24,7 @@ class CustomFormField extends StatelessWidget {
     this.prefixIcon,
     this.prefix,
     this.suffixIcon,
+    this.suffix,
     this.validator,
     this.onChanged,
     this.onFieldSubmitted,
@@ -35,6 +37,7 @@ class CustomFormField extends StatelessWidget {
     this.obscureText = false,
     this.readOnly = false,
     this.enabled = true,
+    this.greyOutWhenLocked = true,
     this.maxLines = 1,
     this.maxLength,
     super.key,
@@ -64,6 +67,11 @@ class CustomFormField extends StatelessWidget {
   /// Trailing icon, e.g. `FieldIcon.trailing(path, onTap: …)`.
   final FieldIcon? suffixIcon;
 
+  /// Custom trailing widget (e.g. a "Change" text link); wins over
+  /// [suffixIcon]. Use [readOnly] (not `enabled: false`) to keep it tappable
+  /// on a locked field.
+  final Widget? suffix;
+
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
@@ -76,6 +84,13 @@ class CustomFormField extends StatelessWidget {
   final bool obscureText;
   final bool readOnly;
   final bool enabled;
+
+  /// Gives the field a grey fill while it is [readOnly] or not [enabled], so
+  /// view-only data looks different from an editable field (text stays
+  /// fully readable). Pass `false` for tap-through fields that open a picker
+  /// or search (home "Where to?", booking pickup / drop-off).
+  final bool greyOutWhenLocked;
+
   final int? maxLines;
   final int? maxLength;
 
@@ -87,6 +102,7 @@ class CustomFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final greyedOut = greyOutWhenLocked && (readOnly || !enabled);
 
     return TextFormField(
       controller: controller,
@@ -95,6 +111,7 @@ class CustomFormField extends StatelessWidget {
       onChanged: onChanged,
       onFieldSubmitted: _submitted,
       onTap: onTap,
+      onTapOutside: (_) => context.unfocus(),
       keyboardType: keyboardType,
       textInputAction:
           textInputAction ??
@@ -110,6 +127,11 @@ class CustomFormField extends StatelessWidget {
       style: AppTextStyles.input.copyWith(color: theme.colorScheme.onSurface),
       decoration: InputDecoration(
         hintText: hintText,
+        fillColor: greyedOut
+            ? theme.colorScheme.onSurface.withValues(
+                alpha: AppOpacity.disabledContainer,
+              )
+            : null,
         contentPadding: contentPadding,
         hint: hint == null
             ? null
@@ -124,7 +146,7 @@ class CustomFormField extends StatelessWidget {
           minHeight: AppSizes.minTouchTarget,
           maxHeight: AppSizes.minTouchTarget,
         ),
-        suffixIcon: suffixIcon,
+        suffixIcon: suffix ?? suffixIcon,
       ),
       autovalidateMode: AutovalidateMode.onUserInteraction,
     );

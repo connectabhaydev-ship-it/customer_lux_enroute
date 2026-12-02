@@ -1,5 +1,6 @@
 import 'package:meta/meta.dart';
 
+import 'app_constants.dart';
 import 'country_phone_metadata.dart';
 
 /// Every country the phone field offers, in picker order: the hand-tuned
@@ -1886,8 +1887,9 @@ abstract final class CountryPhones {
   ]);
 
   /// Selected when nothing else is known (and the only choice in production).
-  static final CountryPhoneMetadata defaultCountry = byIsoCode(_defaultIso)!;
-  static const String _defaultIso = 'US';
+  static final CountryPhoneMetadata defaultCountry = byIsoCode(
+    AppConstants.defaultCountryIso,
+  )!;
 
   static CountryPhoneMetadata? byIsoCode(String isoCode) {
     final iso = isoCode.trim().toUpperCase();

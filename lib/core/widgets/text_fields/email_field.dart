@@ -17,6 +17,8 @@ class EmailField extends StatelessWidget {
     this.onChanged,
     this.onFieldSubmitted,
     this.enabled = true,
+    this.readOnly = false,
+    this.suffix,
     super.key,
   });
 
@@ -29,6 +31,12 @@ class EmailField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
   final bool enabled;
+
+  /// Locked but still focusable, so a [suffix] stays tappable.
+  final bool readOnly;
+
+  /// Trailing widget, e.g. a "Change" link.
+  final Widget? suffix;
 
   @override
   Widget build(BuildContext context) => CustomFormField(
@@ -43,5 +51,7 @@ class EmailField extends StatelessWidget {
     onChanged: onChanged,
     onFieldSubmitted: onFieldSubmitted,
     enabled: enabled,
+    readOnly: readOnly,
+    suffix: suffix,
   );
 }

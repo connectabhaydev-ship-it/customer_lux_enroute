@@ -51,6 +51,8 @@ dependencies:
   google_maps_flutter: ^2.20.0
   location: ^10.2.0
   package_info_plus: ^10.2.2
+  image_picker: ^1.2.4
+  image_cropper: ^14.0.0
   
 dev_dependencies:
   flutter_test:

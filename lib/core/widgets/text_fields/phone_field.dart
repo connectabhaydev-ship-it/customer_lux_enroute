@@ -32,6 +32,8 @@ class PhoneField extends StatelessWidget {
     this.onChanged,
     this.onFieldSubmitted,
     this.enabled = true,
+    this.readOnly = false,
+    this.suffix,
     this.countryPickerEnabled,
     super.key,
   });
@@ -45,6 +47,12 @@ class PhoneField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
   final bool enabled;
+
+  /// Locked but still focusable, so a [suffix] stays tappable.
+  final bool readOnly;
+
+  /// Trailing widget, e.g. a "Change" link.
+  final Widget? suffix;
 
   /// Overrides the flavor default (off in production).
   final bool? countryPickerEnabled;
@@ -61,6 +69,7 @@ class PhoneField extends StatelessWidget {
   Widget build(BuildContext context) {
     final canPick =
         enabled &&
+        !readOnly &&
         (countryPickerEnabled ??
             EnvironmentConfig.instance.canChangePhoneCountry);
     return ValueListenableBuilder<CountryPhoneMetadata>(
@@ -84,6 +93,8 @@ class PhoneField extends StatelessWidget {
         onChanged: onChanged,
         onFieldSubmitted: onFieldSubmitted,
         enabled: enabled,
+        readOnly: readOnly,
+        suffix: suffix,
       ),
     );
   }

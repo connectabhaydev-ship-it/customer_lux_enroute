@@ -35,6 +35,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kPermissionRequired => 'Permission Required';
 
   @override
+  String get kUploadPhoto => 'Upload Photo';
+
+  @override
+  String get kTakePhoto => 'Take Photo';
+
+  @override
+  String get kChooseFromGallery => 'Choose from Gallery';
+
+  @override
+  String get kCropImage => 'Crop Image';
+
+  @override
+  String get kCameraPermissionDescription =>
+      'Camera access is off. Allow it in Settings to take a photo.';
+
+  @override
+  String get kPhotosPermissionDescription =>
+      'Photo access is off. Allow it in Settings to choose a photo.';
+
+  @override
   String get kPermissionRequiredDescription =>
       'This permission is required to use this feature. Please enable it in settings.';
 
@@ -499,6 +519,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kSaveChanges => 'Save Changes';
 
   @override
+  String get kProfileUpdated => 'Your profile has been updated.';
+
+  @override
+  String get kProfilePhotoUpdated => 'Your profile photo has been updated.';
+
+  @override
   String get kAddAccount => 'Add Account';
 
   @override
@@ -735,6 +761,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kChange => 'Change';
+
+  @override
+  String get kNewEmailAddress => 'New email address';
+
+  @override
+  String get kNewPhoneNumber => 'New phone number';
+
+  @override
+  String get kChangeEmailHint =>
+      'We\'ll send a code to your new email to verify it.';
+
+  @override
+  String get kChangePhoneHint =>
+      'We\'ll send a code to your new number to verify it.';
+
+  @override
+  String get kSendCode => 'Send Code';
+
+  @override
+  String get kEditNumber => 'Edit number';
+
+  @override
+  String get kEditEmail => 'Edit email';
 
   @override
   String get kSelectPickup => 'Select Pickup';

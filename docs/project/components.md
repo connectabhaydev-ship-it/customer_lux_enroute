@@ -8,10 +8,11 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppCircleButton` (`.close` / `.back`) | Round icon buttons (44 dp, gradient + neumorphic shadow): dialog ✕, back; `semanticLabel` doubles as the tooltip |
 | `AppLoadingIndicator` (`.page`) | Every spinner: `small` / `medium` / `large` / `extraLarge` (overlay ring); optional `trackColor` |
 | `PressableContainer` | Making any custom item tappable (press effect; `pressedScale: PressableContainer.noScale` to turn the shrink off; `tooltip:` for icon-only items) |
-| `CustomFormField` | Base text field (no built-in title); `hint:` takes a widget instead of `hintText` |
+| `CustomFormField` | Base text field (no built-in title); `hint:` takes a widget instead of `hintText`; `suffix:` takes a widget (e.g. a "Change" link) — use `readOnly` (not `enabled: false`) so it stays tappable; `EmailField` / `PhoneField` pass `readOnly` / `suffix` through |
 | `AnimatedHintField` | Search-style field whose placeholder rotates (slide up + fade); cycles only while empty and unfocused; `contentPadding: AppSpacing.inputLg` for a 72 dp field; `readOnly` + `onTap` for a tap-to-open field (Home drop-off) |
 | `FieldTitle` | Title above a field, with the gap below (fields never carry titles) |
 | `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 24 from the edge, 8 to the text; `onTap` for a tappable icon |
+| `FieldSuffixLink` | Text action at the end of a field ("Change"), always black; pass as `suffix` |
 | `NameField`, `EmailField`, `PasswordField` (`.confirm`; `toggleKey:` per field when a screen has several), `PhoneField` (country prefix: screen owns `country` notifier, send `country.value.fullNumber(text)`) | Specialised fields |
 | `UrlLauncherUtils.open` (`core/utils`) | Open Terms / Privacy / any external link |
 | `CurrencyUtils.format` (`core/utils`) | Fares: `80, USD` → `$80` (decimals only when needed) |
@@ -31,7 +32,8 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
 | `AppTile` (pill = places, 14/500 title + 14/400 gray subtitle / card; `leadingSize:` for a bigger leading box; `minHeight:` → `listTileHeightLg` 72 on Home) | Places, menu rows, payment methods, help options |
 | `AppIconBox` | White rounded box (border + card shadow) around an icon or logo: profile menu icons, card logos; `height:` for a wide box, `elevated: false` for no shadow (trip card car image), `circle: true` for a round box (Pickup date icon) |
-| `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs |
+| `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs; `AppDialog.choose` for two options (returns `AppDialogResult?`); `AppDialogFrame` is the same shell (✕, badge, title, message) around custom content such as a form |
+| `ImageSourceDialog.show` | Camera / gallery choice (used by `BaseFilePickerService.pickImage`) |
 | `AppLoadingOverlay` (`.show` → hide callback) / `AppLoadingOverlayListener<B, S>` | Blocking full-screen loader (blur + white card, app logo in a yellow ring, "Please wait"); back button and taps blocked. Use the listener to drive it from bloc state |
 | `AppToast` (via `alertService.showSuccessMessage` / `showErrorMessage` / `showAlert`) | Toasts: white outlined card (max 360) with a rounded 4 dp tone bar on the start side (success green, error red, info yellow), bold title + gray message; swipe or ✕ to dismiss, hold to pause. Never build it directly |
 | `AppCalendar` (`core/widgets/calendar`) | Inline month calendar from the design: ‹ month › header, Mon-first weekday names, other-month days gray, selected day black square; `firstDate` / `lastDate`; state held by the screen's bloc |

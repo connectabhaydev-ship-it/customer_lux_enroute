@@ -6,6 +6,7 @@ import '../../../domain/entities/login_param.dart';
 import '../../../domain/entities/resend_otp_param.dart';
 import '../../../domain/entities/reset_password_param.dart';
 import '../../../domain/entities/sign_up_param.dart';
+import '../../../domain/entities/user_availability_param.dart';
 import '../../../domain/entities/verify_otp_param.dart';
 import '../../models/request/login_request_model.dart';
 import '../../models/request/resend_otp_request_model.dart';
@@ -18,7 +19,7 @@ import '../../models/user_model.dart';
 
 abstract class AuthRemoteDataSource {
   Future<SessionModel> login(LoginParams params);
-  Future<String> checkUserAvailability(SignUpParams params);
+  Future<String> checkUserAvailability(UserAvailabilityParams params);
   Future<SessionModel> register(SignUpParams params);
   Future<String> verifyOtp(VerifyOtpParams params);
   Future<String> resendOtp(ResendOtpParams params);
@@ -35,25 +36,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   Map<String, dynamic> _map(Object? json) =>
       json is Map<String, dynamic> ? json : const <String, dynamic>{};
-
-  /// The readable message: `data` when it is a string (e.g. "Verification
-  /// code generated successfully"), otherwise the envelope's `message`.
-  String _message(Object? json) {
-    final map = _map(json);
-    final data = map['data'];
-    if (data is String && data.trim().isNotEmpty) return data;
-    return '${map['message'] ?? ''}';
-  }
-
-  /// Like [_message], but `''` when the server only says "Success", so the
-  /// UI shows its own text instead.
-  String _readableMessage(Object? json) {
-    final message = _message(json);
-    return message.toLowerCase() ==
-            NetworkConstants.genericSuccessMessage.toLowerCase()
-        ? ''
-        : message;
-  }
 
   /// The body's `data` is the user; the token comes back in the
   /// `Authorization` response header (raw JWT). There is no refresh token.
@@ -82,11 +64,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     );
   }
 
-  /// Sign-up step 1. Success: "Continue for OTP."; a taken email or mobile
-  /// is a 400 whose `data` is the reason (surfaced by the error parser).
+  /// Sign-up step 1 and profile contact change. Success: "Continue for
+  /// OTP."; a taken email or mobile is a 400 whose `data` is the reason
+  /// (surfaced by the error parser).
   @override
-  Future<String> checkUserAvailability(SignUpParams params) async =>
-      _readableMessage(
+  Future<String> checkUserAvailability(UserAvailabilityParams params) async =>
+      ApiMessage.readable(
         await _api.postApiService(
           url: ApiEndpoints.checkUserAvailability,
           body: UserAvailabilityRequestModel.fromEntity(params).toJson(),
@@ -120,7 +103,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   /// Sends (or replaces) the code for [ResendOtpParams.purpose].
   @override
-  Future<String> resendOtp(ResendOtpParams params) async => _message(
+  Future<String> resendOtp(ResendOtpParams params) async => ApiMessage.of(
     await _api.postApiService(
       url: ApiEndpoints.otpCreate,
       body: ResendOtpRequestModel.fromEntity(params).toJson(),
@@ -135,7 +118,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<String> resetPassword(ResetPasswordParams params) async =>
-      _readableMessage(
+      ApiMessage.readable(
         await _api.postApiService(
           url: ApiEndpoints.resetPassword,
           body: ResetPasswordRequestModel.fromEntity(params).toJson(),

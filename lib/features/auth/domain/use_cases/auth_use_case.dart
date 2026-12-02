@@ -20,6 +20,10 @@ class AuthUseCase {
   Future<Either<Exception, String>> requestSignUpOtp(SignUpParams params) =>
       _repository.requestSignUpOtp(params);
 
+  Future<Either<Exception, String>> requestContactChangeOtp(
+    ResendOtpParams params,
+  ) => _repository.requestContactChangeOtp(params);
+
   Future<Either<Exception, SessionEntity>> signUp(SignUpParams params) =>
       _repository.signUp(params);
 

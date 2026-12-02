@@ -16,6 +16,13 @@ abstract class AuthRepository {
   /// the sign-up code. Returns the server message.
   Future<Either<Exception, String>> requestSignUpOtp(SignUpParams params);
 
+  /// Profile email / phone change: fails if the new value in [params] is
+  /// already registered (same check as sign-up), otherwise sends the code
+  /// to it. Returns the server message.
+  Future<Either<Exception, String>> requestContactChangeOtp(
+    ResendOtpParams params,
+  );
+
   /// Sign-up last step: creates the account (with [SignUpParams.otpToken])
   /// and starts the session.
   Future<Either<Exception, SessionEntity>> signUp(SignUpParams params);

@@ -1,16 +1,12 @@
 import 'package:meta/meta.dart';
 
-import '../../../../../core/extensions/string_extensions.dart';
-
 import '../../../domain/entities/resend_otp_param.dart';
+import 'otp_target_json.dart';
 
 @immutable
-class ResendOtpRequestModel extends ResendOtpParams {
+class ResendOtpRequestModel extends ResendOtpParams with OtpTargetJson {
   ResendOtpRequestModel.fromEntity(ResendOtpParams p)
-    : super(mobile: p.mobile, purpose: p.purpose);
+    : super(mobile: p.mobile, email: p.email, purpose: p.purpose);
 
-  Map<String, dynamic> toJson() => {
-    'mobile': mobile.toApiMobile,
-    'type': purpose.apiCode,
-  };
+  Map<String, dynamic> toJson() => {...otpTargetJson, 'type': purpose.apiCode};
 }

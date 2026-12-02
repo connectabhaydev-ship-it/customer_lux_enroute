@@ -1,24 +1,14 @@
 import 'package:meta/meta.dart';
 
-import '../../../../../core/extensions/string_extensions.dart';
-import '../../../domain/entities/sign_up_param.dart';
+import '../../../domain/entities/user_availability_param.dart';
+import 'otp_target_json.dart';
 
-/// Body for `POST /api/users/verify`: is the email or mobile already taken?
+/// Body for `POST /api/users/verify`: only the fields that are set.
 @immutable
-class UserAvailabilityRequestModel {
-  const UserAvailabilityRequestModel({
-    required this.email,
-    required this.mobile,
-  });
+class UserAvailabilityRequestModel extends UserAvailabilityParams
+    with OtpTargetJson {
+  UserAvailabilityRequestModel.fromEntity(UserAvailabilityParams p)
+    : super(email: p.email, mobile: p.mobile);
 
-  UserAvailabilityRequestModel.fromEntity(SignUpParams p)
-    : this(email: p.email, mobile: p.phone);
-
-  final String email;
-  final String mobile;
-
-  Map<String, dynamic> toJson() => {
-    'email': email.trim(),
-    'mobile': mobile.toApiMobile,
-  };
+  Map<String, dynamic> toJson() => otpTargetJson;
 }

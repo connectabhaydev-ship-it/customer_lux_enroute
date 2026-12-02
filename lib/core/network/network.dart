@@ -8,4 +8,5 @@ export 'dio/api_service.dart';
 export 'dio/dio_api_service.dart';
 export 'interceptors/interceptors.dart';
 export 'utils/api_error_parser.dart';
+export 'utils/api_message.dart';
 export 'utils/guard_call.dart';

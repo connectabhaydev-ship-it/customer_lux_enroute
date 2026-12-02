@@ -2,7 +2,9 @@ import 'package:customer_lux_enroute/config/env/env.dart';
 import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/localization/localization.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/resend_otp_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/user_entity.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/verify_otp_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/repositories/auth_repository.dart';
 import 'package:customer_lux_enroute/features/auth/domain/use_cases/auth_use_case.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/forgot_password/forgot_password_bloc.dart';
@@ -16,8 +18,11 @@ import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_l
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_on_map_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
 import 'package:customer_lux_enroute/features/home/presentation/bloc/home_cubit.dart';
+import 'package:customer_lux_enroute/features/profile/domain/entities/profile_update_result.dart';
+import 'package:customer_lux_enroute/features/profile/domain/entities/update_profile_param.dart';
 import 'package:customer_lux_enroute/features/profile/domain/repositories/profile_repository.dart';
 import 'package:customer_lux_enroute/features/profile/domain/use_cases/profile_use_case.dart';
+import 'package:customer_lux_enroute/features/profile/presentation/bloc/change_contact/change_contact_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile/profile_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
@@ -44,6 +49,43 @@ class FakeProfileRepository implements ProfileRepository {
     calls++;
     return Right(_auth.currentUser!);
   }
+
+  final List<UpdateProfileParams> updates = [];
+
+  @override
+  Future<Either<Exception, ProfileUpdateResult>> updateProfile(
+    UpdateProfileParams params,
+  ) async {
+    updates.add(params);
+    final user = await _auth.updateCurrentUser(
+      UserEntity(
+        id: '',
+        fullName: params.fullName ?? '',
+        email: params.email ?? '',
+        phone: params.mobile,
+      ),
+    );
+    return Right(ProfileUpdateResult(user: user!, message: ''));
+  }
+
+  final List<String> photoPaths = [];
+
+  @override
+  Future<Either<Exception, ProfileUpdateResult>> updateProfilePhoto(
+    String filePath,
+  ) async {
+    photoPaths.add(filePath);
+    final current = _auth.currentUser!;
+    final user = await _auth.updateCurrentUser(
+      UserEntity(
+        id: current.id,
+        fullName: current.fullName,
+        email: current.email,
+        profilePic: 'https://x.co/$filePath',
+      ),
+    );
+    return Right(ProfileUpdateResult(user: user!, message: ''));
+  }
 }
 
 class RecordingAuthRepository implements AuthRepository {
@@ -66,6 +108,35 @@ class RecordingAuthRepository implements AuthRepository {
   dynamic noSuchMethod(Invocation invocation) {
     calls.add(invocation.memberName.toString());
     return super.noSuchMethod(invocation);
+  }
+}
+
+/// [RecordingAuthRepository] whose OTP calls succeed (send → message,
+/// verify → token) and are recorded in [otpCalls].
+class OtpAuthRepository extends RecordingAuthRepository {
+  final List<Object> otpCalls = [];
+
+  /// Contact changes that passed the availability check.
+  final List<ResendOtpParams> availabilityChecks = [];
+
+  @override
+  Future<Either<Exception, String>> requestContactChangeOtp(
+    ResendOtpParams params,
+  ) {
+    availabilityChecks.add(params);
+    return resendOtp(params);
+  }
+
+  @override
+  Future<Either<Exception, String>> resendOtp(ResendOtpParams params) async {
+    otpCalls.add(params);
+    return const Right('Code sent');
+  }
+
+  @override
+  Future<Either<Exception, String>> verifyOtp(VerifyOtpParams params) async {
+    otpCalls.add(params);
+    return const Right('4321');
   }
 }
 
@@ -109,6 +180,12 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
       () => ProfileCubit(
         profileUseCase: ProfileUseCase(FakeProfileRepository(repo)),
         authUseCase: useCase,
+      ),
+    )
+    ..registerFactory(
+      () => ChangeContactCubit(
+        profileUseCase: ProfileUseCase(FakeProfileRepository(repo)),
+        authUseCase: AuthUseCase(OtpAuthRepository()),
       ),
     )
     ..registerFactory(
