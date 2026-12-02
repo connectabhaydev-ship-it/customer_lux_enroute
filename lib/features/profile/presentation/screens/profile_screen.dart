@@ -13,6 +13,7 @@ import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../../../auth/domain/entities/user_entity.dart';
 import '../../../auth/presentation/bloc/logout/logout_cubit.dart';
+import '../bloc/delete_account/delete_account_cubit.dart';
 import '../bloc/profile/profile_cubit.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/profile_menu_tile.dart';
@@ -29,8 +30,11 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // ProfileCubit comes from DashboardShell (synced once at dashboard start).
-    return BlocProvider(
-      create: (_) => getIt<LogoutCubit>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<LogoutCubit>()),
+        BlocProvider(create: (_) => getIt<DeleteAccountCubit>()),
+      ],
       child: const _ProfileView(),
     );
   }
@@ -69,74 +73,88 @@ class _ProfileView extends StatelessWidget {
         () => context.push(PaymentScreen.routeName),
       ),
     ];
-    return BlocListener<ProfileCubit, ProfileState>(
-      // The cached user stays on screen; a failed refresh only alerts.
-      listenWhen: (previous, current) =>
-          previous.apiStatus != current.apiStatus && current.apiStatus.isError,
-      listener: (_, state) =>
-          alertService.showErrorMessage(state.errorMessage ?? ''),
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<ProfileCubit, ProfileState>(
+          // The cached user stays on screen; a failed refresh only alerts.
+          listenWhen: (previous, current) =>
+              previous.apiStatus != current.apiStatus &&
+              current.apiStatus.isError,
+          listener: (_, state) =>
+              alertService.showErrorMessage(state.errorMessage ?? ''),
+        ),
+        BlocListener<DeleteAccountCubit, DeleteAccountState>(
+          listenWhen: (previous, current) => previous != current,
+          listener: _onDeleteAccountStatus,
+        ),
+      ],
       child: AppLoadingOverlayListener<LogoutCubit, ApiStatus>(
         isLoading: (status) => status.isLoading,
-        child: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.light,
-          child: Scaffold(
-            key: ProfileWidgetKeys.page,
-            body:
-                SingleChildScrollView(
-                  key: ProfileWidgetKeys.scrollView,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      ProfileHeader(
-                        title: l10n.kProfile,
-                        imageUrl: user?.profilePic,
-                      ),
-                      Padding(
-                        padding: AppSpacing.screen,
+        child:
+            AppLoadingOverlayListener<DeleteAccountCubit, DeleteAccountState>(
+              isLoading: (state) => state.apiStatus.isLoading,
+              child: AnnotatedRegion<SystemUiOverlayStyle>(
+                value: SystemUiOverlayStyle.light,
+                child: Scaffold(
+                  key: ProfileWidgetKeys.page,
+                  body:
+                      SingleChildScrollView(
+                        key: ProfileWidgetKeys.scrollView,
+                        physics: const AlwaysScrollableScrollPhysics(),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            AppSpacing.vGapLg,
-                            _UserInfo(user: user),
-                            AppSpacing.vGapMd,
-                            for (final (key, icon, title, onTap) in items) ...[
-                              ProfileMenuTile(
-                                key: key,
-                                iconPath: icon,
-                                title: title,
-                                onTap: onTap,
+                            ProfileHeader(
+                              title: l10n.kProfile,
+                              imageUrl: user?.profilePic,
+                            ),
+                            Padding(
+                              padding: AppSpacing.screen,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  AppSpacing.vGapLg,
+                                  _UserInfo(user: user),
+                                  AppSpacing.vGapMd,
+                                  for (final (key, icon, title, onTap)
+                                      in items) ...[
+                                    ProfileMenuTile(
+                                      key: key,
+                                      iconPath: icon,
+                                      title: title,
+                                      onTap: onTap,
+                                    ),
+                                    const CommonDivider(),
+                                  ],
+                                  ProfileMenuTile(
+                                    key: ProfileWidgetKeys.deleteAccountTile,
+                                    iconPath: Assets.svgs.bin.path,
+                                    title: l10n.kDeleteAccount,
+                                    showChevron: false,
+                                    onTap: () => _confirmDeleteAccount(context),
+                                  ),
+                                  const CommonDivider(),
+                                  ProfileMenuTile(
+                                    key: ProfileWidgetKeys.logoutButton,
+                                    iconPath: Assets.svgs.logout.path,
+                                    title: l10n.kLogout,
+                                    showChevron: false,
+                                    destructive: true,
+                                    onTap: () => _confirmLogout(context),
+                                  ),
+                                  AppSpacing.vGapLg,
+                                ],
                               ),
-                              const CommonDivider(),
-                            ],
-                            ProfileMenuTile(
-                              key: ProfileWidgetKeys.deleteAccountTile,
-                              iconPath: Assets.svgs.bin.path,
-                              title: l10n.kDeleteAccount,
-                              showChevron: false,
-                              onTap: () => _confirmDeleteAccount(context),
                             ),
-                            const CommonDivider(),
-                            ProfileMenuTile(
-                              key: ProfileWidgetKeys.logoutButton,
-                              iconPath: Assets.svgs.logout.path,
-                              title: l10n.kLogout,
-                              showChevron: false,
-                              destructive: true,
-                              onTap: () => _confirmLogout(context),
-                            ),
-                            AppSpacing.vGapLg,
                           ],
                         ),
+                      ).withPullToRefresh(
+                        onRefresh: context.read<ProfileCubit>().refresh,
                       ),
-                    ],
-                  ),
-                ).withPullToRefresh(
-                  onRefresh: context.read<ProfileCubit>().refresh,
+                  backgroundColor: colors.surface,
                 ),
-            backgroundColor: colors.surface,
-          ),
-        ),
+              ),
+            ),
       ),
     );
   }
@@ -144,6 +162,7 @@ class _ProfileView extends StatelessWidget {
 
 Future<void> _confirmDeleteAccount(BuildContext context) async {
   final l10n = context.l10n;
+  final deleteAccount = context.read<DeleteAccountCubit>();
   final confirmed = await AppDialog.show(
     context,
     icon: UniversalImage(path: Assets.svgs.cross.path),
@@ -153,8 +172,19 @@ Future<void> _confirmDeleteAccount(BuildContext context) async {
     cancelLabel: l10n.kCancel,
     tone: AppDialogTone.neutral,
   );
-  if (confirmed) {
-    // TODO(profile): call the delete-account API once it's available.
+  if (confirmed) await deleteAccount.deleteAccount();
+}
+
+/// Success clears the session (the router then shows Welcome).
+void _onDeleteAccountStatus(BuildContext context, DeleteAccountState state) {
+  if (state.apiStatus.isError) {
+    alertService.showErrorMessage(state.errorMessage ?? '');
+  }
+  if (state.apiStatus.isSuccess) {
+    final message = state.successMessage ?? '';
+    alertService.showSuccessMessage(
+      message.isEmpty ? context.l10n.kAccountDeleted : message,
+    );
   }
 }
 

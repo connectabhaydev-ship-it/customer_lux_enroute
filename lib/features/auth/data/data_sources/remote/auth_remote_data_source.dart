@@ -28,6 +28,7 @@ abstract class AuthRemoteDataSource {
   Future<String> forgotPassword(String mobile);
   Future<String> resetPassword(ResetPasswordParams params);
   Future<String> changePassword(ChangePasswordParams params);
+  Future<String> deleteAccount();
   Future<void> logout();
 }
 
@@ -137,6 +138,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           body: ChangePasswordRequestModel.fromEntity(params).toJson(),
         ),
       );
+
+  /// `PUT /api/users/delete/my/account` (signed-in rider, no body).
+  @override
+  Future<String> deleteAccount() async => ApiMessage.readable(
+    await _api.putApiService(url: ApiEndpoints.deleteMyAccount, body: null),
+  );
 
   @override
   Future<void> logout() => _api.postApiService(url: ApiEndpoints.logout);

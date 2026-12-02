@@ -44,6 +44,9 @@ class AuthUseCase {
     ChangePasswordParams params,
   ) => _repository.changePassword(params);
 
+  Future<Either<Exception, String>> deleteAccount() =>
+      _repository.deleteAccount();
+
   Future<Either<Exception, void>> logout() => _repository.logout();
 
   UserEntity? get currentUser => _repository.currentUser;

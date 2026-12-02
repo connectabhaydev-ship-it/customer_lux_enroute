@@ -241,6 +241,7 @@
   "kDeleteAccount": "Delete Account",
   "kDeleteAccountTitle": "Delete Account?",
   "kDeleteAccountMessage": "Are you sure you want to delete your account?",
+  "kAccountDeleted": "Your account has been deleted.",
   "kLogoutTitle": "Leaving Already?",
   "kLogoutMessage": "Are you sure you want to log out of your account?",
   "kGoodMorning": "Good Morning",
