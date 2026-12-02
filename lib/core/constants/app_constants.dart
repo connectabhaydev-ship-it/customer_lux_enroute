@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../services/location_service/geo_point.dart';
+
 /// Fixed, non-design values. App name comes from env (`EnvironmentConfig`).
 @immutable
 abstract final class AppConstants {
@@ -27,4 +29,17 @@ abstract final class AppConstants {
   static const List<int> cardExpiryGroups = [2, 4];
   static const int cvvMinLength = 3;
   static const int cvvMaxLength = 4;
+
+  // Maps
+  /// Camera zoom for a single place (street level).
+  static const double mapStreetZoom = 16;
+
+  /// Where a map opens when the location is unknown (Manhattan).
+  static const GeoPoint defaultMapCenter = GeoPoint(40.7580, -73.9855);
+
+  /// Wait after the last keystroke before searching places.
+  static const Duration placeSearchDebounce = Duration(milliseconds: 350);
+
+  /// Characters typed before place search starts.
+  static const int placeSearchMinLength = 2;
 }

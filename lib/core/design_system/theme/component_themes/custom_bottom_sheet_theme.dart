@@ -12,7 +12,7 @@ abstract final class CustomBottomSheetTheme {
     modalBackgroundColor: colors.surface,
     surfaceTintColor: Colors.transparent,
     showDragHandle: true,
-    dragHandleColor: colors.outlineVariant,
+    dragHandleColor: colors.onSurface,
     dragHandleSize: const Size(
       AppSizes.bottomSheetDragHandleWidth,
       AppSizes.bottomSheetDragHandleHeight,

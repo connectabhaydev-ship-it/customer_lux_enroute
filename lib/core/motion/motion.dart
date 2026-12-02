@@ -4,3 +4,5 @@ library;
 
 export 'app_animated_switcher.dart';
 export 'entrance_animation.dart';
+export 'typewriter_text.dart';
+export 'vertical_text_cycler.dart';

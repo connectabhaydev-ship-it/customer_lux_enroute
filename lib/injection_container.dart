@@ -7,6 +7,8 @@ import 'core/localization/app_l10n.dart';
 import 'core/network/network.dart';
 import 'core/services/services.dart';
 import 'features/auth/inject_auth.dart';
+import 'features/booking/inject_booking.dart';
+import 'features/home/inject_home.dart';
 import 'features/profile/inject_profile.dart';
 import 'features/trip_history/inject_trip_history.dart';
 
@@ -23,6 +25,9 @@ ApiService get apiService => getIt<ApiService>();
 Storage get preferencesStorage =>
     getIt<Storage>(instanceName: _preferencesStorage);
 const String _preferencesStorage = 'preferencesStorage';
+
+/// Separate API client for Google Maps Platform (no auth token).
+const String _googleMapsApi = 'googleMapsApi';
 
 /// Null until the authentication feature registers its `AuthService`.
 BaseAuthService? get _authServiceOrNull =>
@@ -56,11 +61,23 @@ class ServiceLocator {
       ..registerLazySingleton<PermissionService>(
         () => PermissionService(getIt()),
       )
-      ..registerLazySingleton<ApiService>(_createApiService);
+      ..registerLazySingleton<ApiService>(_createApiService)
+      ..registerLazySingleton<ApiService>(
+        _createGoogleMapsApiService,
+        instanceName: _googleMapsApi,
+      )
+      ..registerLazySingleton<BaseLocationService>(
+        () => DeviceLocationService(getIt()),
+      )
+      ..registerLazySingleton<BaseMapsService>(
+        () => GoogleMapsService(getIt(instanceName: _googleMapsApi)),
+      );
     // BaseAuthService: registered by the authentication feature (inject_authentication.dart).
 
     // ── Features ──
     injectAuth();
+    injectBooking();
+    injectHome();
     injectProfile();
     injectTripHistory();
 
@@ -82,6 +99,8 @@ class ServiceLocator {
       ),
       _line<PermissionService>(_ServiceLabel.permissions, lazy: true),
       _line<ApiService>(_ServiceLabel.api, lazy: true),
+      _line<BaseLocationService>(_ServiceLabel.location, lazy: true),
+      _line<BaseMapsService>(_ServiceLabel.maps, lazy: true),
       _line<BaseAuthService>(
         _ServiceLabel.auth,
         detail: (s) => s.isAuthenticated ? 'signed in' : 'signed out',
@@ -178,6 +197,18 @@ class ServiceLocator {
       ],
     );
   }
+
+  /// Google Maps Platform client: connectivity + logging only. No auth token
+  /// or 401 handling, so our session never reaches Google; the API key is
+  /// masked in logs.
+  static ApiService _createGoogleMapsApiService() => DioApiService(
+    interceptors: [
+      ConnectivityInterceptor(
+        isConnected: () => getIt<InternetService>().isConnected,
+      ),
+      LoggingInterceptor(),
+    ],
+  );
 }
 
 /// Names used in the startup report.
@@ -192,6 +223,8 @@ abstract final class _ServiceLabel {
   static const String internet = 'Internet';
   static const String permissions = 'Permissions';
   static const String api = 'API client';
+  static const String location = 'Location';
+  static const String maps = 'Maps';
   static const String auth = 'Auth';
   static const String preferences = 'Preferences cache';
 }

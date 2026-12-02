@@ -34,7 +34,8 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(app());
-    await tester.pumpAndSettle();
+    // Home's drop-off hint cycles while Home is shown, so it never settles.
+    await tester.pump(AppMotion.textCycleInterval);
     expect(find.byKey(DashboardWidgetKeys.page), findsOneWidget);
     expect(find.byKey(HomeWidgetKeys.page), findsOneWidget);
 

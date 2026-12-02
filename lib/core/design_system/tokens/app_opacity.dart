@@ -26,4 +26,7 @@ abstract final class AppOpacity {
 
   /// Faint tint of the text colour over a surface (circle button gradient start).
   static const double faintTint = 0.06;
+
+  /// Fully see-through (keeps layout, e.g. the not-yet-typed part of `TypewriterText`).
+  static const double invisible = 0;
 }

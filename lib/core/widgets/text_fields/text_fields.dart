@@ -1,3 +1,4 @@
+export 'animated_hint_field.dart';
 export 'app_select_field.dart';
 export 'custom_form_field.dart';
 export 'email_field.dart';

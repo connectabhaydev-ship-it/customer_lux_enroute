@@ -11,6 +11,10 @@ import 'package:customer_lux_enroute/features/auth/presentation/bloc/logout/logo
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/reset_password/reset_password_bloc.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/sign_up/sign_up_bloc.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/verify_otp/verify_otp_bloc.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/booking_request_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_location_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_on_map_cubit.dart';
+import 'package:customer_lux_enroute/features/home/presentation/bloc/home_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
@@ -18,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import 'fake_env_values.dart';
+import 'fake_map_services.dart';
 import 'in_memory_hydrated_storage.dart';
 
 /// Records calls; any repository method not overridden throws (unexpected call).
@@ -75,7 +80,21 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     ..registerFactory(() => ResetPasswordBloc(authUseCase: useCase))
     ..registerFactory(() => LogoutCubit(authUseCase: useCase))
     ..registerFactory(() => ProfileCubit(authUseCase: useCase))
-    ..registerFactory(TripHistoryCubit.new);
+    ..registerFactory(
+      () => HomeCubit(authUseCase: useCase, locationService: getIt()),
+    )
+    ..registerFactory(TripHistoryCubit.new)
+    ..registerLazySingleton<BaseLocationService>(FakeLocationService.new)
+    ..registerLazySingleton<BaseMapsService>(FakeMapsService.new)
+    ..registerFactory(
+      () => BookingRequestCubit(locationService: getIt(), mapsService: getIt()),
+    )
+    ..registerFactory(
+      () => ChooseLocationCubit(mapsService: getIt(), recent: const []),
+    )
+    ..registerFactory(
+      () => ChooseOnMapCubit(locationService: getIt(), mapsService: getIt()),
+    );
   return repo;
 }
 

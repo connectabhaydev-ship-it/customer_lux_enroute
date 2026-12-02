@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../features/auth/presentation/auth_routes.dart';
 import '../../../features/auth/presentation/screens/welcome_screen.dart';
+import '../../../features/booking/presentation/booking_routes.dart';
 import '../../../features/dashboard/presentation/dashboard_routes.dart';
 import '../../../features/home/presentation/screens/home_screen.dart';
 import '../../../features/splash/presentation/screens/splash_screen.dart';
@@ -29,6 +30,7 @@ final GoRouter router = RouteLogger.attach(
       ),
       ...AuthRoutes.routes,
       DashboardRoutes.shell,
+      ...BookingRoutes.routes,
     ],
   ),
 );

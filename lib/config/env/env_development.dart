@@ -30,6 +30,13 @@ final class EnvDevelopment implements EnvValues {
   @EnviedField(varName: EnvKeys.debugPassword)
   static final String _debugPassword = _EnvDevelopment._debugPassword;
 
+  @EnviedField(varName: EnvKeys.googleMapsApiKeyAndroid)
+  static final String _googleMapsApiKeyAndroid =
+      _EnvDevelopment._googleMapsApiKeyAndroid;
+
+  @EnviedField(varName: EnvKeys.googleMapsApiKeyIos)
+  static final String _googleMapsApiKeyIos = _EnvDevelopment._googleMapsApiKeyIos;
+
   @override
   String get appName => _appName;
 
@@ -50,4 +57,10 @@ final class EnvDevelopment implements EnvValues {
 
   @override
   String get debugPassword => _debugPassword;
+
+  @override
+  String get googleMapsApiKeyAndroid => _googleMapsApiKeyAndroid;
+
+  @override
+  String get googleMapsApiKeyIos => _googleMapsApiKeyIos;
 }

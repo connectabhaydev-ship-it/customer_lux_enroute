@@ -18,6 +18,8 @@ class CustomFormField extends StatelessWidget {
     this.focusNode,
     this.nextFocusNode,
     this.hintText,
+    this.hint,
+    this.contentPadding,
     this.prefixIcon,
     this.suffixIcon,
     this.validator,
@@ -44,6 +46,13 @@ class CustomFormField extends StatelessWidget {
   final FocusNode? nextFocusNode;
 
   final String? hintText;
+
+  /// A hint widget instead of [hintText] (e.g. `AnimatedHintField`'s cycler),
+  /// drawn in the theme's hint style and hidden once there's text.
+  final Widget? hint;
+
+  /// Overrides the theme padding (e.g. [AppSpacing.inputLg] for a tall field).
+  final EdgeInsetsGeometry? contentPadding;
 
   /// Leading icon asset path (drawn by [FieldIcon]).
   final String? prefixIcon;
@@ -97,6 +106,13 @@ class CustomFormField extends StatelessWidget {
       style: AppTextStyles.input.copyWith(color: theme.colorScheme.onSurface),
       decoration: InputDecoration(
         hintText: hintText,
+        contentPadding: contentPadding,
+        hint: hint == null
+            ? null
+            : DefaultTextStyle.merge(
+                style: theme.inputDecorationTheme.hintStyle,
+                child: hint!,
+              ),
         prefixIcon: prefixIcon == null ? null : FieldIcon.leading(prefixIcon!),
         prefixIconConstraints: const BoxConstraints(
           minHeight: AppSizes.minTouchTarget,

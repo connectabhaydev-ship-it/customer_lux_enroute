@@ -224,6 +224,46 @@
   "kDeleteAccountMessage": "Are you sure you want to delete your account?",
   "kLogoutTitle": "Leaving Already?",
   "kLogoutMessage": "Are you sure you want to log out of your account?",
+  "kGoodMorning": "Good Morning",
+  "kGoodAfternoon": "Good Afternoon",
+  "kGoodEvening": "Good Evening",
+  "kGreetingWithName": "{greeting}, {name}",
+  "kNotifications": "Notifications",
+  "kWhereTo": "Where to?",
+  "kEnterDropOffLocation": "Enter DropOff Location",
+  "kDropOffHintAirport": "Heading to the airport?",
+  "kDropOffHintHotel": "Back to your hotel?",
+  "kDropOffHintMeeting": "Off to a business meeting?",
+  "kDropOffHintDinner": "Dinner reservation tonight?",
+  "kPickupDropOff": "Pickup / Drop Off",
+  "kOptionForHourly": "Option for Hourly",
+  "kEnterPickupLocation": "Enter Pickup Location",
+  "kSelectHours": "Select Hours",
+  "kSelectDateTime": "Select Date & Time",
+  "kIncludingKidsBoosterSeat": "Including Kids booster seat",
+  "kIsAirportPickupLocation": "Is it Airport Pickup Location",
+  "kContinue": "Continue",
+  "kChooseLocations": "Choose Locations",
+  "kCurrentLocation": "Current Location",
+  "kWhereAreYouGoing": "Where are you going?",
+  "kRecentDestinations": "Recent Destinations",
+  "kMap": "Map",
+  "kSelectYourLocation": "Select your location",
+  "kChange": "Change",
+  "kSelectPickup": "Select Pickup",
+  "kSelectDrop": "Select Drop",
+  "kAddressNotFound": "No address here. Move the pin a little.",
+  "kLocationPermissionMessage": "Allow location access so we can set your pickup to where you are.",
+  "@kGreetingWithName": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "@kEnterCodeSentTo": {
     "placeholders": {
       "destination": {

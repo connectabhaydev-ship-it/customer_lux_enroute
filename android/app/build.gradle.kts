@@ -82,6 +82,7 @@ android {
                 applicationIdSuffix = idSuffix
                 val env = envValuesFor(flavorName)
                 resValue("string", "app_name", env["APP_NAME"] ?: "Lux Enroute")
+                manifestPlaceholders["googleMapsApiKey"] = env["GOOGLE_MAPS_API_KEY_ANDROID"] ?: ""
             }
         }
     }

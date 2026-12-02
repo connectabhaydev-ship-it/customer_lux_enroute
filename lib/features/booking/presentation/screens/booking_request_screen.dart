@@ -1,0 +1,297 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
+import '../../../../core/extensions/extensions.dart';
+import '../../../../core/motion/motion.dart';
+import '../../../../core/widget_keys/widget_keys.dart';
+import '../../../../core/widgets/widgets.dart';
+import '../../../../injection_container.dart';
+import '../args/choose_location_args.dart';
+import '../bloc/booking_request_cubit.dart';
+import '../bloc/booking_request_state.dart';
+import 'choose_location_screen.dart';
+
+/// "Where to?" booking form, opened from the Home drop-off field: full-bleed
+/// map, Pickup / Drop Off ↔ Hourly switch on top, and the form in a sheet.
+class BookingRequestScreen extends StatelessWidget {
+  const BookingRequestScreen({super.key});
+
+  static const String routeName = '/booking';
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => getIt<BookingRequestCubit>()..locatePickup(),
+      child: const _BookingRequestView(),
+    );
+  }
+}
+
+class _BookingRequestView extends StatefulWidget {
+  const _BookingRequestView();
+
+  @override
+  State<_BookingRequestView> createState() => _BookingRequestViewState();
+}
+
+class _BookingRequestViewState extends State<_BookingRequestView> {
+  final _pickupController = TextEditingController();
+  final _dropOffController = TextEditingController();
+
+  /// Fields show the chosen places; "Current Location" until the pickup's
+  /// address is known.
+  void _syncFields(BuildContext context, BookingRequestState state) {
+    final pickup = state.pickup;
+    _pickupController.text = pickup == null
+        ? ''
+        : (pickup.label.isEmpty ? context.l10n.kCurrentLocation : pickup.label);
+    _dropOffController.text = state.dropOff?.label ?? '';
+  }
+
+  @override
+  void dispose() {
+    _pickupController.dispose();
+    _dropOffController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final cubit = context.read<BookingRequestCubit>();
+    return BlocListener<BookingRequestCubit, BookingRequestState>(
+      listenWhen: (a, b) => a.pickup != b.pickup || a.dropOff != b.dropOff,
+      listener: _syncFields,
+      child: Scaffold(
+        key: BookingWidgetKeys.page,
+        body: Stack(
+          children: [
+            // Display only: the route with its pins (places are chosen on
+            // Choose Locations).
+            const Positioned.fill(child: _RouteMap()),
+            SafeArea(
+              bottom: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: AppSpacing.screenWithVertical,
+                    child:
+                        BlocSelector<
+                          BookingRequestCubit,
+                          BookingRequestState,
+                          BookingType
+                        >(
+                          selector: (state) => state.type,
+                          builder: (context, type) =>
+                              AppSegmentedControl<BookingType>(
+                                key: BookingWidgetKeys.typeControl,
+                                selected: type,
+                                onChanged: cubit.setType,
+                                segments: [
+                                  for (final option in BookingType.values)
+                                    AppSegment(
+                                      value: option,
+                                      label: option.label(l10n),
+                                      id: option.name,
+                                    ),
+                                ],
+                              ),
+                        ),
+                  ),
+                  Expanded(
+                    // Drag the sheet down to see the map, up to open it fully;
+                    // it snaps to the design height in between.
+                    child: DraggableScrollableSheet(
+                      initialChildSize: AppSizes.draggableSheetInitial,
+                      minChildSize: AppSizes.draggableSheetMin,
+                      maxChildSize: AppSizes.draggableSheetMax,
+                      snap: true,
+                      snapSizes: const [AppSizes.draggableSheetInitial],
+                      builder: (context, scrollController) => _FormSheet(
+                        scrollController: scrollController,
+                        pickupController: _pickupController,
+                        dropOffController: _dropOffController,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Pickup and drop-off pins with the driving route, kept clear of the
+/// switch on top and the sheet below.
+class _RouteMap extends StatelessWidget {
+  const _RouteMap();
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          BlocBuilder<BookingRequestCubit, BookingRequestState>(
+            buildWhen: (a, b) =>
+                a.pickup != b.pickup ||
+                a.dropOff != b.dropOff ||
+                a.route != b.route ||
+                a.type != b.type,
+            builder: (context, state) {
+              final (pickup, dropOff) = (state.pickup, state.dropOff);
+              return AppMap(
+                key: BookingWidgetKeys.map,
+                initialTarget: pickup?.point,
+                showMyLocation: true,
+                markers: [
+                  if (pickup != null)
+                    AppMapMarker(point: pickup.point, isPickup: true),
+                  if (dropOff != null && !state.type.isHourly)
+                    AppMapMarker(point: dropOff.point, isPickup: false),
+                ],
+                route: state.route,
+                padding: EdgeInsets.only(
+                  top:
+                      MediaQuery.paddingOf(context).top +
+                      AppSizes.buttonHeightLg +
+                      AppSpacing.lg,
+                  bottom:
+                      constraints.maxHeight * AppSizes.draggableSheetInitial,
+                ),
+              );
+            },
+          ),
+    );
+  }
+}
+
+/// White sheet with the drag handle, "Where to?" and the form.
+class _FormSheet extends StatelessWidget {
+  const _FormSheet({
+    required this.scrollController,
+    required this.pickupController,
+    required this.dropOffController,
+  });
+
+  /// From [DraggableScrollableSheet]: scrolling drags the sheet first.
+  final ScrollController scrollController;
+  final TextEditingController pickupController;
+  final TextEditingController dropOffController;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final cubit = context.read<BookingRequestCubit>();
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        borderRadius: AppRadius.bottomSheet,
+      ),
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          controller: scrollController,
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          child: BlocBuilder<BookingRequestCubit, BookingRequestState>(
+            builder: (context, state) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppSpacing.vGapSmd,
+                const AppSheetHandle(),
+                AppSpacing.vGapLg,
+                Text(
+                  l10n.kWhereTo,
+                  key: BookingWidgetKeys.whereToText,
+                  style: context.text.headlineLarge,
+                ),
+                AppSpacing.vGapMd,
+                CustomFormField(
+                  key: BookingWidgetKeys.pickupField,
+                  controller: pickupController,
+                  hintText: l10n.kEnterPickupLocation,
+                  contentPadding: AppSpacing.inputLg,
+                  readOnly: true,
+                  onTap: () => _chooseLocation(context, LocationField.pickup),
+                ),
+                AppSpacing.vGapSmd,
+                AppAnimatedSwitcher(
+                  child: state.type.isHourly
+                      ? AppSelectField(
+                          key: BookingWidgetKeys.hoursField,
+                          hintText: l10n.kSelectHours,
+                          contentPadding: AppSpacing.inputLg,
+                          // TODO(booking): hours picker.
+                          onTap: () {},
+                        )
+                      : CustomFormField(
+                          key: BookingWidgetKeys.dropOffField,
+                          controller: dropOffController,
+                          hintText: l10n.kEnterDropOffLocation,
+                          contentPadding: AppSpacing.inputLg,
+                          readOnly: true,
+                          onTap: () =>
+                              _chooseLocation(context, LocationField.dropOff),
+                        ),
+                ),
+                AppSpacing.vGapSmd,
+                AppSelectField(
+                  key: BookingWidgetKeys.dateTimeField,
+                  hintText: l10n.kSelectDateTime,
+                  contentPadding: AppSpacing.inputLg,
+                  // TODO(booking): pickup date & time picker; shows the chosen value.
+                  onTap: () {},
+                ),
+                AppSpacing.vGapMd,
+                AppCheckbox(
+                  key: BookingWidgetKeys.boosterSeatCheckbox,
+                  value: state.boosterSeat,
+                  onChanged: cubit.setBoosterSeat,
+                  label: l10n.kIncludingKidsBoosterSeat,
+                ),
+                AppCheckbox(
+                  key: BookingWidgetKeys.airportPickupCheckbox,
+                  value: state.airportPickup,
+                  onChanged: cubit.setAirportPickup,
+                  label: l10n.kIsAirportPickupLocation,
+                ),
+                AppSpacing.vGapLg,
+                AppButton.primary(
+                  key: BookingWidgetKeys.continueButton,
+                  label: l10n.kContinue,
+                  // TODO(booking): open the vehicle / fare step once it exists.
+                  onPressed: () {},
+                ),
+                AppSpacing.vGapMd,
+              ],
+            ).withPadding(AppSpacing.screen),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Opens Choose Locations on [field]; fills both fields from the result.
+  Future<void> _chooseLocation(
+    BuildContext context,
+    LocationField field,
+  ) async {
+    final cubit = context.read<BookingRequestCubit>();
+    final result = await context.push<ChosenLocations>(
+      ChooseLocationScreen.routeName,
+      extra: ChooseLocationArgs(
+        focus: field,
+        pickup: cubit.state.pickup,
+        dropOff: cubit.state.dropOff,
+        withDropOff: !cubit.state.type.isHourly,
+      ),
+    );
+    if (result == null) return;
+    await cubit.setLocations(result.pickup, result.dropOff);
+  }
+}

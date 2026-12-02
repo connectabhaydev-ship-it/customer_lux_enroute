@@ -26,6 +26,7 @@ class AppSelectField extends StatelessWidget {
     this.prefixIcon,
     this.validator,
     this.enabled = true,
+    this.contentPadding,
     super.key,
   });
 
@@ -39,6 +40,10 @@ class AppSelectField extends StatelessWidget {
   final String? prefixIcon;
   final FormFieldValidator<String>? validator;
   final bool enabled;
+
+  /// Inner padding; `AppSpacing.inputLg` for a 72 dp field. Theme default
+  /// when null.
+  final EdgeInsetsGeometry? contentPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +62,7 @@ class AppSelectField extends StatelessWidget {
               hintText: hintText,
               errorText: state.errorText,
               enabled: enabled,
+              contentPadding: contentPadding,
               prefixIcon: prefixIcon == null
                   ? null
                   : FieldIcon.leading(prefixIcon!),
