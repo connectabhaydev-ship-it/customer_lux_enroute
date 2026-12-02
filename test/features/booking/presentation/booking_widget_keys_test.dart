@@ -1,8 +1,9 @@
 import 'dart:async';
 
+import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/enums/enums.dart';
-import 'package:customer_lux_enroute/core/services/location_service/geo_point.dart';
-import 'package:customer_lux_enroute/core/services/maps_service/place_address.dart';
+import 'package:customer_lux_enroute/core/localization/l10n/app_localizations.dart';
+import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/booking/data/fake/fake_vehicle_options.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/booking_confirmation_args.dart';
@@ -12,6 +13,7 @@ import 'package:customer_lux_enroute/features/booking/presentation/args/pickup_d
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_location_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/pickup_date_time_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/booking_routes.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/booking_confirmation_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/booking_request_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_location_screen.dart';
@@ -19,9 +21,10 @@ import 'package:customer_lux_enroute/features/booking/presentation/screens/choos
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_vehicle_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/pickup_date_time_screen.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../support/auth_test_harness.dart';
 import '../../../support/fake_map_services.dart';
@@ -239,6 +242,50 @@ void main() {
     }
     expect(find.text('Your SUV Ride is booked.'), findsOneWidget);
     expect(find.text('Tue, 13 Oct · 9:00 AM'), findsOneWidget);
+  });
+
+  testWidgets('Cancel Ride on the confirmation opens the Cancel Ride page', (
+    tester,
+  ) async {
+    await setUpAuthScreens();
+    // Booking routes open on the app's root navigator.
+    if (!getIt.isRegistered<BaseNavigationService>()) {
+      getIt.registerLazySingleton<BaseNavigationService>(NavigationService.new);
+    }
+    final router = GoRouter(
+      navigatorKey: navigationService.navigatorStateKey,
+      initialLocation: BookingRequestScreen.routeName,
+      routes: BookingRoutes.routes,
+    );
+    await tester.pumpWidget(
+      MaterialApp.router(
+        theme: AppLightTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+      ),
+    );
+    await tester.pumpAndSettle();
+    unawaited(
+      router.push<void>(
+        BookingConfirmationScreen.routeName,
+        extra: BookingConfirmationArgs(
+          vehicle: FakeVehicleOptions.options.last,
+          pickup: const PlaceAddress(
+            name: 'JFK Airport',
+            address: '',
+            point: FakeLocationService.here,
+          ),
+          scheduledAt: DateTime(2026, 10, 13, 9),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(BookingWidgetKeys.confirmationCancelButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(TripHistoryWidgetKeys.cancelPage), findsOneWidget);
+    expect(find.text('JFK Airport'), findsOneWidget);
   });
 
   testWidgets('Pickup date keys are wired; picking a day and slot', (

@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../trip_history/presentation/screens/cancel_trip_screen.dart';
 import '../args/booking_confirmation_args.dart';
 import 'choose_vehicle_screen.dart';
 
@@ -19,6 +23,9 @@ class BookingConfirmationScreen extends StatelessWidget {
 
   static const String path = 'confirmation';
   static const String routeName = '${ChooseVehicleScreen.routeName}/$path';
+
+  /// Cancel Ride (the shared trip page) for this booking.
+  static const String cancelRouteName = '$routeName/${CancelTripScreen.path}';
 
   /// A new booking waits for a driver.
   static const TripStatus _status = TripStatus.driverPending;
@@ -156,8 +163,12 @@ class BookingConfirmationScreen extends StatelessWidget {
                     AppButton.destructive(
                       key: BookingWidgetKeys.confirmationCancelButton,
                       label: l10n.kCancelRide,
-                      // TODO(booking): cancel flow once the booking API exists.
-                      onPressed: () {},
+                      onPressed: () => unawaited(
+                        context.push<void>(
+                          BookingConfirmationScreen.cancelRouteName,
+                          extra: args.toTrip(),
+                        ),
+                      ),
                     ),
                   ],
                 ),

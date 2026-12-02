@@ -3,6 +3,8 @@ import 'package:meta/meta.dart';
 
 import '../../../core/services/navigation_service/router.dart';
 import '../../../injection_container.dart';
+import '../../trip_history/domain/entities/trip_entity.dart';
+import '../../trip_history/presentation/screens/cancel_trip_screen.dart';
 import 'args/booking_confirmation_args.dart';
 import 'args/choose_location_args.dart';
 import 'args/choose_vehicle_args.dart';
@@ -72,6 +74,17 @@ abstract final class BookingRoutes {
               builder: (_, state) => BookingConfirmationScreen(
                 args: state.extra! as BookingConfirmationArgs,
               ),
+              routes: [
+                appRoute(
+                  path: CancelTripScreen.path,
+                  parentNavigatorKey: navigationService.navigatorStateKey,
+                  redirect: requireExtra<TripEntity>(
+                    BookingRequestScreen.routeName,
+                  ),
+                  builder: (_, state) =>
+                      CancelTripScreen(trip: state.extra! as TripEntity),
+                ),
+              ],
             ),
           ],
         ),

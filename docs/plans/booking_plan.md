@@ -19,7 +19,8 @@ Date: 2026-12-02 · Branch: `feature/2026-12-02-home` · Status: **Where to? scr
 
 ## Booking confirmation (2026-12-02)
 - `/booking/vehicle/confirmation` (`BookingConfirmationScreen`, `BookingConfirmationArgs`), opened by Book Now: black panel (title, `RouteStops` on dark, pickup time + "Driver pending", car), Share Ride, Cancel Ride.
-- Open: booking API, date & time from the picker, car image, Share / Cancel actions, where back goes.
+- Cancel Ride → `/booking/vehicle/confirmation/cancel`: the shared trip-history `CancelTripScreen`, with the booking mapped to a `TripEntity` (`BookingConfirmationArgs.toTrip()`; distance passed from Choose your Ride).
+- Open: booking API (trip id, duration, cancel call), car image, Share action, where back goes.
 
 ## Pickup date (2026-12-02)
 - `/booking/date-time` (`PickupDateTimeScreen`, `PickupDateTimeArgs`), opened by the Where to? date field: "Book a Car" card, `AppCalendar`, time-slot chips (`AppConstants.pickupSlotInterval`, future only), Event line, Schedule → returns the `DateTime`; the field shows it. `FakePickupTime` removed.
