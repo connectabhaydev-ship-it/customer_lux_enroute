@@ -101,6 +101,9 @@ abstract final class AppSizes {
   static const double vehicleThumbWidth = 120; // design: trip card car image
   static const double vehicleThumbHeight = 80;
 
+  /// Trip details route map (design: 362 × 193).
+  static const double tripMapAspectRatio = 362 / 193;
+
   /// Checkbox box (design: rounded square, inner fill when checked).
   static const double checkbox = iconMd;
 

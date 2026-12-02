@@ -369,7 +369,7 @@ No duplicate helpers or widgets, and no raw values in place of an existing token
 | Bloc folder | `bloc/<flow>/` | `bloc/login/` |
 | Screen | `<Name>Screen` + `static routeName` | |
 | Abstract service | `Base<Name>Service` | `BaseAlertService` |
-| Enums | one per file in `core/enums/` | |
+| Enums | one per file in `core/enums/`, with its UI text/colour extension in the same file | widget-variant enums, `AppTone`, `ApiStatus` stay with their owner |
 
 ## New feature checklist
 

@@ -1,5 +1,5 @@
+import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
-import 'package:customer_lux_enroute/features/auth/domain/entities/otp_purpose.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/args/reset_password_args.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/args/verify_otp_args.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/screens/forgot_password_screen.dart';

@@ -47,15 +47,18 @@ String? authRedirect({required String location, required bool signedIn}) {
 
 /// Shared route helper — page transitions come from the theme.
 /// [parentNavigatorKey]: e.g. the root navigator, so a screen under a tab
-/// covers the bottom nav.
+/// covers the bottom nav. [redirect]: e.g. leave a screen opened without
+/// its required `extra`.
 GoRoute appRoute({
   required String path,
   required Widget Function(BuildContext, GoRouterState) builder,
   List<RouteBase> routes = const [],
   GlobalKey<NavigatorState>? parentNavigatorKey,
+  GoRouterRedirect? redirect,
 }) => GoRoute(
   path: path,
   builder: builder,
   routes: routes,
   parentNavigatorKey: parentNavigatorKey,
+  redirect: redirect,
 );

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../domain/entities/otp_purpose.dart';
+import '../../../../core/enums/enums.dart';
 
 /// Route `extra` for [VerifyOtpScreen] (one common verify screen).
 @immutable

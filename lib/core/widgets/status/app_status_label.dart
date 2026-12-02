@@ -6,10 +6,19 @@ import '../../extensions/context_extensions.dart';
 /// Dot + short status text (design: "Driver assigned", "Driver pending",
 /// "Completed", "Cancelled").
 class AppStatusLabel extends StatelessWidget {
-  const AppStatusLabel({required this.text, required this.tone, super.key});
+  const AppStatusLabel({
+    required this.text,
+    required this.tone,
+    this.style,
+    super.key,
+  });
 
   final String text;
   final AppTone tone;
+
+  /// Text style before the tone colour; defaults to `labelMedium`
+  /// (trip details uses a larger one).
+  final TextStyle? style;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +35,7 @@ class AppStatusLabel extends StatelessWidget {
         Flexible(
           child: Text(
             text,
-            style: context.text.labelMedium?.copyWith(color: color),
+            style: (style ?? context.text.labelMedium)?.copyWith(color: color),
           ),
         ),
       ],

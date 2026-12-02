@@ -1,9 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
-/// Where a trip stands. Pending / assigned trips are upcoming; completed /
-/// cancelled ones are past.
-enum TripStatus { driverPending, driverAssigned, completed, cancelled }
+import '../../../../core/enums/enums.dart';
 
 /// A booked trip as shown in Trip History.
 @immutable
@@ -20,6 +18,7 @@ class TripEntity extends Equatable {
     required this.scheduledAt,
     required this.status,
     this.vehicleImageUrl,
+    this.amountPaid,
   });
 
   final String id;
@@ -40,6 +39,25 @@ class TripEntity extends Equatable {
   final DateTime scheduledAt;
   final TripStatus status;
 
+  /// What the rider was charged (completed trips); null until paid.
+  final num? amountPaid;
+
+  /// A copy with a new [status] (e.g. after cancelling).
+  TripEntity copyWith({TripStatus? status}) => TripEntity(
+    id: id,
+    vehicleType: vehicleType,
+    vehicleImageUrl: vehicleImageUrl,
+    durationMinutes: durationMinutes,
+    distanceKm: distanceKm,
+    fare: fare,
+    currencyCode: currencyCode,
+    pickupAddress: pickupAddress,
+    dropOffAddress: dropOffAddress,
+    scheduledAt: scheduledAt,
+    status: status ?? this.status,
+    amountPaid: amountPaid,
+  );
+
   @override
   List<Object?> get props => [
     id,
@@ -53,5 +71,6 @@ class TripEntity extends Equatable {
     dropOffAddress,
     scheduledAt,
     status,
+    amountPaid,
   ];
 }

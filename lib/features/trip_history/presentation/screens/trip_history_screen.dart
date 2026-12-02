@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/design_system/design_system.dart';
-import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/enums/enums.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../../../../core/motion/motion.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -12,16 +14,23 @@ import '../../domain/entities/trip_entity.dart';
 import '../bloc/trip_history_cubit.dart';
 import '../bloc/trip_history_state.dart';
 import '../widgets/trip_card.dart';
-
-/// The Upcoming / Past switch of [TripHistoryScreen].
-enum TripHistoryTab { upcoming, past }
+import 'cancel_trip_screen.dart';
+import 'trip_details_screen.dart';
 
 /// Trip History tab of the dashboard: Upcoming / Past switch and trip cards,
 /// or an empty state when a list has no trips.
 class TripHistoryScreen extends StatefulWidget {
-  const TripHistoryScreen({super.key});
+  const TripHistoryScreen({this.initialTab, super.key});
+
+  /// Tab to show, from the `tab` query parameter (null = keep the current).
+  final TripHistoryTab? initialTab;
 
   static const String routeName = '/trip-history';
+  static const String tabParam = 'tab';
+
+  /// `/trip-history?tab=<tab>`.
+  static String location(TripHistoryTab tab) =>
+      Uri(path: routeName, queryParameters: {tabParam: tab.name}).toString();
 
   @override
   State<TripHistoryScreen> createState() => _TripHistoryScreenState();
@@ -29,7 +38,14 @@ class TripHistoryScreen extends StatefulWidget {
 
 class _TripHistoryScreenState extends State<TripHistoryScreen> {
   // Visual-only: nothing else reads the selected tab.
-  final _tab = ValueNotifier(TripHistoryTab.upcoming);
+  late final _tab = ValueNotifier(widget.initialTab ?? TripHistoryTab.upcoming);
+
+  @override
+  void didUpdateWidget(TripHistoryScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The tab stays alive, so a new `?tab=` arrives as an update.
+    if (widget.initialTab case final tab?) _tab.value = tab;
+  }
 
   @override
   void dispose() {
@@ -56,16 +72,8 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                 selected: tab,
                 onChanged: (value) => _tab.value = value,
                 segments: [
-                  AppSegment(
-                    value: TripHistoryTab.upcoming,
-                    label: l10n.kUpcoming,
-                    id: TripHistoryTab.upcoming.name,
-                  ),
-                  AppSegment(
-                    value: TripHistoryTab.past,
-                    label: l10n.kPast,
-                    id: TripHistoryTab.past.name,
-                  ),
+                  for (final t in TripHistoryTab.values)
+                    AppSegment(value: t, label: t.label(l10n), id: t.name),
                 ],
               ),
               Expanded(
@@ -131,8 +139,12 @@ class _TripList extends StatelessWidget {
         child: TripCard(
           key: TripHistoryWidgetKeys.tripCard(trips[i].id),
           trip: trips[i],
-          // TODO(trips): open the trip details screen once it's built.
-          onViewDetails: null,
+          onViewDetails: () => context.push(
+            trips[i].status == TripStatus.cancelled
+                ? CancelTripScreen.cancelledRouteName
+                : TripDetailsScreen.routeName,
+            extra: trips[i],
+          ),
         ),
       ),
     );

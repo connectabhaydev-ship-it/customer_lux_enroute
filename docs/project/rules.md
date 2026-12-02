@@ -134,6 +134,13 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - Data from the API or env is passed through as-is. Never write literal UI words, even as placeholders.
 - `test/architecture/no_hardcoded_text_test.dart` fails on literal text in `Text(...)` or in user-facing parameters (`label`, `hintText`, `title`, `message`, `semanticLabel` …).
 
+## Enums
+- Use an enum wherever a value has a fixed set of options (statuses, types, tabs, modes, purposes). No bool pairs, raw strings or int codes for them.
+- App enums (data and state) live in `lib/core/enums/`, one per file, exported from `enums.dart`. Features never declare their own.
+- Exceptions stay beside their owner: a widget's own variant enum (`AppButtonVariant`, `AppLoadingSize` …), design tokens (`AppTone`, `WindowSizeClass`), `ApiStatus` (`core/network`), `LogLevel`, `AppEnvironment`, `SupportedLanguage`.
+- Simple checks are getters on the enum (`TripStatus.isUpcoming`). UI text, tone and colour are an extension in **the enum's own file** (`TripStatusX` in `trip_status.dart`: `status.label(l10n)`, `status.tone`, `status.color(colors)`), never in a shared extensions file. Don't repeat a `switch` on an enum in widgets.
+- `test/architecture/enums_location_test.dart` enforces this.
+
 ## Form field titles
 - A field's title is a separate `FieldTitle` widget placed by the screen above the field. Fields (`CustomFormField`, `EmailField`, `PasswordField`, `PhoneField`, `AppSelectField`) never carry their own title.
 

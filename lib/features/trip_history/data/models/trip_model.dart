@@ -1,5 +1,6 @@
 import 'package:meta/meta.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../../domain/entities/trip_entity.dart';
 
 /// JSON mapping for [TripEntity] (API and HydratedBloc cache).
@@ -17,6 +18,7 @@ class TripModel extends TripEntity {
     required super.scheduledAt,
     required super.status,
     super.vehicleImageUrl,
+    super.amountPaid,
   });
 
   /// Throws [FormatException] on a missing date or unknown status.
@@ -34,6 +36,7 @@ class TripModel extends TripEntity {
     status:
         TripStatus.values.asNameMap()[json['status']] ??
         (throw FormatException('Unknown trip status: ${json['status']}')),
+    amountPaid: json['amountPaid'] as num?,
   );
 
   factory TripModel.fromEntity(TripEntity e) => TripModel(
@@ -48,6 +51,7 @@ class TripModel extends TripEntity {
     dropOffAddress: e.dropOffAddress,
     scheduledAt: e.scheduledAt,
     status: e.status,
+    amountPaid: e.amountPaid,
   );
 
   Map<String, dynamic> toJson() => {
@@ -62,5 +66,6 @@ class TripModel extends TripEntity {
     'dropOffAddress': dropOffAddress,
     'scheduledAt': scheduledAt.toUtc().toIso8601String(),
     'status': status.name,
+    'amountPaid': amountPaid,
   };
 }
