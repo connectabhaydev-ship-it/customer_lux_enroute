@@ -18,10 +18,15 @@ import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_l
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_on_map_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
 import 'package:customer_lux_enroute/features/home/presentation/bloc/home_cubit.dart';
+import 'package:customer_lux_enroute/features/profile/domain/entities/add_card_param.dart';
+import 'package:customer_lux_enroute/features/profile/domain/entities/payment_method_entity.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/profile_update_result.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/update_profile_param.dart';
+import 'package:customer_lux_enroute/features/profile/domain/repositories/card_repository.dart';
 import 'package:customer_lux_enroute/features/profile/domain/repositories/profile_repository.dart';
+import 'package:customer_lux_enroute/features/profile/domain/use_cases/card_use_case.dart';
 import 'package:customer_lux_enroute/features/profile/domain/use_cases/profile_use_case.dart';
+import 'package:customer_lux_enroute/features/profile/presentation/bloc/add_card/add_card_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/change_contact/change_contact_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/change_password/change_password_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/delete_account/delete_account_cubit.dart';
@@ -36,6 +41,50 @@ import 'fake_env_values.dart';
 import 'fake_map_services.dart';
 import 'fake_vehicle_options.dart';
 import 'in_memory_hydrated_storage.dart';
+
+/// In-memory saved cards; records adds, defaults and deletes. Set [failure]
+/// to make every call fail with it.
+class FakeCardRepository implements CardRepository {
+  FakeCardRepository([List<PaymentMethodEntity> cards = const []])
+    : cards = [...cards];
+
+  final List<PaymentMethodEntity> cards;
+  final List<AddCardParams> added = [];
+  final List<String> deleted = [];
+  final List<String> defaults = [];
+  Exception? failure;
+  int loads = 0;
+
+  Future<Either<Exception, T>> _run<T>(T Function() value) async {
+    final error = failure;
+    return error == null ? Right(value()) : Left(error);
+  }
+
+  @override
+  Future<Either<Exception, List<PaymentMethodEntity>>> getCards() {
+    loads++;
+    return _run(() => List.unmodifiable(cards));
+  }
+
+  @override
+  Future<Either<Exception, String>> addCard(AddCardParams params) => _run(() {
+    added.add(params);
+    return '';
+  });
+
+  @override
+  Future<Either<Exception, String>> setDefaultCard(String cardId) => _run(() {
+    defaults.add(cardId);
+    return '';
+  });
+
+  @override
+  Future<Either<Exception, String>> deleteCard(String cardId) => _run(() {
+    deleted.add(cardId);
+    cards.removeWhere((c) => c.id == cardId);
+    return '';
+  });
+}
 
 /// Records calls; any repository method not overridden throws (unexpected call).
 /// Returns the session user from [RecordingAuthRepository], with no network.
@@ -192,6 +241,9 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     )
     ..registerFactory(() => ChangePasswordCubit(authUseCase: useCase))
     ..registerFactory(() => DeleteAccountCubit(authUseCase: useCase))
+    ..registerFactory(
+      () => AddCardCubit(cardUseCase: CardUseCase(FakeCardRepository())),
+    )
     ..registerFactory(
       () => HomeCubit(authUseCase: useCase, locationService: getIt()),
     )

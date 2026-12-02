@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**212 keys** · 14 of them are key builders that end with an id (shown as `<id>`).
+**213 keys** · 14 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -113,6 +113,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `profile_payment_page` | Profile | Payment | Page root | `Scaffold` | wait | `ProfileWidgetKeys.paymentPage` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `profile_payment_addButton` | Profile | Payment | "+" add card | `AppCircleButton` | tap | `ProfileWidgetKeys.paymentAddButton` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `profile_payment_emptyState` | Profile | Payment | "No saved cards" | `AppEmptyState` | read | `ProfileWidgetKeys.paymentEmptyState` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-02 | added | `profile_payment_emptyAddButton` | Profile | Payment | "Add your card" (empty state) | `AppButton` | tap | `ProfileWidgetKeys.paymentEmptyAddButton` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `profile_payment_cardTile_<id>` | Profile | Payment | Saved card row by card id | `AppTile` | read | `ProfileWidgetKeys.paymentCardTile(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `profile_payment_cardDeleteButton_<id>` | Profile | Payment | Delete (bin) on a card row by card id | `PressableContainer` | tap | `ProfileWidgetKeys.paymentCardDeleteButton(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `profile_addCard_page` | Profile | Card Details (add / view / edit) | Page root, add mode | `Scaffold` | wait | `ProfileWidgetKeys.addCardPage` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
@@ -597,6 +598,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Page root | `Scaffold` | wait | `profile_payment_page` | `ProfileWidgetKeys.paymentPage` |
 | "+" add card | `AppCircleButton` | tap | `profile_payment_addButton` | `ProfileWidgetKeys.paymentAddButton` |
 | "No saved cards" | `AppEmptyState` | read | `profile_payment_emptyState` | `ProfileWidgetKeys.paymentEmptyState` |
+| "Add your card" (empty state) | `AppButton` | tap | `profile_payment_emptyAddButton` | `ProfileWidgetKeys.paymentEmptyAddButton` |
 | Saved card row by card id | `AppTile` | read | `profile_payment_cardTile_<id>` | `ProfileWidgetKeys.paymentCardTile(String id)` |
 | Delete (bin) on a card row by card id | `PressableContainer` | tap | `profile_payment_cardDeleteButton_<id>` | `ProfileWidgetKeys.paymentCardDeleteButton(String id)` |
 

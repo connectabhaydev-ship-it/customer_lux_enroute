@@ -1,7 +1,8 @@
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/payment_method_entity.dart';
-import 'package:customer_lux_enroute/features/profile/presentation/bloc/payment_methods_cubit.dart';
+import 'package:customer_lux_enroute/features/profile/domain/use_cases/card_use_case.dart';
+import 'package:customer_lux_enroute/features/profile/presentation/bloc/payment_methods/payment_methods_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile/profile_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/screens/card_details_screen.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/screens/change_password_screen.dart';
@@ -221,10 +222,17 @@ void main() {
   });
 
   group('Payment', () {
-    const card = PaymentMethodEntity(id: 'c1', bankName: 'Bank', last4: '1234');
+    const card = PaymentMethodEntity(
+      id: 'c1',
+      maskedCard: '**** **** **** 1234',
+    );
 
     testWidgets('keys are wired; delete asks, confirm removes', (tester) async {
-      getIt.registerFactory(() => PaymentMethodsCubit(const [card]));
+      getIt.registerFactory(
+        () => PaymentMethodsCubit(
+          cardUseCase: CardUseCase(FakeCardRepository(const [card])),
+        ),
+      );
       await tester.pumpWidget(authApp(const PaymentScreen()));
       await tester.pumpAndSettle();
       for (final key in [
@@ -246,14 +254,18 @@ void main() {
         findsNothing,
       );
       expect(find.byKey(ProfileWidgetKeys.paymentEmptyState), findsOneWidget);
+      expect(
+        find.byKey(ProfileWidgetKeys.paymentEmptyAddButton),
+        findsOneWidget,
+      );
+      expect(find.byKey(ProfileWidgetKeys.paymentAddButton), findsNothing);
     });
   });
 
   group('Card details', () {
     const saved = PaymentMethodEntity(
       id: 'c1',
-      bankName: 'Bank',
-      last4: '3456',
+      maskedCard: '**** **** **** 3456',
       holderName: 'Cameron Williamson',
       expiryMonth: 12,
       expiryYear: 2030,

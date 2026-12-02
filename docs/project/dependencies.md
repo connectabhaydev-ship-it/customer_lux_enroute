@@ -24,6 +24,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | SVG | `flutter_svg` | 2.5.1 |
 | Card network detection | `credit_card_type_detector` (pure Dart; imported only in `core/utils/card_utils.dart`) | 3.0.0 |
 | Neumorphic shadow | `flutter_neumorphism_ui` | 1.0.2 (only in `AppCircleButton`; shadows only — taps stay on `PressableContainer`) |
+| Card tokenization | `flutter_stripe` | 15.0.0 (only in `core/services/card_token_service/stripe_card_token_service.dart`; Android: `FlutterFragmentActivity`, AppCompat themes, `proguard-rules.pro`; iOS ≥ 13) |
 | Logging | `logger` | 2.8.0 |
 | External links | `url_launcher` | 6.3.3 (only through `UrlLauncherUtils.open`; no native setup since `canLaunchUrl` isn't used) |
 | Annotations | `meta` | 1.19.0 (`@immutable` in pure-Dart files and the domain layer, which must not import Flutter) |

@@ -78,6 +78,7 @@ class ServiceLocator {
       ..registerLazySingleton<BaseFileUploadService>(
         () => S3FileUploadService(getIt()),
       )
+      ..registerLazySingleton<BaseCardTokenService>(StripeCardTokenService.new)
       ..registerLazySingleton<BaseFilePickerService>(
         () => ImageFilePickerService(getIt(), getIt()),
       )
@@ -119,6 +120,7 @@ class ServiceLocator {
       _line<BaseMapsService>(_ServiceLabel.maps, lazy: true),
       _line<BaseFilePickerService>(_ServiceLabel.filePicker, lazy: true),
       _line<BaseFileUploadService>(_ServiceLabel.fileUpload, lazy: true),
+      _line<BaseCardTokenService>(_ServiceLabel.cardToken, lazy: true),
       _line<BaseAuthService>(
         _ServiceLabel.auth,
         detail: (s) => s.isAuthenticated ? 'signed in' : 'signed out',
@@ -246,6 +248,7 @@ abstract final class _ServiceLabel {
   static const String maps = 'Maps';
   static const String filePicker = 'File picker';
   static const String fileUpload = 'File upload';
+  static const String cardToken = 'Card tokens';
   static const String auth = 'Auth';
   static const String preferences = 'Preferences cache';
 }

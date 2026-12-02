@@ -13,4 +13,5 @@ abstract final class EnvKeys {
   static const debugPassword = 'DEBUG_PASSWORD';
   static const googleMapsApiKeyAndroid = 'GOOGLE_MAPS_API_KEY_ANDROID';
   static const googleMapsApiKeyIos = 'GOOGLE_MAPS_API_KEY_IOS';
+  static const stripePublishableKey = 'STRIPE_PUBLISHABLE_KEY';
 }

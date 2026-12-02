@@ -1,6 +1,8 @@
 // Barrel — app-wide enums (data and state). A widget's own variant enum
 // stays beside its widget; UI text / colours live in core/extensions.
 export 'booking_type.dart';
+export 'card_funding.dart';
+export 'card_scheme.dart';
 export 'contact_change_step.dart';
 export 'greeting_period.dart';
 export 'image_crop_shape.dart';

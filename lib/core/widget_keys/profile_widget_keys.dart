@@ -196,6 +196,11 @@ abstract final class ProfileWidgetKeys {
     'profile_payment_emptyState',
   );
 
+  /// "Add your card" (empty state) | AppButton | tap | added 2026-12-02
+  static const paymentEmptyAddButton = ValueKey<String>(
+    'profile_payment_emptyAddButton',
+  );
+
   /// Saved card row by card id | AppTile | read | added 2026-12-02
   static ValueKey<String> paymentCardTile(String id) =>
       ValueKey<String>('profile_payment_cardTile_$id');

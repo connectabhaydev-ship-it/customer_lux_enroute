@@ -51,4 +51,8 @@ final class EnvironmentConfig {
   String get googleMapsApiKey => defaultTargetPlatform == TargetPlatform.iOS
       ? values.googleMapsApiKeyIos
       : values.googleMapsApiKeyAndroid;
+
+  /// Stripe publishable key (`pk_…`): tokenizes cards on the device before
+  /// they are saved (`POST /api/card`).
+  String get stripePublishableKey => values.stripePublishableKey;
 }

@@ -42,8 +42,18 @@ class $AssetsImagesGen {
   /// File path: assets/images/no_history.png
   AssetGenImage get noHistory => const AssetGenImage('assets/images/no_history.png');
 
+  /// File path: assets/images/no_saved_cards.png
+  AssetGenImage get noSavedCards => const AssetGenImage('assets/images/no_saved_cards.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [appLogo, authFormLogo, markerBlack, markerYellow, noHistory];
+  List<AssetGenImage> get values => [
+    appLogo,
+    authFormLogo,
+    markerBlack,
+    markerYellow,
+    noHistory,
+    noSavedCards,
+  ];
 }
 
 class $AssetsLottieGen {
