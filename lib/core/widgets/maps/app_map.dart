@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 import '../../../generated/assets.gen.dart';
@@ -6,6 +9,7 @@ import '../../constants/constants.dart';
 import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 import '../../services/location_service/geo_point.dart';
+import '../../services/logger_service/logger_service.dart';
 
 /// A pin on [AppMap]: yellow for the pickup, black for the drop-off.
 @immutable
@@ -104,8 +108,24 @@ class _AppMapState extends State<AppMap> {
     super.dispose();
   }
 
-  /// Zooms to the route (or the markers); one point centres at street zoom.
+  /// Zooms to the route (or the markers). Camera moves can fail before the
+  /// map is laid out (e.g. bounds on a zero-size map), so a failure is logged
+  /// and the map keeps its initial position instead of crashing.
   Future<void> _fitContent() async {
+    try {
+      await _moveToContent();
+    } on PlatformException catch (e, s) {
+      AppLogger.warning(
+        'Map camera fit failed',
+        tag: 'AppMap',
+        error: e,
+        stackTrace: s,
+      );
+    }
+  }
+
+  /// One point centres at street zoom; more points fit their bounds.
+  Future<void> _moveToContent() async {
     final controller = _controller;
     final points = widget.route.isNotEmpty
         ? widget.route
@@ -171,7 +191,7 @@ class _AppMapState extends State<AppMap> {
       },
       onMapCreated: (controller) {
         _controller = controller;
-        _fitContent();
+        unawaited(_fitContent());
       },
       onCameraMoveStarted: widget.onCameraMoveStarted,
       onCameraMove: (position) => _center = position.target,
