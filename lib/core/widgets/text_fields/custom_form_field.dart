@@ -102,6 +102,7 @@ class CustomFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final inputTheme = theme.inputDecorationTheme;
     final greyedOut = greyOutWhenLocked && (readOnly || !enabled);
 
     return TextFormField(
@@ -147,6 +148,10 @@ class CustomFormField extends StatelessWidget {
           maxHeight: AppSizes.minTouchTarget,
         ),
         suffixIcon: suffix ?? suffixIcon,
+        // A read-only field never shows the focused border: it keeps its
+        // resting (or error) border when tapped.
+        focusedBorder: readOnly ? inputTheme.enabledBorder : null,
+        focusedErrorBorder: readOnly ? inputTheme.errorBorder : null,
       ),
       autovalidateMode: AutovalidateMode.onUserInteraction,
     );

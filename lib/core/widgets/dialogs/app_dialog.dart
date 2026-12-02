@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
+import '../../extensions/widget_extensions.dart';
 import '../../widget_keys/widget_keys.dart';
 import '../buttons/app_button.dart';
 import '../buttons/app_circle_button.dart';
@@ -218,65 +219,64 @@ class AppDialogFrame extends StatelessWidget {
   /// Appium key of the close button (shared close key when null).
   final Key? closeKey;
 
-  /// Extra side inset that keeps a badge-less title clear of the close ✕
-  /// (button width + its edge gap, minus the content padding).
-  static const double _closeInset =
-      AppSizes.circleButton + AppSpacing.md - AppSpacing.lg;
-
   @override
   Widget build(BuildContext context) {
     final icon = this.icon;
     final message = this.message;
     return Dialog(
       key: CommonWidgetKeys.dialog,
-      child: Stack(
+      // The close ✕ sits in its own fixed row above the scrolling content, so
+      // the content never runs under it and it never moves with a scroll.
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              AppSpacing.xxl,
-              AppSpacing.lg,
-              AppSpacing.lg,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (icon != null) ...[Center(child: icon), AppSpacing.vGapLg],
-                // Without a badge the title shares the close ✕ row: inset it
-                // on both sides (stays centred) so it wraps before the ✕.
-                Padding(
-                  padding: icon == null
-                      ? const EdgeInsets.symmetric(horizontal: _closeInset)
-                      : EdgeInsets.zero,
-                  child: Text(
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child:
+                AppCircleButton.close(
+                  key: closeKey,
+                  onTap: onClose ?? () => Navigator.of(context).pop(),
+                ).withPadding(
+                  const EdgeInsetsDirectional.only(
+                    top: AppSpacing.md,
+                    end: AppSpacing.md,
+                  ),
+                ),
+          ),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.none,
+                AppSpacing.lg,
+                AppSpacing.lg,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (icon != null) ...[Center(child: icon), AppSpacing.vGapLg],
+                  Text(
                     title,
                     key: CommonWidgetKeys.dialogTitle,
                     textAlign: TextAlign.center,
                     style: context.text.headlineSmall,
                   ),
-                ),
-                if (message != null) ...[
-                  AppSpacing.vGapSm,
-                  Text(
-                    message,
-                    textAlign: TextAlign.center,
-                    style: context.text.bodyMedium?.copyWith(
-                      color: context.colors.onSurfaceVariant,
+                  if (message != null) ...[
+                    AppSpacing.vGapSm,
+                    Text(
+                      message,
+                      textAlign: TextAlign.center,
+                      style: context.text.bodyMedium?.copyWith(
+                        color: context.colors.onSurfaceVariant,
+                      ),
                     ),
-                  ),
+                  ],
+                  AppSpacing.vGapLg,
+                  child,
                 ],
-                AppSpacing.vGapLg,
-                child,
-              ],
-            ),
-          ),
-          PositionedDirectional(
-            top: AppSpacing.md,
-            end: AppSpacing.md,
-            child: AppCircleButton.close(
-              key: closeKey,
-              onTap: onClose ?? () => Navigator.of(context).pop(),
+              ),
             ),
           ),
         ],
