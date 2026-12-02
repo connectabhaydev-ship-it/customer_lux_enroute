@@ -180,4 +180,22 @@ abstract final class TripHistoryWidgetKeys {
   static const cancelBackToPastButton = ValueKey<String>(
     'tripHistory_cancelRide_backToPastButton',
   );
+
+  // ── Screen: Ride Support | lib/features/trip_history/presentation/screens/ride_support_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-02
+  static const supportPage = ValueKey<String>('tripHistory_rideSupport_page');
+
+  /// "How can we help?" | Text | read | added 2026-12-02
+  static const supportTitleText = ValueKey<String>(
+    'tripHistory_rideSupport_titleText',
+  );
+
+  /// Help option by topic name | AppTile | tap | added 2026-12-02
+  static ValueKey<String> supportTopicTile(String topic) =>
+      ValueKey<String>('tripHistory_rideSupport_topicTile_$topic');
+
+  /// "Back to trip details" | AppButton | tap | added 2026-12-02
+  static const supportBackButton = ValueKey<String>(
+    'tripHistory_rideSupport_backButton',
+  );
 }

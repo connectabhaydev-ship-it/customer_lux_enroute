@@ -14,6 +14,7 @@ import '../widgets/trip_route_map.dart';
 import '../widgets/trip_section.dart';
 import '../widgets/trip_status_label.dart';
 import 'cancel_trip_screen.dart';
+import 'ride_support_screen.dart';
 import 'trip_history_screen.dart';
 import 'trip_receipt_screen.dart';
 
@@ -50,8 +51,8 @@ class TripDetailsScreen extends StatelessWidget {
               AppMenuItem(
                 key: TripHistoryWidgetKeys.detailsGetHelpMenuItem,
                 label: l10n.kGetHelpWithRide,
-                // TODO(trips): open support for this trip.
-                onTap: () {},
+                onTap: () =>
+                    context.push(RideSupportScreen.routeName, extra: trip),
               ),
             ],
           ),

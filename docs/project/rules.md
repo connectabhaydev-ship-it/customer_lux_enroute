@@ -159,6 +159,11 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - Material buttons (`FilledButton`, `OutlinedButton`, `TextButton`, `IconButton`) already have themed feedback. Don't wrap them.
 - Pass `semanticLabel` when the child has no readable text. `test/architecture/pressable_taps_test.dart` enforces this rule.
 
+## Tooltips
+- Every **icon-only** tappable (back / close / other `AppCircleButton`s, bottom nav tabs, field icons like the password toggle, delete/edit icons, avatar edit badge) shows a tooltip with its localized action name.
+- `PressableContainer(tooltip: …)` adds it (and uses it as the screen-reader label unless `semanticLabel` is passed). `AppCircleButton` and `FieldIcon` turn their `semanticLabel` into the tooltip; `AppBottomNavBar` uses each tab's label. Material `IconButton`s set `tooltip:`.
+- Items with visible text (buttons, tiles, links, chips) need no tooltip.
+
 ## State management
 - Never use `setState`. Screen and feature state lives in a Cubit/Bloc. Purely visual, widget-local state (password visibility, a tab index nothing else reads) uses `ValueNotifier` + `ValueListenableBuilder`.
 - `StatefulWidget` is still allowed for owning and disposing controllers, focus nodes and animations.

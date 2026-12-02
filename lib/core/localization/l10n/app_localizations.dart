@@ -886,6 +886,48 @@ abstract class AppLocalizations {
   /// **'Get help with this ride'**
   String get kGetHelpWithRide;
 
+  /// No description provided for @kRideSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride Support'**
+  String get kRideSupport;
+
+  /// No description provided for @kHowCanWeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help?'**
+  String get kHowCanWeHelp;
+
+  /// No description provided for @kSupportPickupOrDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup or driver issue'**
+  String get kSupportPickupOrDriver;
+
+  /// No description provided for @kSupportPickupOrDriverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help with your scheduled ride.'**
+  String get kSupportPickupOrDriverHint;
+
+  /// No description provided for @kSupportFarePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare, payment or cancellation'**
+  String get kSupportFarePayment;
+
+  /// No description provided for @kSupportFarePaymentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Include the booking reference with your support request.'**
+  String get kSupportFarePaymentHint;
+
+  /// No description provided for @kBackToTripDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to trip details'**
+  String get kBackToTripDetails;
+
   /// No description provided for @kMoreOptions.
   ///
   /// In en, this message translates to:

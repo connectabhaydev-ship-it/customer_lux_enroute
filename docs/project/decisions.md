@@ -381,3 +381,5 @@ Requested by the developer: copy everything in `pcs/lib/core` that isn't project
 - **2026-12-02 — Screen logging.** `RouteLogger.attach(router)` listens to the go_router delegate and logs each new location (tag `Route`, debug builds only). A `NavigatorObserver` was not used: it misses `StatefulShellRoute` tab switches. Follow-up: mirror in the driver app.
 
 - **2026-12-02 — Trip History cards.** One `TripHistoryCubit` (HydratedCubit) holds both lists, so Upcoming ↔ Past never refetches; it starts empty until the trips API exists. Status tones follow the new design: pending = gray (`neutral`), assigned = new `AppTone.info`, which renders gray until a blue is added to the stylesheet (`TODO(color)`).
+
+- **2026-12-02 — Tooltips on icon-only taps.** `PressableContainer` takes `tooltip:` (a `Tooltip` with `excludeFromSemantics`, the text doubling as the screen-reader label). Wired into `AppCircleButton` (back / close / custom), `AppBottomNavBar` tabs, `FieldIcon`, the avatar edit badge and the card delete icon. Rule in `rules.md` → Tooltips. Follow-up: mirror in the driver app.

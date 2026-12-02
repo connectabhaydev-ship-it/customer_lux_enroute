@@ -12,6 +12,9 @@ import 'base_alert_service.dart';
 /// One toast at a time: a new one replaces the current. The countdown lives
 /// in [AppToast] (it pauses while held), so no package timer is set.
 class ToastAlertService implements BaseAlertService {
+  /// Id of the most recent [_show] call; older pending calls are dropped.
+  int _latestRequest = 0;
+
   @override
   void showAlert(String message, {String? title}) =>
       _show(message: message, title: title, tone: AppTone.warning);
@@ -36,8 +39,12 @@ class ToastAlertService implements BaseAlertService {
     String? title,
     Duration? duration,
   }) {
-    toastification.dismissAll();
+    // Several calls in one frame (e.g. offline → online flap) would each
+    // schedule a toast; only the latest one is shown.
+    final request = ++_latestRequest;
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (request != _latestRequest) return;
+      toastification.dismissAll();
       toastification.showCustom(
         alignment: Alignment.topCenter,
         animationDuration: AppMotion.normal,

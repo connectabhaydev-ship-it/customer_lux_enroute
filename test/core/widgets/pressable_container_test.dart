@@ -141,4 +141,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(scale(), 1);
   });
+
+  testWidgets('tooltip shows on long-press and labels the button', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(
+        PressableContainer(
+          onTap: () {},
+          tooltip: 'Back',
+          child: const SizedBox.square(dimension: 48),
+        ),
+      ),
+    );
+
+    expect(find.byType(Tooltip), findsOneWidget);
+    expect(find.bySemanticsLabel('Back'), findsOneWidget);
+    await tester.longPress(find.byType(PressableContainer));
+    await tester.pumpAndSettle();
+    expect(find.text('Back'), findsOneWidget);
+  });
 }

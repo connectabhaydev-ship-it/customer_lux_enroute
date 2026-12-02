@@ -27,7 +27,7 @@ class FieldIcon extends StatelessWidget {
   final String path;
   final VoidCallback? onTap;
 
-  /// Screen-reader label; pass one with [onTap].
+  /// Screen-reader label and tooltip; pass one with [onTap].
   final String? semanticLabel;
   final bool _leading;
 
@@ -39,6 +39,7 @@ class FieldIcon extends StatelessWidget {
         : PressableContainer(
             onTap: onTap,
             semanticLabel: semanticLabel,
+            tooltip: semanticLabel,
             child: icon,
           );
   }

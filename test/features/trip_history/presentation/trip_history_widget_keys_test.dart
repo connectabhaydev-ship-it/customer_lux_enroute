@@ -5,6 +5,7 @@ import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_state.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/cancel_trip_screen.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/screens/ride_support_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_details_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_history_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_receipt_screen.dart';
@@ -232,6 +233,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(CommonWidgetKeys.dialog), findsOneWidget);
     expect(find.text('Yes, Cancel'), findsOneWidget);
+  });
+
+  testWidgets('TripHistoryWidgetKeys are wired (ride support)', (tester) async {
+    await tester.pumpWidget(
+      authApp(RideSupportScreen(trip: trip('t1', TripStatus.driverAssigned))),
+    );
+    await tester.pumpAndSettle();
+    for (final key in [
+      TripHistoryWidgetKeys.supportPage,
+      TripHistoryWidgetKeys.supportTitleText,
+      for (final topic in RideSupportTopic.values)
+        TripHistoryWidgetKeys.supportTopicTile(topic.name),
+      TripHistoryWidgetKeys.supportBackButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+    expect(find.text('How can we help?'), findsOneWidget);
   });
 
   testWidgets('cancelled trip shows the cancelled view', (tester) async {

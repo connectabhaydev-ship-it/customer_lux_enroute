@@ -48,24 +48,25 @@ class AppCircleButton extends StatelessWidget {
   final Widget icon;
   final VoidCallback? onTap;
 
-  /// Defaults to the platform's localized "Close" / "Back" for the presets.
+  /// Screen-reader label and tooltip. Defaults to the platform's localized
+  /// "Close" / "Back" for the presets; pass one for a custom [icon].
   final String? semanticLabel;
   final _Preset? _preset;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final label =
+        semanticLabel ??
+        switch (_preset) {
+          _Preset.close => MaterialLocalizations.of(context).closeButtonTooltip,
+          _Preset.back => MaterialLocalizations.of(context).backButtonTooltip,
+          null => null,
+        };
     return PressableContainer(
       onTap: onTap,
-      semanticLabel:
-          semanticLabel ??
-          switch (_preset) {
-            _Preset.close => MaterialLocalizations.of(
-              context,
-            ).closeButtonTooltip,
-            _Preset.back => MaterialLocalizations.of(context).backButtonTooltip,
-            null => null,
-          },
+      semanticLabel: label,
+      tooltip: label,
       // Taps stay on PressableContainer; the package only paints the shadows.
       child: FlutterNeumorphism(
         width: AppSizes.circleButton,

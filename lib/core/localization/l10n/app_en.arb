@@ -153,6 +153,13 @@
   "kDriverAssignmentPending": "Driver assignment pending",
   "kDriverAssignmentPendingMessage": "Your request is received. We will notify you when a driver is assigned.",
   "kGetHelpWithRide": "Get help with this ride",
+  "kRideSupport": "Ride Support",
+  "kHowCanWeHelp": "How can we help?",
+  "kSupportPickupOrDriver": "Pickup or driver issue",
+  "kSupportPickupOrDriverHint": "Get help with your scheduled ride.",
+  "kSupportFarePayment": "Fare, payment or cancellation",
+  "kSupportFarePaymentHint": "Include the booking reference with your support request.",
+  "kBackToTripDetails": "Back to trip details",
   "kMoreOptions": "More options",
   "kTripDurationDistance": "{minutes} min - {distance} Km",
   "@kTripDurationDistance": {
