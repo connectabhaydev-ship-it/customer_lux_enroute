@@ -1,4 +1,5 @@
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/core/widgets/widgets.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/payment_method_entity.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/payment_methods_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile/profile_cubit.dart';
@@ -100,13 +101,21 @@ void main() {
         ProfileWidgetKeys.personalDetailsPage,
         ProfileWidgetKeys.personalDetailsEditButton,
       ],
-      [ProfileWidgetKeys.editProfileSaveButton],
+      [
+        ProfileWidgetKeys.editProfileSaveButton,
+        ProfileWidgetKeys.editProfileEmailChangeButton,
+        ProfileWidgetKeys.editProfilePhoneChangeButton,
+        CommonWidgetKeys.avatarEditButton,
+      ],
     ),
     (
       true,
       [
         ProfileWidgetKeys.editProfilePage,
         ProfileWidgetKeys.editProfileSaveButton,
+        ProfileWidgetKeys.editProfileEmailChangeButton,
+        ProfileWidgetKeys.editProfilePhoneChangeButton,
+        CommonWidgetKeys.avatarEditButton,
       ],
       [ProfileWidgetKeys.personalDetailsEditButton],
     ),
@@ -126,6 +135,90 @@ void main() {
       expect(find.text('Test User'), findsOneWidget);
     });
   }
+
+  Future<void> openDialog(WidgetTester tester, Key changeButton) async {
+    await tester.pumpWidget(
+      authApp(const PersonalDetailsScreen(editing: true)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(changeButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(ProfileWidgetKeys.changeContactDialog), findsOneWidget);
+  }
+
+  testWidgets('Save Changes is disabled until the name changes', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      authApp(const PersonalDetailsScreen(editing: true)),
+    );
+    await tester.pumpAndSettle();
+    AppButton save() => tester.widget<AppButton>(
+      find.byKey(ProfileWidgetKeys.editProfileSaveButton),
+    );
+    expect(save().onPressed, isNull);
+    await tester.enterText(
+      find.byKey(ProfileWidgetKeys.personalDetailsNameField),
+      'New Name',
+    );
+    await tester.pump();
+    expect(save().onPressed, isNotNull);
+  });
+
+  testWidgets('Change email sheet keys are wired (email → code)', (
+    tester,
+  ) async {
+    await openDialog(tester, ProfileWidgetKeys.editProfileEmailChangeButton);
+    for (final key in [
+      ProfileWidgetKeys.changeContactEmailField,
+      ProfileWidgetKeys.changeContactSendCodeButton,
+      ProfileWidgetKeys.changeContactCloseButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+    await tester.enterText(
+      find.byKey(ProfileWidgetKeys.changeContactEmailField),
+      'new@example.com',
+    );
+    await tester.tap(find.byKey(ProfileWidgetKeys.changeContactSendCodeButton));
+    await tester.pumpAndSettle();
+    for (final key in [
+      ProfileWidgetKeys.changeContactOtpField,
+      ProfileWidgetKeys.changeContactVerifyButton,
+      ProfileWidgetKeys.changeContactEditNumberLink,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+  });
+
+  testWidgets('Change phone sheet keys are wired (number → code)', (
+    tester,
+  ) async {
+    await openDialog(tester, ProfileWidgetKeys.editProfilePhoneChangeButton);
+    expect(
+      find.byKey(ProfileWidgetKeys.changeContactPhoneField),
+      findsOneWidget,
+    );
+    await tester.enterText(
+      find.byKey(ProfileWidgetKeys.changeContactPhoneField),
+      '5551234567',
+    );
+    await tester.tap(find.byKey(ProfileWidgetKeys.changeContactSendCodeButton));
+    await tester.pumpAndSettle();
+    for (final key in [
+      ProfileWidgetKeys.changeContactOtpField,
+      ProfileWidgetKeys.changeContactVerifyButton,
+      ProfileWidgetKeys.changeContactEditNumberLink,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+    await tester.tap(find.byKey(ProfileWidgetKeys.changeContactEditNumberLink));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(ProfileWidgetKeys.changeContactPhoneField),
+      findsOneWidget,
+    );
+  });
 
   group('Payment', () {
     const card = PaymentMethodEntity(id: 'c1', bankName: 'Bank', last4: '1234');

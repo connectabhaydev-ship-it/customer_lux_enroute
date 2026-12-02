@@ -33,6 +33,11 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Crop screen (image_cropper). -->
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <!-- Maps SDK key from env/.env.<flavor> (GOOGLE_MAPS_API_KEY_ANDROID). -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"

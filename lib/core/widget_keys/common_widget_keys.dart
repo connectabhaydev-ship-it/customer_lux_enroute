@@ -59,6 +59,11 @@ abstract final class CommonWidgetKeys {
     'common_dialog_cancelButton',
   );
 
+  /// Second button ("Choose from Gallery") | AppButton | tap | added 2026-12-02
+  static const dialogSecondaryButton = ValueKey<String>(
+    'common_dialog_secondaryButton',
+  );
+
   // ── Screen: Bottom navigation | lib/core/widgets/bottom_nav_bar/app_bottom_nav_bar.dart
   /// Tab by id ("home", "tripHistory", "profile") | AppBottomNavBar | tap
   static ValueKey<String> bottomNavTab(String id) =>
@@ -138,4 +143,18 @@ abstract final class CommonWidgetKeys {
   /// Country row by ISO code (e.g. US) | PressableContainer | tap | added 2026-12-02
   static ValueKey<String> countryPickerItem(String isoCode) =>
       ValueKey<String>('common_countryPicker_item_$isoCode');
+
+  // ── Screen: Image source picker | lib/core/widgets/dialogs/image_source_dialog.dart
+  /// Image source dialog root | AppDialog | wait | added 2026-12-02
+  static const imageSourceDialog = ValueKey<String>('common_imageSource_page');
+
+  /// "Take Photo" option | AppButton | tap | added 2026-12-02
+  static const imageSourceCameraButton = ValueKey<String>(
+    'common_imageSource_cameraTile',
+  );
+
+  /// "Choose from Gallery" option | AppButton | tap | added 2026-12-02
+  static const imageSourceGalleryButton = ValueKey<String>(
+    'common_imageSource_galleryTile',
+  );
 }

@@ -12,8 +12,10 @@ import 'package:customer_lux_enroute/features/auth/data/models/user_model.dart';
 import 'package:customer_lux_enroute/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:customer_lux_enroute/features/auth/data/services/auth_service.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/login_param.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/resend_otp_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/reset_password_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/sign_up_param.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/user_availability_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/verify_otp_param.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -235,13 +237,27 @@ void main() {
         'message': 'Success',
         'data': 'Continue for OTP.',
       });
-      final message = await remote(adapter).checkUserAvailability(_signUp);
+      final message = await remote(adapter).checkUserAvailability(
+        UserAvailabilityParams(email: _signUp.email, mobile: _signUp.phone),
+      );
       expect(message, 'Continue for OTP.');
       expect(adapter.requests.single.path, ApiEndpoints.checkUserAvailability);
       expect(adapter.requests.single.data, {
         'email': 'dev@x.co',
         'mobile': '+15551234567',
       });
+    });
+
+    test('check availability posts only the field being changed', () async {
+      final adapter = FakeHttpAdapter.fixed(200, {
+        'statusCode': 200,
+        'message': 'Success',
+        'data': 'Continue for OTP.',
+      });
+      await remote(
+        adapter,
+      ).checkUserAvailability(const UserAvailabilityParams(email: ' a@x.co '));
+      expect(adapter.requests.single.data, {'email': 'a@x.co'});
     });
 
     test('a taken mobile surfaces the server reason', () async {
@@ -251,7 +267,9 @@ void main() {
         'data': 'Mobile number already registered',
       });
       await expectLater(
-        remote(adapter).checkUserAvailability(_signUp),
+        remote(adapter).checkUserAvailability(
+          UserAvailabilityParams(email: _signUp.email, mobile: _signUp.phone),
+        ),
         throwsA(predicate((e) => '$e' == 'Mobile number already registered')),
       );
     });
@@ -283,6 +301,37 @@ void main() {
         });
       },
     );
+
+    test('OTP create / verify send email instead of mobile', () async {
+      final adapter = FakeHttpAdapter.fixed(200, {
+        'statusCode': 200,
+        'message': 'Success',
+        'data': {'token': 482913, 'type': 'UU'},
+      });
+      await remote(adapter).resendOtp(
+        const ResendOtpParams(
+          email: ' new@example.com ',
+          purpose: OtpPurpose.updateUser,
+        ),
+      );
+      await remote(adapter).verifyOtp(
+        const VerifyOtpParams(
+          email: 'new@example.com',
+          otp: '1234',
+          purpose: OtpPurpose.updateUser,
+        ),
+      );
+      expect(adapter.requests.first.path, ApiEndpoints.otpCreate);
+      expect(adapter.requests.first.data, {
+        'email': 'new@example.com',
+        'type': 'UU',
+      });
+      expect(adapter.requests.last.data, {
+        'email': 'new@example.com',
+        'otp': 1234,
+        'type': 'UU',
+      });
+    });
 
     test('verify reset code returns data.token as the otpToken', () async {
       final adapter = FakeHttpAdapter.fixed(200, {

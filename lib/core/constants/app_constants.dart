@@ -35,6 +35,11 @@ abstract final class AppConstants {
   static const int cvvMinLength = 3;
   static const int cvvMaxLength = 4;
 
+  // Phone
+  /// ISO code of the country the phone field starts on (see
+  /// `CountryPhones.defaultCountry`).
+  static const String defaultCountryIso = 'US';
+
   // Maps
   /// Camera zoom for a single place (street level).
   static const double mapStreetZoom = 16;

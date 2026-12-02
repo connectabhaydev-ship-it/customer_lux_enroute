@@ -50,7 +50,11 @@ class _ProfileView extends StatelessWidget {
         ProfileWidgetKeys.personalDetailsTile,
         Assets.svgs.profile1.path,
         l10n.kPersonalDetails,
-        () => context.push(PersonalDetailsScreen.routeName),
+        () async {
+          // Personal Details may save the profile; show it on return.
+          await context.push(PersonalDetailsScreen.routeName);
+          if (context.mounted) context.read<ProfileCubit>().syncFromSession();
+        },
       ),
       (
         ProfileWidgetKeys.changePasswordTile,

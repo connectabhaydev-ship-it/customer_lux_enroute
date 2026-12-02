@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**198 keys** · 14 of them are key builders that end with an id (shown as `<id>`).
+**212 keys** · 14 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -18,6 +18,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-02 | added | `common_moreMenu_moreButton` | Common | More menu | ⋮ button (default; a screen passes its own) | `AppMoreMenu` | tap | `CommonWidgetKeys.moreButton` | `lib/core/widgets/dropdowns/app_more_menu.dart` |
+| 2026-12-02 | added | `common_dialog_secondaryButton` | Common | Confirmation dialog | Second button ("Choose from Gallery") | `AppButton` | tap | `CommonWidgetKeys.dialogSecondaryButton` | `lib/core/widgets/dialogs/app_dialog.dart` |
 | 2026-12-02 | added | `common_loadingOverlay_page` | Common | Loading overlay | Blocking loading overlay | `AppLoadingOverlay` | wait | `CommonWidgetKeys.loadingOverlay` | `lib/core/widgets/dialogs/app_loading_overlay.dart` |
 | 2026-12-02 | added | `common_calendar_monthText` | Common | Calendar | "July 2025" month title | `Text` | read | `CommonWidgetKeys.calendarMonthText` | `lib/core/widgets/calendar/app_calendar.dart` |
 | 2026-12-02 | added | `common_calendar_previousMonthButton` | Common | Calendar | ‹ previous month | `PressableContainer` | tap | `CommonWidgetKeys.calendarPreviousMonthButton` | `lib/core/widgets/calendar/app_calendar.dart` |
@@ -27,6 +28,9 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `common_countryPicker_page` | Common | Country picker | Country picker sheet root | `Column` | wait | `CommonWidgetKeys.countryPickerSheet` | `lib/core/widgets/bottom_sheets/country_picker_sheet.dart` |
 | 2026-12-02 | added | `common_countryPicker_searchField` | Common | Country picker | Search by name or dial code | `CustomFormField` | type | `CommonWidgetKeys.countryPickerSearchField` | `lib/core/widgets/bottom_sheets/country_picker_sheet.dart` |
 | 2026-12-02 | added | `common_countryPicker_item_<isoCode>` | Common | Country picker | Country row by ISO code (e.g. US) | `PressableContainer` | tap | `CommonWidgetKeys.countryPickerItem(String isoCode)` | `lib/core/widgets/bottom_sheets/country_picker_sheet.dart` |
+| 2026-12-02 | added | `common_imageSource_page` | Common | Image source picker | Image source dialog root | `AppDialog` | wait | `CommonWidgetKeys.imageSourceDialog` | `lib/core/widgets/dialogs/image_source_dialog.dart` |
+| 2026-12-02 | added | `common_imageSource_cameraTile` | Common | Image source picker | "Take Photo" option | `AppButton` | tap | `CommonWidgetKeys.imageSourceCameraButton` | `lib/core/widgets/dialogs/image_source_dialog.dart` |
+| 2026-12-02 | added | `common_imageSource_galleryTile` | Common | Image source picker | "Choose from Gallery" option | `AppButton` | tap | `CommonWidgetKeys.imageSourceGalleryButton` | `lib/core/widgets/dialogs/image_source_dialog.dart` |
 | 2026-12-02 | renamed from auth_forgotPassword_emailField | `auth_forgotPassword_phoneField` | Auth | Forgot password | Phone number | `PhoneField` | type | `AuthWidgetKeys.forgotPasswordPhoneField` | `lib/features/auth/presentation/screens/forgot_password_screen.dart` |
 | 2026-12-02 | added | `auth_resetPassword_passwordToggle` | Auth | Reset password | New password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
 | 2026-12-02 | added | `auth_resetPassword_confirmToggle` | Auth | Reset password | Confirm password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordConfirmToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
@@ -88,6 +92,16 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `profile_personalDetails_phoneField` | Profile | Personal Details | Phone number (both modes; editable in Edit Profile) | `PhoneField` | type | `ProfileWidgetKeys.personalDetailsPhoneField` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_editProfile_page` | Profile | Personal Details | Page root (Edit Profile mode) | `Scaffold` | wait | `ProfileWidgetKeys.editProfilePage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_editProfile_saveButton` | Profile | Personal Details | "Save Changes" (Edit Profile mode) | `AppButton` | tap | `ProfileWidgetKeys.editProfileSaveButton` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_editProfile_emailChangeButton` | Profile | Personal Details | "Change" link in the email field (Edit Profile mode) | `AppTextLink` | tap | `ProfileWidgetKeys.editProfileEmailChangeButton` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | added | `profile_editProfile_phoneChangeButton` | Profile | Personal Details | "Change" link in the phone field (Edit Profile mode) | `AppTextLink` | tap | `ProfileWidgetKeys.editProfilePhoneChangeButton` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
+| 2026-12-02 | renamed from profile_changeContact_sheet | `profile_changeContact_dialog` | Profile | Change Contact Dialog | Dialog root (change email / phone) | `AppDialogFrame` | wait | `ProfileWidgetKeys.changeContactDialog` | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
+| 2026-12-02 | added | `profile_changeContact_closeButton` | Profile | Change Contact Dialog | Close (✕) button | `AppCircleButton.close` | tap | `ProfileWidgetKeys.changeContactCloseButton` | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
+| 2026-12-02 | added | `profile_changeContact_emailField` | Profile | Change Contact Dialog | New email | `EmailField` | type | `ProfileWidgetKeys.changeContactEmailField` | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
+| 2026-12-02 | added | `profile_changeContact_phoneField` | Profile | Change Contact Dialog | New phone number | `PhoneField` | type | `ProfileWidgetKeys.changeContactPhoneField` | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
+| 2026-12-02 | added | `profile_changeContact_sendCodeButton` | Profile | Change Contact Dialog | "Send Code" (email / phone) | `AppButton` | tap | `ProfileWidgetKeys.changeContactSendCodeButton` | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
+| 2026-12-02 | added | `profile_changeContact_otpField` | Profile | Change Contact Dialog | Code sent to the new email / number | `OtpField` | type | `ProfileWidgetKeys.changeContactOtpField` | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
+| 2026-12-02 | added | `profile_changeContact_verifyButton` | Profile | Change Contact Dialog | "Verify" (saves the new email / number) | `AppButton` | tap | `ProfileWidgetKeys.changeContactVerifyButton` | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
+| 2026-12-02 | added | `profile_changeContact_editNumberLink` | Profile | Change Contact Dialog | "Edit email" / "Edit number" (back to the value step) | `AppTextLink` | tap | `ProfileWidgetKeys.changeContactEditNumberLink` | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
 | 2026-12-02 | added | `profile_changePassword_page` | Profile | Change Password | Page root | `Scaffold` | wait | `ProfileWidgetKeys.changePasswordPage` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
 | 2026-12-02 | added | `profile_changePassword_currentField` | Profile | Change Password | Current password | `PasswordField` | type | `ProfileWidgetKeys.changePasswordCurrentField` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
 | 2026-12-02 | added | `profile_changePassword_currentToggle` | Profile | Change Password | Current password show / hide toggle | `PressableContainer` | tap | `ProfileWidgetKeys.changePasswordCurrentToggle` | `lib/features/profile/presentation/screens/change_password_screen.dart` |
@@ -150,6 +164,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `tripHistory_rideSupport_titleText` | Trip History | Ride Support | "How can we help?" | `Text` | read | `TripHistoryWidgetKeys.supportTitleText` | `lib/features/trip_history/presentation/screens/ride_support_screen.dart` |
 | 2026-12-02 | added | `tripHistory_rideSupport_topicTile_<topic>` | Trip History | Ride Support | Help option by topic name | `AppTile` | tap | `TripHistoryWidgetKeys.supportTopicTile(String topic)` | `lib/features/trip_history/presentation/screens/ride_support_screen.dart` |
 | 2026-12-02 | added | `tripHistory_rideSupport_backButton` | Trip History | Ride Support | "Back to trip details" | `AppButton` | tap | `TripHistoryWidgetKeys.supportBackButton` | `lib/features/trip_history/presentation/screens/ride_support_screen.dart` |
+| 2026-12-02 | removed (sheet became a dialog) | `profile_changeContact_sheet` | Profile | Change Contact Dialog |  |  |  |  | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
+| 2026-12-02 | removed (email now sends a code too; the Send Code button covers both) | `profile_changeContact_saveButton` | Profile | Change Contact Dialog |  |  |  |  | `lib/features/profile/presentation/widgets/change_contact_dialog.dart` |
 | 2026-12-01 | added | `common_toast_page` | Common | Toast | Toast card root (swipe to dismiss, hold to pause) | `AppToast` | wait | `CommonWidgetKeys.toast` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_titleText` | Common | Toast | Title (or the message when there is no title) | `Text` | read | `CommonWidgetKeys.toastTitle` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_messageText` | Common | Toast | Message under the title | `Text` | read | `CommonWidgetKeys.toastMessage` | `lib/core/widgets/status/app_toast.dart` |
@@ -215,6 +231,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Title | `Text` | read | `common_dialog_titleText` | `CommonWidgetKeys.dialogTitle` |
 | Main action ("Yes, Cancel", "Logout") | `AppButton` | tap | `common_dialog_confirmButton` | `CommonWidgetKeys.dialogConfirmButton` |
 | Secondary text action ("Cancel") | `PressableContainer` | tap | `common_dialog_cancelButton` | `CommonWidgetKeys.dialogCancelButton` |
+| Second button ("Choose from Gallery") | `AppButton` | tap | `common_dialog_secondaryButton` | `CommonWidgetKeys.dialogSecondaryButton` |
 
 ### Bottom navigation
 
@@ -301,6 +318,16 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Country picker sheet root | `Column` | wait | `common_countryPicker_page` | `CommonWidgetKeys.countryPickerSheet` |
 | Search by name or dial code | `CustomFormField` | type | `common_countryPicker_searchField` | `CommonWidgetKeys.countryPickerSearchField` |
 | Country row by ISO code (e.g. US) | `PressableContainer` | tap | `common_countryPicker_item_<isoCode>` | `CommonWidgetKeys.countryPickerItem(String isoCode)` |
+
+### Image source picker
+
+`lib/core/widgets/dialogs/image_source_dialog.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Image source dialog root | `AppDialog` | wait | `common_imageSource_page` | `CommonWidgetKeys.imageSourceDialog` |
+| "Take Photo" option | `AppButton` | tap | `common_imageSource_cameraTile` | `CommonWidgetKeys.imageSourceCameraButton` |
+| "Choose from Gallery" option | `AppButton` | tap | `common_imageSource_galleryTile` | `CommonWidgetKeys.imageSourceGalleryButton` |
 
 ## Auth
 
@@ -528,6 +555,23 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Phone number (both modes; editable in Edit Profile) | `PhoneField` | type | `profile_personalDetails_phoneField` | `ProfileWidgetKeys.personalDetailsPhoneField` |
 | Page root (Edit Profile mode) | `Scaffold` | wait | `profile_editProfile_page` | `ProfileWidgetKeys.editProfilePage` |
 | "Save Changes" (Edit Profile mode) | `AppButton` | tap | `profile_editProfile_saveButton` | `ProfileWidgetKeys.editProfileSaveButton` |
+| "Change" link in the email field (Edit Profile mode) | `AppTextLink` | tap | `profile_editProfile_emailChangeButton` | `ProfileWidgetKeys.editProfileEmailChangeButton` |
+| "Change" link in the phone field (Edit Profile mode) | `AppTextLink` | tap | `profile_editProfile_phoneChangeButton` | `ProfileWidgetKeys.editProfilePhoneChangeButton` |
+
+### Change Contact Dialog
+
+`lib/features/profile/presentation/widgets/change_contact_dialog.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Dialog root (change email / phone) | `AppDialogFrame` | wait | `profile_changeContact_dialog` | `ProfileWidgetKeys.changeContactDialog` |
+| Close (✕) button | `AppCircleButton.close` | tap | `profile_changeContact_closeButton` | `ProfileWidgetKeys.changeContactCloseButton` |
+| New email | `EmailField` | type | `profile_changeContact_emailField` | `ProfileWidgetKeys.changeContactEmailField` |
+| New phone number | `PhoneField` | type | `profile_changeContact_phoneField` | `ProfileWidgetKeys.changeContactPhoneField` |
+| "Send Code" (email / phone) | `AppButton` | tap | `profile_changeContact_sendCodeButton` | `ProfileWidgetKeys.changeContactSendCodeButton` |
+| Code sent to the new email / number | `OtpField` | type | `profile_changeContact_otpField` | `ProfileWidgetKeys.changeContactOtpField` |
+| "Verify" (saves the new email / number) | `AppButton` | tap | `profile_changeContact_verifyButton` | `ProfileWidgetKeys.changeContactVerifyButton` |
+| "Edit email" / "Edit number" (back to the value step) | `AppTextLink` | tap | `profile_changeContact_editNumberLink` | `ProfileWidgetKeys.changeContactEditNumberLink` |
 
 ### Change Password
 

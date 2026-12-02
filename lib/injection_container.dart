@@ -75,6 +75,12 @@ class ServiceLocator {
       ..registerLazySingleton<BaseLocationService>(
         () => DeviceLocationService(getIt()),
       )
+      ..registerLazySingleton<BaseFileUploadService>(
+        () => S3FileUploadService(getIt()),
+      )
+      ..registerLazySingleton<BaseFilePickerService>(
+        () => ImageFilePickerService(getIt(), getIt()),
+      )
       ..registerLazySingleton<BaseMapsService>(
         () => GoogleMapsService(getIt(instanceName: _googleMapsApi)),
       );
@@ -111,6 +117,8 @@ class ServiceLocator {
       _line<ApiService>(_ServiceLabel.api, lazy: true),
       _line<BaseLocationService>(_ServiceLabel.location, lazy: true),
       _line<BaseMapsService>(_ServiceLabel.maps, lazy: true),
+      _line<BaseFilePickerService>(_ServiceLabel.filePicker, lazy: true),
+      _line<BaseFileUploadService>(_ServiceLabel.fileUpload, lazy: true),
       _line<BaseAuthService>(
         _ServiceLabel.auth,
         detail: (s) => s.isAuthenticated ? 'signed in' : 'signed out',
@@ -236,6 +244,8 @@ abstract final class _ServiceLabel {
   static const String api = 'API client';
   static const String location = 'Location';
   static const String maps = 'Maps';
+  static const String filePicker = 'File picker';
+  static const String fileUpload = 'File upload';
   static const String auth = 'Auth';
   static const String preferences = 'Preferences cache';
 }

@@ -30,6 +30,12 @@ abstract final class ApiEndpoints {
   static const String checkUserAvailability = '/api/users/verify';
   static const String userProfile = '/api/users/profile';
 
+  /// `PUT`: same path as [register].
+  static const String updateProfile = register;
+
+  // ── File upload (public) ──
+  static const String imageUpload = '/api/s3upload/image-upload';
+
   // ── Auth (placeholder until integrated — docs/plans/auth_plan.md) ──
   static const String refreshToken = '/auth/refresh';
 }

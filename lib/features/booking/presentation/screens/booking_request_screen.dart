@@ -223,6 +223,7 @@ class _FormSheet extends StatelessWidget {
                   hintText: l10n.kEnterPickupLocation,
                   contentPadding: AppSpacing.inputLg,
                   readOnly: true,
+                  greyOutWhenLocked: false,
                   onTap: () => _chooseLocation(context, LocationField.pickup),
                 ),
                 AppSpacing.vGapSmd,
@@ -241,6 +242,7 @@ class _FormSheet extends StatelessWidget {
                           hintText: l10n.kEnterDropOffLocation,
                           contentPadding: AppSpacing.inputLg,
                           readOnly: true,
+                          greyOutWhenLocked: false,
                           onTap: () =>
                               _chooseLocation(context, LocationField.dropOff),
                         ),

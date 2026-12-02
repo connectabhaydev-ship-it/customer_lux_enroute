@@ -8,6 +8,7 @@ import '../../domain/entities/resend_otp_param.dart';
 import '../../domain/entities/reset_password_param.dart';
 import '../../domain/entities/session_entity.dart';
 import '../../domain/entities/sign_up_param.dart';
+import '../../domain/entities/user_availability_param.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/entities/verify_otp_param.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -32,11 +33,24 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<Exception, String>> requestSignUpOtp(SignUpParams params) =>
       guardCall(() async {
-        await _remote.checkUserAvailability(params);
+        await _remote.checkUserAvailability(
+          UserAvailabilityParams(email: params.email, mobile: params.phone),
+        );
         return _remote.resendOtp(
           ResendOtpParams(mobile: params.phone, purpose: OtpPurpose.signUp),
         );
       });
+
+  /// Checks the new email / mobile is free, then sends the code to it.
+  @override
+  Future<Either<Exception, String>> requestContactChangeOtp(
+    ResendOtpParams params,
+  ) => guardCall(() async {
+    await _remote.checkUserAvailability(
+      UserAvailabilityParams(email: params.email, mobile: params.mobile),
+    );
+    return _remote.resendOtp(params);
+  });
 
   @override
   Future<Either<Exception, SessionEntity>> signUp(SignUpParams params) =>

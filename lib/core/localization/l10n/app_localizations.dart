@@ -142,6 +142,42 @@ abstract class AppLocalizations {
   /// **'Permission Required'**
   String get kPermissionRequired;
 
+  /// No description provided for @kUploadPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Photo'**
+  String get kUploadPhoto;
+
+  /// No description provided for @kTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get kTakePhoto;
+
+  /// No description provided for @kChooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get kChooseFromGallery;
+
+  /// No description provided for @kCropImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Image'**
+  String get kCropImage;
+
+  /// No description provided for @kCameraPermissionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off. Allow it in Settings to take a photo.'**
+  String get kCameraPermissionDescription;
+
+  /// No description provided for @kPhotosPermissionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access is off. Allow it in Settings to choose a photo.'**
+  String get kPhotosPermissionDescription;
+
   /// No description provided for @kPermissionRequiredDescription.
   ///
   /// In en, this message translates to:
@@ -1000,6 +1036,18 @@ abstract class AppLocalizations {
   /// **'Save Changes'**
   String get kSaveChanges;
 
+  /// No description provided for @kProfileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile has been updated.'**
+  String get kProfileUpdated;
+
+  /// No description provided for @kProfilePhotoUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile photo has been updated.'**
+  String get kProfilePhotoUpdated;
+
   /// No description provided for @kAddAccount.
   ///
   /// In en, this message translates to:
@@ -1455,6 +1503,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change'**
   String get kChange;
+
+  /// No description provided for @kNewEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'New email address'**
+  String get kNewEmailAddress;
+
+  /// No description provided for @kNewPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'New phone number'**
+  String get kNewPhoneNumber;
+
+  /// No description provided for @kChangeEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a code to your new email to verify it.'**
+  String get kChangeEmailHint;
+
+  /// No description provided for @kChangePhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a code to your new number to verify it.'**
+  String get kChangePhoneHint;
+
+  /// No description provided for @kSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Code'**
+  String get kSendCode;
+
+  /// No description provided for @kEditNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit number'**
+  String get kEditNumber;
+
+  /// No description provided for @kEditEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit email'**
+  String get kEditEmail;
 
   /// No description provided for @kSelectPickup.
   ///

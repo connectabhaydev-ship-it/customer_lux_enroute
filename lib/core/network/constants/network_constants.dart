@@ -17,5 +17,10 @@ abstract final class NetworkConstants {
   static const String authorizationHeader = 'Authorization';
 
   /// The generic `message` the backend sends when it has nothing readable.
+  static const String methodPost = 'POST';
+
+  /// Multipart field the image upload endpoints read the file from.
+  static const String imageUploadField = 'image';
+
   static const String genericSuccessMessage = 'Success';
 }

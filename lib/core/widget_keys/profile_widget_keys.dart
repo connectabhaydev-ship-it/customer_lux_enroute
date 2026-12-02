@@ -89,6 +89,60 @@ abstract final class ProfileWidgetKeys {
     'profile_editProfile_saveButton',
   );
 
+  /// "Change" link in the email field (Edit Profile mode) | AppTextLink | tap | added 2026-12-02
+  static const editProfileEmailChangeButton = ValueKey<String>(
+    'profile_editProfile_emailChangeButton',
+  );
+
+  /// "Change" link in the phone field (Edit Profile mode) | AppTextLink | tap | added 2026-12-02
+  static const editProfilePhoneChangeButton = ValueKey<String>(
+    'profile_editProfile_phoneChangeButton',
+  );
+
+  // ── Screen: Change Contact Dialog | lib/features/profile/presentation/widgets/change_contact_dialog.dart
+  // removed 2026-12-02: profile_changeContact_sheet (sheet became a dialog)
+  /// Dialog root (change email / phone) | AppDialogFrame | wait | added 2026-12-02, renamed from profile_changeContact_sheet
+  static const changeContactDialog = ValueKey<String>(
+    'profile_changeContact_dialog',
+  );
+
+  /// Close (✕) button | AppCircleButton.close | tap | added 2026-12-02
+  static const changeContactCloseButton = ValueKey<String>(
+    'profile_changeContact_closeButton',
+  );
+
+  /// New email | EmailField | type | added 2026-12-02
+  static const changeContactEmailField = ValueKey<String>(
+    'profile_changeContact_emailField',
+  );
+
+  /// New phone number | PhoneField | type | added 2026-12-02
+  static const changeContactPhoneField = ValueKey<String>(
+    'profile_changeContact_phoneField',
+  );
+
+  // removed 2026-12-02: profile_changeContact_saveButton (email now sends a code too; the Send Code button covers both)
+
+  /// "Send Code" (email / phone) | AppButton | tap | added 2026-12-02
+  static const changeContactSendCodeButton = ValueKey<String>(
+    'profile_changeContact_sendCodeButton',
+  );
+
+  /// Code sent to the new email / number | OtpField | type | added 2026-12-02
+  static const changeContactOtpField = ValueKey<String>(
+    'profile_changeContact_otpField',
+  );
+
+  /// "Verify" (saves the new email / number) | AppButton | tap | added 2026-12-02
+  static const changeContactVerifyButton = ValueKey<String>(
+    'profile_changeContact_verifyButton',
+  );
+
+  /// "Edit email" / "Edit number" (back to the value step) | AppTextLink | tap | added 2026-12-02
+  static const changeContactEditNumberLink = ValueKey<String>(
+    'profile_changeContact_editNumberLink',
+  );
+
   // ── Screen: Change Password | lib/features/profile/presentation/screens/change_password_screen.dart
   /// Page root | Scaffold | wait | added 2026-12-02
   static const changePasswordPage = ValueKey<String>(

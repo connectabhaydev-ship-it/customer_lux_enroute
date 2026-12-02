@@ -16,6 +16,15 @@ enum AppDialogTone {
   neutral,
 }
 
+/// Which button closed a [AppDialog.choose] dialog.
+enum AppDialogResult {
+  /// The main (filled) button.
+  confirm,
+
+  /// The second (outlined) button.
+  secondary,
+}
+
 /// The app's confirmation dialog (design: Cancel Ride, Delete Account, Logout):
 /// close ✕ top-right, icon badge, title, message, main button and an optional
 /// red text action.
@@ -32,23 +41,32 @@ enum AppDialogTone {
 /// ```
 /// Returns `true` for the main action, `false` for cancel, close or tapping
 /// outside. Outside a widget, use `getIt<BaseDialogService>().confirm(...)`.
+///
+/// Two choices (e.g. camera / gallery): [AppDialog.choose] adds a second
+/// button and returns the [AppDialogResult], or null when dismissed.
 class AppDialog extends StatelessWidget {
   const AppDialog({
-    required this.icon,
     required this.title,
-    required this.message,
     required this.confirmLabel,
+    this.icon,
+    this.message,
+    this.secondaryLabel,
     this.cancelLabel,
     this.tone = AppDialogTone.destructive,
     this.ringedIcon = true,
+    this.confirmKey = CommonWidgetKeys.dialogConfirmButton,
+    this.secondaryKey = CommonWidgetKeys.dialogSecondaryButton,
     super.key,
   });
 
-  /// A provided asset widget; tinted to the tone.
-  final Widget icon;
+  /// A provided asset widget, tinted to the tone. No badge when null.
+  final Widget? icon;
   final String title;
-  final String message;
+  final String? message;
   final String confirmLabel;
+
+  /// Optional second button under the main one ([AppDialogResult.secondary]).
+  final String? secondaryLabel;
 
   /// Optional red text action under the button ("Cancel").
   final String? cancelLabel;
@@ -57,6 +75,10 @@ class AppDialog extends StatelessWidget {
   /// Inner ring around the icon (Cancel Ride, Delete Account) or a single
   /// circle (Logout).
   final bool ringedIcon;
+
+  /// Appium keys of the two buttons; callers with their own keys pass them.
+  final Key confirmKey;
+  final Key secondaryKey;
 
   static Future<bool> show(
     BuildContext context, {
@@ -68,7 +90,7 @@ class AppDialog extends StatelessWidget {
     AppDialogTone tone = AppDialogTone.destructive,
     bool ringedIcon = true,
   }) async {
-    final result = await showDialog<bool>(
+    final result = await showDialog<AppDialogResult>(
       context: context,
       builder: (_) => AppDialog(
         icon: icon,
@@ -80,19 +102,136 @@ class AppDialog extends StatelessWidget {
         ringedIcon: ringedIcon,
       ),
     );
-    return result ?? false;
+    return result == AppDialogResult.confirm;
   }
+
+  /// Shows the dialog with two buttons; returns the one tapped, or null for
+  /// close, cancel or tapping outside. [key] goes on the dialog root.
+  static Future<AppDialogResult?> choose(
+    BuildContext context, {
+    required String title,
+    required String confirmLabel,
+    required String secondaryLabel,
+    Widget? icon,
+    String? message,
+    AppDialogTone tone = AppDialogTone.neutral,
+    Key confirmKey = CommonWidgetKeys.dialogConfirmButton,
+    Key secondaryKey = CommonWidgetKeys.dialogSecondaryButton,
+    Key? key,
+  }) => showDialog<AppDialogResult>(
+    context: context,
+    builder: (_) => AppDialog(
+      key: key,
+      icon: icon,
+      title: title,
+      message: message,
+      confirmLabel: confirmLabel,
+      secondaryLabel: secondaryLabel,
+      tone: tone,
+      confirmKey: confirmKey,
+      secondaryKey: secondaryKey,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    void close(bool value) => Navigator.of(context).pop(value);
+    void close([AppDialogResult? result]) => Navigator.of(context).pop(result);
 
+    return AppDialogFrame(
+      title: title,
+      message: message,
+      icon: icon == null
+          ? null
+          : _Badge(icon: icon!, tone: tone, ringed: ringedIcon),
+      onClose: close,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppButton(
+            key: confirmKey,
+            label: confirmLabel,
+            variant: tone == AppDialogTone.destructive
+                ? AppButtonVariant.destructive
+                : AppButtonVariant.primary,
+            onPressed: () => close(AppDialogResult.confirm),
+          ),
+          if (secondaryLabel case final secondary?) ...[
+            AppSpacing.vGapSm,
+            AppButton(
+              key: secondaryKey,
+              label: secondary,
+              variant: AppButtonVariant.secondary,
+              onPressed: () => close(AppDialogResult.secondary),
+            ),
+          ],
+          if (cancelLabel case final cancel?) ...[
+            AppSpacing.vGapSm,
+            Center(
+              child: PressableContainer(
+                key: CommonWidgetKeys.dialogCancelButton,
+                onTap: close,
+                child: Padding(
+                  padding: AppSpacing.vSm,
+                  child: Text(
+                    cancel,
+                    style: context.text.labelLarge?.copyWith(
+                      color: colors.error,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The app dialog's shell: close ✕ top-right, optional [icon] badge, title,
+/// message and any [child] below (buttons, a form …). [AppDialog] builds on
+/// it; dialogs with their own content (e.g. a form) use it directly.
+/// Scrolls when the keyboard leaves too little room.
+class AppDialogFrame extends StatelessWidget {
+  const AppDialogFrame({
+    required this.title,
+    required this.child,
+    this.message,
+    this.icon,
+    this.onClose,
+    this.closeKey,
+    super.key,
+  });
+
+  final String title;
+  final String? message;
+
+  /// Badge above the title (already styled). None when null.
+  final Widget? icon;
+  final Widget child;
+
+  /// Close ✕ action; pops the dialog when null.
+  final VoidCallback? onClose;
+
+  /// Appium key of the close button (shared close key when null).
+  final Key? closeKey;
+
+  /// Extra side inset that keeps a badge-less title clear of the close ✕
+  /// (button width + its edge gap, minus the content padding).
+  static const double _closeInset =
+      AppSizes.circleButton + AppSpacing.md - AppSpacing.lg;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = this.icon;
+    final message = this.message;
     return Dialog(
       key: CommonWidgetKeys.dialog,
       child: Stack(
         children: [
-          Padding(
+          SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.lg,
               AppSpacing.xxl,
@@ -101,55 +240,44 @@ class AppDialog extends StatelessWidget {
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Badge(icon: icon, tone: tone, ringed: ringedIcon),
-                AppSpacing.vGapLg,
-                Text(
-                  title,
-                  key: CommonWidgetKeys.dialogTitle,
-                  textAlign: TextAlign.center,
-                  style: context.text.headlineSmall,
-                ),
-                AppSpacing.vGapSm,
-                Text(
-                  message,
-                  textAlign: TextAlign.center,
-                  style: context.text.bodyMedium?.copyWith(
-                    color: colors.onSurfaceVariant,
+                if (icon != null) ...[Center(child: icon), AppSpacing.vGapLg],
+                // Without a badge the title shares the close ✕ row: inset it
+                // on both sides (stays centred) so it wraps before the ✕.
+                Padding(
+                  padding: icon == null
+                      ? const EdgeInsets.symmetric(horizontal: _closeInset)
+                      : EdgeInsets.zero,
+                  child: Text(
+                    title,
+                    key: CommonWidgetKeys.dialogTitle,
+                    textAlign: TextAlign.center,
+                    style: context.text.headlineSmall,
                   ),
                 ),
-                AppSpacing.vGapLg,
-                AppButton(
-                  key: CommonWidgetKeys.dialogConfirmButton,
-                  label: confirmLabel,
-                  variant: tone == AppDialogTone.destructive
-                      ? AppButtonVariant.destructive
-                      : AppButtonVariant.primary,
-                  onPressed: () => close(true),
-                ),
-                if (cancelLabel != null) ...[
+                if (message != null) ...[
                   AppSpacing.vGapSm,
-                  PressableContainer(
-                    key: CommonWidgetKeys.dialogCancelButton,
-                    onTap: () => close(false),
-                    child: Padding(
-                      padding: AppSpacing.vSm,
-                      child: Text(
-                        cancelLabel!,
-                        style: context.text.labelLarge?.copyWith(
-                          color: colors.error,
-                        ),
-                      ),
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: context.text.bodyMedium?.copyWith(
+                      color: context.colors.onSurfaceVariant,
                     ),
                   ),
                 ],
+                AppSpacing.vGapLg,
+                child,
               ],
             ),
           ),
           PositionedDirectional(
             top: AppSpacing.md,
             end: AppSpacing.md,
-            child: AppCircleButton.close(onTap: () => close(false)),
+            child: AppCircleButton.close(
+              key: closeKey,
+              onTap: onClose ?? () => Navigator.of(context).pop(),
+            ),
           ),
         ],
       ),

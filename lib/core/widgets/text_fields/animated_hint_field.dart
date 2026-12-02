@@ -67,6 +67,8 @@ class AnimatedHintField extends StatelessWidget {
       controller: controller,
       focusNode: focusNode,
       readOnly: readOnly,
+      // Read-only here means tap-through (opens search), not view-only.
+      greyOutWhenLocked: false,
       onTap: readOnly ? null : onTap,
       prefixIcon: prefixIcon,
       onChanged: onChanged,
