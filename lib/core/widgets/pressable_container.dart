@@ -19,7 +19,7 @@ class PressableContainer extends StatefulWidget {
     required this.child,
     required this.onTap,
     this.onLongPress,
-    this.pressedScale = 0.95,
+    this.pressedScale = defaultScale,
     this.semanticLabel,
     this.tooltip,
     super.key,
@@ -32,6 +32,9 @@ class PressableContainer extends StatefulWidget {
   /// [pressedScale] for a tappable item that must not shrink (tap feedback
   /// and semantics stay).
   static const double noScale = 1;
+
+  /// Default [pressedScale]: a slight shrink while pressed.
+  static const double defaultScale = 0.95;
 
   /// Scale while pressed ([noScale] = no shrink).
   final double pressedScale;

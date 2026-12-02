@@ -110,6 +110,8 @@ core/
 │   │   └── router.dart               ✅ GoRouter + appRoute() helper (route args live in each feature's `presentation/args/`; tab shell is `features/dashboard`)
 │   ├── notification_service/  model/, navigator/, service/ — stubs (after Firebase)
 │   ├── storage_service/ ✅ BaseStorageService + HiveStorageService (Hive local, secure storage, screen-cache clearing) + storage_service.dart barrel
+│   ├── location_service/ ✅ BaseLocationService + DeviceLocationService (`location` pkg) + GeoPoint
+│   ├── maps_service/   ✅ BaseMapsService + GoogleMapsService (Geocoding, Places (New), Routes over its own ApiService) + PlaceAddress, PlaceSuggestion
 │   ├── internet_service ✅, permission_service ✅
 │   └── file_picker_service, download_service   stubs (need file_picker / file saver packages)
 ├── utils/              utils.dart barrel
@@ -160,6 +162,7 @@ Current features:
 - `splash`: launch screen; `/splash` forwards to Home or Welcome by session.
 - `auth`: Welcome, Login, Sign up, common Verify code, Forgot password, Reset password; `AuthService` (`data/services/`); `presentation/auth_routes.dart` (routes + public set); `args/`, `widgets/` (`AuthFormLayout`, `AuthLogo`, `SocialSignInButtons`, `LegalLinks`).
 - `dashboard`: signed-in shell (`DashboardShell` + `AppBottomNavBar`), `presentation/dashboard_routes.dart` (`StatefulShellRoute.indexedStack`, one branch per tab).
-- `home`: empty tab screen until built.
+- `home`: Home tab (greeting, current-location map, "Where to?" field, saved places); `HomeCubit` caches saved places.
+- `booking`: "Where to?" booking form (`/booking`, route map with pins), Choose Locations (`/booking/location`, search + recents) and Choose on map (`/booking/location/map`, centre-pin picker); `args/` (`ChooseLocationArgs`, `ChosenLocations`, `ChooseOnMapArgs`); `data/fake/` (debug recent destinations). Places come from `BaseMapsService`; no booking API yet.
 - `trip_history`: Trip History tab (Upcoming / Past); `domain/entities/TripEntity` (status: `core/enums/TripStatus`), `data/models/TripModel` (JSON for API and cache), `TripHistoryCubit` (HydratedCubit, both lists), `TripDetailsScreen`, `TripReceiptScreen`, `CancelTripScreen` (cancel + cancelled view), `RideSupportScreen` (help options, `core/enums/RideSupportTopic`), all status-driven with the trip passed as route `extra`, `trip_history_routes.dart`, `widgets/` (`TripCard` plus the shared `TripSection`, `TripVehicleRow`, `TripRouteBox`, `TripRideSummary`, `TripStatusLabel`, `TripRouteMap`, `confirmCancelRide`); `inject_trip_history.dart`.
 - `profile`: Profile tab (header + photo, name, email, menu, Logout); `ProfileCubit` reads the session user; Personal Details / Edit Profile (`PersonalDetailsScreen(editing:)`); Change Password; Payment (`PaymentScreen`, `PaymentMethodsCubit`, `domain/entities/PaymentMethodEntity`); `presentation/profile_routes.dart` (sub-routes on the root navigator, over the bottom nav); `widgets/` (`ProfileHeader`, `ProfileMenuTile`); `inject_profile.dart`.

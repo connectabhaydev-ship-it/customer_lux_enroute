@@ -23,7 +23,12 @@ void main() {
     expect(find.text('JFK Terminal 4'), findsOneWidget);
     expect(find.text('24W, 24th Street'), findsOneWidget);
     final dots = tester
-        .widgetList<Container>(find.byType(Container))
+        .widgetList<DecoratedBox>(
+          find.descendant(
+            of: find.byType(RouteDot),
+            matching: find.byType(DecoratedBox),
+          ),
+        )
         .map((c) => c.decoration)
         .whereType<BoxDecoration>()
         .where((d) => d.shape == BoxShape.circle)

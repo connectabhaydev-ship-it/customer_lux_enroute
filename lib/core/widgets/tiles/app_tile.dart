@@ -6,7 +6,8 @@ import '../pressable_container.dart';
 
 /// Outline of an [AppTile].
 enum AppTileShape {
-  /// Fully rounded (design: saved / recent places).
+  /// Fully rounded (design: saved / recent places: Small Text 14/500 title,
+  /// Body 14/400 gray subtitle).
   pill,
 
   /// Card corners (design: payment methods, help options).
@@ -29,6 +30,8 @@ class AppTile extends StatelessWidget {
     this.onTap,
     this.shape = AppTileShape.pill,
     this.leadingSize = AppSizes.iconMd,
+    this.minHeight = AppSizes.listTileHeight,
+    this.pressedScale = PressableContainer.defaultScale,
     super.key,
   });
 
@@ -40,24 +43,29 @@ class AppTile extends StatelessWidget {
 
   /// Box size for [leading] (e.g. [AppSizes.menuIconBox] for a card logo).
   final double leadingSize;
+
+  /// Minimum tile height; content plus padding can still grow it (large text).
+  final double minHeight;
   final Widget? trailing;
   final VoidCallback? onTap;
+
+  /// Press scale when tappable ([PressableContainer.noScale] = no shrink).
+  final double pressedScale;
   final AppTileShape shape;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final isPill = shape == AppTileShape.pill;
     final tile = Container(
-      constraints: const BoxConstraints(minHeight: AppSizes.listTileHeight),
+      constraints: BoxConstraints(minHeight: minHeight),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
         vertical: AppSpacing.md,
       ),
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest,
-        borderRadius: shape == AppTileShape.pill
-            ? AppRadius.rFull
-            : AppRadius.card,
+        borderRadius: isPill ? AppRadius.rFull : AppRadius.card,
         border: Border.all(
           color: colors.outlineVariant,
           width: AppSizes.borderThin,
@@ -84,9 +92,11 @@ class AppTile extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: context.text.titleMedium?.copyWith(
-                    color: colors.onSurface,
-                  ),
+                  style:
+                      (isPill
+                              ? context.text.labelLarge
+                              : context.text.titleMedium)
+                          ?.copyWith(color: colors.onSurface),
                 ),
                 if (subtitle != null) ...[
                   AppSpacing.vGapXxs,
@@ -109,7 +119,11 @@ class AppTile extends StatelessWidget {
     return onTap == null
         ? tile
         : MergeSemantics(
-            child: PressableContainer(onTap: onTap, child: tile),
+            child: PressableContainer(
+              onTap: onTap,
+              pressedScale: pressedScale,
+              child: tile,
+            ),
           );
   }
 }

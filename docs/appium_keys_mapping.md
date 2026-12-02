@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**139 keys** · 7 of them are key builders that end with an id (shown as `<id>`).
+**172 keys** · 10 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -21,6 +21,39 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `common_loadingOverlay_page` | Common | Loading overlay | Blocking loading overlay | `AppLoadingOverlay` | wait | `CommonWidgetKeys.loadingOverlay` | `lib/core/widgets/dialogs/app_loading_overlay.dart` |
 | 2026-12-02 | added | `auth_resetPassword_passwordToggle` | Auth | Reset password | New password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
 | 2026-12-02 | added | `auth_resetPassword_confirmToggle` | Auth | Reset password | Confirm password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordConfirmToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_page` | Booking | Where to | Page root | `Scaffold` | wait | `BookingWidgetKeys.page` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_map` | Booking | Where to | Map with the route and pins | `AppMap` | read | `BookingWidgetKeys.map` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_typeControl` | Booking | Where to | "Pickup / Drop Off" ↔ "Option for Hourly" switch (options: `common_segmentedControl_option_<type>`) | `AppSegmentedControl` | tap | `BookingWidgetKeys.typeControl` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_whereToText` | Booking | Where to | "Where to?" title | `Text` | read | `BookingWidgetKeys.whereToText` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_pickupField` | Booking | Where to | "Enter Pickup Location" field | `CustomFormField` | type | `BookingWidgetKeys.pickupField` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_dropOffField` | Booking | Where to | "Enter Dropoff Location" field (Pickup / Drop Off) | `CustomFormField` | type | `BookingWidgetKeys.dropOffField` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_hoursField` | Booking | Where to | "Select Hours" field (Hourly) | `AppSelectField` | tap | `BookingWidgetKeys.hoursField` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_dateTimeField` | Booking | Where to | Pickup date and time field | `AppSelectField` | tap | `BookingWidgetKeys.dateTimeField` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_boosterSeatCheckbox` | Booking | Where to | "Including Kids booster seat" | `AppCheckbox` | tap | `BookingWidgetKeys.boosterSeatCheckbox` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_airportPickupCheckbox` | Booking | Where to | "Is it Airport Pickup Location" | `AppCheckbox` | tap | `BookingWidgetKeys.airportPickupCheckbox` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_whereTo_continueButton` | Booking | Where to | Continue (enabled once the form is complete) | `AppButton` | tap | `BookingWidgetKeys.continueButton` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-02 | added | `booking_chooseLocation_page` | Booking | Choose Locations | Page root | `Scaffold` | wait | `BookingWidgetKeys.chooseLocationPage` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-02 | added | `booking_chooseLocation_pickupField` | Booking | Choose Locations | "Current Location" pickup field | `CustomFormField` | type | `BookingWidgetKeys.chooseLocationPickupField` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-02 | added | `booking_chooseLocation_dropOffField` | Booking | Choose Locations | "Where are you going?" drop-off field | `CustomFormField` | type | `BookingWidgetKeys.chooseLocationDropOffField` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-02 | added | `booking_chooseLocation_mapButton` | Booking | Choose Locations | "Map" (open the pin picker) | `AppButton` | tap | `BookingWidgetKeys.chooseLocationMapButton` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-02 | added | `booking_chooseLocation_placeSuggestionTile_<placeId>` | Booking | Choose Locations | Search suggestion by place id | `AppTile` | tap | `BookingWidgetKeys.placeSuggestionTile(String placeId)` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-02 | added | `booking_chooseLocation_recentDestinationsText` | Booking | Choose Locations | "Recent Destinations" title | `Text` | read | `BookingWidgetKeys.recentDestinationsText` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-02 | added | `booking_chooseLocation_recentDestinationTile_<id>` | Booking | Choose Locations | Recent destination by place id | `AppTile` | tap | `BookingWidgetKeys.recentDestinationTile(String id)` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-02 | added | `booking_chooseOnMap_page` | Booking | Choose on map | Page root | `Scaffold` | wait | `BookingWidgetKeys.chooseOnMapPage` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `booking_chooseOnMap_map` | Booking | Choose on map | Map | `AppMap` | drag | `BookingWidgetKeys.chooseOnMapMap` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `booking_chooseOnMap_pin` | Booking | Choose on map | Centre pin | `SizedBox` | read | `BookingWidgetKeys.chooseOnMapPin` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `booking_chooseOnMap_backButton` | Booking | Choose on map | Back | `AppCircleButton` | tap | `BookingWidgetKeys.chooseOnMapBackButton` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `booking_chooseOnMap_titleText` | Booking | Choose on map | "Select your location" title | `Text` | read | `BookingWidgetKeys.chooseOnMapTitleText` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `booking_chooseOnMap_changeButton` | Booking | Choose on map | "Change" (back to search) | `AppButton` | tap | `BookingWidgetKeys.chooseOnMapChangeButton` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `booking_chooseOnMap_placeNameText` | Booking | Choose on map | Place name under the pin ("203") | `Text` | read | `BookingWidgetKeys.chooseOnMapPlaceNameText` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `booking_chooseOnMap_addressText` | Booking | Choose on map | Address under the pin | `Text` | read | `BookingWidgetKeys.chooseOnMapAddressText` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `booking_chooseOnMap_confirmButton` | Booking | Choose on map | "Select Pickup" / "Select Drop" | `AppButton` | tap | `BookingWidgetKeys.chooseOnMapConfirmButton` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `home_home_greetingText` | Home | Home | "Good Morning, Alex" greeting | `TypewriterText` | read | `HomeWidgetKeys.greetingText` | `lib/features/home/presentation/screens/home_screen.dart` |
+| 2026-12-02 | added | `home_home_notificationsButton` | Home | Home | Notifications bell | `AppCircleButton` | tap | `HomeWidgetKeys.notificationsButton` | `lib/features/home/presentation/screens/home_screen.dart` |
+| 2026-12-02 | added | `home_home_map` | Home | Home | Map | `HomeMap` | read | `HomeWidgetKeys.map` | `lib/features/home/presentation/screens/home_screen.dart` |
+| 2026-12-02 | added | `home_home_whereToText` | Home | Home | "Where to?" title | `Text` | read | `HomeWidgetKeys.whereToText` | `lib/features/home/presentation/screens/home_screen.dart` |
+| 2026-12-02 | added | `home_home_dropOffField` | Home | Home | "Enter DropOff Location" field (read-only, rotating hints) | `AnimatedHintField` | tap | `HomeWidgetKeys.dropOffField` | `lib/features/home/presentation/screens/home_screen.dart` |
+| 2026-12-02 | added | `home_home_savedPlaceTile_<id>` | Home | Home | Saved place by place id | `AppTile` | tap | `HomeWidgetKeys.savedPlaceTile(String id)` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-02 | added | `profile_personalDetails_page` | Profile | Personal Details | Page root (view mode) | `Scaffold` | wait | `ProfileWidgetKeys.personalDetailsPage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_personalDetails_editButton` | Profile | Personal Details | "Edit" action (view mode) | `AppTextLink` | tap | `ProfileWidgetKeys.personalDetailsEditButton` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
 | 2026-12-02 | added | `profile_personalDetails_avatarImage` | Profile | Personal Details | Profile photo with the edit-photo badge (both modes) | `AppAvatar` | read | `ProfileWidgetKeys.personalDetailsAvatarImage` | `lib/features/profile/presentation/screens/personal_details_screen.dart` |
@@ -106,7 +139,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-01 | added | `profile_profile_deleteAccountTile` | Profile | Profile | "Delete Account" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.deleteAccountTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-01 | renamed from home_home_logoutButton | `profile_profile_logoutButton` | Profile | Profile | "Logout" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.logoutButton` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-01 | added | `tripHistory_tripHistory_page` | Trip History | Trip History | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.page` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
-| 2026-12-01 | removed (Logout moved to Profile → profile_profile_logoutButton) | `home_home_logoutButton` | Home | Home (empty) |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
+| 2026-12-01 | removed (Logout moved to Profile → profile_profile_logoutButton) | `home_home_logoutButton` | Home | Home |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
 
 ## Common
 
@@ -293,6 +326,56 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Confirm password show / hide toggle | `PressableContainer` | tap | `auth_resetPassword_confirmToggle` | `AuthWidgetKeys.resetPasswordConfirmToggle` |
 | "Reset Password" | `AppButton` | tap | `auth_resetPassword_resetButton` | `AuthWidgetKeys.resetPasswordButton` |
 
+## Booking
+
+### Where to
+
+`lib/features/booking/presentation/screens/booking_request_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `booking_whereTo_page` | `BookingWidgetKeys.page` |
+| Map with the route and pins | `AppMap` | read | `booking_whereTo_map` | `BookingWidgetKeys.map` |
+| "Pickup / Drop Off" ↔ "Option for Hourly" switch (options: `common_segmentedControl_option_<type>`) | `AppSegmentedControl` | tap | `booking_whereTo_typeControl` | `BookingWidgetKeys.typeControl` |
+| "Where to?" title | `Text` | read | `booking_whereTo_whereToText` | `BookingWidgetKeys.whereToText` |
+| "Enter Pickup Location" field | `CustomFormField` | type | `booking_whereTo_pickupField` | `BookingWidgetKeys.pickupField` |
+| "Enter Dropoff Location" field (Pickup / Drop Off) | `CustomFormField` | type | `booking_whereTo_dropOffField` | `BookingWidgetKeys.dropOffField` |
+| "Select Hours" field (Hourly) | `AppSelectField` | tap | `booking_whereTo_hoursField` | `BookingWidgetKeys.hoursField` |
+| Pickup date and time field | `AppSelectField` | tap | `booking_whereTo_dateTimeField` | `BookingWidgetKeys.dateTimeField` |
+| "Including Kids booster seat" | `AppCheckbox` | tap | `booking_whereTo_boosterSeatCheckbox` | `BookingWidgetKeys.boosterSeatCheckbox` |
+| "Is it Airport Pickup Location" | `AppCheckbox` | tap | `booking_whereTo_airportPickupCheckbox` | `BookingWidgetKeys.airportPickupCheckbox` |
+| Continue (enabled once the form is complete) | `AppButton` | tap | `booking_whereTo_continueButton` | `BookingWidgetKeys.continueButton` |
+
+### Choose Locations
+
+`lib/features/booking/presentation/screens/choose_location_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `booking_chooseLocation_page` | `BookingWidgetKeys.chooseLocationPage` |
+| "Current Location" pickup field | `CustomFormField` | type | `booking_chooseLocation_pickupField` | `BookingWidgetKeys.chooseLocationPickupField` |
+| "Where are you going?" drop-off field | `CustomFormField` | type | `booking_chooseLocation_dropOffField` | `BookingWidgetKeys.chooseLocationDropOffField` |
+| "Map" (open the pin picker) | `AppButton` | tap | `booking_chooseLocation_mapButton` | `BookingWidgetKeys.chooseLocationMapButton` |
+| Search suggestion by place id | `AppTile` | tap | `booking_chooseLocation_placeSuggestionTile_<placeId>` | `BookingWidgetKeys.placeSuggestionTile(String placeId)` |
+| "Recent Destinations" title | `Text` | read | `booking_chooseLocation_recentDestinationsText` | `BookingWidgetKeys.recentDestinationsText` |
+| Recent destination by place id | `AppTile` | tap | `booking_chooseLocation_recentDestinationTile_<id>` | `BookingWidgetKeys.recentDestinationTile(String id)` |
+
+### Choose on map
+
+`lib/features/booking/presentation/screens/choose_on_map_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `booking_chooseOnMap_page` | `BookingWidgetKeys.chooseOnMapPage` |
+| Map | `AppMap` | drag | `booking_chooseOnMap_map` | `BookingWidgetKeys.chooseOnMapMap` |
+| Centre pin | `SizedBox` | read | `booking_chooseOnMap_pin` | `BookingWidgetKeys.chooseOnMapPin` |
+| Back | `AppCircleButton` | tap | `booking_chooseOnMap_backButton` | `BookingWidgetKeys.chooseOnMapBackButton` |
+| "Select your location" title | `Text` | read | `booking_chooseOnMap_titleText` | `BookingWidgetKeys.chooseOnMapTitleText` |
+| "Change" (back to search) | `AppButton` | tap | `booking_chooseOnMap_changeButton` | `BookingWidgetKeys.chooseOnMapChangeButton` |
+| Place name under the pin ("203") | `Text` | read | `booking_chooseOnMap_placeNameText` | `BookingWidgetKeys.chooseOnMapPlaceNameText` |
+| Address under the pin | `Text` | read | `booking_chooseOnMap_addressText` | `BookingWidgetKeys.chooseOnMapAddressText` |
+| "Select Pickup" / "Select Drop" | `AppButton` | tap | `booking_chooseOnMap_confirmButton` | `BookingWidgetKeys.chooseOnMapConfirmButton` |
+
 ## Dashboard
 
 ### Dashboard shell
@@ -305,13 +388,19 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 ## Home
 
-### Home (empty)
+### Home
 
 `lib/features/home/presentation/screens/home_screen.dart`
 
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `home_home_page` | `HomeWidgetKeys.page` |
+| "Good Morning, Alex" greeting | `TypewriterText` | read | `home_home_greetingText` | `HomeWidgetKeys.greetingText` |
+| Notifications bell | `AppCircleButton` | tap | `home_home_notificationsButton` | `HomeWidgetKeys.notificationsButton` |
+| Map | `HomeMap` | read | `home_home_map` | `HomeWidgetKeys.map` |
+| "Where to?" title | `Text` | read | `home_home_whereToText` | `HomeWidgetKeys.whereToText` |
+| "Enter DropOff Location" field (read-only, rotating hints) | `AnimatedHintField` | tap | `home_home_dropOffField` | `HomeWidgetKeys.dropOffField` |
+| Saved place by place id | `AppTile` | tap | `home_home_savedPlaceTile_<id>` | `HomeWidgetKeys.savedPlaceTile(String id)` |
 
 ## Profile
 

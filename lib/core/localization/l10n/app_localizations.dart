@@ -1191,6 +1191,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure you want to log out of your account?'**
   String get kLogoutMessage;
+
+  /// No description provided for @kGoodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Morning'**
+  String get kGoodMorning;
+
+  /// No description provided for @kGoodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Afternoon'**
+  String get kGoodAfternoon;
+
+  /// No description provided for @kGoodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Evening'**
+  String get kGoodEvening;
+
+  /// No description provided for @kGreetingWithName.
+  ///
+  /// In en, this message translates to:
+  /// **'{greeting}, {name}'**
+  String kGreetingWithName(String greeting, String name);
+
+  /// No description provided for @kNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get kNotifications;
+
+  /// No description provided for @kWhereTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to?'**
+  String get kWhereTo;
+
+  /// No description provided for @kEnterDropOffLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter DropOff Location'**
+  String get kEnterDropOffLocation;
+
+  /// No description provided for @kDropOffHintAirport.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading to the airport?'**
+  String get kDropOffHintAirport;
+
+  /// No description provided for @kDropOffHintHotel.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to your hotel?'**
+  String get kDropOffHintHotel;
+
+  /// No description provided for @kDropOffHintMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Off to a business meeting?'**
+  String get kDropOffHintMeeting;
+
+  /// No description provided for @kDropOffHintDinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner reservation tonight?'**
+  String get kDropOffHintDinner;
+
+  /// No description provided for @kPickupDropOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup / Drop Off'**
+  String get kPickupDropOff;
+
+  /// No description provided for @kOptionForHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'Option for Hourly'**
+  String get kOptionForHourly;
+
+  /// No description provided for @kEnterPickupLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Pickup Location'**
+  String get kEnterPickupLocation;
+
+  /// No description provided for @kSelectHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Hours'**
+  String get kSelectHours;
+
+  /// No description provided for @kSelectDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Date & Time'**
+  String get kSelectDateTime;
+
+  /// No description provided for @kIncludingKidsBoosterSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Including Kids booster seat'**
+  String get kIncludingKidsBoosterSeat;
+
+  /// No description provided for @kIsAirportPickupLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it Airport Pickup Location'**
+  String get kIsAirportPickupLocation;
+
+  /// No description provided for @kContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get kContinue;
+
+  /// No description provided for @kChooseLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Locations'**
+  String get kChooseLocations;
+
+  /// No description provided for @kCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Location'**
+  String get kCurrentLocation;
+
+  /// No description provided for @kWhereAreYouGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you going?'**
+  String get kWhereAreYouGoing;
+
+  /// No description provided for @kRecentDestinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Destinations'**
+  String get kRecentDestinations;
+
+  /// No description provided for @kMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get kMap;
+
+  /// No description provided for @kSelectYourLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your location'**
+  String get kSelectYourLocation;
+
+  /// No description provided for @kChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get kChange;
+
+  /// No description provided for @kSelectPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Pickup'**
+  String get kSelectPickup;
+
+  /// No description provided for @kSelectDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Drop'**
+  String get kSelectDrop;
+
+  /// No description provided for @kAddressNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No address here. Move the pin a little.'**
+  String get kAddressNotFound;
+
+  /// No description provided for @kLocationPermissionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location access so we can set your pickup to where you are.'**
+  String get kLocationPermissionMessage;
 }
 
 class _AppLocalizationsDelegate

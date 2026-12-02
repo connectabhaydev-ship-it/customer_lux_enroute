@@ -16,6 +16,8 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | Storage | `hive_ce` (local box; also used by `hydrated_bloc`), `flutter_secure_storage` (tokens), `path_provider` | 2.24.0, 11.2.0, 2.1.6 |
 | Connectivity | `connectivity_plus` | 7.3.2 |
 | Permissions | `permission_handler` | 13.0.2 (needs compileSdk ≥ 37) |
+| Maps | `google_maps_flutter` | 2.20.0 (only in `AppMap`, `core/widgets/maps/`; keys: `GOOGLE_MAPS_API_KEY_ANDROID` / `_IOS`) |
+| Location | `location` | 10.2.0 (only in `DeviceLocationService`; foreground only, `FOREGROUND_SERVICE_LOCATION` removed in the manifest) |
 | Alerts | `toastification` | 3.2.2 |
 | Loading UI | `skeletonizer`, `lottie` | 3.0.0, 3.8.2 |
 | SVG | `flutter_svg` | 2.5.1 |

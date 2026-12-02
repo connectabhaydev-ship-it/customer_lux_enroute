@@ -30,6 +30,13 @@ final class EnvStaging implements EnvValues {
   @EnviedField(varName: EnvKeys.debugPassword)
   static final String _debugPassword = _EnvStaging._debugPassword;
 
+  @EnviedField(varName: EnvKeys.googleMapsApiKeyAndroid)
+  static final String _googleMapsApiKeyAndroid =
+      _EnvStaging._googleMapsApiKeyAndroid;
+
+  @EnviedField(varName: EnvKeys.googleMapsApiKeyIos)
+  static final String _googleMapsApiKeyIos = _EnvStaging._googleMapsApiKeyIos;
+
   @override
   String get appName => _appName;
 
@@ -50,4 +57,10 @@ final class EnvStaging implements EnvValues {
 
   @override
   String get debugPassword => _debugPassword;
+
+  @override
+  String get googleMapsApiKeyAndroid => _googleMapsApiKeyAndroid;
+
+  @override
+  String get googleMapsApiKeyIos => _googleMapsApiKeyIos;
 }

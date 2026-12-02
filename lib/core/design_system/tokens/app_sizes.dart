@@ -82,6 +82,12 @@ abstract final class AppSizes {
 
   /// Route timeline: stop dot diameter and connector width.
   static const double routeDot = 10;
+
+  /// Map pins (pickup / drop-off markers and the centre pin of the picker).
+  static const double mapMarker = iconXl;
+
+  /// Route line on maps, in logical pixels (the maps SDK takes an int).
+  static const int mapRouteWidth = 4;
   static const double routeLine = borderThin;
   static const double routeDash = 4; // dashed connector: dash / gap
   static const double routeDashGap = 3;
@@ -104,6 +110,9 @@ abstract final class AppSizes {
   /// Trip details route map (design: 362 × 193).
   static const double tripMapAspectRatio = 362 / 193;
 
+  /// Home map (design: 345 × 265).
+  static const double homeMapAspectRatio = 345 / 265;
+
   /// Checkbox box (design: rounded square, inner fill when checked).
   static const double checkbox = iconMd;
 
@@ -118,8 +127,16 @@ abstract final class AppSizes {
   /// Dialog icon badge: outer circle, inner ring, icon.
   static const double dialogBadge = 96;
   static const double dialogBadgeInner = 40;
-  static const double bottomSheetDragHandleWidth = 32;
+
+  /// Sheet drag handle (design: black bar, 134 × 4).
+  static const double bottomSheetDragHandleWidth = 134;
   static const double bottomSheetDragHandleHeight = 4;
+
+  /// Draggable sheets over a map (fractions of the space they slide in):
+  /// collapsed peek, resting size, fully open.
+  static const double draggableSheetMin = 0.3;
+  static const double draggableSheetInitial = 0.7;
+  static const double draggableSheetMax = 1;
   static const double progressIndicatorSm = 16;
   static const double progressIndicatorMd = 24;
   static const double progressIndicatorLg = 48;

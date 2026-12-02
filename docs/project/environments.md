@@ -37,6 +37,8 @@ env/.env.<flavor>
 | `PRIVACY_URL` | `EnvironmentConfig.privacyUrl` | — | — |
 | `API_BASE_URL` | `EnvironmentConfig.apiBaseUrl` → Dio `baseUrl` (set in `DioApiService`) | — | — |
 | `MUTE_API` | `EnvironmentConfig.muteApi` (`true` = offline mock data sources, no API calls; always off in production) | — | — |
+| `GOOGLE_MAPS_API_KEY_ANDROID` | `EnvironmentConfig.googleMapsApiKey` on Android → `GoogleMapsService` (Geocoding, Places (New), Routes; masked in logs) | `manifestPlaceholders["googleMapsApiKey"]` → `com.google.android.geo.API_KEY` meta-data | — |
+| `GOOGLE_MAPS_API_KEY_IOS` | `EnvironmentConfig.googleMapsApiKey` on iOS → `GoogleMapsService` | — | `NATIVE_KEYS` → `GMSApiKey = $(GOOGLE_MAPS_API_KEY_IOS)` in Info.plist → `GMSServices.provideAPIKey` in `AppDelegate` |
 | `DEBUG_EMAIL`, `DEBUG_PASSWORD` | `EnvironmentConfig.debugEmail` / `debugPassword`: test login prefilled on Login; debug builds only, empty in production | — | — |
 
 ## Android
@@ -45,6 +47,7 @@ env/.env.<flavor>
 - `appFlavors` maps flavor → `applicationIdSuffix` (`.dev`, `.staging`, none).
 - `readEnvFile(flavor)` parses `../env/.env.<flavor>`; dart-defines override it when their `FLAVOR` matches.
 - `resValue("string", "app_name", …)`. `AndroidManifest.xml` uses `android:label="@string/app_name"`.
+- `manifestPlaceholders["googleMapsApiKey"]` from `GOOGLE_MAPS_API_KEY_ANDROID` (Maps SDK meta-data in `AndroidManifest.xml`).
 - Namespace and `MainActivity` package: `com.luxenroute.customer`.
 - Firebase (later): one `google-services.json` per flavor in `android/app/src/<flavor>/`.
 

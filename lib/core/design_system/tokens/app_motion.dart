@@ -32,6 +32,18 @@ abstract final class AppMotion {
   /// How long a toast stays on screen.
   static const Duration toastDuration = Duration(seconds: 3);
 
+  /// Time per character of `TypewriterText`.
+  static const Duration typewriterChar = Duration(milliseconds: 45);
+
+  /// How long each text of `VerticalTextCycler` stays before the next slides in.
+  static const Duration textCycleInterval = Duration(milliseconds: 2600);
+
+  /// `VerticalTextCycler` slide distance, as a fraction of the text height.
+  static const double textCycleSlide = 0.6;
+
+  /// `VerticalTextCycler` swap: one symmetric curve for slide and fade.
+  static const Curve textCycleCurve = Curves.easeInOutCubic;
+
   // ── Entrance & stagger (core/motion/EntranceAnimation) ──
 
   /// Entrance slide: start this fraction of the child's height below, then rise into place.

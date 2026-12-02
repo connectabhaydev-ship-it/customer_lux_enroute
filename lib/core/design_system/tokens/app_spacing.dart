@@ -92,6 +92,12 @@ abstract final class AppSpacing {
     vertical: (AppSizes.inputHeight - AppSizes.inputTextLine) / 2,
   );
 
+  /// Tall field padding: same height as a pill [AppTile] (Home drop-off field).
+  static const EdgeInsets inputLg = EdgeInsets.symmetric(
+    horizontal: lg,
+    vertical: (AppSizes.listTileHeightLg - AppSizes.inputTextLine) / 2,
+  );
+
   // ── Gaps: vertical (between children of a Column) ──
   static const SizedBox vGapXxs = SizedBox(height: xxs);
   static const SizedBox vGapXs = SizedBox(height: xs);

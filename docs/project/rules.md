@@ -16,6 +16,7 @@ Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the
 - **One task per session.** Every turn re-sends the whole conversation, so long sessions are the biggest cost. Start a fresh session (or clear it) after each committed task, and compact when a session gets long. Durable facts go in the KB, not the chat.
 - Keep tool output small: scripts print only a one-line result (`ok` / counts), never echo file contents. List reference-project folders with `ls`/`grep -l`, not full dumps. Cap noisy commands with `| tail -20`.
 - Prefer `Edit` for small changes; use a script only for many mechanical edits at once.
+- **Building a design: only what it shows.** When asked to build a screen from a design, build exactly what's in it, plus the state the project rules require. Don't add pickers, sheets, validation, enable/disable logic, extra strings or constants, or refactors of other screens. Leave interactions the design doesn't show as `// TODO(<feature>): …` and list them in the reply as open.
 - **UI-only work: docs stay minimal.** A plan of 2–3 bullets at most; add a rule only when the screen introduced something important and reusable.
 - **Docs: small and only what matters.** Write only the docs the rules require (plan, decisions, KB updates). A plan is a few short bullets (goal, routes/files, open questions), and a decision is 1–3 lines. No essays, no repeating what the code or another doc already says.
 

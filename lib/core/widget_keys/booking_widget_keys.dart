@@ -1,0 +1,131 @@
+import 'package:flutter/foundation.dart';
+
+/// Appium / `find.byKey` keys for the booking feature (`lib/features/booking`).
+/// Every value starts with `booking_`.
+///
+/// Format (read by `tool/generate_key_mapping.py`): `// ══ Feature:` and
+/// `// ── Screen: <name> | <path>` headers, and a `/// Element | Widget | Action`
+/// line above each key (`| added YYYY-MM-DD` for keys after the 2026-12-01
+/// rollout). Rules: docs/project/rules.md → "Appium widget keys"; guide: docs/project/widget-keys.md.
+@immutable
+abstract final class BookingWidgetKeys {
+  const BookingWidgetKeys._();
+
+  // ══ Feature: Booking
+
+  // ── Screen: Where to | lib/features/booking/presentation/screens/booking_request_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-02
+  static const page = ValueKey<String>('booking_whereTo_page');
+
+  /// Map with the route and pins | AppMap | read | added 2026-12-02
+  static const map = ValueKey<String>('booking_whereTo_map');
+
+  /// "Pickup / Drop Off" ↔ "Option for Hourly" switch (options: `common_segmentedControl_option_<type>`) | AppSegmentedControl | tap | added 2026-12-02
+  static const typeControl = ValueKey<String>('booking_whereTo_typeControl');
+
+  /// "Where to?" title | Text | read | added 2026-12-02
+  static const whereToText = ValueKey<String>('booking_whereTo_whereToText');
+
+  /// "Enter Pickup Location" field | CustomFormField | type | added 2026-12-02
+  static const pickupField = ValueKey<String>('booking_whereTo_pickupField');
+
+  /// "Enter Dropoff Location" field (Pickup / Drop Off) | CustomFormField | type | added 2026-12-02
+  static const dropOffField = ValueKey<String>('booking_whereTo_dropOffField');
+
+  /// "Select Hours" field (Hourly) | AppSelectField | tap | added 2026-12-02
+  static const hoursField = ValueKey<String>('booking_whereTo_hoursField');
+
+  /// Pickup date and time field | AppSelectField | tap | added 2026-12-02
+  static const dateTimeField = ValueKey<String>(
+    'booking_whereTo_dateTimeField',
+  );
+
+  /// "Including Kids booster seat" | AppCheckbox | tap | added 2026-12-02
+  static const boosterSeatCheckbox = ValueKey<String>(
+    'booking_whereTo_boosterSeatCheckbox',
+  );
+
+  /// "Is it Airport Pickup Location" | AppCheckbox | tap | added 2026-12-02
+  static const airportPickupCheckbox = ValueKey<String>(
+    'booking_whereTo_airportPickupCheckbox',
+  );
+
+  /// Continue (enabled once the form is complete) | AppButton | tap | added 2026-12-02
+  static const continueButton = ValueKey<String>(
+    'booking_whereTo_continueButton',
+  );
+
+  // ── Screen: Choose Locations | lib/features/booking/presentation/screens/choose_location_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-02
+  static const chooseLocationPage = ValueKey<String>(
+    'booking_chooseLocation_page',
+  );
+
+  /// "Current Location" pickup field | CustomFormField | type | added 2026-12-02
+  static const chooseLocationPickupField = ValueKey<String>(
+    'booking_chooseLocation_pickupField',
+  );
+
+  /// "Where are you going?" drop-off field | CustomFormField | type | added 2026-12-02
+  static const chooseLocationDropOffField = ValueKey<String>(
+    'booking_chooseLocation_dropOffField',
+  );
+
+  /// "Map" (open the pin picker) | AppButton | tap | added 2026-12-02
+  static const chooseLocationMapButton = ValueKey<String>(
+    'booking_chooseLocation_mapButton',
+  );
+
+  /// Search suggestion by place id | AppTile | tap | added 2026-12-02
+  static ValueKey<String> placeSuggestionTile(String placeId) =>
+      ValueKey<String>('booking_chooseLocation_placeSuggestionTile_$placeId');
+
+  /// "Recent Destinations" title | Text | read | added 2026-12-02
+  static const recentDestinationsText = ValueKey<String>(
+    'booking_chooseLocation_recentDestinationsText',
+  );
+
+  /// Recent destination by place id | AppTile | tap | added 2026-12-02
+  static ValueKey<String> recentDestinationTile(String id) =>
+      ValueKey<String>('booking_chooseLocation_recentDestinationTile_$id');
+
+  // ── Screen: Choose on map | lib/features/booking/presentation/screens/choose_on_map_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-02
+  static const chooseOnMapPage = ValueKey<String>('booking_chooseOnMap_page');
+
+  /// Map | AppMap | drag | added 2026-12-02
+  static const chooseOnMapMap = ValueKey<String>('booking_chooseOnMap_map');
+
+  /// Centre pin | SizedBox | read | added 2026-12-02
+  static const chooseOnMapPin = ValueKey<String>('booking_chooseOnMap_pin');
+
+  /// Back | AppCircleButton | tap | added 2026-12-02
+  static const chooseOnMapBackButton = ValueKey<String>(
+    'booking_chooseOnMap_backButton',
+  );
+
+  /// "Select your location" title | Text | read | added 2026-12-02
+  static const chooseOnMapTitleText = ValueKey<String>(
+    'booking_chooseOnMap_titleText',
+  );
+
+  /// "Change" (back to search) | AppButton | tap | added 2026-12-02
+  static const chooseOnMapChangeButton = ValueKey<String>(
+    'booking_chooseOnMap_changeButton',
+  );
+
+  /// Place name under the pin ("203") | Text | read | added 2026-12-02
+  static const chooseOnMapPlaceNameText = ValueKey<String>(
+    'booking_chooseOnMap_placeNameText',
+  );
+
+  /// Address under the pin | Text | read | added 2026-12-02
+  static const chooseOnMapAddressText = ValueKey<String>(
+    'booking_chooseOnMap_addressText',
+  );
+
+  /// "Select Pickup" / "Select Drop" | AppButton | tap | added 2026-12-02
+  static const chooseOnMapConfirmButton = ValueKey<String>(
+    'booking_chooseOnMap_confirmButton',
+  );
+}

@@ -44,4 +44,12 @@ final class EnvironmentConfig {
   String get apiBaseUrl => values.apiBaseUrl;
   String get termsUrl => values.termsUrl;
   String get privacyUrl => values.privacyUrl;
+
+  /// Google Maps Platform key for the running platform
+  /// (`GOOGLE_MAPS_API_KEY_ANDROID` / `_IOS`): used by the web APIs in
+  /// `GoogleMapsService`. The native map SDKs read their own key from
+  /// Gradle / Info.plist.
+  String get googleMapsApiKey => defaultTargetPlatform == TargetPlatform.iOS
+      ? values.googleMapsApiKeyIos
+      : values.googleMapsApiKeyAndroid;
 }

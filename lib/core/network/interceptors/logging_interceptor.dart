@@ -18,7 +18,11 @@ class LoggingInterceptor extends Interceptor {
     'authorization',
     'cookie',
     'set-cookie',
+    'x-goog-api-key',
   };
+
+  /// Query parameters masked in logged URLs (Google `key`).
+  static const Set<String> _sensitiveQuery = {'key'};
   static const Set<String> _sensitiveFields = {
     'password',
     'confirmpassword',
@@ -36,7 +40,7 @@ class LoggingInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     AppLogger.debug(
-      '➡️ ${options.method} ${options.uri}\n'
+      '➡️ ${options.method} ${_maskUri(options.uri)}\n'
       'Headers: ${_maskHeaders(options.headers)}\n'
       'Body: ${_formatBody(options.data)}',
       tag: _tag,
@@ -50,7 +54,7 @@ class LoggingInterceptor extends Interceptor {
     ResponseInterceptorHandler handler,
   ) {
     AppLogger.debug(
-      '✅ ${response.statusCode} ${response.requestOptions.method} ${response.realUri}\n'
+      '✅ ${response.statusCode} ${response.requestOptions.method} ${_maskUri(response.realUri)}\n'
       '${_formatBody(response.data)}',
       tag: _tag,
     );
@@ -61,12 +65,22 @@ class LoggingInterceptor extends Interceptor {
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final response = err.response;
     AppLogger.warning(
-      '❌ ${err.type.name} ${err.requestOptions.method} ${err.requestOptions.uri}\n'
+      '❌ ${err.type.name} ${err.requestOptions.method} ${_maskUri(err.requestOptions.uri)}\n'
       '${response == null ? 'No response: ${err.message}' : 'Status: ${response.statusCode}\n${_formatBody(response.data)}'}',
       tag: _tag,
     );
     handler.next(err);
   }
+
+  Uri _maskUri(Uri uri) =>
+      uri.queryParameters.keys.any(_sensitiveQuery.contains)
+      ? uri.replace(
+          queryParameters: {
+            for (final MapEntry(:key, :value) in uri.queryParameters.entries)
+              key: _sensitiveQuery.contains(key) ? _mask : value,
+          },
+        )
+      : uri;
 
   Map<String, dynamic> _maskHeaders(Map<String, dynamic> headers) => {
     for (final MapEntry(:key, :value) in headers.entries)

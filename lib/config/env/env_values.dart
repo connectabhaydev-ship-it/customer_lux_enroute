@@ -7,4 +7,6 @@ abstract interface class EnvValues {
   bool get muteApi;
   String get debugEmail;
   String get debugPassword;
+  String get googleMapsApiKeyAndroid;
+  String get googleMapsApiKeyIos;
 }

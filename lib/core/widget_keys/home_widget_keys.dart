@@ -13,9 +13,30 @@ abstract final class HomeWidgetKeys {
 
   // ══ Feature: Home
 
-  // ── Screen: Home (empty) | lib/features/home/presentation/screens/home_screen.dart
+  // ── Screen: Home | lib/features/home/presentation/screens/home_screen.dart
   /// Page root | Scaffold | wait
   static const page = ValueKey<String>('home_home_page');
+
+  /// "Good Morning, Alex" greeting | TypewriterText | read | added 2026-12-02
+  static const greetingText = ValueKey<String>('home_home_greetingText');
+
+  /// Notifications bell | AppCircleButton | tap | added 2026-12-02
+  static const notificationsButton = ValueKey<String>(
+    'home_home_notificationsButton',
+  );
+
+  /// Map | HomeMap | read | added 2026-12-02
+  static const map = ValueKey<String>('home_home_map');
+
+  /// "Where to?" title | Text | read | added 2026-12-02
+  static const whereToText = ValueKey<String>('home_home_whereToText');
+
+  /// "Enter DropOff Location" field (read-only, rotating hints) | AnimatedHintField | tap | added 2026-12-02
+  static const dropOffField = ValueKey<String>('home_home_dropOffField');
+
+  /// Saved place by place id | AppTile | tap | added 2026-12-02
+  static ValueKey<String> savedPlaceTile(String id) =>
+      ValueKey<String>('home_home_savedPlaceTile_$id');
 
   // removed 2026-12-01: home_home_logoutButton (Logout moved to Profile → profile_profile_logoutButton)
 }

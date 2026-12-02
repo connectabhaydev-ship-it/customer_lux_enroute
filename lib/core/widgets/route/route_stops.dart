@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 import '../common_divider.dart';
+import 'route_marks.dart';
 
 /// One stop of [RouteStops].
 @immutable
@@ -74,9 +75,6 @@ class _StopRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textColor = onDark ? colors.onInverseSurface : colors.onSurface;
-    final dotColor = isFirst
-        ? colors.tertiary
-        : (onDark ? colors.onInverseSurface : colors.primary);
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -86,21 +84,8 @@ class _StopRow extends StatelessWidget {
             child: Column(
               children: [
                 AppSpacing.vGapXs,
-                Container(
-                  width: AppSizes.routeDot,
-                  height: AppSizes.routeDot,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: dotColor,
-                  ),
-                ),
-                if (!isLast)
-                  Expanded(
-                    child: CustomPaint(
-                      size: const Size.fromWidth(AppSizes.routeLine),
-                      painter: _DashedLinePainter(colors.tertiary),
-                    ),
-                  ),
+                RouteDot(isPickup: isFirst, onDark: onDark),
+                if (!isLast) const Expanded(child: RouteDashedLine()),
               ],
             ),
           ),
@@ -140,31 +125,4 @@ class _StopRow extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Vertical dashed line filling its height.
-class _DashedLinePainter extends CustomPainter {
-  const _DashedLinePainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = AppSizes.routeLine;
-    final x = size.width / 2;
-    for (
-      var y = 0.0;
-      y < size.height;
-      y += AppSizes.routeDash + AppSizes.routeDashGap
-    ) {
-      final end = (y + AppSizes.routeDash).clamp(0.0, size.height);
-      canvas.drawLine(Offset(x, y), Offset(x, end), paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedLinePainter oldDelegate) =>
-      oldDelegate.color != color;
 }

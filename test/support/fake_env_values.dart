@@ -10,6 +10,8 @@ class FakeEnvValues implements EnvValues {
     this.muteApi = false,
     this.debugEmail = '',
     this.debugPassword = '',
+    this.googleMapsApiKeyAndroid = '',
+    this.googleMapsApiKeyIos = '',
   });
 
   @override
@@ -32,4 +34,10 @@ class FakeEnvValues implements EnvValues {
 
   @override
   final String debugPassword;
+
+  @override
+  final String googleMapsApiKeyAndroid;
+
+  @override
+  final String googleMapsApiKeyIos;
 }

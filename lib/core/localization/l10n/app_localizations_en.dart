@@ -593,4 +593,97 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kLogoutMessage =>
       'Are you sure you want to log out of your account?';
+
+  @override
+  String get kGoodMorning => 'Good Morning';
+
+  @override
+  String get kGoodAfternoon => 'Good Afternoon';
+
+  @override
+  String get kGoodEvening => 'Good Evening';
+
+  @override
+  String kGreetingWithName(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String get kNotifications => 'Notifications';
+
+  @override
+  String get kWhereTo => 'Where to?';
+
+  @override
+  String get kEnterDropOffLocation => 'Enter DropOff Location';
+
+  @override
+  String get kDropOffHintAirport => 'Heading to the airport?';
+
+  @override
+  String get kDropOffHintHotel => 'Back to your hotel?';
+
+  @override
+  String get kDropOffHintMeeting => 'Off to a business meeting?';
+
+  @override
+  String get kDropOffHintDinner => 'Dinner reservation tonight?';
+
+  @override
+  String get kPickupDropOff => 'Pickup / Drop Off';
+
+  @override
+  String get kOptionForHourly => 'Option for Hourly';
+
+  @override
+  String get kEnterPickupLocation => 'Enter Pickup Location';
+
+  @override
+  String get kSelectHours => 'Select Hours';
+
+  @override
+  String get kSelectDateTime => 'Select Date & Time';
+
+  @override
+  String get kIncludingKidsBoosterSeat => 'Including Kids booster seat';
+
+  @override
+  String get kIsAirportPickupLocation => 'Is it Airport Pickup Location';
+
+  @override
+  String get kContinue => 'Continue';
+
+  @override
+  String get kChooseLocations => 'Choose Locations';
+
+  @override
+  String get kCurrentLocation => 'Current Location';
+
+  @override
+  String get kWhereAreYouGoing => 'Where are you going?';
+
+  @override
+  String get kRecentDestinations => 'Recent Destinations';
+
+  @override
+  String get kMap => 'Map';
+
+  @override
+  String get kSelectYourLocation => 'Select your location';
+
+  @override
+  String get kChange => 'Change';
+
+  @override
+  String get kSelectPickup => 'Select Pickup';
+
+  @override
+  String get kSelectDrop => 'Select Drop';
+
+  @override
+  String get kAddressNotFound => 'No address here. Move the pin a little.';
+
+  @override
+  String get kLocationPermissionMessage =>
+      'Allow location access so we can set your pickup to where you are.';
 }
