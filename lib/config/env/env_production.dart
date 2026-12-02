@@ -35,7 +35,8 @@ final class EnvProduction implements EnvValues {
       _EnvProduction._googleMapsApiKeyAndroid;
 
   @EnviedField(varName: EnvKeys.googleMapsApiKeyIos)
-  static final String _googleMapsApiKeyIos = _EnvProduction._googleMapsApiKeyIos;
+  static final String _googleMapsApiKeyIos =
+      _EnvProduction._googleMapsApiKeyIos;
 
   @override
   String get appName => _appName;

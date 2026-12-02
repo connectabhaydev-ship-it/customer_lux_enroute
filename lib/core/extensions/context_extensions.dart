@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../design_system/tokens/app_breakpoints.dart';
 import '../localization/l10n/app_localizations.dart';
+import '../utils/date_time_utils.dart';
 
 extension ThemeContextX on BuildContext {
   ThemeData get theme => Theme.of(this);
@@ -11,6 +12,13 @@ extension ThemeContextX on BuildContext {
 
 extension LocalizationContextX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
+
+  /// "Tue, 13 Oct · 9:00 AM" (pickup time on trip cards, details and the
+  /// booking confirmation).
+  String pickupDateTime(DateTime at) => l10n.kTripDateTime(
+    DateTimeUtils.format(at, 'EEE, d MMM'),
+    DateTimeUtils.format(at, 'h:mm a'),
+  );
 }
 
 extension MediaQueryContextX on BuildContext {

@@ -53,8 +53,9 @@ abstract final class TripHistoryRoutes {
   ];
 
   /// Without a trip (e.g. a restored deep link) go back to the list.
-  static String? _requireTrip(BuildContext _, GoRouterState state) =>
-      state.extra is TripEntity ? null : TripHistoryScreen.routeName;
+  static final GoRouterRedirect _requireTrip = requireExtra<TripEntity>(
+    TripHistoryScreen.routeName,
+  );
 
   static TripEntity _trip(GoRouterState state) => state.extra! as TripEntity;
 }

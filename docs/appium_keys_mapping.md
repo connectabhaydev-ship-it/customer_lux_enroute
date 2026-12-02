@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**172 keys** · 10 of them are key builders that end with an id (shown as `<id>`).
+**184 keys** · 11 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -48,6 +48,17 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `booking_chooseOnMap_placeNameText` | Booking | Choose on map | Place name under the pin ("203") | `Text` | read | `BookingWidgetKeys.chooseOnMapPlaceNameText` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
 | 2026-12-02 | added | `booking_chooseOnMap_addressText` | Booking | Choose on map | Address under the pin | `Text` | read | `BookingWidgetKeys.chooseOnMapAddressText` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
 | 2026-12-02 | added | `booking_chooseOnMap_confirmButton` | Booking | Choose on map | "Select Pickup" / "Select Drop" | `AppButton` | tap | `BookingWidgetKeys.chooseOnMapConfirmButton` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
+| 2026-12-02 | added | `booking_chooseVehicle_page` | Booking | Choose vehicle | Page root | `Scaffold` | wait | `BookingWidgetKeys.chooseVehiclePage` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
+| 2026-12-02 | added | `booking_chooseVehicle_titleText` | Booking | Choose vehicle | "Choose your Ride" title | `Text` | read | `BookingWidgetKeys.chooseVehicleTitleText` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
+| 2026-12-02 | added | `booking_chooseVehicle_vehicleCard_<id>` | Booking | Choose vehicle | Vehicle card by vehicle id (tap selects) | `PressableContainer` | tap | `BookingWidgetKeys.vehicleCard(String id)` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
+| 2026-12-02 | added | `booking_chooseVehicle_bookNowButton` | Booking | Choose vehicle | "Book Now" | `AppButton` | tap | `BookingWidgetKeys.chooseVehicleBookNowButton` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
+| 2026-12-02 | added | `booking_confirmation_page` | Booking | Booking confirmation | Page root | `Scaffold` | wait | `BookingWidgetKeys.confirmationPage` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-02 | added | `booking_confirmation_titleText` | Booking | Booking confirmation | "Your SUV Ride is booked." | `Text` | read | `BookingWidgetKeys.confirmationTitleText` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-02 | added | `booking_confirmation_route` | Booking | Booking confirmation | Pickup → drop-off | `RouteStops` | read | `BookingWidgetKeys.confirmationRoute` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-02 | added | `booking_confirmation_dateTimeText` | Booking | Booking confirmation | "Tue, 13 Oct · 9:00 AM" pickup time | `Text` | read | `BookingWidgetKeys.confirmationDateTimeText` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-02 | added | `booking_confirmation_status` | Booking | Booking confirmation | "Driver pending" status | `AppStatusLabel` | read | `BookingWidgetKeys.confirmationStatus` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-02 | added | `booking_confirmation_shareButton` | Booking | Booking confirmation | "Share Ride" | `AppButton` | tap | `BookingWidgetKeys.confirmationShareButton` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-02 | added | `booking_confirmation_cancelButton` | Booking | Booking confirmation | "Cancel Ride" | `AppButton` | tap | `BookingWidgetKeys.confirmationCancelButton` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `home_home_greetingText` | Home | Home | "Good Morning, Alex" greeting | `TypewriterText` | read | `HomeWidgetKeys.greetingText` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-02 | added | `home_home_notificationsButton` | Home | Home | Notifications bell | `AppCircleButton` | tap | `HomeWidgetKeys.notificationsButton` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-02 | added | `home_home_map` | Home | Home | Map | `HomeMap` | read | `HomeWidgetKeys.map` | `lib/features/home/presentation/screens/home_screen.dart` |
@@ -375,6 +386,32 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Place name under the pin ("203") | `Text` | read | `booking_chooseOnMap_placeNameText` | `BookingWidgetKeys.chooseOnMapPlaceNameText` |
 | Address under the pin | `Text` | read | `booking_chooseOnMap_addressText` | `BookingWidgetKeys.chooseOnMapAddressText` |
 | "Select Pickup" / "Select Drop" | `AppButton` | tap | `booking_chooseOnMap_confirmButton` | `BookingWidgetKeys.chooseOnMapConfirmButton` |
+
+### Choose vehicle
+
+`lib/features/booking/presentation/screens/choose_vehicle_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `booking_chooseVehicle_page` | `BookingWidgetKeys.chooseVehiclePage` |
+| "Choose your Ride" title | `Text` | read | `booking_chooseVehicle_titleText` | `BookingWidgetKeys.chooseVehicleTitleText` |
+| "Home → TechHub | `3.4km" route summary` | Container | read | added 2026-12-02 | `booking_chooseVehicle_routeSummary` | `BookingWidgetKeys.chooseVehicleRouteSummary` |
+| Vehicle card by vehicle id (tap selects) | `PressableContainer` | tap | `booking_chooseVehicle_vehicleCard_<id>` | `BookingWidgetKeys.vehicleCard(String id)` |
+| "Book Now" | `AppButton` | tap | `booking_chooseVehicle_bookNowButton` | `BookingWidgetKeys.chooseVehicleBookNowButton` |
+
+### Booking confirmation
+
+`lib/features/booking/presentation/screens/booking_confirmation_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `booking_confirmation_page` | `BookingWidgetKeys.confirmationPage` |
+| "Your SUV Ride is booked." | `Text` | read | `booking_confirmation_titleText` | `BookingWidgetKeys.confirmationTitleText` |
+| Pickup → drop-off | `RouteStops` | read | `booking_confirmation_route` | `BookingWidgetKeys.confirmationRoute` |
+| "Tue, 13 Oct · 9:00 AM" pickup time | `Text` | read | `booking_confirmation_dateTimeText` | `BookingWidgetKeys.confirmationDateTimeText` |
+| "Driver pending" status | `AppStatusLabel` | read | `booking_confirmation_status` | `BookingWidgetKeys.confirmationStatus` |
+| "Share Ride" | `AppButton` | tap | `booking_confirmation_shareButton` | `BookingWidgetKeys.confirmationShareButton` |
+| "Cancel Ride" | `AppButton` | tap | `booking_confirmation_cancelButton` | `BookingWidgetKeys.confirmationCancelButton` |
 
 ## Dashboard
 

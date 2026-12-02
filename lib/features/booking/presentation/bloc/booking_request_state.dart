@@ -15,6 +15,7 @@ class BookingRequestState extends Equatable {
     this.route = const [],
     this.boosterSeat = false,
     this.airportPickup = false,
+    this.scheduledAt,
   });
 
   final BookingType type;
@@ -30,6 +31,9 @@ class BookingRequestState extends Equatable {
   final bool boosterSeat;
   final bool airportPickup;
 
+  /// Pickup date and time (null until chosen).
+  final DateTime? scheduledAt;
+
   BookingRequestState copyWith({
     BookingType? type,
     PlaceAddress? pickup,
@@ -37,6 +41,7 @@ class BookingRequestState extends Equatable {
     List<GeoPoint>? route,
     bool? boosterSeat,
     bool? airportPickup,
+    DateTime? scheduledAt,
   }) => BookingRequestState(
     type: type ?? this.type,
     pickup: pickup ?? this.pickup,
@@ -44,6 +49,7 @@ class BookingRequestState extends Equatable {
     route: route ?? this.route,
     boosterSeat: boosterSeat ?? this.boosterSeat,
     airportPickup: airportPickup ?? this.airportPickup,
+    scheduledAt: scheduledAt ?? this.scheduledAt,
   );
 
   @override
@@ -54,5 +60,6 @@ class BookingRequestState extends Equatable {
     route,
     boosterSeat,
     airportPickup,
+    scheduledAt,
   ];
 }

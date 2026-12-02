@@ -657,6 +657,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kChooseLocations => 'Choose Locations';
 
   @override
+  String get kChooseRide => 'Choose Ride';
+
+  @override
+  String get kChooseYourRide => 'Choose\nyour Ride';
+
+  @override
+  String kRouteSummary(String from, String to, String distance) {
+    return '$from → $to | ${distance}km';
+  }
+
+  @override
+  String get kEstimatedFare => '(Estimated Fare)';
+
+  @override
+  String get kBookNow => 'Book Now';
+
+  @override
+  String kRideBooked(String vehicle) {
+    return 'Your $vehicle Ride is booked.';
+  }
+
+  @override
+  String get kShareRide => 'Share Ride';
+
+  @override
   String get kCurrentLocation => 'Current Location';
 
   @override

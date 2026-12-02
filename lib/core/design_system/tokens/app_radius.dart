@@ -57,6 +57,11 @@ abstract final class AppRadius {
   /// Bottom sheets round only the top corners.
   static const BorderRadius bottomSheet = BorderRadius.vertical(top: radiusXl);
 
+  /// Panel with rounded bottom corners (design: booking confirmation).
+  static const BorderRadius panelBottom = BorderRadius.vertical(
+    bottom: Radius.circular(lgXl),
+  );
+
   /// Bottom nav bar rounds only the top corners (design).
   static const BorderRadius navigationBar = BorderRadius.vertical(
     top: radiusLg,

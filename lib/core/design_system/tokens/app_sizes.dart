@@ -106,6 +106,8 @@ abstract final class AppSizes {
   static const double emptyStateImage = 200;
   static const double vehicleThumbWidth = 120; // design: trip card car image
   static const double vehicleThumbHeight = 80;
+  static const double vehicleCardImageWidthFactor =
+      0.55; // design: Choose your Ride car image
 
   /// Trip details route map (design: 362 × 193).
   static const double tripMapAspectRatio = 362 / 193;

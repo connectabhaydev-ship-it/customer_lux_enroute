@@ -128,4 +128,62 @@ abstract final class BookingWidgetKeys {
   static const chooseOnMapConfirmButton = ValueKey<String>(
     'booking_chooseOnMap_confirmButton',
   );
+  // ── Screen: Choose vehicle | lib/features/booking/presentation/screens/choose_vehicle_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-02
+  static const chooseVehiclePage = ValueKey<String>(
+    'booking_chooseVehicle_page',
+  );
+
+  /// "Choose your Ride" title | Text | read | added 2026-12-02
+  static const chooseVehicleTitleText = ValueKey<String>(
+    'booking_chooseVehicle_titleText',
+  );
+
+  /// "Home → TechHub | 3.4km" route summary | Container | read | added 2026-12-02
+  static const chooseVehicleRouteSummary = ValueKey<String>(
+    'booking_chooseVehicle_routeSummary',
+  );
+
+  /// Vehicle card by vehicle id (tap selects) | PressableContainer | tap | added 2026-12-02
+  static ValueKey<String> vehicleCard(String id) =>
+      ValueKey<String>('booking_chooseVehicle_vehicleCard_$id');
+
+  /// "Book Now" | AppButton | tap | added 2026-12-02
+  static const chooseVehicleBookNowButton = ValueKey<String>(
+    'booking_chooseVehicle_bookNowButton',
+  );
+
+  // ── Screen: Booking confirmation | lib/features/booking/presentation/screens/booking_confirmation_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-02
+  static const confirmationPage = ValueKey<String>('booking_confirmation_page');
+
+  /// "Your SUV Ride is booked." | Text | read | added 2026-12-02
+  static const confirmationTitleText = ValueKey<String>(
+    'booking_confirmation_titleText',
+  );
+
+  /// Pickup → drop-off | RouteStops | read | added 2026-12-02
+  static const confirmationRoute = ValueKey<String>(
+    'booking_confirmation_route',
+  );
+
+  /// "Tue, 13 Oct · 9:00 AM" pickup time | Text | read | added 2026-12-02
+  static const confirmationDateTimeText = ValueKey<String>(
+    'booking_confirmation_dateTimeText',
+  );
+
+  /// "Driver pending" status | AppStatusLabel | read | added 2026-12-02
+  static const confirmationStatus = ValueKey<String>(
+    'booking_confirmation_status',
+  );
+
+  /// "Share Ride" | AppButton | tap | added 2026-12-02
+  static const confirmationShareButton = ValueKey<String>(
+    'booking_confirmation_shareButton',
+  );
+
+  /// "Cancel Ride" | AppButton | tap | added 2026-12-02
+  static const confirmationCancelButton = ValueKey<String>(
+    'booking_confirmation_cancelButton',
+  );
 }
