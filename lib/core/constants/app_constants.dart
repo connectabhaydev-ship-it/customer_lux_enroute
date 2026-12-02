@@ -16,7 +16,12 @@ abstract final class AppConstants {
 
   static const ScrollPhysics defaultScrollPhysics = BouncingScrollPhysics();
 
-  static const int otpLength = 6;
+  /// Digits in an SMS code (`/api/otp/verify`).
+  static const int otpLength = 4;
+
+  /// Sent as `deviceToken` until push notifications give a real FCM token.
+  // TODO(auth): replace with the FCM token once push notifications are set up.
+  static const String placeholderDeviceToken = 'pending-fcm-token';
 
   /// Wait before "Resend code" is enabled, and the countdown tick.
   static const Duration otpResendWait = Duration(seconds: 30);

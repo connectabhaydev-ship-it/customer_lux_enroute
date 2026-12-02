@@ -8,26 +8,30 @@ sealed class VerifyOtpEvent extends Equatable {
 @immutable
 final class VerifyOtpSubmitted extends VerifyOtpEvent {
   const VerifyOtpSubmitted({
-    required this.email,
+    required this.mobile,
     required this.otp,
     required this.purpose,
+    this.signUp,
   });
 
-  final String email;
+  final String mobile;
   final String otp;
   final OtpPurpose purpose;
 
+  /// Registered after the code is verified ([OtpPurpose.signUp] only).
+  final SignUpParams? signUp;
+
   @override
-  List<Object?> get props => [email, otp, purpose];
+  List<Object?> get props => [mobile, otp, purpose, signUp?.email];
 }
 
 @immutable
 final class ResendOtpRequested extends VerifyOtpEvent {
-  const ResendOtpRequested({required this.email, required this.purpose});
+  const ResendOtpRequested({required this.mobile, required this.purpose});
 
-  final String email;
+  final String mobile;
   final OtpPurpose purpose;
 
   @override
-  List<Object?> get props => [email, purpose];
+  List<Object?> get props => [mobile, purpose];
 }

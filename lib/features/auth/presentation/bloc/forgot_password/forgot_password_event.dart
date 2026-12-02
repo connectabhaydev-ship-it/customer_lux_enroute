@@ -7,10 +7,10 @@ sealed class ForgotPasswordEvent extends Equatable {
 
 @immutable
 final class ForgotPasswordSubmitted extends ForgotPasswordEvent {
-  const ForgotPasswordSubmitted({required this.email});
+  const ForgotPasswordSubmitted({required this.mobile});
 
-  final String email;
+  final String mobile;
 
   @override
-  List<Object?> get props => [email];
+  List<Object?> get props => [mobile];
 }

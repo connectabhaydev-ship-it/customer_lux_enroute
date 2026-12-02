@@ -7,18 +7,15 @@ sealed class SignUpEvent extends Equatable {
 
 @immutable
 final class SignUpSubmitted extends SignUpEvent {
-  const SignUpSubmitted({
-    required this.fullName,
-    required this.email,
-    required this.phone,
-    required this.password,
-  });
+  const SignUpSubmitted(this.params);
 
-  final String fullName;
-  final String email;
-  final String phone;
-  final String password;
+  final SignUpParams params;
 
   @override
-  List<Object?> get props => [fullName, email, phone, password];
+  List<Object?> get props => [
+    params.fullName,
+    params.email,
+    params.phone,
+    params.password,
+  ];
 }

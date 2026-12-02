@@ -1,3 +1,4 @@
+import 'package:customer_lux_enroute/core/constants/constants.dart';
 import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/localization/localization.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
@@ -26,7 +27,10 @@ void main() {
     for (final field in <Widget>[
       const EmailField(),
       const PasswordField(),
-      const PhoneField(),
+      PhoneField(
+        country: ValueNotifier(CountryPhones.defaultCountry),
+        countryPickerEnabled: false,
+      ),
       AppSelectField(onTap: () {}),
     ]) {
       await _pump(tester, field);

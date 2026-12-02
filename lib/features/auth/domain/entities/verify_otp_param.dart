@@ -5,11 +5,13 @@ import '../../../../core/enums/enums.dart';
 @immutable
 class VerifyOtpParams {
   const VerifyOtpParams({
-    required this.email,
+    required this.mobile,
     required this.otp,
     required this.purpose,
   });
-  final String email;
+
+  /// With country code, as entered for `/api/otp/create`.
+  final String mobile;
   final String otp;
   final OtpPurpose purpose;
 }

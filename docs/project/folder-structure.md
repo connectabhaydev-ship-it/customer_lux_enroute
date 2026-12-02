@@ -19,7 +19,7 @@ customer_lux_enroute/
 │   ├── images/               # app_logo (Lux Enroute logo), auth_form_logo, marker_black/yellow, no_history — provided
 │   ├── lottie/
 │   └── svgs/                 # provided icons + welcome_intro → Assets.svgs.<name>.svg()
-├── docs/                    # Knowledge base (this folder); appium_keys_mapping.md/.xlsx are generated
+├── docs/                    # Knowledge base (this folder); appium_keys_mapping.md/.xlsx are generated; api/ = backend Postman collection
 ├── tool/                    # run.sh, build_flavor.sh (+ flavor_common.sh), generate_key_mapping.py — scripts ported from the Zippiee driver app
 ├── env/
 │   ├── .env.example         # committed
@@ -101,6 +101,7 @@ core/
 │   └── utils/          api_error_parser (server error body → message)
 ├── services/           services.dart barrel (everything except router.dart — see clean-architecture.md)
 │   ├── alert_service/  ✅ BaseAlertService + ToastAlertService (+ alert_service.dart barrel)
+│   ├── app_info_service/ ✅ BaseAppInfoService + PackageInfoAppInfoService (`package_info_plus`): app version
 │   ├── logger_service/ ✅ AppLogger (static facade — the only way to log), BaseLoggerService,
 │   │                      ConsoleLoggerService (package:logger, silent in release) + logger_service.dart barrel
 │   ├── auth_service/   ✅ BaseAuthService contract only — AuthService comes with the auth feature

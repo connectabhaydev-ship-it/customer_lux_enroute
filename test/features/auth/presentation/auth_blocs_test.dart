@@ -2,6 +2,7 @@ import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/login_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/session_entity.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/sign_up_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/user_entity.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/verify_otp_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/repositories/auth_repository.dart';
@@ -27,15 +28,20 @@ class _FakeRepo implements AuthRepository {
   Future<Either<Exception, SessionEntity>> login(LoginParams params) async =>
       _result(_session);
 
-  @override
-  Future<Either<Exception, SessionEntity>> verifyEmail(
-    VerifyOtpParams params,
-  ) async => _result(_session);
+  final verified = <VerifyOtpParams>[];
+  final registered = <SignUpParams>[];
 
   @override
-  Future<Either<Exception, String>> verifyResetOtp(
-    VerifyOtpParams params,
-  ) async => _result('reset-token');
+  Future<Either<Exception, SessionEntity>> signUp(SignUpParams params) async {
+    registered.add(params);
+    return _result(_session);
+  }
+
+  @override
+  Future<Either<Exception, String>> verifyOtp(VerifyOtpParams params) async {
+    verified.add(params);
+    return _result('reset-token');
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -77,14 +83,74 @@ void main() {
     final bloc = VerifyOtpBloc(authUseCase: AuthUseCase(repo))
       ..add(
         const VerifyOtpSubmitted(
-          email: 'a@b.co',
-          otp: '123456',
+          mobile: '+15551234567',
+          otp: '1234',
           purpose: OtpPurpose.resetPassword,
         ),
       );
     await Future<void>.delayed(Duration.zero);
     expect(bloc.state.apiStatus, ApiStatus.success);
-    expect(bloc.state.resetToken, 'reset-token');
+    expect(bloc.state.otpToken, 'reset-token');
     await bloc.close();
   });
+
+  test('VerifyOtpBloc: sign-up verifies, then registers with the otpToken; '
+      'a failed register retries without re-verifying', () async {
+    const signUp = SignUpParams(
+      fullName: 'Alex',
+      email: 'a@b.co',
+      phone: '+15551234567',
+      password: 'Secret#1',
+    );
+    const event = VerifyOtpSubmitted(
+      mobile: '+15551234567',
+      otp: '1234',
+      purpose: OtpPurpose.signUp,
+      signUp: signUp,
+    );
+    final bloc = VerifyOtpBloc(authUseCase: AuthUseCase(repo));
+
+    // Register fails after a successful verify.
+    repo.error = null;
+    final failing = _FailingRegisterRepo(repo);
+    final failingBloc = VerifyOtpBloc(authUseCase: AuthUseCase(failing))
+      ..add(event);
+    await Future<void>.delayed(Duration.zero);
+    expect(failingBloc.state.apiStatus, ApiStatus.error);
+    expect(failingBloc.state.otpToken, 'reset-token');
+    failing.failRegister = false;
+    failingBloc.add(event);
+    await Future<void>.delayed(Duration.zero);
+    expect(failingBloc.state.apiStatus, ApiStatus.success);
+    expect(repo.verified, hasLength(1));
+    await failingBloc.close();
+
+    bloc.add(event);
+    await Future<void>.delayed(Duration.zero);
+    expect(bloc.state.apiStatus, ApiStatus.success);
+    expect(repo.registered.last.otpToken, 'reset-token');
+    expect(repo.registered.last.email, 'a@b.co');
+    await bloc.close();
+  });
+}
+
+/// Delegates to [_FakeRepo], but `signUp` fails while [failRegister] is set.
+class _FailingRegisterRepo implements AuthRepository {
+  _FailingRegisterRepo(this._inner);
+
+  final _FakeRepo _inner;
+  bool failRegister = true;
+
+  @override
+  Future<Either<Exception, String>> verifyOtp(VerifyOtpParams params) =>
+      _inner.verifyOtp(params);
+
+  @override
+  Future<Either<Exception, SessionEntity>> signUp(SignUpParams params) async =>
+      failRegister
+      ? const Left(BadRequestException('Mobile number already registered'))
+      : _inner.signUp(params);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

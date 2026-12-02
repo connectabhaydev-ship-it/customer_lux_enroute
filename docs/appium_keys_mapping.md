@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**193 keys** · 13 of them are key builders that end with an id (shown as `<id>`).
+**197 keys** · 14 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -23,6 +23,11 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `common_calendar_previousMonthButton` | Common | Calendar | ‹ previous month | `PressableContainer` | tap | `CommonWidgetKeys.calendarPreviousMonthButton` | `lib/core/widgets/calendar/app_calendar.dart` |
 | 2026-12-02 | added | `common_calendar_nextMonthButton` | Common | Calendar | › next month | `PressableContainer` | tap | `CommonWidgetKeys.calendarNextMonthButton` | `lib/core/widgets/calendar/app_calendar.dart` |
 | 2026-12-02 | added | `common_calendar_day_<yyyy-MM-dd>` | Common | Calendar | Day of the shown month by date (yyyy-MM-dd) | `PressableContainer` | tap | `CommonWidgetKeys.calendarDay(String id)` | `lib/core/widgets/calendar/app_calendar.dart` |
+| 2026-12-02 | added | `common_phoneField_countryCodeButton` | Common | Phone field | Country code "🇺🇸 +1 ⌄" prefix (opens the picker; locked in production) | `PressableContainer` | tap | `CommonWidgetKeys.phoneFieldCountryCodeButton` | `lib/core/widgets/text_fields/phone_field.dart` |
+| 2026-12-02 | added | `common_countryPicker_page` | Common | Country picker | Country picker sheet root | `Column` | wait | `CommonWidgetKeys.countryPickerSheet` | `lib/core/widgets/bottom_sheets/country_picker_sheet.dart` |
+| 2026-12-02 | added | `common_countryPicker_searchField` | Common | Country picker | Search by name or dial code | `CustomFormField` | type | `CommonWidgetKeys.countryPickerSearchField` | `lib/core/widgets/bottom_sheets/country_picker_sheet.dart` |
+| 2026-12-02 | added | `common_countryPicker_item_<isoCode>` | Common | Country picker | Country row by ISO code (e.g. US) | `PressableContainer` | tap | `CommonWidgetKeys.countryPickerItem(String isoCode)` | `lib/core/widgets/bottom_sheets/country_picker_sheet.dart` |
+| 2026-12-02 | renamed from auth_forgotPassword_emailField | `auth_forgotPassword_phoneField` | Auth | Forgot password | Phone number | `PhoneField` | type | `AuthWidgetKeys.forgotPasswordPhoneField` | `lib/features/auth/presentation/screens/forgot_password_screen.dart` |
 | 2026-12-02 | added | `auth_resetPassword_passwordToggle` | Auth | Reset password | New password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
 | 2026-12-02 | added | `auth_resetPassword_confirmToggle` | Auth | Reset password | Confirm password show / hide toggle | `PressableContainer` | tap | `AuthWidgetKeys.resetPasswordConfirmToggle` | `lib/features/auth/presentation/screens/reset_password_screen.dart` |
 | 2026-12-02 | added | `booking_whereTo_page` | Booking | Where to | Page root | `Scaffold` | wait | `BookingWidgetKeys.page` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
@@ -278,6 +283,24 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | › next month | `PressableContainer` | tap | `common_calendar_nextMonthButton` | `CommonWidgetKeys.calendarNextMonthButton` |
 | Day of the shown month by date (yyyy-MM-dd) | `PressableContainer` | tap | `common_calendar_day_<yyyy-MM-dd>` | `CommonWidgetKeys.calendarDay(String id)` |
 
+### Phone field
+
+`lib/core/widgets/text_fields/phone_field.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Country code "🇺🇸 +1 ⌄" prefix (opens the picker; locked in production) | `PressableContainer` | tap | `common_phoneField_countryCodeButton` | `CommonWidgetKeys.phoneFieldCountryCodeButton` |
+
+### Country picker
+
+`lib/core/widgets/bottom_sheets/country_picker_sheet.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Country picker sheet root | `Column` | wait | `common_countryPicker_page` | `CommonWidgetKeys.countryPickerSheet` |
+| Search by name or dial code | `CustomFormField` | type | `common_countryPicker_searchField` | `CommonWidgetKeys.countryPickerSearchField` |
+| Country row by ISO code (e.g. US) | `PressableContainer` | tap | `common_countryPicker_item_<isoCode>` | `CommonWidgetKeys.countryPickerItem(String isoCode)` |
+
 ## Auth
 
 ### Welcome
@@ -341,7 +364,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `auth_forgotPassword_page` | `AuthWidgetKeys.forgotPasswordPage` |
-| Email | `EmailField` | type | `auth_forgotPassword_emailField` | `AuthWidgetKeys.forgotPasswordEmailField` |
+| Phone number | `PhoneField` | type | `auth_forgotPassword_phoneField` | `AuthWidgetKeys.forgotPasswordPhoneField` |
 | "Send Verification Code" | `AppButton` | tap | `auth_forgotPassword_sendButton` | `AuthWidgetKeys.forgotPasswordSendButton` |
 
 ### Reset password

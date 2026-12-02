@@ -16,7 +16,7 @@ A customer can create an account, verify their email, sign in, reset a forgotten
 | Login | `/login` | Email, password, "Forgot password?", Login, "or continue with" Apple · Google, Sign up link, Terms · Privacy |
 | Sign up | `/sign-up` | Full name, email, phone, password (+ rule hint), terms checkbox, Create account |
 | Verify code (common) | `/verify-otp` | 6-digit OTP, resend timer, Verify, change link (see Q4). Used after sign-up and after forgot password |
-| Forgot password | `/forgot-password` | Email → Send verification code |
+| Forgot password | `/forgot-password` | Phone number → Send verification code |
 | Reset password | `/reset-password` | New + confirm password → Reset password |
 | Splash routing | `/splash` | Session check → Home or Welcome |
 
@@ -32,15 +32,14 @@ Endpoints are **placeholders until you confirm them** (Q1). They go into `ApiEnd
 
 | Name | Method + path | Request | Response |
 |---|---|---|---|
-| `login` | `POST /auth/login` | email, password | tokens + user |
-| `register` | `POST /auth/register` | fullName, email, phone, password | message (code emailed) |
-| `verifyEmail` | `POST /auth/verify-email` | email, otp | tokens + user |
-| `resendEmailOtp` | `POST /auth/resend-otp` | email, purpose | message |
-| `forgotPassword` | `POST /auth/forgot-password` | email | message |
-| `verifyResetOtp` | `POST /auth/verify-reset-otp` | email, otp | resetToken |
-| `resetPassword` | `POST /auth/reset-password` | resetToken, password | message |
+| `login` | `POST /api/auth/login` ✅ integrated 2026-12-02 | email, password, version (TODO: deviceToken) | `data` = user; token in the `Authorization` response header |
+| `checkUserAvailability` | `POST /api/users/verify` ✅ integrated 2026-12-02 | email, mobile | "Continue for OTP."; 400 with `data` = reason if taken |
+| `register` | `POST /api/users` ✅ integrated 2026-12-02 | userType `app`, firstName, email, mobile, password, otpToken (number), deviceToken (placeholder until FCM — TODO), version (TODO: referralCode) | `data` = user; token in the `Authorization` header (same as login) |
+| `otpCreate` (resend + forgot password) | `POST /api/otp/create` ✅ integrated 2026-12-02 | mobile, type (`OtpPurpose.apiCode`: `UR` / `UU` / `FP`) | message |
+| `otpVerify` (reset code) | `POST /api/otp/verify` ✅ integrated 2026-12-02 | mobile, otp (number, 4 digits), type | `data.token` = otpToken |
+| `resetPassword` | `POST /api/auth/password/reset/mobile` ✅ integrated 2026-12-02 | mobile, newPassword, otpToken (number) | message |
 | `refreshToken` | `POST /auth/refresh` | refreshToken | tokens |
-| `logout` | `POST /auth/logout` | — | — |
+| `logout` | `POST /api/auth/logout` ✅ integrated 2026-12-02 | (token in `Authorization`) | ignored; the session is cleared locally even if it fails |
 
 ## Structure
 ```

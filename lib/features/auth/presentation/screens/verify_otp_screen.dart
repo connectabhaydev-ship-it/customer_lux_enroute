@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
@@ -16,7 +17,7 @@ import '../widgets/auth_form_layout.dart';
 import 'reset_password_screen.dart';
 
 /// One common code screen for sign-up and password reset.
-/// Sign-up success starts the session (the router then shows Home); reset
+/// Sign-up success registers the account and starts the session (the router then shows Home); reset
 /// success continues to [ResetPasswordScreen].
 class VerifyOtpScreen extends StatefulWidget {
   const VerifyOtpScreen({required this.args, super.key});
@@ -45,9 +46,10 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
     if (!_formKey.currentState!.validate()) return;
     context.read<VerifyOtpBloc>().add(
       VerifyOtpSubmitted(
-        email: widget.args.email,
+        mobile: widget.args.recipient,
         otp: _otp.text,
         purpose: widget.args.purpose,
+        signUp: widget.args.signUp,
       ),
     );
   }
@@ -56,11 +58,17 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
     if (state.apiStatus.isError) {
       alertService.showErrorMessage(state.errorMessage ?? '');
     }
+    final resent = state.resendMessage ?? '';
+    if (resent.isNotEmpty) alertService.showSuccessMessage(resent);
+    // No toast on verification success: the next screen is the feedback.
     if (state.apiStatus.isSuccess &&
         widget.args.purpose == OtpPurpose.resetPassword) {
       context.pushReplacement(
         ResetPasswordScreen.routeName,
-        extra: ResetPasswordArgs(resetToken: state.resetToken ?? ''),
+        extra: ResetPasswordArgs(
+          mobile: widget.args.recipient,
+          resetToken: state.otpToken ?? '',
+        ),
       );
     }
   }
@@ -73,14 +81,19 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
       create: (_) => getIt<VerifyOtpBloc>(),
       child: BlocListener<VerifyOtpBloc, VerifyOtpState>(
         listenWhen: (a, b) =>
-            a.apiStatus != b.apiStatus || a.errorMessage != b.errorMessage,
+            a.apiStatus != b.apiStatus ||
+            a.errorMessage != b.errorMessage ||
+            a.resendMessage != b.resendMessage,
         listener: _onStatus,
         child: Form(
           key: _formKey,
           child: AuthFormLayout(
             pageKey: AuthWidgetKeys.verifyOtpPage,
             title: channel.verifyTitle(l10n),
-            subtitle: l10n.kEnterCodeSentTo(widget.args.email),
+            subtitle: l10n.kEnterCodeSentTo(
+              AppConstants.otpLength,
+              widget.args.recipient,
+            ),
             children: [
               Builder(
                 builder: (context) => OtpField(
@@ -94,7 +107,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                 builder: (context) => ResendCodeTimer(
                   onResend: () => context.read<VerifyOtpBloc>().add(
                     ResendOtpRequested(
-                      email: widget.args.email,
+                      mobile: widget.args.recipient,
                       purpose: widget.args.purpose,
                     ),
                   ),

@@ -16,7 +16,7 @@ import 'presentation/bloc/sign_up/sign_up_bloc.dart';
 import 'presentation/bloc/verify_otp/verify_otp_bloc.dart';
 
 /// Registers the auth feature. `AuthService` is also registered as
-/// [BaseAuthService], which turns on Bearer tokens and 401 refresh.
+/// [BaseAuthService], which turns on auth tokens and 401 handling.
 void injectAuth() {
   getIt
     ..registerLazySingleton<AuthLocalDataSource>(
@@ -34,7 +34,7 @@ void injectAuth() {
     ..registerLazySingleton<AuthRemoteDataSource>(
       () => EnvironmentConfig.instance.muteApi
           ? AuthMockRemoteDataSource()
-          : AuthRemoteDataSourceImpl(getIt()),
+          : AuthRemoteDataSourceImpl(getIt(), getIt()),
     )
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(remote: getIt(), authService: getIt()),

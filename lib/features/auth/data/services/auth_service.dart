@@ -54,6 +54,8 @@ class AuthService implements BaseAuthService {
     _authState.value = true;
   }
 
+  // TODO(auth): the backend has no refresh endpoint yet. Login stores an empty
+  // refresh token, so this returns false and a 401 signs the user out.
   @override
   Future<bool> refreshToken() async {
     final current = _session;

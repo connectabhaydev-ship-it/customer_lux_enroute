@@ -43,21 +43,21 @@ void main() {
     await tester.pump(); // autofocus applies after the first frame
     expect(
       find.text('—'),
-      findsNWidgets(5),
+      findsNWidgets(3),
     ); // active box shows the cursor instead
 
-    await tester.enterText(find.byKey(CommonWidgetKeys.otpInput), '12a34');
+    await tester.enterText(find.byKey(CommonWidgetKeys.otpInput), '12a3');
     await tester.pump();
-    expect(controller.text, '1234'); // digits only
-    for (final d in ['1', '2', '3', '4']) {
+    expect(controller.text, '123'); // digits only
+    for (final d in ['1', '2', '3']) {
       expect(find.text(d), findsOneWidget);
     }
     expect(completed, isNull);
 
-    await tester.enterText(find.byKey(CommonWidgetKeys.otpInput), '1234567');
+    await tester.enterText(find.byKey(CommonWidgetKeys.otpInput), '123456');
     await tester.pump();
-    expect(controller.text, '123456'); // capped at 6
-    expect(completed, '123456');
+    expect(controller.text, '1234'); // capped at 4
+    expect(completed, '1234');
   });
 
   testWidgets('validates against the controller text', (tester) async {
@@ -66,9 +66,9 @@ void main() {
     controller.text = '12';
     expect(form.validate(), isFalse);
     await tester.pump();
-    expect(find.text('OTP must be 6 digits long'), findsOneWidget);
+    expect(find.text('OTP must be 4 digits long'), findsOneWidget);
 
-    controller.text = '123456';
+    controller.text = '1234';
     expect(form.validate(), isTrue);
   });
 }

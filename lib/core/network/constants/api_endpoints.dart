@@ -16,14 +16,19 @@ import 'package:meta/meta.dart';
 abstract final class ApiEndpoints {
   const ApiEndpoints._();
 
-  // ── Auth (placeholders until the backend is ready — docs/plans/auth_plan.md) ──
-  static const String login = '/auth/login';
-  static const String register = '/auth/register';
-  static const String verifyEmail = '/auth/verify-email';
-  static const String resendOtp = '/auth/resend-otp';
-  static const String forgotPassword = '/auth/forgot-password';
-  static const String verifyResetOtp = '/auth/verify-reset-otp';
-  static const String resetPassword = '/auth/reset-password';
+  // ── Auth ──
+  static const String login = '/api/auth/login';
+  static const String logout = '/api/auth/logout';
+  static const String resetPassword = '/api/auth/password/reset/mobile';
+
+  // ── OTP ──
+  static const String otpCreate = '/api/otp/create';
+  static const String otpVerify = '/api/otp/verify';
+
+  // ── Users ──
+  static const String register = '/api/users';
+  static const String checkUserAvailability = '/api/users/verify';
+
+  // ── Auth (placeholder until integrated — docs/plans/auth_plan.md) ──
   static const String refreshToken = '/auth/refresh';
-  static const String logout = '/auth/logout';
 }

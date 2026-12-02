@@ -5,6 +5,7 @@ import 'package:meta/meta.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../core/network/network.dart';
 import '../../../domain/entities/resend_otp_param.dart';
+import '../../../domain/entities/sign_up_param.dart';
 import '../../../domain/entities/verify_otp_param.dart';
 import '../../../domain/use_cases/auth_use_case.dart';
 
@@ -24,42 +25,58 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpState> {
     VerifyOtpSubmitted event,
     Emitter<VerifyOtpState> emit,
   ) async {
-    emit(state.copyWith(apiStatus: ApiStatus.loading, clearError: true));
-    final params = VerifyOtpParams(
-      email: event.email,
-      otp: event.otp,
-      purpose: event.purpose,
+    emit(
+      state.copyWith(
+        apiStatus: ApiStatus.loading,
+        clearError: true,
+        clearResendMessage: true,
+      ),
     );
-    switch (event.purpose) {
-      case OtpPurpose.signUp:
-        final result = await _authUseCase.verifyEmail(params);
-        result.fold(
-          (e) => _fail(e, emit),
-          (_) => emit(state.copyWith(apiStatus: ApiStatus.success)),
-        );
-      case OtpPurpose.resetPassword:
-        final result = await _authUseCase.verifyResetOtp(params);
-        result.fold(
-          (e) => _fail(e, emit),
-          (token) => emit(
-            state.copyWith(apiStatus: ApiStatus.success, resetToken: token),
-          ),
-        );
+    // A code is single-use: reuse the token if a later step failed.
+    var token = state.otpToken;
+    if (token == null) {
+      final result = await _authUseCase.verifyOtp(
+        VerifyOtpParams(
+          mobile: event.mobile,
+          otp: event.otp,
+          purpose: event.purpose,
+        ),
+      );
+      token = result.fold((e) {
+        _fail(e, emit);
+        return null;
+      }, (t) => t);
+      if (token == null) return;
     }
+    final signUp = event.signUp;
+    if (event.purpose != OtpPurpose.signUp || signUp == null) {
+      emit(state.copyWith(apiStatus: ApiStatus.success, otpToken: token));
+      return;
+    }
+    // Sign-up: register with the token; this starts the session.
+    emit(state.copyWith(otpToken: token));
+    final result = await _authUseCase.signUp(signUp.withOtpToken(token));
+    result.fold(
+      (e) => _fail(e, emit),
+      (_) => emit(state.copyWith(apiStatus: ApiStatus.success)),
+    );
   }
 
-  /// Resend failures surface as [VerifyOtpState.errorMessage]; the timer
-  /// widget restarts on its own.
+  /// Resend success sets [VerifyOtpState.resendMessage] (cleared first so the
+  /// same message toasts again); failures set [VerifyOtpState.errorMessage].
+  /// The timer widget restarts on its own.
   Future<void> _onResend(
     ResendOtpRequested event,
     Emitter<VerifyOtpState> emit,
   ) async {
+    emit(state.copyWith(clearResendMessage: true));
     final result = await _authUseCase.resendOtp(
-      ResendOtpParams(email: event.email, purpose: event.purpose),
+      ResendOtpParams(mobile: event.mobile, purpose: event.purpose),
     );
     result.fold(
       (e) => _fail(e, emit),
-      (_) => emit(state.copyWith(clearError: true)),
+      (message) =>
+          emit(state.copyWith(clearError: true, resendMessage: message)),
     );
   }
 

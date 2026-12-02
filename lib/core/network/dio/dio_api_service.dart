@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 
 import '../../../config/env/environment_config.dart';
 import '../../localization/app_l10n.dart';
+import '../api_response/api_raw_response.dart';
 import '../app_exception/app_exceptions.dart';
 import '../constants/network_constants.dart';
 import '../utils/api_error_parser.dart';
@@ -63,6 +64,24 @@ class DioApiService implements ApiService {
       cancelToken: cancelToken,
     ),
   );
+
+  @override
+  Future<ApiRawResponse> postWithHeadersApiService({
+    required String url,
+    Map<String, dynamic>? headers,
+    Object? body,
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _fetch(
+      () => _dio.post<dynamic>(
+        url,
+        data: body,
+        options: Options(headers: headers),
+        cancelToken: cancelToken,
+      ),
+    );
+    return ApiRawResponse(data: response.data, headers: response.headers.map);
+  }
 
   @override
   Future<dynamic> putApiService({
@@ -153,10 +172,15 @@ class DioApiService implements ApiService {
     }
   }
 
-  Future<dynamic> _send(Future<Response<dynamic>> Function() request) async {
+  Future<dynamic> _send(Future<Response<dynamic>> Function() request) async =>
+      (await _fetch(request)).data;
+
+  /// Runs [request] and maps any failure to an [AppExceptions].
+  Future<Response<dynamic>> _fetch(
+    Future<Response<dynamic>> Function() request,
+  ) async {
     try {
-      final response = await request();
-      return response.data;
+      return await request();
     } catch (e) {
       throw _mapError(e);
     }

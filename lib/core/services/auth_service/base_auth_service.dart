@@ -15,7 +15,7 @@ abstract class BaseAuthService {
 
   bool get isAuthenticated;
 
-  /// Bearer token added to every request by `AuthTokenInterceptor`, if not null.
+  /// Token added to every request by `AuthTokenInterceptor`, if not null.
   String? get token;
 
   /// Gets a new access token and stores it, so [token] returns the new value.

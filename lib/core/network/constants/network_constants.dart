@@ -13,8 +13,9 @@ abstract final class NetworkConstants {
   static const String acceptJson = 'application/json';
   static const ResponseType responseTypeJson = ResponseType.json;
 
+  /// The backend sends and expects the raw JWT here (no `Bearer` prefix).
   static const String authorizationHeader = 'Authorization';
-  static const String bearerPrefix = 'Bearer';
 
-  static String bearer(String token) => '$bearerPrefix $token';
+  /// The generic `message` the backend sends when it has nothing readable.
+  static const String genericSuccessMessage = 'Success';
 }

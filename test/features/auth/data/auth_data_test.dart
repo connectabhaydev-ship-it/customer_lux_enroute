@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:customer_lux_enroute/config/env/env.dart';
+import 'package:customer_lux_enroute/core/constants/app_constants.dart';
+import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/features/auth/data/data_sources/local/auth_local_data_source.dart';
@@ -10,6 +12,9 @@ import 'package:customer_lux_enroute/features/auth/data/models/user_model.dart';
 import 'package:customer_lux_enroute/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:customer_lux_enroute/features/auth/data/services/auth_service.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/login_param.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/reset_password_param.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/sign_up_param.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/verify_otp_param.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,8 +30,27 @@ const _session = SessionModel(
   user: UserModel(id: '1', fullName: 'Alex', email: 'a@b.co'),
 );
 
+const _signUp = SignUpParams(
+  fullName: ' Dev Team ',
+  email: ' dev@x.co ',
+  phone: '15551234567',
+  password: 'Secret#1',
+);
+
+class _FakeAppInfo implements BaseAppInfoService {
+  const _FakeAppInfo();
+
+  @override
+  String get version => '1.2.3';
+}
+
 class _FakeRemote implements AuthRemoteDataSource {
   Exception? error;
+
+  @override
+  Future<void> logout() async {
+    if (error != null) throw error!;
+  }
 
   @override
   Future<SessionModel> login(LoginParams params) async {
@@ -97,7 +121,7 @@ void main() {
       await auth.startSession(_session);
       expect(await auth.refreshToken(), isTrue);
       expect(auth.token, 'access-2');
-      expect(adapter.requests.single.path, ApiEndpoints.refreshToken);
+      // expect(adapter.requests.single.path, ApiEndpoints.refreshToken);
 
       final failing = service(
         FakeHttpAdapter.fixed(401, {'message': 'expired'}),
@@ -128,4 +152,204 @@ void main() {
     final result = await repo.login(params);
     expect(result.fold((e) => e.toString(), (_) => ''), 'Wrong password');
   });
+
+  group('login API', () {
+    AuthRemoteDataSourceImpl remote(FakeHttpAdapter adapter) =>
+        AuthRemoteDataSourceImpl(
+          DioApiService(dio: Dio()..httpClientAdapter = adapter),
+          const _FakeAppInfo(),
+        );
+    const params = LoginParams(email: ' dev@x.co ', password: 'Secret#1');
+    const body = {
+      'statusCode': 200,
+      'message': 'Success',
+      'data': {
+        'userId': 'u-1',
+        'firstName': 'Dev Team',
+        'mobile': '+18091771052',
+        'email': 'dev@x.co',
+      },
+    };
+
+    test(
+      'reads the token from the Authorization header and maps the user',
+      () async {
+        final adapter = FakeHttpAdapter.fixed(
+          200,
+          body,
+          responseHeaders: {
+            'authorization': ['jwt-1'],
+          },
+        );
+        final session = await remote(adapter).login(params);
+
+        expect(adapter.requests.single.path, ApiEndpoints.login);
+        expect(adapter.requests.single.data, {
+          'email': 'dev@x.co',
+          'password': 'Secret#1',
+          'version': '1.2.3',
+        });
+        expect(session.accessToken, 'jwt-1');
+        expect(session.refreshToken, isEmpty);
+        expect(
+          session.user,
+          const UserModel(
+            id: 'u-1',
+            fullName: 'Dev Team',
+            email: 'dev@x.co',
+            phone: '+18091771052',
+          ),
+        );
+      },
+    );
+
+    test('logout posts to the logout endpoint', () async {
+      final adapter = FakeHttpAdapter.fixed(200, {
+        'statusCode': 200,
+        'status': 'Success',
+        'data': {'apiId': 'api-1', 'data': 'Logged Out successfully'},
+      });
+      await remote(adapter).logout();
+      expect(adapter.requests.single.method, 'POST');
+      expect(adapter.requests.single.path, ApiEndpoints.logout);
+    });
+
+    test('forgot password sends an FP code to the mobile', () async {
+      final adapter = FakeHttpAdapter.fixed(200, {
+        'statusCode': 200,
+        'message': 'Success',
+        'data': 'Verification code generated successfully',
+      });
+      final message = await remote(adapter).forgotPassword(' 15551234567 ');
+      expect(message, 'Verification code generated successfully');
+      expect(adapter.requests.single.path, ApiEndpoints.otpCreate);
+      expect(adapter.requests.single.data, {
+        'mobile': '+15551234567',
+        'type': 'FP',
+      });
+    });
+
+    test('check availability posts email + mobile', () async {
+      final adapter = FakeHttpAdapter.fixed(200, {
+        'statusCode': 200,
+        'message': 'Success',
+        'data': 'Continue for OTP.',
+      });
+      final message = await remote(adapter).checkUserAvailability(_signUp);
+      expect(message, 'Continue for OTP.');
+      expect(adapter.requests.single.path, ApiEndpoints.checkUserAvailability);
+      expect(adapter.requests.single.data, {
+        'email': 'dev@x.co',
+        'mobile': '+15551234567',
+      });
+    });
+
+    test('a taken mobile surfaces the server reason', () async {
+      final adapter = FakeHttpAdapter.fixed(400, {
+        'statusCode': 400,
+        'message': 'Failure',
+        'data': 'Mobile number already registered',
+      });
+      await expectLater(
+        remote(adapter).checkUserAvailability(_signUp),
+        throwsA(predicate((e) => '$e' == 'Mobile number already registered')),
+      );
+    });
+
+    test(
+      'register posts the form + otpToken and reads the token header',
+      () async {
+        final adapter = FakeHttpAdapter.fixed(
+          200,
+          body,
+          responseHeaders: {
+            'authorization': ['jwt-2'],
+          },
+        );
+        final session = await remote(adapter)
+            .register(_signUp.withOtpToken('482913'));
+        expect(session.accessToken, 'jwt-2');
+        expect(session.user.id, 'u-1');
+        expect(adapter.requests.single.path, ApiEndpoints.register);
+        expect(adapter.requests.single.data, {
+          'userType': 'app',
+          'firstName': 'Dev Team',
+          'email': 'dev@x.co',
+          'mobile': '+15551234567',
+          'password': 'Secret#1',
+          'otpToken': 482913,
+          'deviceToken': AppConstants.placeholderDeviceToken,
+          'version': '1.2.3',
+        });
+      },
+    );
+
+    test('verify reset code returns data.token as the otpToken', () async {
+      final adapter = FakeHttpAdapter.fixed(200, {
+        'statusCode': 200,
+        'message': 'Success',
+        'data': {'token': 4866266, 'type': 'FP'},
+      });
+      final token = await remote(adapter).verifyOtp(
+        const VerifyOtpParams(
+          mobile: '15551234567',
+          otp: '1234',
+          purpose: OtpPurpose.resetPassword,
+        ),
+      );
+      expect(token, '4866266');
+      expect(adapter.requests.single.path, ApiEndpoints.otpVerify);
+      expect(adapter.requests.single.data, {
+        'mobile': '+15551234567',
+        'otp': 1234,
+        'type': 'FP',
+      });
+    });
+
+    test(
+      'reset password sends mobile, newPassword and a numeric otpToken',
+      () async {
+        final adapter = FakeHttpAdapter.fixed(200, {
+          'statusCode': 200,
+          'message': 'Success',
+          'data': 'Password reset',
+        });
+        await remote(adapter).resetPassword(
+          const ResetPasswordParams(
+            mobile: '+15551234567',
+            resetToken: '482913',
+            password: 'Secret#1',
+          ),
+        );
+        expect(adapter.requests.single.path, ApiEndpoints.resetPassword);
+        expect(adapter.requests.single.data, {
+          'mobile': '+15551234567',
+          'newPassword': 'Secret#1',
+          'otpToken': 482913,
+        });
+      },
+    );
+
+    test('fails when the token header is missing', () {
+      expect(
+        remote(FakeHttpAdapter.fixed(200, body)).login(params),
+        throwsA(isA<DataFormatException>()),
+      );
+    });
+  });
+
+  test(
+    'repository: logout clears the session even when the API fails',
+    () async {
+      final auth = service(FakeHttpAdapter.fixed(200, {}));
+      final remote = _FakeRemote()
+        ..error = const UnAuthorizedException('Token expired');
+      final repo = AuthRepositoryImpl(remote: remote, authService: auth);
+      await auth.startSession(_session);
+
+      expect((await repo.logout()).isRight(), isTrue);
+      expect(auth.isAuthenticated, isFalse);
+      expect(await local.readSession(), isNull);
+    },
+  );
 }

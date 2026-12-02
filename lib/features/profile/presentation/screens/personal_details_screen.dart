@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
@@ -44,6 +45,7 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
   late final TextEditingController _name;
   late final TextEditingController _email;
   late final TextEditingController _phone;
+  late final ValueNotifier<CountryPhoneMetadata> _country;
   final _nameFocus = FocusNode();
   final _emailFocus = FocusNode();
   final _phoneFocus = FocusNode();
@@ -54,7 +56,9 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
     final user = context.read<ProfileCubit>().state;
     _name = TextEditingController(text: user?.fullName);
     _email = TextEditingController(text: user?.email);
-    _phone = TextEditingController(text: user?.phone);
+    final phone = CountryPhones.split(user?.phone);
+    _country = ValueNotifier(phone.country);
+    _phone = TextEditingController(text: phone.nationalNumber);
   }
 
   @override
@@ -65,6 +69,7 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
     _nameFocus.dispose();
     _emailFocus.dispose();
     _phoneFocus.dispose();
+    _country.dispose();
     super.dispose();
   }
 
@@ -139,6 +144,7 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
             FieldTitle(l10n.kPhoneNumber),
             PhoneField(
               key: ProfileWidgetKeys.personalDetailsPhoneField,
+              country: _country,
               controller: _phone,
               focusNode: _phoneFocus,
               enabled: editing,

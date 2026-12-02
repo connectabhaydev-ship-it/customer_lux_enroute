@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
+import '../api_response/api_raw_response.dart';
+
 /// Transport contract for remote data sources. Data sources call only these
 /// methods; the implementation ([DioApiService]) owns base URL, auth headers,
 /// logging and mapping errors to `AppExceptions`.
@@ -14,6 +16,14 @@ abstract class ApiService {
   });
 
   Future<dynamic> postApiService({
+    required String url,
+    Map<String, dynamic>? headers,
+    Object? body,
+    CancelToken? cancelToken,
+  });
+
+  /// Like [postApiService], but also returns the response headers.
+  Future<ApiRawResponse> postWithHeadersApiService({
     required String url,
     Map<String, dynamic>? headers,
     Object? body,

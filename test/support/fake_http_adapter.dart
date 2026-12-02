@@ -7,11 +7,20 @@ typedef FakeResponse = ({int status, Object? body});
 
 /// [HttpClientAdapter] that answers every request from [handler].
 class FakeHttpAdapter implements HttpClientAdapter {
-  FakeHttpAdapter(this.handler);
+  FakeHttpAdapter(this.handler, {this.responseHeaders = const {}});
 
   /// Fixed status and body for every request.
-  factory FakeHttpAdapter.fixed(int status, Object? body) =>
-      FakeHttpAdapter((_) => (status: status, body: body));
+  factory FakeHttpAdapter.fixed(
+    int status,
+    Object? body, {
+    Map<String, List<String>> responseHeaders = const {},
+  }) => FakeHttpAdapter(
+    (_) => (status: status, body: body),
+    responseHeaders: responseHeaders,
+  );
+
+  /// Extra headers added to every response.
+  final Map<String, List<String>> responseHeaders;
 
   final FakeResponse Function(RequestOptions options) handler;
   final List<RequestOptions> requests = [];
@@ -34,6 +43,7 @@ class FakeHttpAdapter implements HttpClientAdapter {
       response.status,
       headers: {
         Headers.contentTypeHeader: [Headers.jsonContentType],
+        ...responseHeaders,
       },
     );
   }

@@ -1,9 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:meta/meta.dart';
 
-/// Extracts a readable message from common API error bodies:
-/// `{message}`, `{msg}`, `{error: "..."}`, `{error: {field: [..]}}`,
-/// `{errors: [{message}]}`, `{errors: {field: [..]}}`.
+/// Extracts a readable message from API error bodies, in this order:
+/// 1. `{data: "..."}` or `{data: {message}}`: this backend's real reason; its `message` is a
+///    generic word like "Failure" (`{statusCode, message: Failure, data: Invalid credentials!}`);
+/// 2. `{message}`, `{msg}`;
+/// 3. `{error: "..."}`, `{error: {field: [..]}}`, `{errors: [{message}]}`,
+///    `{errors: {field: [..]}}`.
 @immutable
 abstract final class ApiErrorParser {
   const ApiErrorParser._();
@@ -12,6 +15,11 @@ abstract final class ApiErrorParser {
   static String? message(Response<dynamic>? response) {
     final data = response?.data;
     if (data is! Map) return null;
+
+    final reason = data['data'];
+    if (reason is String && reason.trim().isNotEmpty) return reason;
+    final nested = reason is Map ? reason['message'] : null;
+    if (nested is String && nested.trim().isNotEmpty) return nested;
 
     for (final key in const ['message', 'msg']) {
       final value = data[key];

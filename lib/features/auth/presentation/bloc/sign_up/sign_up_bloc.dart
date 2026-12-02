@@ -22,17 +22,12 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
     Emitter<SignUpState> emit,
   ) async {
     emit(state.copyWith(apiStatus: ApiStatus.loading, clearError: true));
-    final result = await _authUseCase.signUp(
-      SignUpParams(
-        fullName: event.fullName,
-        email: event.email,
-        phone: event.phone,
-        password: event.password,
-      ),
-    );
+    // Checks the email and mobile are free, then texts the code.
+    final result = await _authUseCase.requestSignUpOtp(event.params);
     result.fold(
       (e) => _fail(e, emit),
-      (_) => emit(state.copyWith(apiStatus: ApiStatus.success)),
+      (message) =>
+          emit(state.copyWith(apiStatus: ApiStatus.success, message: message)),
     );
   }
 
