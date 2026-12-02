@@ -7,9 +7,8 @@ import '../../widget_keys/widget_keys.dart';
 import '../universal_image.dart';
 
 /// The app's toast (shown by `ToastAlertService`, never built directly by
-/// screens): a white outlined card (up to [AppSizes.toastMaxWidth] wide)
-/// with a rounded [tone]-coloured bar on the start side, a bold title, an optional gray
-/// message and a small ✕.
+/// screens): a full-width card tinted with the [tone] colour (faint fill,
+/// soft tone border), a bold title, an optional gray message and a small ✕.
 ///
 /// Interactive:
 /// - swipe sideways (or tap ✕) to dismiss;
@@ -97,90 +96,83 @@ class _AppToastState extends State<AppToast>
           onPointerDown: (_) => _pause(),
           onPointerUp: (_) => _resume(),
           onPointerCancel: (_) => _resume(),
-          child: Align(
-            child: Container(
-              margin: AppSpacing.hMd,
-              constraints: const BoxConstraints(
-                maxWidth: AppSizes.toastMaxWidth,
+          child: Container(
+            margin: AppSpacing.hMd,
+            decoration: BoxDecoration(
+              color: Color.alphaBlend(
+                accent.withValues(alpha: AppOpacity.toneContainer),
+                colors.surface,
               ),
-              decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: AppRadius.rMd,
-                border: Border.all(
-                  color: colors.outlineVariant,
-                  width: AppSizes.borderHairline,
-                ),
-                boxShadow: AppElevation.shadows(
-                  AppElevation.level3,
-                  colors.shadow,
-                ),
+              borderRadius: AppRadius.rMd,
+              border: Border.all(
+                color: accent.withValues(alpha: AppOpacity.toneBorder),
+                width: AppSizes.borderHairline,
               ),
-              padding: AppSpacing.toast,
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Tone bar: rounded, as tall as the text.
-                    Container(
-                      width: AppSizes.toastEdge,
-                      decoration: BoxDecoration(
-                        color: accent,
-                        borderRadius: AppRadius.rFull,
-                      ),
-                    ),
-                    AppSpacing.hGapMd,
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+              boxShadow: AppElevation.shadows(
+                AppElevation.level3,
+                colors.shadow,
+              ),
+            ),
+            padding: AppSpacing.toast,
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title ?? widget.message,
+                          key: CommonWidgetKeys.toastTitle,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.text.titleSmall?.copyWith(
+                            color: colors.onSurface,
+                          ),
+                        ),
+                        if (title != null) ...[
+                          AppSpacing.vGapXxs,
                           Text(
-                            title ?? widget.message,
-                            key: CommonWidgetKeys.toastTitle,
+                            widget.message,
+                            key: CommonWidgetKeys.toastMessage,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: context.text.titleSmall?.copyWith(
-                              color: colors.onSurface,
+                            style: context.text.bodySmall?.copyWith(
+                              color: colors.onSurfaceVariant,
                             ),
                           ),
-                          if (title != null) ...[
-                            AppSpacing.vGapXxs,
-                            Text(
-                              widget.message,
-                              key: CommonWidgetKeys.toastMessage,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.text.bodySmall?.copyWith(
-                                color: colors.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
                         ],
+                      ],
+                    ),
+                  ),
+                  AppSpacing.hGapSm,
+                  // Quiet ✕ in the top corner, level with the title.
+                  Align(
+                    alignment: AlignmentDirectional.topCenter,
+                    child: IconButton(
+                      key: CommonWidgetKeys.toastCloseButton,
+                      onPressed: _dismiss,
+                      style: IconButton.styleFrom(
+                        minimumSize: AppSizes.toastCloseSize,
+                        padding: EdgeInsets.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      tooltip: MaterialLocalizations.of(context)
+                          .closeButtonTooltip,
+                      icon: UniversalImage(
+                        path: Assets.svgs.cross.path,
+                        width: AppSizes.toastCloseGlyph,
+                        height: AppSizes.toastCloseGlyph,
+                        color: colors.onSurfaceVariant.withValues(
+                          alpha: AppOpacity.mediumEmphasis,
+                        ),
                       ),
                     ),
-                    AppSpacing.hGapSm,
-                    Center(
-                      child: IconButton(
-                        key: CommonWidgetKeys.toastCloseButton,
-                        onPressed: _dismiss,
-                        style: IconButton.styleFrom(
-                          minimumSize: AppSizes.toastCloseSize,
-                          padding: EdgeInsets.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                        tooltip: MaterialLocalizations.of(context)
-                            .closeButtonTooltip,
-                        icon: UniversalImage(
-                          path: Assets.svgs.cross.path,
-                          width: AppSizes.iconXs,
-                          height: AppSizes.iconXs,
-                          color: colors.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
