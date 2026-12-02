@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/constants/constants.dart';
@@ -11,26 +10,18 @@ import '../../../../core/services/logger_service/logger_service.dart';
 import '../../../../core/services/maps_service/base_maps_service.dart';
 import '../../../../core/services/maps_service/place_address.dart';
 import '../../../../core/services/maps_service/place_suggestion.dart';
-import '../../data/fake/fake_recent_destinations.dart';
 import 'choose_location_state.dart';
 
 /// Choose Locations: place search (debounced), the chosen pickup / drop-off,
 /// and recent destinations.
-// TODO(places): load recent destinations from the places API; debug builds
-// show FakeRecentDestinations until then.
+// TODO(places): load recent destinations from the places API.
 // cache: off — a one-off picker; recent destinations come from the API later
 class ChooseLocationCubit extends Cubit<ChooseLocationState> {
   ChooseLocationCubit({
     required BaseMapsService mapsService,
     List<PlaceAddress>? recent,
   }) : _maps = mapsService,
-       super(
-         ChooseLocationState(
-           recent:
-               recent ??
-               (kDebugMode ? FakeRecentDestinations.places : const []),
-         ),
-       );
+       super(ChooseLocationState(recent: recent ?? const []));
 
   final BaseMapsService _maps;
   Timer? _debounce;

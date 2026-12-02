@@ -16,12 +16,15 @@ class SessionEntity extends Equatable {
   final String refreshToken;
   final UserEntity user;
 
-  SessionEntity copyWith({String? accessToken, String? refreshToken}) =>
-      SessionEntity(
-        accessToken: accessToken ?? this.accessToken,
-        refreshToken: refreshToken ?? this.refreshToken,
-        user: user,
-      );
+  SessionEntity copyWith({
+    String? accessToken,
+    String? refreshToken,
+    UserEntity? user,
+  }) => SessionEntity(
+    accessToken: accessToken ?? this.accessToken,
+    refreshToken: refreshToken ?? this.refreshToken,
+    user: user ?? this.user,
+  );
 
   @override
   List<Object?> get props => [accessToken, refreshToken, user];

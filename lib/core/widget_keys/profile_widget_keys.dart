@@ -17,6 +17,9 @@ abstract final class ProfileWidgetKeys {
   /// Page root | Scaffold | wait | added 2026-12-01
   static const page = ValueKey<String>('profile_profile_page');
 
+  /// Scrollable content, pull down to refresh the profile | SingleChildScrollView | swipe | added 2026-12-02
+  static const scrollView = ValueKey<String>('profile_profile_scrollView');
+
   /// Profile photo | AppAvatar | read | added 2026-12-01
   static const avatarImage = ValueKey<String>('profile_profile_avatarImage');
 
