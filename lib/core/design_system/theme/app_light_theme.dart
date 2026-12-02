@@ -69,6 +69,7 @@ abstract final class AppLightTheme {
     bodyMedium: AppTextStyles.body,
     bodySmall: AppTextStyles.caption,
     labelLarge: AppTextStyles.smallText,
+    labelMedium: AppTextStyles.captionMedium,
   );
 
   static ThemeData get theme {

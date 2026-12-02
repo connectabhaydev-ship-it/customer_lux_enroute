@@ -8,6 +8,7 @@ import 'core/network/network.dart';
 import 'core/services/services.dart';
 import 'features/auth/inject_auth.dart';
 import 'features/profile/inject_profile.dart';
+import 'features/trip_history/inject_trip_history.dart';
 
 final GetIt getIt = GetIt.instance;
 
@@ -61,6 +62,7 @@ class ServiceLocator {
     // ── Features ──
     injectAuth();
     injectProfile();
+    injectTripHistory();
 
     await getIt.allReady();
   }

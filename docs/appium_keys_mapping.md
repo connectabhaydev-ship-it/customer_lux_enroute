@@ -2,7 +2,7 @@
 
 Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**99 keys** · 4 of them are key builders that end with an id (shown as `<id>`).
+**106 keys** · 6 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -51,6 +51,13 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `profile_cardDetails_cvvField` | Profile | Card Details (add / view / edit) | CVV | `CustomFormField` | type | `ProfileWidgetKeys.cardDetailsCvvField` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
 | 2026-12-02 | added | `profile_addCard_submitButton` | Profile | Card Details (add / view / edit) | "Add Account" (add mode) | `AppButton` | tap | `ProfileWidgetKeys.addCardSubmitButton` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
 | 2026-12-02 | added | `profile_editCard_saveButton` | Profile | Card Details (add / view / edit) | "Save Changes" (edit mode) | `AppButton` | tap | `ProfileWidgetKeys.editCardSaveButton` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripHistory_tabsSegmented` | Trip History | Trip History | Upcoming / Past switch | `AppSegmentedControl` | tap | `TripHistoryWidgetKeys.tabsSegmented` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripHistory_upcomingEmptyState` | Trip History | Trip History | "No upcoming rides" | `AppEmptyState` | read | `TripHistoryWidgetKeys.upcomingEmptyState` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripHistory_pastEmptyState` | Trip History | Trip History | "No past rides" | `AppEmptyState` | read | `TripHistoryWidgetKeys.pastEmptyState` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripHistory_upcomingList` | Trip History | Trip History | Upcoming trips list | `ListView` | scroll | `TripHistoryWidgetKeys.upcomingList` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripHistory_pastList` | Trip History | Trip History | Past trips list | `ListView` | scroll | `TripHistoryWidgetKeys.pastList` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripHistory_tripCard_<id>` | Trip History | Trip History | Trip card by trip id | `TripCard` | read | `TripHistoryWidgetKeys.tripCard(String id)` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-02 | added | `tripHistory_tripHistory_viewDetailsLink_<id>` | Trip History | Trip History | "View trip details ›" on a card by trip id | `AppTextLink` | tap | `TripHistoryWidgetKeys.viewDetailsLink(String id)` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
 | 2026-12-01 | added | `common_toast_page` | Common | Toast | Toast card root (swipe to dismiss, hold to pause) | `AppToast` | wait | `CommonWidgetKeys.toast` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_titleText` | Common | Toast | Title (or the message when there is no title) | `Text` | read | `CommonWidgetKeys.toastTitle` | `lib/core/widgets/status/app_toast.dart` |
 | 2026-12-01 | added | `common_toast_messageText` | Common | Toast | Message under the title | `Text` | read | `CommonWidgetKeys.toastMessage` | `lib/core/widgets/status/app_toast.dart` |
@@ -65,7 +72,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-01 | added | `profile_profile_paymentTile` | Profile | Profile | "Payment" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.paymentTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-01 | added | `profile_profile_deleteAccountTile` | Profile | Profile | "Delete Account" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.deleteAccountTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-01 | renamed from home_home_logoutButton | `profile_profile_logoutButton` | Profile | Profile | "Logout" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.logoutButton` | `lib/features/profile/presentation/screens/profile_screen.dart` |
-| 2026-12-01 | added | `tripHistory_tripHistory_page` | Trip History | Trip History (empty) | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.page` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-01 | added | `tripHistory_tripHistory_page` | Trip History | Trip History | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.page` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
 | 2026-12-01 | removed (Logout moved to Profile → profile_profile_logoutButton) | `home_home_logoutButton` | Home | Home (empty) |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
 
 ## Common
@@ -355,10 +362,17 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 ## Trip History
 
-### Trip History (empty)
+### Trip History
 
 `lib/features/trip_history/presentation/screens/trip_history_screen.dart`
 
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `tripHistory_tripHistory_page` | `TripHistoryWidgetKeys.page` |
+| Upcoming / Past switch | `AppSegmentedControl` | tap | `tripHistory_tripHistory_tabsSegmented` | `TripHistoryWidgetKeys.tabsSegmented` |
+| "No upcoming rides" | `AppEmptyState` | read | `tripHistory_tripHistory_upcomingEmptyState` | `TripHistoryWidgetKeys.upcomingEmptyState` |
+| "No past rides" | `AppEmptyState` | read | `tripHistory_tripHistory_pastEmptyState` | `TripHistoryWidgetKeys.pastEmptyState` |
+| Upcoming trips list | `ListView` | scroll | `tripHistory_tripHistory_upcomingList` | `TripHistoryWidgetKeys.upcomingList` |
+| Past trips list | `ListView` | scroll | `tripHistory_tripHistory_pastList` | `TripHistoryWidgetKeys.pastList` |
+| Trip card by trip id | `TripCard` | read | `tripHistory_tripHistory_tripCard_<id>` | `TripHistoryWidgetKeys.tripCard(String id)` |
+| "View trip details ›" on a card by trip id | `AppTextLink` | tap | `tripHistory_tripHistory_viewDetailsLink_<id>` | `TripHistoryWidgetKeys.viewDetailsLink(String id)` |

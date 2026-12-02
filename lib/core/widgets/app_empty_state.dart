@@ -9,7 +9,7 @@ import '../motion/motion.dart';
 ///
 /// ```dart
 /// AppEmptyState(
-///   image: Assets.images.noHistory.image(),
+///   image: UniversalImage(path: Assets.images.noHistory.path),
 ///   title: l10n.kNoUpcomingRides,
 ///   message: l10n.kNoUpcomingRidesMessage,
 /// )

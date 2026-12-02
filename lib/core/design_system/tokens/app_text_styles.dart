@@ -16,6 +16,7 @@ import 'app_fonts.dart';
 /// | Body        | 14 / 400      | `bodyLarge`, `bodyMedium`              |
 /// | Small Text  | 14 / 500      | `labelLarge` (buttons, labels, tabs)   |
 /// | Caption     | 12 / 400      | `bodySmall` (rich-text links)          |
+/// | Caption Med | 12 / 500      | `labelMedium` (trip card date, status, link) |
 ///
 /// Letter spacing is 0 except Caption (the stylesheet specifies none; Material's defaults
 /// would add tracking). Line height uses Poppins' own metrics.
@@ -28,6 +29,9 @@ abstract final class AppTextStyles {
 
   /// Caption line height 18px at 12px (design "line-height: 18px").
   static const double captionRelaxedLineHeight = 18 / 12;
+
+  /// Line height 140% (design "line-height: 140%").
+  static const double captionMediumLineHeight = 1.4;
 
   static const TextStyle heading1 = TextStyle(
     fontFamily: AppFonts.primary,
@@ -103,6 +107,16 @@ abstract final class AppTextStyles {
     fontSize: 12,
     fontWeight: AppFonts.regular,
     height: captionRelaxedLineHeight,
+    letterSpacing: 0,
+  );
+
+  /// Caption, medium (design: 12 / 500, line height 140%, letter spacing 0),
+  /// e.g. trip card date, status and "View trip details".
+  static const TextStyle captionMedium = TextStyle(
+    fontFamily: AppFonts.primary,
+    fontSize: 12,
+    fontWeight: AppFonts.medium,
+    height: captionMediumLineHeight,
     letterSpacing: 0,
   );
 }

@@ -15,6 +15,7 @@ abstract final class AppRadius {
   static const double sm = 8;
   static const double md = 12;
   static const double lg = 16;
+  static const double lgXl = 24; // between lg and xl
   static const double xl = 28;
 
   /// Stadium / circle. Larger than any widget so the ends are fully round.
@@ -47,6 +48,9 @@ abstract final class AppRadius {
   static const BorderRadius snackBar = rXs;
   static const BorderRadius otpBox = rLg; // design: OTP boxes
   static const BorderRadius segment = rMd; // design: Upcoming / Past
+  static const BorderRadius tripCard = BorderRadius.all(
+    Radius.circular(lgXl),
+  ); // design: trip history cards
   static const BorderRadius checkbox = rSm; // design: checkbox outline
   static const BorderRadius checkboxFill = rXs; // design: checkbox inner fill
 

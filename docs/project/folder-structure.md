@@ -160,5 +160,6 @@ Current features:
 - `splash`: launch screen; `/splash` forwards to Home or Welcome by session.
 - `auth`: Welcome, Login, Sign up, common Verify code, Forgot password, Reset password; `AuthService` (`data/services/`); `presentation/auth_routes.dart` (routes + public set); `args/`, `widgets/` (`AuthFormLayout`, `AuthLogo`, `SocialSignInButtons`, `LegalLinks`).
 - `dashboard`: signed-in shell (`DashboardShell` + `AppBottomNavBar`), `presentation/dashboard_routes.dart` (`StatefulShellRoute.indexedStack`, one branch per tab).
-- `home`, `trip_history`: empty tab screens until built.
+- `home`: empty tab screen until built.
+- `trip_history`: Trip History tab (Upcoming / Past); `domain/entities/TripEntity` + `TripStatus`, `data/models/TripModel` (JSON for API and cache), `TripHistoryCubit` (HydratedCubit, both lists), `widgets/TripCard`; `inject_trip_history.dart`.
 - `profile`: Profile tab (header + photo, name, email, menu, Logout); `ProfileCubit` reads the session user; Personal Details / Edit Profile (`PersonalDetailsScreen(editing:)`); Change Password; Payment (`PaymentScreen`, `PaymentMethodsCubit`, `domain/entities/PaymentMethodEntity`); `presentation/profile_routes.dart` (sub-routes on the root navigator, over the bottom nav); `widgets/` (`ProfileHeader`, `ProfileMenuTile`); `inject_profile.dart`.

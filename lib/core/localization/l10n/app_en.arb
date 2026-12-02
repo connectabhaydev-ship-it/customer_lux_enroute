@@ -118,6 +118,41 @@
   "kPasswordResetDone": "Your password has been reset. Please sign in.",
   "kHome": "Home",
   "kTripHistory": "Trip History",
+  "kUpcoming": "Upcoming",
+  "kPast": "Past",
+  "kNoUpcomingRides": "No upcoming rides",
+  "kNoUpcomingRidesMessage": "Plan your next trip at least 2 hours ahead. Your scheduled rides will appear here.",
+  "kNoPastRides": "No past rides",
+  "kNoPastRidesMessage": "Your completed trips will appear here.",
+  "kPickupCaption": "PICKUP",
+  "kDropOffCaption": "DROP-OFF",
+  "kViewTripDetails": "View trip details",
+  "kDriverPending": "Driver pending",
+  "kDriverAssigned": "Driver assigned",
+  "kTripCompleted": "Completed",
+  "kTripCancelled": "Cancelled",
+  "kTripDurationDistance": "{minutes} min - {distance} Km",
+  "@kTripDurationDistance": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripDateTime": "{date} · {time}",
+  "@kTripDateTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "kProfile": "Profile",
   "kLogout": "Logout",
   "kPersonalDetails": "Personal Details",

@@ -8,13 +8,15 @@ import '../buttons/app_circle_button.dart';
 /// actions on the right — ⋮, +, "Edit").
 ///
 /// The back button shows when the route can pop (or [showBack] is true) and
-/// calls [onBack] or `Navigator.maybePop`.
+/// calls [onBack] or `Navigator.maybePop`. [centerTitle] centres the title
+/// (tab screens such as "Trip History").
 class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
   const AppAppBar({
     this.title,
     this.actions = const [],
     this.showBack,
     this.onBack,
+    this.centerTitle = false,
     super.key,
   });
 
@@ -26,6 +28,7 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// Null = automatic (shown when the route can pop).
   final bool? showBack;
   final VoidCallback? onBack;
+  final bool centerTitle;
 
   @override
   Size get preferredSize => const Size.fromHeight(AppSizes.appBarHeight);
@@ -37,7 +40,9 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       titleSpacing: AppSpacing.screenHorizontal,
       toolbarHeight: AppSizes.appBarHeight,
+      centerTitle: centerTitle,
       title: Row(
+        mainAxisSize: centerTitle ? MainAxisSize.min : MainAxisSize.max,
         children: [
           if (canPop) ...[
             AppCircleButton.back(
@@ -46,7 +51,8 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
             AppSpacing.hGapMd,
           ],
           if (title != null)
-            Expanded(
+            Flexible(
+              fit: centerTitle ? FlexFit.loose : FlexFit.tight,
               child: Text(
                 title!,
                 maxLines: 1,

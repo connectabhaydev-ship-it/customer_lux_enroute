@@ -676,6 +676,96 @@ abstract class AppLocalizations {
   /// **'Trip History'**
   String get kTripHistory;
 
+  /// No description provided for @kUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get kUpcoming;
+
+  /// No description provided for @kPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get kPast;
+
+  /// No description provided for @kNoUpcomingRides.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming rides'**
+  String get kNoUpcomingRides;
+
+  /// No description provided for @kNoUpcomingRidesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your next trip at least 2 hours ahead. Your scheduled rides will appear here.'**
+  String get kNoUpcomingRidesMessage;
+
+  /// No description provided for @kNoPastRides.
+  ///
+  /// In en, this message translates to:
+  /// **'No past rides'**
+  String get kNoPastRides;
+
+  /// No description provided for @kNoPastRidesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your completed trips will appear here.'**
+  String get kNoPastRidesMessage;
+
+  /// No description provided for @kPickupCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'PICKUP'**
+  String get kPickupCaption;
+
+  /// No description provided for @kDropOffCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'DROP-OFF'**
+  String get kDropOffCaption;
+
+  /// No description provided for @kViewTripDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View trip details'**
+  String get kViewTripDetails;
+
+  /// No description provided for @kDriverPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver pending'**
+  String get kDriverPending;
+
+  /// No description provided for @kDriverAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver assigned'**
+  String get kDriverAssigned;
+
+  /// No description provided for @kTripCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get kTripCompleted;
+
+  /// No description provided for @kTripCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get kTripCancelled;
+
+  /// No description provided for @kTripDurationDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min - {distance} Km'**
+  String kTripDurationDistance(int minutes, String distance);
+
+  /// No description provided for @kTripDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {time}'**
+  String kTripDateTime(String date, String time);
+
   /// No description provided for @kProfile.
   ///
   /// In en, this message translates to:

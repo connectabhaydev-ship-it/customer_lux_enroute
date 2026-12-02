@@ -12,10 +12,13 @@ import 'package:customer_lux_enroute/features/auth/presentation/bloc/reset_passw
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/sign_up/sign_up_bloc.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/verify_otp/verify_otp_bloc.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:flutter/material.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import 'fake_env_values.dart';
+import 'in_memory_hydrated_storage.dart';
 
 /// Records calls; any repository method not overridden throws (unexpected call).
 class RecordingAuthRepository implements AuthRepository {
@@ -60,6 +63,7 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     environment: AppEnvironment.development,
     values: const FakeEnvValues(),
   );
+  HydratedBloc.storage = InMemoryHydratedStorage();
   final repo = RecordingAuthRepository();
   final useCase = AuthUseCase(repo);
   getIt
@@ -70,7 +74,8 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     ..registerFactory(() => ForgotPasswordBloc(authUseCase: useCase))
     ..registerFactory(() => ResetPasswordBloc(authUseCase: useCase))
     ..registerFactory(() => LogoutCubit(authUseCase: useCase))
-    ..registerFactory(() => ProfileCubit(authUseCase: useCase));
+    ..registerFactory(() => ProfileCubit(authUseCase: useCase))
+    ..registerFactory(TripHistoryCubit.new);
   return repo;
 }
 
