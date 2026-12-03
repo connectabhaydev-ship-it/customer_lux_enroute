@@ -19,6 +19,9 @@ class FakeLocationService implements BaseLocationService {
   Future<GeoPoint?> lastKnownLocation() async => point;
 
   @override
+  GeoPoint? get cachedLocation => point;
+
+  @override
   Future<bool> requestPermission() async => point != null;
 }
 

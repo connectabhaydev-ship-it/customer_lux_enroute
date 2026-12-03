@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
 import '../../../../core/motion/motion.dart';
+import '../../../../core/validators/app_validators.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
@@ -46,6 +48,12 @@ class _BookingRequestView extends StatefulWidget {
 class _BookingRequestViewState extends State<_BookingRequestView> {
   final _pickupController = TextEditingController();
   final _dropOffController = TextEditingController();
+  final _terminalController = TextEditingController();
+  final _flightController = TextEditingController();
+  final _flightFocus = FocusNode();
+
+  /// The form in the sheet, validated by Continue.
+  final _formKey = GlobalKey<FormState>();
 
   /// Sheet height (fraction of its space); the back button rides on top.
   final _sheetExtent = ValueNotifier<double>(AppSizes.draggableSheetInitial);
@@ -67,6 +75,9 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
   void dispose() {
     _pickupController.dispose();
     _dropOffController.dispose();
+    _terminalController.dispose();
+    _flightController.dispose();
+    _flightFocus.dispose();
     _sheetExtent.dispose();
     super.dispose();
   }
@@ -119,10 +130,10 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
                     child: LayoutBuilder(
                       builder: (context, constraints) => Stack(
                         children: [
-                          // Floating back (left) and focus (right) buttons
-                          // over the map, just above the sheet (as on Choose
-                          // on map); they slide out of view when the sheet
-                          // opens fully.
+                          // Floating back (left) and focus (right) buttons over
+                          // the map, just above the sheet (as on Choose on
+                          // map); they slide out of view when the sheet opens
+                          // fully.
                           ValueListenableBuilder<double>(
                             valueListenable: _sheetExtent,
                             builder: (context, extent, child) => Positioned(
@@ -152,26 +163,16 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
                               ],
                             ),
                           ),
-                          // Drag the sheet down to see the map, up to open
-                          // it fully; it snaps to the design height in
-                          // between.
-                          NotificationListener<DraggableScrollableNotification>(
-                            onNotification: (notification) {
-                              _sheetExtent.value = notification.extent;
-                              return false;
-                            },
-                            child: DraggableScrollableSheet(
-                              initialChildSize: AppSizes.draggableSheetInitial,
-                              minChildSize: AppSizes.draggableSheetMin,
-                              maxChildSize: AppSizes.draggableSheetMax,
-                              snap: true,
-                              snapSizes: const [AppSizes.draggableSheetInitial],
-                              builder: (context, scrollController) =>
-                                  _FormSheet(
-                                    scrollController: scrollController,
-                                    pickupController: _pickupController,
-                                    dropOffController: _dropOffController,
-                                  ),
+                          AppDraggableSheet(
+                            onExtentChanged: (extent) =>
+                                _sheetExtent.value = extent,
+                            child: _FormSheet(
+                              pickupController: _pickupController,
+                              dropOffController: _dropOffController,
+                              terminalController: _terminalController,
+                              flightController: _flightController,
+                              flightFocus: _flightFocus,
+                              formKey: _formKey,
                             ),
                           ),
                         ],
@@ -206,24 +207,35 @@ class _RouteMap extends StatelessWidget {
                 a.route != b.route ||
                 a.type != b.type,
             builder: (context, state) {
-              final (pickup, dropOff) = (state.pickup, state.dropOff);
+              final pickup = state.pickup;
+              final dropOff = state.type.isHourly ? null : state.dropOff;
+              // Until both ends are chosen, the chosen place shows the
+              // location pin (as on Home); then the ring, dot and route.
+              final single = (pickup == null || dropOff == null)
+                  ? (pickup ?? dropOff)
+                  : null;
               // The Appium key sits on a wrapper; the map keeps [mapKey].
               return KeyedSubtree(
                 key: BookingWidgetKeys.map,
                 child: AppMap(
                   key: mapKey,
-                  initialTarget: pickup?.point,
+                  initialTarget: context.read<BookingRequestCubit>().mapStart,
                   markers: [
-                    if (pickup != null)
+                    if (single != null)
+                      AppMapMarker(
+                        point: single.point,
+                        type: AppMapMarkerType.location,
+                      )
+                    else if (pickup != null && dropOff != null) ...[
                       AppMapMarker(
                         point: pickup.point,
                         type: AppMapMarkerType.pickup,
                       ),
-                    if (dropOff != null && !state.type.isHourly)
                       AppMapMarker(
                         point: dropOff.point,
                         type: AppMapMarkerType.dropOff,
                       ),
+                    ],
                   ],
                   route: state.route,
                   padding: EdgeInsets.only(
@@ -245,130 +257,213 @@ class _RouteMap extends StatelessWidget {
 /// White sheet with the drag handle, "Where to?" and the form.
 class _FormSheet extends StatelessWidget {
   const _FormSheet({
-    required this.scrollController,
     required this.pickupController,
     required this.dropOffController,
+    required this.terminalController,
+    required this.flightController,
+    required this.flightFocus,
+    required this.formKey,
   });
 
-  /// From [DraggableScrollableSheet]: scrolling drags the sheet first.
-  final ScrollController scrollController;
   final TextEditingController pickupController;
   final TextEditingController dropOffController;
+
+  /// Airport pickup fields, owned by the screen.
+  final TextEditingController terminalController;
+  final TextEditingController flightController;
+  final FocusNode flightFocus;
+
+  /// Owned by the screen; validated by Continue.
+  final GlobalKey<FormState> formKey;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final cubit = context.read<BookingRequestCubit>();
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: AppRadius.bottomSheet,
-      ),
-      child: SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          controller: scrollController,
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          child: BlocBuilder<BookingRequestCubit, BookingRequestState>(
-            builder: (context, state) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                AppSpacing.vGapSmd,
-                const AppSheetHandle(),
-                AppSpacing.vGapLg,
-                Text(
-                  l10n.kWhereTo,
-                  key: BookingWidgetKeys.whereToText,
-                  style: context.text.headlineLarge,
-                ),
-                AppSpacing.vGapMd,
-                CustomFormField(
-                  key: BookingWidgetKeys.pickupField,
-                  controller: pickupController,
-                  hintText: state.locatingPickup
-                      ? l10n.kFetchingLocation
-                      : l10n.kEnterPickupLocation,
-                  contentPadding: AppSpacing.inputLg,
-                  readOnly: true,
-                  greyOutWhenLocked: false,
-                  onTap: () => _chooseLocation(context, LocationField.pickup),
-                ),
-                AppSpacing.vGapSmd,
-                AppAnimatedSwitcher(
-                  child: state.type.isHourly
-                      ? AppSelectField(
+    return BlocBuilder<BookingRequestCubit, BookingRequestState>(
+      builder: (context, state) => Form(
+        key: formKey,
+        autovalidateMode: _autovalidate(state),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AppSpacing.vGapLg,
+            Text(
+              l10n.kWhereTo,
+              key: BookingWidgetKeys.whereToText,
+              style: context.text.headlineLarge,
+            ),
+            AppSpacing.vGapMd,
+            CustomFormField(
+              key: BookingWidgetKeys.pickupField,
+              controller: pickupController,
+              hintText: state.locatingPickup
+                  ? l10n.kFetchingLocation
+                  : l10n.kEnterPickupLocation,
+              contentPadding: AppSpacing.inputLg,
+              readOnly: true,
+              greyOutWhenLocked: false,
+              validator: AppValidators.pickupLocation,
+              onTap: () => _chooseLocation(context, LocationField.pickup),
+            ),
+            AppSpacing.vGapSmd,
+            AppAnimatedSwitcher(
+              child: state.type.isHourly
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AppSelectField(
                           key: BookingWidgetKeys.hoursField,
                           hintText: l10n.kSelectHours,
+                          value: _hoursLabel(context, state.bookedHours),
                           contentPadding: AppSpacing.inputLg,
-                          // TODO(booking): hours picker.
-                          onTap: () {},
-                        )
-                      : CustomFormField(
-                          key: BookingWidgetKeys.dropOffField,
-                          controller: dropOffController,
-                          hintText: l10n.kEnterDropOffLocation,
-                          contentPadding: AppSpacing.inputLg,
-                          readOnly: true,
-                          greyOutWhenLocked: false,
-                          onTap: () =>
-                              _chooseLocation(context, LocationField.dropOff),
+                          validator: AppValidators.bookingHours,
+                          autovalidateMode: _autovalidate(state),
+                          onTap: () => _pickHours(context),
                         ),
-                ),
-                AppSpacing.vGapSmd,
-                AppSelectField(
-                  key: BookingWidgetKeys.dateTimeField,
-                  hintText: l10n.kSelectDateTime,
-                  value: state.scheduledAt == null
-                      ? null
-                      : context.pickupDateTime(state.scheduledAt!),
-                  contentPadding: AppSpacing.inputLg,
-                  onTap: () => _pickDateTime(context),
-                ),
-                AppSpacing.vGapMd,
-                AppCheckbox(
-                  key: BookingWidgetKeys.boosterSeatCheckbox,
-                  value: state.boosterSeat,
-                  onChanged: cubit.setBoosterSeat,
-                  label: l10n.kIncludingKidsBoosterSeat,
-                ),
-                AppCheckbox(
-                  key: BookingWidgetKeys.airportPickupCheckbox,
-                  value: state.airportPickup,
-                  onChanged: cubit.setAirportPickup,
-                  label: l10n.kIsAirportPickupLocation,
-                ),
-                AppSpacing.vGapLg,
-                AppButton.primary(
-                  key: BookingWidgetKeys.continueButton,
-                  label: l10n.kContinue,
-                  onPressed: () => _chooseVehicle(context),
-                ),
-                AppSpacing.vGapMd,
-              ],
-            ).withPadding(AppSpacing.screen),
-          ),
-        ),
+                        AppSpacing.vGapSmd,
+                        AppInfoBanner(
+                          key: BookingWidgetKeys.hourlyChargeBanner,
+                          title: l10n.kHourlyChargeTitle,
+                          message: l10n.kHourlyChargeMessage,
+                        ),
+                      ],
+                    )
+                  : CustomFormField(
+                      key: BookingWidgetKeys.dropOffField,
+                      controller: dropOffController,
+                      hintText: l10n.kEnterDropOffLocation,
+                      contentPadding: AppSpacing.inputLg,
+                      readOnly: true,
+                      greyOutWhenLocked: false,
+                      validator: AppValidators.dropOffLocation,
+                      onTap: () =>
+                          _chooseLocation(context, LocationField.dropOff),
+                    ),
+            ),
+            AppSpacing.vGapSmd,
+            AppSelectField(
+              key: BookingWidgetKeys.dateTimeField,
+              hintText: l10n.kSelectDateTime,
+              value: state.scheduledAt == null
+                  ? null
+                  : context.pickupDateTime(state.scheduledAt!),
+              contentPadding: AppSpacing.inputLg,
+              validator: AppValidators.pickupTime,
+              autovalidateMode: _autovalidate(state),
+              onTap: () => _pickDateTime(context),
+            ),
+            // Checkbox rows carry their own touch-target slack, so a
+            // small gap on both sides keeps the spacing even.
+            AppSpacing.vGapSm,
+            AppCheckbox(
+              key: BookingWidgetKeys.boosterSeatCheckbox,
+              value: state.boosterSeat,
+              onChanged: cubit.setBoosterSeat,
+              label: l10n.kIncludingKidsBoosterSeat,
+            ),
+            AppCheckbox(
+              key: BookingWidgetKeys.airportPickupCheckbox,
+              value: state.airportPickup,
+              onChanged: cubit.setAirportPickup,
+              label: l10n.kIsAirportPickupLocation,
+            ),
+            AnimatedSize(
+              duration: AppMotion.normal,
+              curve: AppMotion.standard,
+              alignment: Alignment.topCenter,
+              child: state.airportPickup
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AppSpacing.vGapSm,
+                        CustomFormField(
+                          key: BookingWidgetKeys.airportTerminalField,
+                          controller: terminalController,
+                          nextFocusNode: flightFocus,
+                          hintText: l10n.kEnterTerminalNumber,
+                          contentPadding: AppSpacing.inputLg,
+                          textInputAction: TextInputAction.next,
+                          validator: AppValidators.airportTerminal,
+                          onChanged: cubit.setAirportTerminal,
+                        ),
+                        AppSpacing.vGapSmd,
+                        CustomFormField(
+                          key: BookingWidgetKeys.flightNumberField,
+                          controller: flightController,
+                          focusNode: flightFocus,
+                          hintText: l10n.kEnterFlightNumber,
+                          contentPadding: AppSpacing.inputLg,
+                          textCapitalization: TextCapitalization.characters,
+                          textInputAction: TextInputAction.done,
+                          validator: AppValidators.flightNumber,
+                          onChanged: cubit.setFlightNumber,
+                        ),
+                        AppSpacing.vGapSm,
+                        AppCheckbox(
+                          key: BookingWidgetKeys.meetAndGreetCheckbox,
+                          value: state.meetAndGreet,
+                          onChanged: cubit.setMeetAndGreet,
+                          label: l10n.kMeetAndGreetService,
+                        ),
+                      ],
+                    )
+                  : const SizedBox.shrink(),
+            ),
+            AppSpacing.vGapSm,
+            AppButton.primary(
+              key: BookingWidgetKeys.continueButton,
+              label: l10n.kContinue,
+              onPressed: () => _chooseVehicle(context),
+            ),
+            AppSpacing.vGapLg,
+          ],
+        ).withPadding(AppSpacing.screen),
       ),
     );
   }
 
-  /// Opens Choose your Ride for the chosen places.
-  // TODO(booking): require the full form (hours, date & time) before
-  // continuing.
+  /// Opens Choose your Ride once the form is complete; otherwise the
+  /// fields show what's missing.
   void _chooseVehicle(BuildContext context) {
-    final state = context.read<BookingRequestCubit>().state;
-    final pickup = state.pickup;
-    if (pickup == null) return;
+    final cubit = context.read<BookingRequestCubit>()..showErrors();
+    if (!(formKey.currentState?.validate() ?? false)) return;
+    final draft = cubit.state.toDraft();
+    if (draft == null) return;
+    context.unfocus();
     unawaited(
       context.push<void>(
         ChooseVehicleScreen.routeName,
-        extra: ChooseVehicleArgs(
-          pickup: pickup,
-          dropOff: state.type.isHourly ? null : state.dropOff,
-          scheduledAt: state.scheduledAt,
-        ),
+        extra: ChooseVehicleArgs(draft: draft),
       ),
     );
+  }
+
+  /// After Continue, fields re-check as they change.
+  static AutovalidateMode _autovalidate(BookingRequestState state) =>
+      state.showErrors ? AutovalidateMode.always : AutovalidateMode.disabled;
+
+  /// "3 hours", or null until hours are chosen.
+  static String? _hoursLabel(BuildContext context, int? hours) =>
+      hours == null ? null : context.l10n.kHoursOption(hours);
+
+  /// "Select Hours" sheet (2 / 3 / 4 hours); keeps the choice.
+  Future<void> _pickHours(BuildContext context) async {
+    final cubit = context.read<BookingRequestCubit>();
+    final hours = await AppOptionSheet.show<int>(
+      context,
+      title: context.l10n.kSelectHours,
+      selected: cubit.state.bookedHours,
+      options: [
+        for (final h in AppConstants.bookingHourOptions)
+          AppOption(
+            value: h,
+            label: context.l10n.kHoursOption(h),
+            key: BookingWidgetKeys.hoursOption(h),
+          ),
+      ],
+    );
+    if (hours != null && !cubit.isClosed) cubit.setBookedHours(hours);
   }
 
   /// Opens Pickup date; keeps the chosen date and time.

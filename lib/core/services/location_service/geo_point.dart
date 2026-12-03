@@ -12,6 +12,15 @@ class GeoPoint extends Equatable {
     (json['longitude'] as num).toDouble(),
   );
 
+  /// The API's `{lat, lng}` form; null when either is missing.
+  static GeoPoint? fromLatLng(Object? json) {
+    if (json is! Map) return null;
+    final (lat, lng) = (json['lat'], json['lng']);
+    return lat is num && lng is num
+        ? GeoPoint(lat.toDouble(), lng.toDouble())
+        : null;
+  }
+
   final double latitude;
   final double longitude;
 

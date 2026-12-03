@@ -133,9 +133,13 @@ abstract final class AppSizes {
   static const double dialogBadge = 96;
   static const double dialogBadgeInner = 40;
 
-  /// Sheet drag handle (design: black bar, 134 × 4).
-  static const double bottomSheetDragHandleWidth = 134;
+  /// Modal sheet drag handle (Material 3 size, 32 × 4).
+  static const double bottomSheetDragHandleWidth = 32;
   static const double bottomSheetDragHandleHeight = 4;
+
+  /// Draggable sheet handle (design: black bar, 134 × 4).
+  static const double draggableSheetHandleWidth = 134;
+  static const double draggableSheetHandleHeight = 4;
 
   /// Draggable sheets over a map (fractions of the space they slide in):
   /// collapsed peek, resting size, fully open.

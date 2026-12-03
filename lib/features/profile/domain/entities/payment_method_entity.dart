@@ -16,6 +16,12 @@ class PaymentMethodEntity extends Equatable {
     this.expiryMonth,
     this.expiryYear,
     this.isDefault = false,
+    this.userId,
+    this.stripeCustomerId,
+    this.paymentMethodId,
+    this.status,
+    this.createdAt,
+    this.insertedAt,
   });
 
   final String id;
@@ -30,6 +36,19 @@ class PaymentMethodEntity extends Equatable {
   final int? expiryMonth;
   final int? expiryYear;
   final bool isDefault;
+
+  final String? userId;
+
+  /// Stripe customer and payment-method ids (not secrets).
+  final String? stripeCustomerId;
+  final String? paymentMethodId;
+
+  /// e.g. `active`; the API doc lists no values.
+  final String? status;
+
+  /// `creationDate` and `insertDate`.
+  final DateTime? createdAt;
+  final DateTime? insertedAt;
 
   /// The last four digits of [maskedCard] (fewer if it has fewer).
   String get last4 {
@@ -50,6 +69,12 @@ class PaymentMethodEntity extends Equatable {
     expiryMonth: expiryMonth,
     expiryYear: expiryYear,
     isDefault: isDefault ?? this.isDefault,
+    userId: userId,
+    stripeCustomerId: stripeCustomerId,
+    paymentMethodId: paymentMethodId,
+    status: status,
+    createdAt: createdAt,
+    insertedAt: insertedAt,
   );
 
   static const int _last4Length = 4;
@@ -65,5 +90,11 @@ class PaymentMethodEntity extends Equatable {
     expiryMonth,
     expiryYear,
     isDefault,
+    userId,
+    stripeCustomerId,
+    paymentMethodId,
+    status,
+    createdAt,
+    insertedAt,
   ];
 }

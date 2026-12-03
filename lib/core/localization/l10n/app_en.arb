@@ -291,6 +291,14 @@
   "kSelectDateTime": "Select Date & Time",
   "kIncludingKidsBoosterSeat": "Including Kids booster seat",
   "kIsAirportPickupLocation": "Is it Airport Pickup Location",
+  "kEnterTerminalNumber": "Enter Terminal Number",
+  "kEnterFlightNumber": "Enter Flight Number",
+  "kMeetAndGreetService": "Meet & Greet Service",
+  "kBookedHours": "Booked Hours",
+  "kTerminalNumber": "Terminal Number",
+  "kFlightNumber": "Flight Number",
+  "kKidsBoosterSeat": "Kids Booster Seat",
+  "kIncluded": "Included",
   "kContinue": "Continue",
   "kChooseLocations": "Choose Locations",
   "kChooseRide": "Choose Ride",
@@ -310,6 +318,7 @@
     }
   },
   "kEstimatedFare": "(Estimated Fare)",
+  "kEstimatingFare": "Estimating fare…",
   "kBookNow": "Book Now",
   "kRideBooked": "Your {vehicle} Ride is booked.",
   "@kRideBooked": {
@@ -392,5 +401,90 @@
   "kNotificationChannelGeneralDescription": "Account updates, offers and announcements.",
   "@kNotificationChannelGeneralDescription": {
     "description": "System notification settings: description of the general channel."
+  },
+  "kHoursOption": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@kHoursOption": {
+    "description": "Hourly ride: an hours option, e.g. \"3 hours\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kHourlyChargeTitle": "Charged for all booked hours",
+  "@kHourlyChargeTitle": {
+    "description": "Where to? (hourly): warning title."
+  },
+  "kHourlyChargeMessage": "Ending the ride early doesn't lower the price. Need more time? Extend the hours during the ride.",
+  "@kHourlyChargeMessage": {
+    "description": "Where to? (hourly): warning message."
+  },
+  "kPickupLocationRequired": "Please select a pickup location",
+  "@kPickupLocationRequired": {
+    "description": "Where to?: pickup missing."
+  },
+  "kDropOffLocationRequired": "Please select a drop-off location",
+  "@kDropOffLocationRequired": {
+    "description": "Where to?: drop-off missing."
+  },
+  "kHoursRequired": "Please select the hours",
+  "@kHoursRequired": {
+    "description": "Where to?: hourly ride without hours."
+  },
+  "kPickupTimeRequired": "Please select the pickup date & time",
+  "@kPickupTimeRequired": {
+    "description": "Where to?: pickup time missing."
+  },
+  "kTerminalRequired": "Terminal details are required",
+  "@kTerminalRequired": {
+    "description": "Where to?: airport pickup without terminal."
+  },
+  "kFlightNumberRequired": "Flight number is required",
+  "@kFlightNumberRequired": {
+    "description": "Where to?: airport pickup without flight number."
+  },
+  "kInvalidFlightNumber": "Enter a valid flight number, e.g. AA123",
+  "@kInvalidFlightNumber": {
+    "description": "Where to?: flight number format."
+  },
+  "kNoVehiclesTitle": "No rides available",
+  "@kNoVehiclesTitle": {
+    "description": "Choose your Ride: no vehicle for the trip."
+  },
+  "kNoVehiclesMessage": "No vehicles are available for this trip. Try another time or ride type.",
+  "@kNoVehiclesMessage": {
+    "description": "Choose your Ride: empty message."
+  },
+  "kRetry": "Retry",
+  "@kRetry": {
+    "description": "Retry button."
+  },
+  "kAddCardToBook": "Add a payment card to book your ride.",
+  "@kAddCardToBook": {
+    "description": "Book Now without a default card."
+  },
+  "kCardHoldFailed": "We couldn't hold the fare on your card. Please choose another card and try again.",
+  "@kCardHoldFailed": {
+    "description": "Book Now: the card hold failed."
+  },
+  "kRideCancelledMessage": "Your ride has been cancelled.",
+  "@kRideCancelledMessage": {
+    "description": "Cancel Ride: success toast when the server sends no message."
+  },
+  "kRideSummary": "Ride Summary",
+  "@kRideSummary": {
+    "description": "Ride Summary: app bar title."
+  },
+  "kCustomerDetails": "Customer Details",
+  "@kCustomerDetails": {
+    "description": "Ride Summary: section title."
+  },
+  "kCustomerName": "Customer name",
+  "@kCustomerName": {
+    "description": "Ride Summary: customer name field hint."
+  },
+  "kNotes": "Add a note for your driver (optional)",
+  "@kNotes": {
+    "description": "Ride Summary: note for the driver, field hint."
   }
 }

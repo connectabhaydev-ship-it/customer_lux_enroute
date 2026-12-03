@@ -7,12 +7,21 @@ import '../links/app_text_link.dart';
 
 /// Text action at the end of a field (design: "Change" on a locked email /
 /// phone field). Always the primary text colour (black), so every field
-/// suffix looks the same. Pass it as the field's `suffix`.
+/// suffix looks the same, unless [color] is passed (Ride Summary "Edit" is
+/// the yellow accent). Pass it as the field's `suffix`.
 class FieldSuffixLink extends StatelessWidget {
-  const FieldSuffixLink({required this.text, required this.onTap, super.key});
+  const FieldSuffixLink({
+    required this.text,
+    required this.onTap,
+    this.color,
+    super.key,
+  });
 
   final String text;
   final VoidCallback? onTap;
+
+  /// Defaults to the primary text colour (`onSurface`).
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Center(
@@ -20,7 +29,7 @@ class FieldSuffixLink extends StatelessWidget {
     child: AppTextLink(
       text: text,
       onTap: onTap,
-      color: context.colors.onSurface,
+      color: color ?? context.colors.onSurface,
     ),
   ).withPadding(AppSpacing.hMd);
 }

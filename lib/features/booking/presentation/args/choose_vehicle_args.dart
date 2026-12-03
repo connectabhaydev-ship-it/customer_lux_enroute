@@ -1,21 +1,12 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/services/maps_service/place_address.dart';
+import '../../domain/entities/booking_draft.dart';
 
 /// Route `extra` for [ChooseVehicleScreen].
 @immutable
 class ChooseVehicleArgs {
-  const ChooseVehicleArgs({
-    required this.pickup,
-    this.dropOff,
-    this.scheduledAt,
-  });
+  const ChooseVehicleArgs({required this.draft});
 
-  final PlaceAddress pickup;
-
-  /// Null for hourly rides.
-  final PlaceAddress? dropOff;
-
-  /// Pickup date and time from Where to?.
-  final DateTime? scheduledAt;
+  /// The trip filled in on Where to?.
+  final BookingDraft draft;
 }

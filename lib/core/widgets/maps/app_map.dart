@@ -136,9 +136,9 @@ class AppMapState extends State<AppMap> {
   /// Zooms to the route (or the markers). Camera moves can fail before the
   /// map is laid out (e.g. bounds on a zero-size map), so a failure is logged
   /// and the map keeps its initial position instead of crashing.
-  Future<void> _fitContent() async {
+  Future<void> _fitContent({bool animate = true}) async {
     try {
-      await _moveToContent();
+      await _moveToContent(animate: animate);
     } on PlatformException catch (e, s) {
       AppLogger.warning(
         'Map camera fit failed',
@@ -169,14 +169,15 @@ class AppMapState extends State<AppMap> {
   }
 
   /// One point centres at street zoom; more points fit their bounds.
-  Future<void> _moveToContent() async {
+  Future<void> _moveToContent({required bool animate}) async {
     final controller = _controller;
     final points = widget.route.isNotEmpty
         ? widget.route
         : [for (final m in widget.markers) m.point];
     if (controller == null || points.isEmpty) return;
+    final move = animate ? controller.animateCamera : controller.moveCamera;
     if (points.length == 1) {
-      await controller.animateCamera(
+      await move(
         CameraUpdate.newLatLngZoom(
           _latLng(points.first),
           AppConstants.mapStreetZoom,
@@ -186,7 +187,7 @@ class AppMapState extends State<AppMap> {
     }
     final lats = points.map((p) => p.latitude);
     final lngs = points.map((p) => p.longitude);
-    await controller.animateCamera(
+    await move(
       CameraUpdate.newLatLngBounds(
         LatLngBounds(
           southwest: LatLng(
@@ -258,7 +259,8 @@ class AppMapState extends State<AppMap> {
       },
       onMapCreated: (controller) {
         _controller = controller;
-        unawaited(_fitContent());
+        // First fit is instant: the map opens on its content, no fly-in.
+        unawaited(_fitContent(animate: false));
       },
       onCameraMoveStarted: widget.onCameraMoveStarted,
       onCameraMove: (position) => _center = position.target,

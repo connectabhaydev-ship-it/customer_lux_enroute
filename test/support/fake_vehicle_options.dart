@@ -1,3 +1,4 @@
+import 'package:customer_lux_enroute/features/booking/domain/entities/fare_estimate.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/vehicle_option.dart';
 import 'package:meta/meta.dart';
 
@@ -13,15 +14,14 @@ abstract final class FakeVehicleOptions {
       id: 'fake-sedan',
       name: 'Sedan',
       tagline: '(Everyday comfort)',
-      fare: 70.99,
+      estimate: FareEstimate(amount: 70.99),
       currencyCode: 'USD',
-      isEstimate: true,
     ),
     VehicleOption(
       id: 'fake-suv',
       name: 'SUV',
       tagline: 'Affordable, SUV journey',
-      fare: 80,
+      estimate: FareEstimate(amount: 80),
       currencyCode: 'USD',
     ),
   ];

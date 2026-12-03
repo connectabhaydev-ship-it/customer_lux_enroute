@@ -39,7 +39,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Animations (Flutter built-ins, `core/motion`, themed page transitions) | Done |
 | Auth (screens, session, refresh, routing) | UI + logic done against **placeholder endpoints** (no backend yet); Apple/Google sign-in pending packages |
 | Interceptor chain + `AppLogger` logging service | Done — raw logging is blocked by an architecture test |
-| Dashboard (bottom nav shell: Home / Trip History / Profile) | Shell done; Home UI done (live map, no API yet); Trip History UI done (no API yet); Booking "Where to?" + Choose Locations + Choose on map + Pickup date done (Google Maps/Places/Routes; needs API key) |
+| Dashboard (bottom nav shell: Home / Trip History / Profile) | Shell done; Home UI done (live map, no API yet); Trip History UI done (no API yet); Booking "Where to?" + Choose Locations + Choose on map + Pickup date done (Google Maps/Places/Routes; needs API key); booking API wired (window, vehicles, create, cancel; parsing to confirm with response samples) |
 | Profile screen | UI done (menu rows not wired to screens yet) |
 | Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |
 | Auth service implementation | Pending — comes with the authentication feature |

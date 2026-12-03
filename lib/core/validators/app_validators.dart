@@ -30,8 +30,36 @@ abstract final class AppValidators {
   static final _digitsRegex = RegExp(r'^\d+$');
   static final _nonDigitsRegex = RegExp(r'\D');
 
+  /// Airline code (2–3 letters/digits) + 1–4 digits + optional suffix.
+  static final _flightNumberRegex = RegExp(
+    r'^[A-Za-z0-9]{2,3}\s?\d{1,4}[A-Za-z]?$',
+  );
+
   static String? required(String? value) =>
       _isBlank(value) ? appL10n.kFieldRequired : null;
+
+  // ── Booking (Where to?) ──
+  static String? pickupLocation(String? value) =>
+      _isBlank(value) ? appL10n.kPickupLocationRequired : null;
+
+  static String? dropOffLocation(String? value) =>
+      _isBlank(value) ? appL10n.kDropOffLocationRequired : null;
+
+  static String? bookingHours(String? value) =>
+      _isBlank(value) ? appL10n.kHoursRequired : null;
+
+  static String? pickupTime(String? value) =>
+      _isBlank(value) ? appL10n.kPickupTimeRequired : null;
+
+  static String? airportTerminal(String? value) =>
+      _isBlank(value) ? appL10n.kTerminalRequired : null;
+
+  static String? flightNumber(String? value) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) return appL10n.kFlightNumberRequired;
+    if (!_flightNumberRegex.hasMatch(v)) return appL10n.kInvalidFlightNumber;
+    return null;
+  }
 
   static String? email(String? value) {
     final v = value?.trim() ?? '';

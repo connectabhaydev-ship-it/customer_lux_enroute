@@ -5,13 +5,17 @@ import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/localization/l10n/app_localizations.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_draft.dart';
+import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/booking_confirmation_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/choose_location_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/choose_vehicle_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/pickup_date_time_args.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/args/ride_summary_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_location_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/pickup_date_time_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_summary_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/booking_routes.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/booking_confirmation_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/booking_request_screen.dart';
@@ -19,6 +23,7 @@ import 'package:customer_lux_enroute/features/booking/presentation/screens/choos
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_on_map_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_vehicle_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/pickup_date_time_screen.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/screens/ride_summary_screen.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,6 +31,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../support/auth_test_harness.dart';
+import '../../../support/fake_booking_repository.dart';
 import '../../../support/fake_map_services.dart';
 import '../../../support/fake_vehicle_options.dart';
 
@@ -43,6 +49,7 @@ void main() {
         BookingWidgetKeys.typeControl,
         BookingWidgetKeys.backButton,
         CommonWidgetKeys.mapFocusButton,
+        CommonWidgetKeys.draggableSheet,
         BookingWidgetKeys.whereToText,
         BookingWidgetKeys.pickupField,
         BookingWidgetKeys.dropOffField,
@@ -56,6 +63,21 @@ void main() {
       // FakeMapsService.addressAt → "203, Phase 8B, Sector 74".
       expect(find.text('203, Phase 8B, Sector 74'), findsOneWidget);
 
+      // Airport pickup reveals the terminal, flight and Meet & Greet fields.
+      expect(find.byKey(BookingWidgetKeys.flightNumberField), findsNothing);
+      await tester.ensureVisible(
+        find.byKey(BookingWidgetKeys.airportPickupCheckbox),
+      );
+      await tester.tap(find.byKey(BookingWidgetKeys.airportPickupCheckbox));
+      await tester.pumpAndSettle();
+      for (final key in [
+        BookingWidgetKeys.airportTerminalField,
+        BookingWidgetKeys.flightNumberField,
+        BookingWidgetKeys.meetAndGreetCheckbox,
+      ]) {
+        expect(find.byKey(key), findsOneWidget, reason: '$key');
+      }
+
       // Hourly swaps the drop-off field for the hours picker.
       await tester.tap(
         find.byKey(CommonWidgetKeys.segment(BookingType.hourly.name)),
@@ -63,6 +85,38 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(BookingWidgetKeys.dropOffField), findsNothing);
       expect(find.byKey(BookingWidgetKeys.hoursField), findsOneWidget);
+      expect(find.byKey(BookingWidgetKeys.hourlyChargeBanner), findsOneWidget);
+
+      // Continue on an incomplete form shows the missing fields.
+      await tester.ensureVisible(find.byKey(BookingWidgetKeys.continueButton));
+      await tester.tap(find.byKey(BookingWidgetKeys.continueButton));
+      await tester.pumpAndSettle();
+      for (final error in [
+        'Please select the hours',
+        'Please select the pickup date & time',
+        'Terminal details are required',
+        'Flight number is required',
+      ]) {
+        expect(find.text(error), findsOneWidget, reason: error);
+      }
+
+      // The hours sheet offers 2 / 3 / 4 hours; the field shows the choice.
+      await tester.ensureVisible(find.byKey(BookingWidgetKeys.hoursField));
+      await tester.tap(find.byKey(BookingWidgetKeys.hoursField));
+      await tester.pumpAndSettle();
+      for (final key in [
+        CommonWidgetKeys.optionSheet,
+        CommonWidgetKeys.optionSheetTitle,
+        BookingWidgetKeys.hoursOption(2),
+        BookingWidgetKeys.hoursOption(3),
+        BookingWidgetKeys.hoursOption(4),
+      ]) {
+        expect(find.byKey(key), findsOneWidget, reason: '$key');
+      }
+      await tester.tap(find.byKey(BookingWidgetKeys.hoursOption(3)));
+      await tester.pumpAndSettle();
+      expect(find.text('3 hours'), findsOneWidget);
+      expect(find.text('Please select the hours'), findsNothing);
     },
   );
 
@@ -166,22 +220,7 @@ void main() {
   ) async {
     await setUpAuthScreens();
     await tester.pumpWidget(
-      authApp(
-        const ChooseVehicleScreen(
-          args: ChooseVehicleArgs(
-            pickup: PlaceAddress(
-              name: 'Home',
-              address: '',
-              point: FakeLocationService.here,
-            ),
-            dropOff: PlaceAddress(
-              name: 'TechHub',
-              address: '',
-              point: GeoPoint(40.64, -73.77),
-            ),
-          ),
-        ),
-      ),
+      authApp(ChooseVehicleScreen(args: ChooseVehicleArgs(draft: _draft))),
     );
     await tester.pumpAndSettle();
 
@@ -196,15 +235,130 @@ void main() {
     ]) {
       expect(find.byKey(key), findsOneWidget, reason: '$key');
     }
-    expect(find.text('Home → TechHub | 3.4km'), findsOneWidget);
+    // Point-to-point: pickup and drop-off are both shown.
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('TechHub'), findsOneWidget);
 
     final cubit = BlocProvider.of<ChooseVehicleCubit>(
       tester.element(find.byKey(BookingWidgetKeys.chooseVehicleTitleText)),
     );
     expect(cubit.state.selectedId, sedan.id);
-    await tester.tap(find.byKey(BookingWidgetKeys.vehicleCard(suv.id)));
+    final suvCard = find.byKey(BookingWidgetKeys.vehicleCard(suv.id));
+    await tester.ensureVisible(suvCard);
+    await tester.pumpAndSettle();
+    await tester.tap(suvCard);
     await tester.pumpAndSettle();
     expect(cubit.state.selectedId, suv.id);
+  });
+
+  testWidgets('Choose vehicle empty state keys are wired', (tester) async {
+    await setUpAuthScreens();
+    getIt
+      ..unregister<ChooseVehicleCubit>()
+      ..registerFactory(
+        () => ChooseVehicleCubit(
+          bookingUseCase: BookingUseCase(
+            FakeBookingRepository()..failure = Exception('offline'),
+          ),
+        ),
+      );
+    await tester.pumpWidget(
+      authApp(ChooseVehicleScreen(args: ChooseVehicleArgs(draft: _draft))),
+    );
+    await tester.pumpAndSettle();
+
+    for (final key in [
+      BookingWidgetKeys.chooseVehicleEmptyState,
+      BookingWidgetKeys.chooseVehicleRetryButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+  });
+
+  testWidgets('Ride Summary keys are wired; the default card is selected', (
+    tester,
+  ) async {
+    await setUpAuthScreens();
+    await tester.pumpWidget(
+      authApp(
+        RideSummaryScreen(
+          args: RideSummaryArgs(
+            draft: _airportDraft,
+            vehicle: FakeVehicleOptions.options.last,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    for (final key in [
+      BookingWidgetKeys.rideSummaryPage,
+      BookingWidgetKeys.rideSummaryVehicleRow,
+      BookingWidgetKeys.rideSummaryDateTimeText,
+      BookingWidgetKeys.rideSummaryRouteBox,
+      BookingWidgetKeys.rideSummaryNameField,
+      BookingWidgetKeys.rideSummaryNameEditLink,
+      BookingWidgetKeys.rideSummaryNotesField,
+      BookingWidgetKeys.rideSummaryTerminalRow,
+      BookingWidgetKeys.rideSummaryFlightNumberRow,
+      BookingWidgetKeys.rideSummaryMeetAndGreetRow,
+      BookingWidgetKeys.rideSummaryBoosterSeatRow,
+      BookingWidgetKeys.rideSummaryAddCardLink,
+      BookingWidgetKeys.rideSummaryCardTile('fake-card'),
+      BookingWidgetKeys.rideSummaryContinueButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+    expect(find.text('Test User'), findsOneWidget);
+    expect(find.text('T4'), findsOneWidget);
+    expect(find.text('AA100'), findsOneWidget);
+    expect(find.text(r'$80'), findsOneWidget);
+    final cubit = BlocProvider.of<RideSummaryCubit>(
+      tester.element(find.byKey(BookingWidgetKeys.rideSummaryNameField)),
+    );
+    expect(cubit.state.selectedCardId, 'fake-card');
+
+    // The name is locked until "Edit" unlocks it; notes are editable.
+    TextField field(Key key) => tester.widget<TextField>(
+      find.descendant(of: find.byKey(key), matching: find.byType(TextField)),
+    );
+    expect(field(BookingWidgetKeys.rideSummaryNameField).readOnly, isTrue);
+    expect(field(BookingWidgetKeys.rideSummaryNotesField).readOnly, isFalse);
+    await tester.ensureVisible(
+      find.byKey(BookingWidgetKeys.rideSummaryNameEditLink),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(BookingWidgetKeys.rideSummaryNameEditLink));
+    await tester.pumpAndSettle();
+    expect(field(BookingWidgetKeys.rideSummaryNameField).readOnly, isFalse);
+    expect(find.byKey(BookingWidgetKeys.rideSummaryNameEditLink), findsNothing);
+  });
+
+  testWidgets('Ride Summary shows the booked hours (hourly)', (tester) async {
+    await setUpAuthScreens();
+    await tester.pumpWidget(
+      authApp(
+        RideSummaryScreen(
+          args: RideSummaryArgs(
+            draft: BookingDraft(
+              type: BookingType.hourly,
+              pickup: _draft.pickup,
+              bookedHours: 3,
+              scheduledAt: _pickupAt,
+            ),
+            vehicle: FakeVehicleOptions.options.last,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(BookingWidgetKeys.rideSummaryHoursRow), findsOneWidget);
+    expect(find.text('3 hours'), findsOneWidget);
+    expect(
+      find.byKey(BookingWidgetKeys.rideSummaryBoosterSeatRow),
+      findsNothing,
+    );
   });
 
   testWidgets('Booking confirmation keys are wired', (tester) async {
@@ -213,18 +367,22 @@ void main() {
       authApp(
         BookingConfirmationScreen(
           args: BookingConfirmationArgs(
+            bookingId: 'fake-booking',
             vehicle: FakeVehicleOptions.options.last,
-            pickup: const PlaceAddress(
-              name: 'JFK Airport',
-              address: '',
-              point: FakeLocationService.here,
+            draft: BookingDraft(
+              type: BookingType.pointToPoint,
+              pickup: const PlaceAddress(
+                name: 'JFK Airport',
+                address: '',
+                point: FakeLocationService.here,
+              ),
+              dropOff: const PlaceAddress(
+                name: '24W, 24th Street',
+                address: '',
+                point: GeoPoint(40.74, -73.99),
+              ),
+              scheduledAt: DateTime(2026, 10, 13, 9),
             ),
-            dropOff: const PlaceAddress(
-              name: '24W, 24th Street',
-              address: '',
-              point: GeoPoint(40.74, -73.99),
-            ),
-            scheduledAt: DateTime(2026, 10, 13, 9),
           ),
         ),
       ),
@@ -233,6 +391,7 @@ void main() {
 
     for (final key in [
       BookingWidgetKeys.confirmationPage,
+      BookingWidgetKeys.confirmationBackButton,
       BookingWidgetKeys.confirmationTitleText,
       BookingWidgetKeys.confirmationRoute,
       BookingWidgetKeys.confirmationDateTimeText,
@@ -272,13 +431,18 @@ void main() {
       router.push<void>(
         BookingConfirmationScreen.routeName,
         extra: BookingConfirmationArgs(
+          bookingId: 'fake-booking',
           vehicle: FakeVehicleOptions.options.last,
-          pickup: const PlaceAddress(
-            name: 'JFK Airport',
-            address: '',
-            point: FakeLocationService.here,
+          draft: BookingDraft(
+            type: BookingType.hourly,
+            pickup: const PlaceAddress(
+              name: 'JFK Airport',
+              address: '',
+              point: FakeLocationService.here,
+            ),
+            bookedHours: 2,
+            scheduledAt: DateTime(2026, 10, 13, 9),
           ),
-          scheduledAt: DateTime(2026, 10, 13, 9),
         ),
       ),
     );
@@ -298,11 +462,16 @@ void main() {
     if (getIt.isRegistered<PickupDateTimeCubit>()) {
       await getIt.unregister<PickupDateTimeCubit>();
     }
-    getIt.registerFactory(() => PickupDateTimeCubit(now: () => now));
+    getIt.registerFactory(
+      () => PickupDateTimeCubit(
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+        now: () => now,
+      ),
+    );
     await tester.pumpWidget(
       authApp(
         PickupDateTimeScreen(
-          args: PickupDateTimeArgs(initial: DateTime(2026, 7, 20, 11)),
+          args: PickupDateTimeArgs(initial: DateTime(2026, 7, 20, 13)),
         ),
       ),
     );
@@ -327,15 +496,44 @@ void main() {
     final cubit = BlocProvider.of<PickupDateTimeCubit>(
       tester.element(find.byKey(BookingWidgetKeys.pickupDateTimeCalendar)),
     );
-    expect(cubit.state.selected, DateTime(2026, 7, 20, 11));
+    expect(cubit.state.selected, DateTime(2026, 7, 20, 13));
 
-    // Today offers only future slots; the past days can't be picked.
+    // Today offers only slots 2 h or more ahead; past days can't be picked.
     await tester.tap(find.byKey(CommonWidgetKeys.calendarDay('2026-07-18')));
     await tester.pumpAndSettle();
-    expect(cubit.state.slots.first, DateTime(2026, 7, 18, 10, 30));
-    expect(cubit.state.selected, DateTime(2026, 7, 18, 11));
+    expect(cubit.state.slots.first, DateTime(2026, 7, 18, 12, 30));
+    expect(cubit.state.selected, DateTime(2026, 7, 18, 13));
     await tester.tap(find.byKey(CommonWidgetKeys.calendarDay('2026-07-17')));
     await tester.pumpAndSettle();
     expect(cubit.state.day, DateTime(2026, 7, 18));
   });
 }
+
+final _draft = BookingDraft(
+  type: BookingType.pointToPoint,
+  pickup: const PlaceAddress(
+    name: 'Home',
+    address: '',
+    point: FakeLocationService.here,
+  ),
+  dropOff: const PlaceAddress(
+    name: 'TechHub',
+    address: '',
+    point: GeoPoint(40.64, -73.77),
+  ),
+  scheduledAt: _pickupAt,
+);
+
+final _pickupAt = DateTime(2026, 10, 13, 9);
+
+final _airportDraft = BookingDraft(
+  type: _draft.type,
+  pickup: _draft.pickup,
+  dropOff: _draft.dropOff,
+  scheduledAt: _pickupAt,
+  boosterSeat: true,
+  airportPickup: true,
+  airportTerminal: 'T4',
+  flightNumber: 'AA100',
+  meetAndGreet: true,
+);

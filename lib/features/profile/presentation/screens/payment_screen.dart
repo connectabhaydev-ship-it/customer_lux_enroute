@@ -15,6 +15,7 @@ import '../../../../injection_container.dart';
 import '../../domain/entities/add_card_result.dart';
 import '../../domain/entities/payment_method_entity.dart';
 import '../bloc/payment_methods/payment_methods_cubit.dart';
+import '../widgets/payment_card_text.dart';
 import 'card_details_screen.dart';
 
 /// Payment: saved cards (network · funding, masked number, "Default"
@@ -137,7 +138,6 @@ class _CardTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final funding = card.funding;
     return AppTile(
       key: ProfileWidgetKeys.paymentCardTile(card.id),
       shape: AppTileShape.card,
@@ -145,11 +145,8 @@ class _CardTile extends StatelessWidget {
       // TODO(icon): card network logos (visa, mastercard, amex, discover,
       // other), picked by card.scheme.
       leading: const AppIconBox(child: SizedBox.shrink()),
-      title: funding == null
-          ? card.scheme.label(l10n)
-          : '${card.scheme.label(l10n)} ${AppStrings.dotSeparator} '
-                '${funding.label(l10n)}',
-      subtitle: '${AppStrings.maskedCardPrefix}${card.last4}',
+      title: card.title(l10n),
+      subtitle: card.maskedLabel,
       trailing: PressableContainer(
         key: ProfileWidgetKeys.paymentCardMoreButton(card.id),
         tooltip: l10n.kMoreOptions,
@@ -185,7 +182,7 @@ class _CardTile extends StatelessWidget {
       tone: AppDialogTone.accent,
       ringedIcon: false,
       title: card.scheme.label(l10n),
-      message: '${AppStrings.maskedCardPrefix}${card.last4}',
+      message: card.maskedLabel,
       confirmLabel: l10n.kSetAsDefault,
       secondaryLabel: l10n.kRemoveCard,
       confirmKey: ProfileWidgetKeys.paymentCardSetDefaultItem(card.id),

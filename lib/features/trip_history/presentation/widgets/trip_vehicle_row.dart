@@ -37,27 +37,30 @@ class TripVehicleRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(trip.vehicleType, style: text.headlineSmall),
-              AppSpacing.vGapXxs,
-              Row(
-                children: [
-                  UniversalImage(
-                    path: Assets.svgs.clock.path,
-                    width: AppSizes.iconXs,
-                    height: AppSizes.iconXs,
-                    color: muted,
-                  ),
-                  AppSpacing.hGapXs,
-                  Flexible(
-                    child: Text(
-                      context.l10n.kTripDurationDistance(
-                        trip.durationMinutes,
-                        NumberFormat('#,##0.#').format(trip.distanceKm),
-                      ),
-                      style: text.bodyMedium?.copyWith(color: muted),
+              // Hidden while unknown (a booking before the API sends them).
+              if (trip.durationMinutes > 0 || trip.distanceKm > 0) ...[
+                AppSpacing.vGapXxs,
+                Row(
+                  children: [
+                    UniversalImage(
+                      path: Assets.svgs.clock.path,
+                      width: AppSizes.iconXs,
+                      height: AppSizes.iconXs,
+                      color: muted,
                     ),
-                  ),
-                ],
-              ),
+                    AppSpacing.hGapXs,
+                    Flexible(
+                      child: Text(
+                        context.l10n.kTripDurationDistance(
+                          trip.durationMinutes,
+                          NumberFormat('#,##0.#').format(trip.distanceKm),
+                        ),
+                        style: text.bodyMedium?.copyWith(color: muted),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ],
           ),
         ),

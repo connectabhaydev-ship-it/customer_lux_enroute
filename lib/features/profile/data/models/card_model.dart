@@ -1,11 +1,11 @@
 import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
+import '../../../../core/utils/json_utils.dart';
 import '../../domain/entities/payment_method_entity.dart';
 
 /// A card in `GET /api/card` → `data.cardList[]` and `POST /api/card` →
-/// `data`. Unused fields (`userId`, `status`, dates, Stripe customer and
-/// payment-method ids) are not kept on the device.
+/// `data`. Held in memory only (cards are never cached).
 @immutable
 class CardModel extends PaymentMethodEntity {
   const CardModel({
@@ -17,6 +17,12 @@ class CardModel extends PaymentMethodEntity {
     super.expiryMonth,
     super.expiryYear,
     super.isDefault,
+    super.userId,
+    super.stripeCustomerId,
+    super.paymentMethodId,
+    super.status,
+    super.createdAt,
+    super.insertedAt,
   });
 
   factory CardModel.fromJson(Map<String, dynamic> json) => CardModel(
@@ -25,11 +31,14 @@ class CardModel extends PaymentMethodEntity {
     scheme: CardScheme.fromName(json['cardScheme'] as String?),
     funding: CardFunding.tryParse(json['cardType'] as String?),
     holderName: json['nameOnCard'] as String?,
-    expiryMonth: _int(json['expiryMonth']),
-    expiryYear: _int(json['expiryYear']),
-    isDefault: json['isDefault'] == true,
+    expiryMonth: JsonUtils.toInt(json['expiryMonth']),
+    expiryYear: JsonUtils.toInt(json['expiryYear']),
+    isDefault: JsonUtils.toBool(json['isDefault']),
+    userId: JsonUtils.toText(json['userId']),
+    stripeCustomerId: JsonUtils.toText(json['stripeCustomerId']),
+    paymentMethodId: JsonUtils.toText(json['paymentMethodId']),
+    status: JsonUtils.toText(json['status']),
+    createdAt: JsonUtils.toDate(json['creationDate']),
+    insertedAt: JsonUtils.fromEpochSeconds(json['insertDate']),
   );
-
-  static int? _int(Object? value) =>
-      value is num ? value.toInt() : int.tryParse('${value ?? ''}');
 }

@@ -9,6 +9,7 @@ import '../../../features/home/presentation/screens/home_screen.dart';
 import '../../../features/splash/presentation/screens/splash_screen.dart';
 import '../../../injection_container.dart';
 import '../auth_service/base_auth_service.dart';
+import 'focus_reset_observer.dart';
 import 'route_logger.dart';
 
 /// Single app router. Features expose their routes (e.g. [AuthRoutes]);
@@ -18,6 +19,7 @@ final GoRouter router = RouteLogger.attach(
   GoRouter(
     navigatorKey: navigationService.navigatorStateKey,
     initialLocation: SplashScreen.routeName,
+    observers: [FocusResetObserver()],
     refreshListenable: getIt<BaseAuthService>().authState,
     redirect: (_, state) => authRedirect(
       location: state.matchedLocation,

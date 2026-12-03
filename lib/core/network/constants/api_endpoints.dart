@@ -41,6 +41,23 @@ abstract final class ApiEndpoints {
   static const String setDefaultCard = '/api/card/default';
   static String cardById(String id) => '$cards/$id';
 
+  // ── Vehicles ──
+  /// `POST`: vehicles with the estimated amount for the trip in the body.
+  static const String vehicleSummary = '/api/vehicle/summary';
+
+  // ── Bookings ──
+  /// `POST` creates a booking.
+  static const String bookings = '/api/booking';
+
+  /// `POST`: estimated amount for a trip on one vehicle (create-booking body).
+  static const String estimateFare = '/api/booking/calculate/estimated/amount';
+
+  /// Earliest / latest pickup time (public).
+  static const String bookingTimeRange = '/api/booking/valid/time/range';
+
+  /// `GET` previews the cancellation charges, `POST` cancels.
+  static const String cancelBooking = '/api/booking/cancel';
+
   // ── File upload (public) ──
   static const String imageUpload = '/api/s3upload/image-upload';
 
@@ -55,6 +72,7 @@ abstract final class ApiEndpoints {
     register,
     checkUserAvailability,
     imageUpload,
+    bookingTimeRange,
   };
 
   // ── Auth (placeholder until integrated — docs/plans/auth_plan.md) ──

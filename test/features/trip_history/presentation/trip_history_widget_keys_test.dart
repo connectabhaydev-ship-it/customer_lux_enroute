@@ -1,7 +1,9 @@
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/trip_history/data/models/trip_model.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_state.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/cancel_trip_screen.dart';
@@ -14,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import '../../../support/auth_test_harness.dart';
+import '../../../support/fake_booking_repository.dart';
 import '../../../support/in_memory_hydrated_storage.dart';
 
 TripEntity trip(String id, TripStatus status, {num? amountPaid}) => TripEntity(
@@ -33,7 +36,13 @@ TripEntity trip(String id, TripStatus status, {num? amountPaid}) => TripEntity(
 Future<void> pumpScreen(WidgetTester tester, TripHistoryState state) async {
   await getIt.reset();
   HydratedBloc.storage = InMemoryHydratedStorage();
-  getIt.registerFactory(() => TripHistoryCubit(state));
+  getIt
+    ..registerFactory(() => TripHistoryCubit(state))
+    ..registerFactory(
+      () => CancelTripCubit(
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+      ),
+    );
   await tester.pumpWidget(authApp(const TripHistoryScreen()));
   await tester.pumpAndSettle();
 }

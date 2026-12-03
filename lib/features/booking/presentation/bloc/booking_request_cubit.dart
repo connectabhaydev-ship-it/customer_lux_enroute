@@ -27,6 +27,10 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
   /// The map's focus button: the customer's current position.
   Future<GeoPoint?> myLocation() => _location.currentLocation();
 
+  /// Where the map opens: the pickup, else the position Home already read,
+  /// so the map doesn't start on the default city and then jump.
+  GeoPoint? get mapStart => state.pickup?.point ?? _location.cachedLocation;
+
   /// Sets the pickup to the current location, reusing the one Home already
   /// read (address looked up; the field shows "Current Location" if that
   /// fails). [BookingRequestState.locatingPickup] is true meanwhile.
@@ -78,10 +82,23 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
 
   void setScheduledAt(DateTime at) => emit(state.copyWith(scheduledAt: at));
 
+  void setBookedHours(int hours) => emit(state.copyWith(bookedHours: hours));
+
+  /// Continue was tapped: fields show their errors from now on.
+  void showErrors() => emit(state.copyWith(showErrors: true));
+
   void setBoosterSeat(bool value) => emit(state.copyWith(boosterSeat: value));
 
   void setAirportPickup(bool value) =>
       emit(state.copyWith(airportPickup: value));
+
+  void setAirportTerminal(String value) =>
+      emit(state.copyWith(airportTerminal: value));
+
+  void setFlightNumber(String value) =>
+      emit(state.copyWith(flightNumber: value));
+
+  void setMeetAndGreet(bool value) => emit(state.copyWith(meetAndGreet: value));
 
   /// Route for point-to-point rides with both places; none otherwise.
   Future<void> _loadRoute() async {

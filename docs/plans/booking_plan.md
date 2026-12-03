@@ -25,3 +25,16 @@ Date: 2026-12-02 · Branch: `feature/2026-12-02-home` · Status: **Where to? scr
 ## Pickup date (2026-12-02)
 - `/booking/date-time` (`PickupDateTimeScreen`, `PickupDateTimeArgs`), opened by the Where to? date field: "Book a Car" card, `AppCalendar`, time-slot chips (`AppConstants.pickupSlotInterval`, future only), Event line, Schedule → returns the `DateTime`; the field shows it. `FakePickupTime` removed.
 - `PickupDateTimeCubit` (cache: off). Open: booking window limit (`lastDate`), slot availability from the API.
+
+## Booking API integration (2026-12-03)
+- Goal: wire the booking flow to `/api/booking` + `/api/vehicle/summary` (Postman "6. Bookings", "5. Vehicles" + the Cards & Bookings guide). Pickup/Drop-off and Hourly.
+- Data/domain: `BookingRemoteDataSource` → `BookingRepository` → `BookingUseCase` (window, vehicles with prices, create, cancellation preview, cancel). Book Now takes the rider's default card (`CardUseCase`); no card → Payment screen.
+- Where to?: Hours picker (2 / 3 / 4 h, `AppOptionSheet`), early-end warning for hourly, form validation (places, hours, date & time, airport terminal + flight number when airport pickup).
+- Pickup date: earliest / latest day from `GET /api/booking/valid/time/range` (fallback 2 h / 60 days).
+- Cancel Ride: shows the server's cancellation message, then `POST /api/booking/cancel`.
+- Open: response samples (create, vehicle summary, window, cancel preview): parsing follows the docs until they arrive; distance on Choose your Ride; booking list / details; extend hours; update destination; coupons.
+
+## Ride Summary + fare estimates (2026-12-03)
+- Choose your Ride (offline-first, cached catalogue + silent refresh): fares from `POST /api/booking/calculate/estimated/amount`, one call per vehicle (vehicle summary has no fare); button "Continue" → `/booking/vehicle/summary`.
+- Ride Summary (`RideSummaryScreen`, `RideSummaryArgs`, `RideSummaryCubit`): vehicle / time / route card, customer name + notes (Edit focuses), booster seat, card radio list + Add card, Continue → create booking → confirmation.
+- Open: estimated time / distance: will come from the Google Maps APIs (Directions / Distance Matrix), not the backend; card network logos, what the customer name is for (sent as `meetAndGreetUserName` with Meet & Greet).

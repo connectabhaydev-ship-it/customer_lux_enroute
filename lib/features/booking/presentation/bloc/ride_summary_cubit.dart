@@ -1,0 +1,123 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/localization/app_l10n.dart';
+import '../../../../core/network/network.dart';
+import '../../../auth/domain/use_cases/auth_use_case.dart';
+import '../../../profile/domain/entities/payment_method_entity.dart';
+import '../../../profile/domain/use_cases/card_use_case.dart';
+import '../../domain/entities/booking_draft.dart';
+import '../../domain/entities/create_booking_params.dart';
+import '../../domain/use_cases/booking_use_case.dart';
+import 'ride_summary_state.dart';
+
+/// Ride Summary: loads the rider's cards (the default selected), then
+/// Continue books the vehicle on the selected card. A booking the server
+/// returns as `cancelled` means the fare couldn't be held on the card.
+// cache: off — payment details are sensitive, and booking is a payment
+class RideSummaryCubit extends Cubit<RideSummaryState> {
+  RideSummaryCubit({
+    required BookingUseCase bookingUseCase,
+    required CardUseCase cardUseCase,
+    required AuthUseCase authUseCase,
+  }) : _bookings = bookingUseCase,
+       _cards = cardUseCase,
+       _auth = authUseCase,
+       super(const RideSummaryState());
+
+  final BookingUseCase _bookings;
+  final CardUseCase _cards;
+  final AuthUseCase _auth;
+
+  /// The signed-in rider's name, the customer name's starting text.
+  String get customerName => _auth.currentUser?.fullName ?? '';
+
+  Future<void> loadCards() async {
+    if (state.cardsStatus.isLoading) return;
+    emit(state.copyWith(cardsStatus: ApiStatus.loading, clearError: true));
+    final result = await _cards.getCards();
+    if (isClosed) return;
+    result.fold(
+      (e) => emit(
+        state.copyWith(cardsStatus: ApiStatus.error, errorMessage: _message(e)),
+      ),
+      (cards) => emit(
+        state.copyWith(
+          cards: cards,
+          cardsStatus: ApiStatus.success,
+          selectedCardId:
+              state.selectedCardId ??
+              cards.where((c) => c.isDefault).firstOrNull?.id ??
+              cards.firstOrNull?.id,
+        ),
+      ),
+    );
+  }
+
+  /// A card saved from Add Card: shown first and selected (no refetch);
+  /// reloads when the response had no card.
+  Future<void> cardAdded(PaymentMethodEntity? card) async {
+    if (card == null) return loadCards();
+    emit(
+      state.copyWith(
+        cards: [card, ...state.cards.where((c) => c.id != card.id)],
+        selectedCardId: card.id,
+      ),
+    );
+  }
+
+  void selectCard(String id) => emit(state.copyWith(selectedCardId: id));
+
+  /// Creates the booking with the Ride Summary customer name and note.
+  Future<void> book(
+    BookingDraft draft, {
+    required String vehicleId,
+    required String customerName,
+    required String note,
+  }) async {
+    if (state.bookingStatus.isLoading) return;
+    final cardId = state.selectedCardId;
+    if (cardId == null) {
+      return emit(
+        state.copyWith(
+          bookingStatus: ApiStatus.error,
+          errorMessage: appL10n.kAddCardToBook,
+        ),
+      );
+    }
+    emit(state.copyWith(bookingStatus: ApiStatus.loading, clearError: true));
+    final result = await _bookings.createBooking(
+      CreateBookingParams(
+        draft: draft.copyWith(note: note, meetAndGreetName: customerName),
+        vehicleId: vehicleId,
+        cardId: cardId,
+      ),
+    );
+    if (isClosed) return;
+    result.fold(
+      (e) => emit(
+        state.copyWith(
+          bookingStatus: ApiStatus.error,
+          errorMessage: _message(e),
+        ),
+      ),
+      (created) {
+        final booking = created.booking;
+        if (booking.status?.isCancelled ?? false) {
+          return emit(
+            state.copyWith(
+              bookingStatus: ApiStatus.error,
+              errorMessage: appL10n.kCardHoldFailed,
+            ),
+          );
+        }
+        emit(
+          state.copyWith(bookingStatus: ApiStatus.success, booking: booking),
+        );
+      },
+    );
+  }
+
+  /// Null for a cancelled request (nothing to show).
+  static String? _message(Exception e) =>
+      e is RequestCancelledException ? null : e.toString();
+}
