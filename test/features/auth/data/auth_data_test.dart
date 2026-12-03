@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:customer_lux_enroute/config/env/env.dart';
-import 'package:customer_lux_enroute/core/constants/app_constants.dart';
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
@@ -24,8 +23,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 
+import '../../../support/fake_app_badge_service.dart';
 import '../../../support/fake_env_values.dart';
 import '../../../support/fake_http_adapter.dart';
+import '../../../support/fake_notification_service.dart';
 import '../../../support/in_memory_hydrated_storage.dart';
 
 const _session = SessionModel(
@@ -101,6 +102,7 @@ void main() {
   AuthService service(FakeHttpAdapter adapter) => AuthService(
     local,
     storage,
+    FakeAppBadgeService(),
     refreshDio: Dio()..httpClientAdapter = adapter,
   );
 
@@ -168,6 +170,7 @@ void main() {
         AuthRemoteDataSourceImpl(
           DioApiService(dio: Dio()..httpClientAdapter = adapter),
           const _FakeAppInfo(),
+          FakeNotificationService(),
         );
     const params = LoginParams(email: ' dev@x.co ', password: 'Secret#1');
     const body = {
@@ -197,6 +200,7 @@ void main() {
         expect(adapter.requests.single.data, {
           'email': 'dev@x.co',
           'password': 'Secret#1',
+          'deviceToken': 'fcm-token',
           'version': '1.2.3',
         });
         expect(session.accessToken, 'jwt-1');
@@ -304,7 +308,7 @@ void main() {
           'mobile': '+15551234567',
           'password': 'Secret#1',
           'otpToken': 482913,
-          'deviceToken': AppConstants.placeholderDeviceToken,
+          'deviceToken': 'fcm-token',
           'version': '1.2.3',
         });
       },

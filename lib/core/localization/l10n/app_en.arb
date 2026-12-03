@@ -353,5 +353,21 @@
         "type": "String"
       }
     }
+  },
+  "kNotificationChannelBookings": "Ride updates",
+  "@kNotificationChannelBookings": {
+    "description": "System notification settings: name of the channel for ride updates."
+  },
+  "kNotificationChannelBookingsDescription": "Driver assigned, arrival and trip status updates.",
+  "@kNotificationChannelBookingsDescription": {
+    "description": "System notification settings: description of the ride updates channel."
+  },
+  "kNotificationChannelGeneral": "General",
+  "@kNotificationChannelGeneral": {
+    "description": "System notification settings: name of the channel for other notifications."
+  },
+  "kNotificationChannelGeneralDescription": "Account updates, offers and announcements.",
+  "@kNotificationChannelGeneralDescription": {
+    "description": "System notification settings: description of the general channel."
   }
 }

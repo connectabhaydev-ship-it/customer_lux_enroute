@@ -1629,6 +1629,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow location access so we can set your pickup to where you are.'**
   String get kLocationPermissionMessage;
+
+  /// System notification settings: name of the channel for ride updates.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride updates'**
+  String get kNotificationChannelBookings;
+
+  /// System notification settings: description of the ride updates channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver assigned, arrival and trip status updates.'**
+  String get kNotificationChannelBookingsDescription;
+
+  /// System notification settings: name of the channel for other notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get kNotificationChannelGeneral;
+
+  /// System notification settings: description of the general channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account updates, offers and announcements.'**
+  String get kNotificationChannelGeneralDescription;
 }
 
 class _AppLocalizationsDelegate

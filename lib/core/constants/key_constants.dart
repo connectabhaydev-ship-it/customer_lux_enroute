@@ -10,6 +10,12 @@ abstract final class KeyConstants {
   /// Signed-in session (tokens + user) as JSON.
   static const String authSession = 'auth_session';
 
+  // ── Local storage keys ──
+
+  /// Id of the local notification whose launch was last handled, so a
+  /// stale launch on a later cold start isn't opened again.
+  static const String lastOpenedNotificationId = 'last_opened_notification_id';
+
   // ── Local storage folders (under the app-support directory) ──
 
   /// Hive files backing `HiveStorageService` (local box).

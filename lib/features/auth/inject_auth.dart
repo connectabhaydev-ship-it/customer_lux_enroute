@@ -21,7 +21,7 @@ void injectAuth() {
       () => AuthLocalDataSourceImpl(getIt()),
     )
     ..registerSingletonAsync<AuthService>(() async {
-      final service = AuthService(getIt(), getIt());
+      final service = AuthService(getIt(), getIt(), getIt());
       await service.init();
       return service;
     }, dependsOn: [BaseStorageService])
@@ -30,7 +30,7 @@ void injectAuth() {
       dependsOn: [AuthService],
     )
     ..registerLazySingleton<AuthRemoteDataSource>(
-      () => AuthRemoteDataSourceImpl(getIt(), getIt()),
+      () => AuthRemoteDataSourceImpl(getIt(), getIt(), getIt()),
     )
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(remote: getIt(), authService: getIt()),
