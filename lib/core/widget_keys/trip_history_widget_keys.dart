@@ -181,6 +181,12 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_cancelRide_backToPastButton',
   );
 
+  // ── Screen: Trip Loading | lib/features/trip_history/presentation/widgets/trip_scope.dart
+  /// Page root (trip opened from a notification, loading) | Scaffold | wait | added 2026-12-03
+  static const tripLoadingPage = ValueKey<String>(
+    'tripHistory_tripLoading_page',
+  );
+
   // ── Screen: Ride Support | lib/features/trip_history/presentation/screens/ride_support_screen.dart
   /// Page root | Scaffold | wait | added 2026-12-02
   static const supportPage = ValueKey<String>('tripHistory_rideSupport_page');

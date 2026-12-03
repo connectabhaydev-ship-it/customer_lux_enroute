@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +18,7 @@ import '../../../../injection_container.dart';
 import '../args/choose_location_args.dart';
 import '../bloc/choose_location_cubit.dart';
 import '../bloc/choose_location_state.dart';
+import '../widgets/recent_destinations.dart';
 import 'booking_request_screen.dart';
 import 'choose_on_map_screen.dart';
 
@@ -33,9 +36,11 @@ class ChooseLocationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-          getIt<ChooseLocationCubit>()
-            ..start(pickup: args.pickup, dropOff: args.dropOff),
+      create: (_) {
+        final cubit = getIt<ChooseLocationCubit>();
+        unawaited(cubit.start(pickup: args.pickup, dropOff: args.dropOff));
+        return cubit;
+      },
       child: _ChooseLocationView(args: args),
     );
   }
@@ -210,7 +215,22 @@ class _ChooseLocationViewState extends State<_ChooseLocationView> {
             builder: (context, state) => AppAnimatedSwitcher(
               child: state.searching
                   ? _Suggestions(state: state, onTap: _chooseSuggestion)
-                  : _RecentDestinations(places: state.recent, onTap: _choose),
+                  : RecentDestinations(
+                      places: state.recent,
+                      titleKey: BookingWidgetKeys.recentDestinationsText,
+                      tileKey: (place) =>
+                          BookingWidgetKeys.recentDestinationTile(
+                            place.placeId ?? place.label,
+                          ),
+                      onTap: _choose,
+                      onLongPress: (place) {
+                        final cubit = context.read<ChooseLocationCubit>();
+                        confirmRemoveRecentDestination(
+                          context,
+                          onRemove: () => cubit.removeRecent(place),
+                        );
+                      },
+                    ),
             ),
           ),
         ],
@@ -298,42 +318,6 @@ class _Suggestions extends StatelessWidget {
             title: suggestion.title,
             subtitle: suggestion.subtitle,
             onTap: () => onTap(suggestion),
-          ),
-          AppSpacing.vGapSmd,
-        ],
-      ],
-    );
-  }
-}
-
-class _RecentDestinations extends StatelessWidget {
-  const _RecentDestinations({required this.places, required this.onTap});
-
-  final List<PlaceAddress> places;
-  final ValueChanged<PlaceAddress> onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    if (places.isEmpty) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          context.l10n.kRecentDestinations,
-          key: BookingWidgetKeys.recentDestinationsText,
-          style: context.text.titleLarge,
-        ),
-        AppSpacing.vGapMd,
-        for (final place in places) ...[
-          AppTile(
-            key: BookingWidgetKeys.recentDestinationTile(
-              place.placeId ?? place.label,
-            ),
-            leading: UniversalImage(path: Assets.svgs.locationPin.path),
-            leadingSize: AppSizes.iconSm,
-            title: place.name,
-            subtitle: place.address,
-            onTap: () => onTap(place),
           ),
           AppSpacing.vGapSmd,
         ],

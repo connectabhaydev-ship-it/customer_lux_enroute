@@ -1,25 +1,48 @@
+import 'dart:async';
+
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import '../../../../core/services/location_service/base_location_service.dart';
 import '../../../../core/services/location_service/geo_point.dart';
+import '../../../../core/services/maps_service/place_address.dart';
 import '../../../auth/domain/use_cases/auth_use_case.dart';
+import '../../../booking/domain/use_cases/booking_use_case.dart';
 import '../../data/models/saved_place_model.dart';
 import 'home_state.dart';
 
-/// Home tab: the user's first name (from the session) and saved places
-/// (cached so the tab opens with the last data).
+/// Home tab: the user's first name (from the session), saved places
+/// (cached so the tab opens with the last data) and recent destinations
+/// (stored locally, kept in step with every booking and removal).
 class HomeCubit extends HydratedCubit<HomeState> {
   HomeCubit({
     required AuthUseCase authUseCase,
     required BaseLocationService locationService,
+    required BookingUseCase bookingUseCase,
     HomeState? initialState,
   }) : _location = locationService,
+       _bookings = bookingUseCase,
        super(initialState ?? const HomeState()) {
     // The name comes from the session, never from the cache.
     emit(state.copyWith(firstName: _firstName(authUseCase)));
+    _recentChanges = _bookings.recentDropOffChanges.listen(
+      (recent) => emit(state.copyWith(recent: recent)),
+    );
   }
 
   final BaseLocationService _location;
+  final BookingUseCase _bookings;
+  late final StreamSubscription<List<PlaceAddress>> _recentChanges;
+
+  /// Reads the stored recent destinations (the tab's first open).
+  Future<void> loadRecent() async {
+    final recent = await _bookings.getRecentDropOffs();
+    if (!isClosed) emit(state.copyWith(recent: recent));
+  }
+
+  /// Removes [place] from the recent destinations (Home updates from the
+  /// change stream).
+  Future<void> removeRecent(PlaceAddress place) =>
+      _bookings.removeRecentDropOff(place);
 
   /// Centres the map on the customer once (asks for the location
   /// permission).
@@ -61,4 +84,10 @@ class HomeCubit extends HydratedCubit<HomeState> {
       for (final p in state.savedPlaces) SavedPlaceModel.fromEntity(p).toJson(),
     ],
   };
+
+  @override
+  Future<void> close() async {
+    await _recentChanges.cancel();
+    return super.close();
+  }
 }

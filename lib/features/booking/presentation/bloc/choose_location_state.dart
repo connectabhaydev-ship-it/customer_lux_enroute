@@ -29,13 +29,14 @@ class ChooseLocationState extends Equatable {
   ChooseLocationState copyWith({
     PlaceAddress? pickup,
     PlaceAddress? dropOff,
+    List<PlaceAddress>? recent,
     List<PlaceSuggestion>? suggestions,
     bool? searching,
     ApiStatus? searchStatus,
   }) => ChooseLocationState(
     pickup: pickup ?? this.pickup,
     dropOff: dropOff ?? this.dropOff,
-    recent: recent,
+    recent: recent ?? this.recent,
     suggestions: suggestions ?? this.suggestions,
     searching: searching ?? this.searching,
     searchStatus: searchStatus ?? this.searchStatus,

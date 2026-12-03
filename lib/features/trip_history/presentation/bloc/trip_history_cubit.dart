@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart' show Either;
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/network/network.dart';
+import '../../../booking/domain/entities/booking_entity.dart';
+import '../../../booking/domain/use_cases/booking_updates_use_case.dart';
 import '../../../booking/domain/use_cases/booking_use_case.dart';
 import '../../data/models/trip_model.dart';
 import '../../domain/entities/trip_entity.dart';
@@ -11,15 +15,21 @@ import 'trip_history_state.dart';
 
 /// Upcoming and past trips, cached so the tab opens with the last data, then
 /// refreshed silently from `GET /api/booking` (upcoming =
-/// `presentAndFuture`, past = `past`; first page each).
+/// `presentAndFuture`, past = `past`; first page each). A booking that
+/// changes (push) is replaced in place from [BookingUpdatesUseCase], never by
+/// reloading the lists.
 class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
   TripHistoryCubit({
     required BookingUseCase bookingUseCase,
+    required BookingUpdatesUseCase bookingUpdates,
     TripHistoryState? initialState,
   }) : _bookings = bookingUseCase,
-       super(initialState ?? const TripHistoryState());
+       super(initialState ?? const TripHistoryState()) {
+    _updatesSub = bookingUpdates.updates.listen(_onBookingUpdated);
+  }
 
   final BookingUseCase _bookings;
+  late final StreamSubscription<BookingEntity> _updatesSub;
 
   /// Loads both lists in parallel: once when the tab is first opened, and
   /// silently on pull to refresh. Shown trips stay until the new ones arrive
@@ -61,6 +71,28 @@ class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
         for (final booking in page.bookings) ?TripModel.fromBooking(booking),
       ],
     );
+  }
+
+  /// Puts the changed trip where its status belongs: replaced in place in
+  /// its list, else moved to the top of the other one (Upcoming ↔ Past). A
+  /// trip not shown yet (e.g. just assigned) is added at the top.
+  void _onBookingUpdated(BookingEntity booking) {
+    final trip = TripModel.fromBooking(booking);
+    if (trip == null || isClosed) return;
+    final upcoming = [...state.upcoming]..removeWhere((t) => t.id == trip.id);
+    final past = [...state.past]..removeWhere((t) => t.id == trip.id);
+    final (from, into) = trip.status.isUpcoming
+        ? (state.upcoming, upcoming)
+        : (state.past, past);
+    final index = from.indexWhere((t) => t.id == trip.id);
+    into.insert(index < 0 ? 0 : index, trip);
+    emit(state.copyWith(upcoming: upcoming, past: past));
+  }
+
+  @override
+  Future<void> close() async {
+    await _updatesSub.cancel();
+    return super.close();
   }
 
   /// Restores the trips only (no status or error).

@@ -2,7 +2,7 @@
 
 Generated 2026-12-03 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**247 keys** · 19 of them are key builders that end with an id (shown as `<id>`).
+**250 keys** · 20 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -49,9 +49,12 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-03 | added | `booking_rideSummary_cardTile_<cardId>` | Booking | Ride Summary | Saved card row (tap selects it; radio on the end) | `AppTile` | tap | `BookingWidgetKeys.rideSummaryCardTile(String cardId)` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_continueButton` | Booking | Ride Summary | Continue (creates the booking) | `AppButton` | tap | `BookingWidgetKeys.rideSummaryContinueButton` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_confirmation_homeButton` | Booking | Booking confirmation | "Back to Home" | `AppButton` | tap | `BookingWidgetKeys.confirmationHomeButton` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-03 | added | `home_home_recentDestinationsText` | Home | Home | "Recent Destinations" title | `Text` | read | `HomeWidgetKeys.recentDestinationsText` | `lib/features/home/presentation/screens/home_screen.dart` |
+| 2026-12-03 | added | `home_home_recentDestinationTile_<id>` | Home | Home | Recent destination by place id (long-press: remove) | `AppTile` | tap | `HomeWidgetKeys.recentDestinationTile(String id)` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-03 | added | `profile_payment_cardMoreButton_<id>` | Profile | Payment | ⋮ on a saved card row (opens the card's actions dialog) by card id | `PressableContainer` | tap | `ProfileWidgetKeys.paymentCardMoreButton(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-03 | added | `profile_payment_cardSetDefaultItem_<id>` | Profile | Payment | "Set as default" in a card's actions dialog by card id | `AppButton` | tap | `ProfileWidgetKeys.paymentCardSetDefaultItem(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-03 | added | `profile_payment_cardDefaultChip_<id>` | Profile | Payment | "Default" badge on the default card row by card id | `AppToneBadge` | read | `ProfileWidgetKeys.paymentCardDefaultChip(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-03 | added | `tripHistory_tripLoading_page` | Trip History | Trip Loading | Page root (trip opened from a notification, loading) | `Scaffold` | wait | `TripHistoryWidgetKeys.tripLoadingPage` | `lib/features/trip_history/presentation/widgets/trip_scope.dart` |
 | 2026-12-03 | removed (replaced by the Back to Home button) | `booking_confirmation_backButton` | Booking | Booking confirmation |  |  |  |  | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-03 | removed (Share Ride hidden for now) | `booking_confirmation_shareButton` | Booking | Booking confirmation |  |  |  |  | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-03 | removed (card options moved to a dialog) | `common_actionSheet_page` | Profile | Payment |  |  |  |  | `lib/features/profile/presentation/screens/payment_screen.dart` |
@@ -89,7 +92,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `booking_chooseLocation_mapButton` | Booking | Choose Locations | "Map" (open the pin picker) | `AppButton` | tap | `BookingWidgetKeys.chooseLocationMapButton` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-02 | added | `booking_chooseLocation_placeSuggestionTile_<placeId>` | Booking | Choose Locations | Search suggestion by place id | `AppTile` | tap | `BookingWidgetKeys.placeSuggestionTile(String placeId)` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-02 | added | `booking_chooseLocation_recentDestinationsText` | Booking | Choose Locations | "Recent Destinations" title | `Text` | read | `BookingWidgetKeys.recentDestinationsText` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
-| 2026-12-02 | added | `booking_chooseLocation_recentDestinationTile_<id>` | Booking | Choose Locations | Recent destination by place id | `AppTile` | tap | `BookingWidgetKeys.recentDestinationTile(String id)` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-02 | added | `booking_chooseLocation_recentDestinationTile_<id>` | Booking | Choose Locations | Recent destination by place id (long-press: remove) | `AppTile` | tap | `BookingWidgetKeys.recentDestinationTile(String id)` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-02 | added | `booking_chooseOnMap_page` | Booking | Choose on map | Page root | `Scaffold` | wait | `BookingWidgetKeys.chooseOnMapPage` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
 | 2026-12-02 | added | `booking_chooseOnMap_map` | Booking | Choose on map | Map | `AppMap` | drag | `BookingWidgetKeys.chooseOnMapMap` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
 | 2026-12-02 | added | `booking_chooseOnMap_pin` | Booking | Choose on map | Centre pin | `SizedBox` | read | `BookingWidgetKeys.chooseOnMapPin` | `lib/features/booking/presentation/screens/choose_on_map_screen.dart` |
@@ -519,7 +522,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Map" (open the pin picker) | `AppButton` | tap | `booking_chooseLocation_mapButton` | `BookingWidgetKeys.chooseLocationMapButton` |
 | Search suggestion by place id | `AppTile` | tap | `booking_chooseLocation_placeSuggestionTile_<placeId>` | `BookingWidgetKeys.placeSuggestionTile(String placeId)` |
 | "Recent Destinations" title | `Text` | read | `booking_chooseLocation_recentDestinationsText` | `BookingWidgetKeys.recentDestinationsText` |
-| Recent destination by place id | `AppTile` | tap | `booking_chooseLocation_recentDestinationTile_<id>` | `BookingWidgetKeys.recentDestinationTile(String id)` |
+| Recent destination by place id (long-press: remove) | `AppTile` | tap | `booking_chooseLocation_recentDestinationTile_<id>` | `BookingWidgetKeys.recentDestinationTile(String id)` |
 
 ### Choose on map
 
@@ -625,6 +628,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Where to?" title | `Text` | read | `home_home_whereToText` | `HomeWidgetKeys.whereToText` |
 | "Enter DropOff Location" field (read-only, rotating hints) | `AnimatedHintField` | tap | `home_home_dropOffField` | `HomeWidgetKeys.dropOffField` |
 | Saved place by place id | `AppTile` | tap | `home_home_savedPlaceTile_<id>` | `HomeWidgetKeys.savedPlaceTile(String id)` |
+| "Recent Destinations" title | `Text` | read | `home_home_recentDestinationsText` | `HomeWidgetKeys.recentDestinationsText` |
+| Recent destination by place id (long-press: remove) | `AppTile` | tap | `home_home_recentDestinationTile_<id>` | `HomeWidgetKeys.recentDestinationTile(String id)` |
 
 ## Profile
 
@@ -801,6 +806,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Keep my ride" (back to details) | `AppButton` | tap | `tripHistory_cancelRide_keepRideButton` | `TripHistoryWidgetKeys.cancelKeepRideButton` |
 | "Confirm Cancellation" (opens the confirm dialog) | `AppButton` | tap | `tripHistory_cancelRide_confirmButton` | `TripHistoryWidgetKeys.cancelConfirmButton` |
 | "Back to past rides" (cancelled view; Trip History, Past tab) | `AppButton` | tap | `tripHistory_cancelRide_backToPastButton` | `TripHistoryWidgetKeys.cancelBackToPastButton` |
+
+### Trip Loading
+
+`lib/features/trip_history/presentation/widgets/trip_scope.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root (trip opened from a notification, loading) | `Scaffold` | wait | `tripHistory_tripLoading_page` | `TripHistoryWidgetKeys.tripLoadingPage` |
 
 ### Ride Support
 

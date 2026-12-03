@@ -27,6 +27,12 @@ void main() {
     airportPickup: true,
     meetAndGreet: true,
   );
+  BookingDraft transfer(PlaceAddress dropOff) => BookingDraft(
+    type: BookingType.pointToPoint,
+    pickup: draft.pickup,
+    dropOff: dropOff,
+    scheduledAt: draft.scheduledAt,
+  );
   const other = PaymentMethodEntity(id: 'card-1', maskedCard: 'xxxx-1111');
   const defaultCard = PaymentMethodEntity(
     id: 'card-2',
@@ -68,6 +74,48 @@ void main() {
     expect(params.draft.boosterSeat, draft.boosterSeat);
     expect(params.draft.note, 'Gate 2');
     expect(params.draft.meetAndGreetName, 'Ann');
+    await c.close();
+  });
+
+  test('a booked ride saves its drop-off for suggestions', () async {
+    const dropOff = PlaceAddress(
+      placeId: 'jfk',
+      name: 'JFK Airport',
+      address: 'Queens',
+      point: FakeLocationService.here,
+    );
+    final bookings = FakeBookingRepository();
+    final c = cubit(bookings);
+    await c.loadCards();
+    await c.book(
+      transfer(dropOff),
+      vehicleId: 'v1',
+      customerName: 'Ann',
+      note: '',
+    );
+    expect(bookings.recentDropOffs, [dropOff]);
+    await c.close();
+  });
+
+  test('a failed card hold saves no drop-off', () async {
+    final bookings = FakeBookingRepository(
+      createdStatus: BookingStatus.cancelled,
+    );
+    final c = cubit(bookings);
+    await c.loadCards();
+    await c.book(
+      transfer(
+        const PlaceAddress(
+          name: 'JFK',
+          address: '',
+          point: FakeLocationService.here,
+        ),
+      ),
+      vehicleId: 'v1',
+      customerName: 'Ann',
+      note: '',
+    );
+    expect(bookings.recentDropOffs, isEmpty);
     await c.close();
   });
 

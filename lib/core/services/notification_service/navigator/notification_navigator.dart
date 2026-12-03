@@ -28,12 +28,7 @@ class NotificationNavigator {
   /// 🚀 Open The Screen For A Tapped Push
   /// =============================================================
   void open(PushNotificationModel push) {
-    final route = resolveNotificationRoute(push);
-    if (route is NoNavigation) {
-      AppLogger.debug('🧭 No screen for this notification', tag: _tag);
-      return;
-    }
-    _pending = route;
+    _pending = resolveNotificationRoute(push);
     _openPending();
   }
 
@@ -55,7 +50,7 @@ class NotificationNavigator {
         _pending = null;
         final location = route.location;
         // Already there: going again would only rebuild the same screen.
-        if (location == null || location == _currentLocation) return;
+        if (location == _currentLocation) return;
         AppLogger.debug('🧭 Opening $location from a notification', tag: _tag);
         _router.go(location);
     }

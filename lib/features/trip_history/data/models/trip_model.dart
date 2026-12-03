@@ -82,15 +82,14 @@ class TripModel extends TripEntity {
     );
   }
 
-  /// Rides in progress count as driver assigned; a rescheduled booking was
-  /// replaced, so it shows as cancelled.
+  /// A rescheduled booking was replaced, so it shows as cancelled.
   static TripStatus _status(BookingEntity b) => switch (b.status) {
     BookingStatus.completed => TripStatus.completed,
     BookingStatus.cancelled ||
     BookingStatus.rescheduled => TripStatus.cancelled,
-    BookingStatus.enRoute ||
-    BookingStatus.arrived ||
-    BookingStatus.onTrip => TripStatus.driverAssigned,
+    BookingStatus.enRoute => TripStatus.driverEnRoute,
+    BookingStatus.arrived => TripStatus.driverArrived,
+    BookingStatus.onTrip => TripStatus.onTrip,
     BookingStatus.scheduled || null =>
       b.dispatch.isDriverAllocated ||
               b.dispatch.driverStatus == DriverStatus.accept

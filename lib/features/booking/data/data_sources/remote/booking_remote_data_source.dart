@@ -25,6 +25,7 @@ abstract class BookingRemoteDataSource {
     required int offset,
     required int limit,
   });
+  Future<BookingModel> getBooking(String bookingId);
   Future<CancellationQuoteModel> getCancellationQuote(String bookingId);
   Future<({BookingModel booking, String message})> cancelBooking(
     String bookingId,
@@ -119,6 +120,22 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
       bookings: bookings,
       totalCount: JsonUtils.toInt(data['totalCount']) ?? bookings.length,
     );
+  }
+
+  /// `GET /api/booking?bookingId=` → `data.bookingList[0]`: one booking (the
+  /// list endpoint's single-booking filter). [NotFoundException] when the
+  /// list is empty (not the rider's booking, or gone).
+  @override
+  Future<BookingModel> getBooking(String bookingId) async {
+    final data = _data(
+      await _api.getApiService(
+        url: ApiEndpoints.bookings,
+        queryParams: {'bookingId': bookingId},
+      ),
+    );
+    final list = JsonUtils.toMapList(data['bookingList']);
+    if (list.isEmpty) throw const NotFoundException();
+    return BookingModel.fromJson(list.first);
   }
 
   /// `GET /api/booking/cancel?bookingId=`. No response sample yet: the

@@ -36,6 +36,7 @@ import 'package:customer_lux_enroute/features/profile/presentation/bloc/change_p
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/delete_account/delete_account_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile/profile_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_route_cubit.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
@@ -44,6 +45,7 @@ import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import 'fake_booking_repository.dart';
+import 'fake_booking_updates_repository.dart';
 import 'fake_env_values.dart';
 import 'fake_map_services.dart';
 import 'in_memory_hydrated_storage.dart';
@@ -256,11 +258,16 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
       () => AddCardCubit(cardUseCase: CardUseCase(FakeCardRepository())),
     )
     ..registerFactory(
-      () => HomeCubit(authUseCase: useCase, locationService: getIt()),
+      () => HomeCubit(
+        authUseCase: useCase,
+        locationService: getIt(),
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+      ),
     )
     ..registerFactory(
       () => TripHistoryCubit(
         bookingUseCase: BookingUseCase(FakeBookingRepository()),
+        bookingUpdates: fakeBookingUpdates(),
       ),
     )
     ..registerLazySingleton<BaseLocationService>(FakeLocationService.new)
@@ -268,11 +275,18 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     ..registerFactoryParam<TripRouteCubit, String, void>(
       (id, _) => TripRouteCubit(tripId: id, mapsService: getIt()),
     )
+    ..registerFactoryParam<TripDetailsCubit, String, void>(
+      (id, _) =>
+          TripDetailsCubit(tripId: id, bookingUpdates: fakeBookingUpdates()),
+    )
     ..registerFactory(
       () => BookingRequestCubit(locationService: getIt(), mapsService: getIt()),
     )
     ..registerFactory(
-      () => ChooseLocationCubit(mapsService: getIt(), recent: const []),
+      () => ChooseLocationCubit(
+        mapsService: getIt(),
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+      ),
     )
     ..registerFactory(
       () => ChooseOnMapCubit(locationService: getIt(), mapsService: getIt()),

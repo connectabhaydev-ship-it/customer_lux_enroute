@@ -133,7 +133,12 @@ void main() {
     getIt
       ..unregister<ChooseLocationCubit>()
       ..registerFactory(
-        () => ChooseLocationCubit(mapsService: getIt(), recent: [recent]),
+        () => ChooseLocationCubit(
+          mapsService: getIt(),
+          bookingUseCase: BookingUseCase(
+            FakeBookingRepository(recentDropOffs: [recent]),
+          ),
+        ),
       );
     ChosenLocations? result;
     // Pushed on top of an empty page, so it can pop with its result.

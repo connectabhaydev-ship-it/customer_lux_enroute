@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/enums/enums.dart';
+import '../../../../core/services/maps_service/place_address.dart';
 import '../entities/booking_draft.dart';
 import '../entities/booking_entity.dart';
 import '../entities/booking_window.dart';
@@ -46,4 +47,16 @@ abstract class BookingRepository {
   /// The cancelled booking, with its refund and charges.
   Future<Either<Exception, ({BookingEntity booking, String message})>>
   cancelBooking(String bookingId);
+
+  /// Drop-offs of the rider's booked rides, newest first (stored locally).
+  Future<List<PlaceAddress>> getRecentDropOffs();
+
+  /// Remembers [place] as the latest booked drop-off.
+  Future<void> saveRecentDropOff(PlaceAddress place);
+
+  /// Forgets a recent drop-off.
+  Future<void> removeRecentDropOff(PlaceAddress place);
+
+  /// The recent drop-offs after every save or remove.
+  Stream<List<PlaceAddress>> get recentDropOffChanges;
 }

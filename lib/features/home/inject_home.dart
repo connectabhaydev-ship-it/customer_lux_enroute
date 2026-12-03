@@ -4,6 +4,10 @@ import 'presentation/bloc/home_cubit.dart';
 /// Registers the home feature.
 void injectHome() {
   getIt.registerFactory(
-    () => HomeCubit(authUseCase: getIt(), locationService: getIt()),
+    () => HomeCubit(
+      authUseCase: getIt(),
+      locationService: getIt(),
+      bookingUseCase: getIt(),
+    ),
   );
 }

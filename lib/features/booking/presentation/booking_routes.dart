@@ -6,6 +6,7 @@ import '../../../injection_container.dart';
 import '../../trip_history/domain/entities/trip_entity.dart';
 import '../../trip_history/presentation/screens/cancel_trip_screen.dart';
 import 'args/booking_confirmation_args.dart';
+import 'args/booking_request_args.dart';
 import 'args/choose_location_args.dart';
 import 'args/choose_vehicle_args.dart';
 import 'args/pickup_date_time_args.dart';
@@ -27,7 +28,12 @@ abstract final class BookingRoutes {
     appRoute(
       path: BookingRequestScreen.routeName,
       parentNavigatorKey: navigationService.navigatorStateKey,
-      builder: (_, _) => const BookingRequestScreen(),
+      // Extra is optional: Home's recent destinations pass a drop-off.
+      builder: (_, state) => BookingRequestScreen(
+        args: state.extra is BookingRequestArgs
+            ? state.extra! as BookingRequestArgs
+            : const BookingRequestArgs(),
+      ),
       routes: [
         appRoute(
           path: ChooseLocationScreen.path,

@@ -394,6 +394,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kDriverAssigned => 'Driver assigned';
 
   @override
+  String get kDriverEnRoute => 'Driver on the way';
+
+  @override
+  String get kDriverArrived => 'Driver arrived';
+
+  @override
+  String get kTripOnTrip => 'On trip';
+
+  @override
   String get kTripCompleted => 'Completed';
 
   @override
@@ -840,6 +849,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kRecentDestinations => 'Recent Destinations';
+
+  @override
+  String get kRemoveAddressTitle => 'Remove Address?';
+
+  @override
+  String get kRemoveAddressMessage =>
+      'Are you sure you want to remove this address from your recent destinations?';
+
+  @override
+  String get kAddressRemoved => 'Address removed';
 
   @override
   String get kMap => 'Map';

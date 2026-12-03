@@ -97,7 +97,7 @@ class TripDetailsScreen extends StatelessWidget {
               message: l10n.kDriverAssignmentPendingMessage,
             ),
           ],
-          if (trip.status.isUpcoming) ...[
+          if (trip.status.canCancel) ...[
             AppSpacing.vGapLg,
             AppButton.destructive(
               key: TripHistoryWidgetKeys.detailsCancelRideButton,

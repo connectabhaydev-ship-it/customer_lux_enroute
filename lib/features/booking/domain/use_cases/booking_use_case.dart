@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/enums/enums.dart';
+import '../../../../core/services/maps_service/place_address.dart';
 import '../entities/booking_draft.dart';
 import '../entities/booking_entity.dart';
 import '../entities/booking_window.dart';
@@ -44,4 +45,16 @@ class BookingUseCase {
 
   Future<Either<Exception, ({BookingEntity booking, String message})>>
   cancelBooking(String bookingId) => _repository.cancelBooking(bookingId);
+
+  Future<List<PlaceAddress>> getRecentDropOffs() =>
+      _repository.getRecentDropOffs();
+
+  Future<void> saveRecentDropOff(PlaceAddress place) =>
+      _repository.saveRecentDropOff(place);
+
+  Future<void> removeRecentDropOff(PlaceAddress place) =>
+      _repository.removeRecentDropOff(place);
+
+  Stream<List<PlaceAddress>> get recentDropOffChanges =>
+      _repository.recentDropOffChanges;
 }

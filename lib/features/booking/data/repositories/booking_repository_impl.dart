@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/enums/enums.dart';
 import '../../../../core/network/network.dart';
+import '../../../../core/services/maps_service/place_address.dart';
 import '../../domain/entities/booking_draft.dart';
 import '../../domain/entities/booking_entity.dart';
 import '../../domain/entities/booking_window.dart';
@@ -10,12 +11,14 @@ import '../../domain/entities/create_booking_params.dart';
 import '../../domain/entities/fare_estimate.dart';
 import '../../domain/entities/vehicle_option.dart';
 import '../../domain/repositories/booking_repository.dart';
+import '../data_sources/local/booking_local_data_source.dart';
 import '../data_sources/remote/booking_remote_data_source.dart';
 
 class BookingRepositoryImpl implements BookingRepository {
-  BookingRepositoryImpl(this._remote);
+  BookingRepositoryImpl(this._remote, this._local);
 
   final BookingRemoteDataSource _remote;
+  final BookingLocalDataSource _local;
 
   @override
   Future<Either<Exception, BookingWindow>> getBookingWindow() =>
@@ -56,4 +59,19 @@ class BookingRepositoryImpl implements BookingRepository {
   Future<Either<Exception, ({BookingEntity booking, String message})>>
   cancelBooking(String bookingId) =>
       guardCall(() => _remote.cancelBooking(bookingId));
+
+  @override
+  Future<List<PlaceAddress>> getRecentDropOffs() => _local.readRecentDropOffs();
+
+  @override
+  Future<void> saveRecentDropOff(PlaceAddress place) =>
+      _local.saveRecentDropOff(place);
+
+  @override
+  Future<void> removeRecentDropOff(PlaceAddress place) =>
+      _local.removeRecentDropOff(place);
+
+  @override
+  Stream<List<PlaceAddress>> get recentDropOffChanges =>
+      _local.recentDropOffChanges;
 }

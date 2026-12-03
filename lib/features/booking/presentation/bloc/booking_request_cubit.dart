@@ -31,6 +31,13 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
   /// so the map doesn't start on the default city and then jump.
   GeoPoint? get mapStart => state.pickup?.point ?? _location.cachedLocation;
 
+  /// Opens the form: the given [dropOff] (if any), then the current
+  /// location as pickup, which draws the route once both are known.
+  Future<void> start({PlaceAddress? dropOff}) async {
+    if (dropOff != null) emit(state.copyWith(dropOff: dropOff));
+    await locatePickup();
+  }
+
   /// Sets the pickup to the current location, reusing the one Home already
   /// read (address looked up; the field shows "Current Location" if that
   /// fails). [BookingRequestState.locatingPickup] is true meanwhile.

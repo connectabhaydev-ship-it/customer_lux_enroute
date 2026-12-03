@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -10,7 +12,9 @@ import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
+import '../../../booking/presentation/args/booking_request_args.dart';
 import '../../../booking/presentation/screens/booking_request_screen.dart';
+import '../../../booking/presentation/widgets/recent_destinations.dart';
 import '../../domain/entities/saved_place_entity.dart';
 import '../bloc/home_cubit.dart';
 import '../bloc/home_state.dart';
@@ -27,7 +31,12 @@ class HomeScreen extends StatelessWidget {
     final l10n = context.l10n;
     // The dashboard keeps this tab alive, so the cubit outlives tab switches.
     return BlocProvider(
-      create: (_) => getIt<HomeCubit>()..locate(),
+      create: (_) {
+        final cubit = getIt<HomeCubit>();
+        unawaited(cubit.locate());
+        unawaited(cubit.loadRecent());
+        return cubit;
+      },
       child: AppScaffold(
         key: HomeWidgetKeys.page,
         scrollable: true,
@@ -66,6 +75,25 @@ class HomeScreen extends StatelessWidget {
                 AppSpacing.vGapSmd,
                 _SavedPlaceTile(place: place),
               ],
+              if (state.recent.isNotEmpty) AppSpacing.vGapLg,
+              RecentDestinations(
+                places: state.recent,
+                titleKey: HomeWidgetKeys.recentDestinationsText,
+                tileKey: (place) => HomeWidgetKeys.recentDestinationTile(
+                  place.placeId ?? place.label,
+                ),
+                onTap: (place) => context.push(
+                  BookingRequestScreen.routeName,
+                  extra: BookingRequestArgs(dropOff: place),
+                ),
+                onLongPress: (place) {
+                  final cubit = context.read<HomeCubit>();
+                  confirmRemoveRecentDestination(
+                    context,
+                    onRemove: () => cubit.removeRecent(place),
+                  );
+                },
+              ),
             ],
           ),
         ),
@@ -98,14 +126,16 @@ class _Header extends StatelessWidget {
             style: context.text.headlineLarge,
           ),
         ),
-        AppSpacing.hGapMd,
-        AppCircleButton(
-          key: HomeWidgetKeys.notificationsButton,
-          icon: UniversalImage(path: Assets.svgs.bell.path),
-          semanticLabel: l10n.kNotifications,
-          // TODO(notifications): open Notifications once that screen exists.
-          onTap: () {},
-        ),
+        // TODO(notifications): bell hidden until the Notifications screen
+        // exists. Restore it (key HomeWidgetKeys.notificationsButton) and
+        // re-add it to home_widget_keys_test.dart:
+        // AppSpacing.hGapMd,
+        // AppCircleButton(
+        //   key: HomeWidgetKeys.notificationsButton,
+        //   icon: UniversalImage(path: Assets.svgs.bell.path),
+        //   semanticLabel: l10n.kNotifications,
+        //   onTap: () {},
+        // ),
       ],
     );
   }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -131,17 +132,49 @@ class AppMapState extends State<AppMap> {
       ? AppSizes.mapMarker
       : AppSizes.mapMarker / 2;
 
+  /// Extra map padding so a fitted camera keeps the label chips (which
+  /// reach above and beside their markers) inside the map.
+  EdgeInsets _labelRoom = EdgeInsets.zero;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _labelRoom = _measureLabelRoom();
     _labels.value = const {};
     unawaited(_drawLabels());
   }
 
+  TextStyle? get _labelStyle =>
+      context.text.labelSmall?.copyWith(color: context.colors.onSurface);
+
+  /// How far the widest / tallest chip pokes past the bounds padding.
+  EdgeInsets _measureLabelRoom() {
+    final style = _labelStyle;
+    if (style == null) return EdgeInsets.zero;
+    final textScaler = MediaQuery.textScalerOf(context);
+    var (top, side) = (0.0, 0.0);
+    for (final m in widget.markers) {
+      final label = m.label;
+      if (label == null) continue;
+      final size = MapLabelBitmap.measure(
+        text: label,
+        style: style,
+        bottomInset: _markerTop(m.type) + AppSpacing.xs,
+        textScaler: textScaler,
+      );
+      top = math.max(top, size.height - _fitPadding);
+      side = math.max(side, size.width / 2 - _fitPadding);
+    }
+    return EdgeInsets.only(left: side, top: top, right: side);
+  }
+
+  /// Space kept between the fitted content and the map edge.
+  static const double _fitPadding = AppSpacing.xl;
+
   /// Draws the chips of labelled markers not drawn yet.
   Future<void> _drawLabels() async {
     final colors = context.colors;
-    final style = context.text.labelSmall?.copyWith(color: colors.onSurface);
+    final style = _labelStyle;
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
     final textScaler = MediaQuery.textScalerOf(context);
     if (style == null) return;
@@ -171,10 +204,11 @@ class AppMapState extends State<AppMap> {
     final moved =
         !_sameList(oldWidget.markers, widget.markers) ||
         !_sameList(oldWidget.route, widget.route);
-    if (moved) _fitContent();
     if (!_sameList(oldWidget.markers, widget.markers)) {
+      _labelRoom = _measureLabelRoom();
       unawaited(_drawLabels());
     }
+    if (moved) unawaited(_fitContent());
   }
 
   static bool _sameList<T>(List<T> a, List<T> b) =>
@@ -223,7 +257,8 @@ class AppMapState extends State<AppMap> {
     }
   }
 
-  /// One point centres at street zoom; more points fit their bounds.
+  /// One place centres at street zoom (bounds of a single place would zoom
+  /// in all the way); more places fit their bounds.
   Future<void> _moveToContent({required bool animate}) async {
     final controller = _controller;
     final points = widget.route.isNotEmpty
@@ -231,7 +266,7 @@ class AppMapState extends State<AppMap> {
         : [for (final m in widget.markers) m.point];
     if (controller == null || points.isEmpty) return;
     final move = animate ? controller.animateCamera : controller.moveCamera;
-    if (points.length == 1) {
+    if (points.toSet().length == 1) {
       await move(
         CameraUpdate.newLatLngZoom(
           _latLng(points.first),
@@ -254,7 +289,7 @@ class AppMapState extends State<AppMap> {
             lngs.reduce((a, b) => a > b ? a : b),
           ),
         ),
-        AppSpacing.xl,
+        _fitPadding,
       ),
     );
   }
@@ -295,7 +330,7 @@ class AppMapState extends State<AppMap> {
         target: _center,
         zoom: AppConstants.mapStreetZoom,
       ),
-      padding: widget.padding,
+      padding: widget.padding + _labelRoom,
       // Only the app's own markers: never Google's blue location dot.
       myLocationEnabled: false,
       myLocationButtonEnabled: false,
