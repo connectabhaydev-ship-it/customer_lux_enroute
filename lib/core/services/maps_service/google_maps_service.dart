@@ -24,8 +24,20 @@ class GoogleMapsService implements BaseMapsService {
     GoogleMapsEndpoints.fieldMaskHeader: ?fieldMask,
   };
 
+  /// The last pin → address answer, so reopening a screen on the same spot
+  /// (e.g. the booking pickup) doesn't call the Geocoding API again.
+  (GeoPoint, PlaceAddress?)? _lastAddress;
+
   @override
   Future<PlaceAddress?> addressAt(GeoPoint point) async {
+    final last = _lastAddress;
+    if (last != null && last.$1 == point) return last.$2;
+    final address = await _geocode(point);
+    _lastAddress = (point, address);
+    return address;
+  }
+
+  Future<PlaceAddress?> _geocode(GeoPoint point) async {
     final json = await _api.getApiService(
       url: GoogleMapsEndpoints.geocode,
       queryParams: {

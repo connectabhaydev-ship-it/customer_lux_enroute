@@ -743,6 +743,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kIsAirportPickupLocation => 'Is it Airport Pickup Location';
 
   @override
+  String get kEnterTerminalNumber => 'Enter Terminal Number';
+
+  @override
+  String get kEnterFlightNumber => 'Enter Flight Number';
+
+  @override
+  String get kMeetAndGreetService => 'Meet & Greet Service';
+
+  @override
+  String get kBookedHours => 'Booked Hours';
+
+  @override
+  String get kTerminalNumber => 'Terminal Number';
+
+  @override
+  String get kFlightNumber => 'Flight Number';
+
+  @override
+  String get kKidsBoosterSeat => 'Kids Booster Seat';
+
+  @override
+  String get kIncluded => 'Included';
+
+  @override
   String get kContinue => 'Continue';
 
   @override
@@ -761,6 +785,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kEstimatedFare => '(Estimated Fare)';
+
+  @override
+  String get kEstimatingFare => 'Estimating fare…';
 
   @override
   String get kBookNow => 'Book Now';
@@ -872,4 +899,75 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kNotificationChannelGeneralDescription =>
       'Account updates, offers and announcements.';
+
+  @override
+  String kHoursOption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kHourlyChargeTitle => 'Charged for all booked hours';
+
+  @override
+  String get kHourlyChargeMessage =>
+      'Ending the ride early doesn\'t lower the price. Need more time? Extend the hours during the ride.';
+
+  @override
+  String get kPickupLocationRequired => 'Please select a pickup location';
+
+  @override
+  String get kDropOffLocationRequired => 'Please select a drop-off location';
+
+  @override
+  String get kHoursRequired => 'Please select the hours';
+
+  @override
+  String get kPickupTimeRequired => 'Please select the pickup date & time';
+
+  @override
+  String get kTerminalRequired => 'Terminal details are required';
+
+  @override
+  String get kFlightNumberRequired => 'Flight number is required';
+
+  @override
+  String get kInvalidFlightNumber => 'Enter a valid flight number, e.g. AA123';
+
+  @override
+  String get kNoVehiclesTitle => 'No rides available';
+
+  @override
+  String get kNoVehiclesMessage =>
+      'No vehicles are available for this trip. Try another time or ride type.';
+
+  @override
+  String get kRetry => 'Retry';
+
+  @override
+  String get kAddCardToBook => 'Add a payment card to book your ride.';
+
+  @override
+  String get kCardHoldFailed =>
+      'We couldn\'t hold the fare on your card. Please choose another card and try again.';
+
+  @override
+  String get kRideCancelledMessage => 'Your ride has been cancelled.';
+
+  @override
+  String get kRideSummary => 'Ride Summary';
+
+  @override
+  String get kCustomerDetails => 'Customer Details';
+
+  @override
+  String get kCustomerName => 'Customer name';
+
+  @override
+  String get kNotes => 'Add a note for your driver (optional)';
 }

@@ -3,21 +3,23 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/extensions.dart';
+import '../../../../core/motion/motion.dart';
+import '../../../../core/network/network.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
 import '../../domain/entities/vehicle_option.dart';
-import '../args/booking_confirmation_args.dart';
 import '../args/choose_vehicle_args.dart';
+import '../args/ride_summary_args.dart';
 import '../bloc/choose_vehicle_cubit.dart';
 import '../bloc/choose_vehicle_state.dart';
-import 'booking_confirmation_screen.dart';
 import 'booking_request_screen.dart';
+import 'ride_summary_screen.dart';
 
 /// Choose your Ride: route summary, one card per vehicle (selected = black),
 /// Book Now.
@@ -29,109 +31,125 @@ class ChooseVehicleScreen extends StatelessWidget {
   static const String path = 'vehicle';
   static const String routeName = '${BookingRequestScreen.routeName}/$path';
 
+  /// Same-shaped cards shown as a skeleton during the first load.
+  static final List<VehicleOption> _placeholders = List.unmodifiable([
+    for (var i = 0; i < AppConstants.skeletonItemCount; i++)
+      VehicleOption(
+        id: '$i',
+        name: AppStrings.emptyValue,
+        tagline: AppStrings.emptyValue,
+        currencyCode: AppConstants.currencyCode,
+      ),
+  ]);
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return BlocProvider(
-      create: (_) => getIt<ChooseVehicleCubit>(),
-      child: AppScaffold(
-        key: BookingWidgetKeys.chooseVehiclePage,
-        appBar: AppAppBar(title: l10n.kChooseRide),
-        scrollable: true,
-        body: BlocBuilder<ChooseVehicleCubit, ChooseVehicleState>(
-          builder: (context, state) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AppSpacing.vGapMd,
-              Text(
-                l10n.kChooseYourRide,
-                key: BookingWidgetKeys.chooseVehicleTitleText,
-                style: context.text.headlineLarge,
-              ),
-              AppSpacing.vGapLg,
-              _RouteSummary(args: args, distanceKm: state.distanceKm),
-              for (final option in state.options) ...[
-                AppSpacing.vGapMd,
-                _VehicleCard(
-                  key: BookingWidgetKeys.vehicleCard(option.id),
-                  option: option,
-                  selected: option.id == state.selectedId,
-                  onTap: () =>
-                      context.read<ChooseVehicleCubit>().select(option.id),
-                ),
-              ],
-              AppSpacing.vGapMd,
-            ],
+      create: (_) => getIt<ChooseVehicleCubit>()..load(args.draft),
+      child: BlocListener<ChooseVehicleCubit, ChooseVehicleState>(
+        listenWhen: (a, b) => a.errorMessage != b.errorMessage,
+        listener: (_, state) {
+          final message = state.errorMessage;
+          if (message != null) alertService.showErrorMessage(message);
+        },
+        child: AppScaffold(
+          key: BookingWidgetKeys.chooseVehiclePage,
+          appBar: AppAppBar(title: l10n.kChooseRide),
+          scrollable: true,
+          body: BlocBuilder<ChooseVehicleCubit, ChooseVehicleState>(
+            builder: (context, state) {
+              final loading =
+                  state.options.isEmpty &&
+                  (state.apiStatus.isLoading || state.apiStatus.isInitial);
+              final options = loading ? _placeholders : state.options;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AppSpacing.vGapMd,
+                  Text(
+                    l10n.kChooseYourRide,
+                    key: BookingWidgetKeys.chooseVehicleTitleText,
+                    style: context.text.headlineLarge,
+                  ),
+                  AppSpacing.vGapLg,
+                  _RouteSummary(args: args),
+                  if (!loading && options.isEmpty) ...[
+                    AppSpacing.vGapXl,
+                    AppEmptyState(
+                      key: BookingWidgetKeys.chooseVehicleEmptyState,
+                      title: l10n.kNoVehiclesTitle,
+                      message: l10n.kNoVehiclesMessage,
+                      action: AppButton.secondary(
+                        key: BookingWidgetKeys.chooseVehicleRetryButton,
+                        label: l10n.kRetry,
+                        onPressed: () =>
+                            context.read<ChooseVehicleCubit>().retry(),
+                      ),
+                    ),
+                  ],
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final option in options) ...[
+                        AppSpacing.vGapMd,
+                        _VehicleCard(
+                          key: BookingWidgetKeys.vehicleCard(option.id),
+                          option: option,
+                          estimating: state.estimating,
+                          // Point-to-point fares are recalculated from the
+                          // real ride; hourly ones are fixed.
+                          isEstimate: !args.draft.type.isHourly,
+                          selected: !loading && option.id == state.selectedId,
+                          onTap: () => context
+                              .read<ChooseVehicleCubit>()
+                              .select(option.id),
+                        ),
+                      ],
+                    ],
+                  ).skeletonize(loading: loading),
+                  AppSpacing.vGapMd,
+                ],
+              );
+            },
           ),
-        ),
-        bottomAction: Builder(
-          builder: (context) => AppButton.primary(
-            key: BookingWidgetKeys.chooseVehicleBookNowButton,
-            label: l10n.kBookNow,
-            onPressed: () => _bookNow(context),
+          bottomAction: BlocBuilder<ChooseVehicleCubit, ChooseVehicleState>(
+            buildWhen: (a, b) => a.selectedId != b.selectedId,
+            builder: (context, state) => AppButton.primary(
+              key: BookingWidgetKeys.chooseVehicleBookNowButton,
+              label: l10n.kContinue,
+              onPressed: state.selected == null
+                  ? null
+                  : () => _continue(context, state.selected!),
+            ),
           ),
         ),
       ),
     );
   }
 
-  /// Opens the confirmation for the selected vehicle.
-  // TODO(booking): create the booking through the API first.
-  void _bookNow(BuildContext context) {
-    final state = context.read<ChooseVehicleCubit>().state;
-    final vehicle = state.options
-        .where((o) => o.id == state.selectedId)
-        .firstOrNull;
-    if (vehicle == null) return;
-    unawaited(
-      context.push<void>(
-        BookingConfirmationScreen.routeName,
-        extra: BookingConfirmationArgs(
-          vehicle: vehicle,
-          pickup: args.pickup,
-          dropOff: args.dropOff,
-          scheduledAt: args.scheduledAt,
-          distanceKm: state.distanceKm,
-        ),
-      ),
-    );
-  }
+  /// Opens Ride Summary for the selected vehicle.
+  void _continue(BuildContext context, VehicleOption vehicle) => unawaited(
+    context.push<void>(
+      RideSummaryScreen.routeName,
+      extra: RideSummaryArgs(draft: args.draft, vehicle: vehicle),
+    ),
+  );
 }
 
-/// "Home → TechHub | 3.4km" pill (pickup only for hourly rides).
+/// Pickup / drop-off card (pickup only for hourly rides).
 class _RouteSummary extends StatelessWidget {
-  const _RouteSummary({required this.args, required this.distanceKm});
+  const _RouteSummary({required this.args});
 
   final ChooseVehicleArgs args;
-  final double? distanceKm;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final (dropOff, distance) = (args.dropOff, distanceKm);
-    return Container(
+    final draft = args.draft;
+    return RouteCard(
       key: BookingWidgetKeys.chooseVehicleRouteSummary,
-      padding: AppSpacing.inputLg,
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest,
-        borderRadius: AppRadius.input,
-        border: Border.all(
-          color: colors.outlineVariant,
-          width: AppSizes.borderThin,
-        ),
-      ),
-      child: Text(
-        dropOff == null || distance == null
-            ? args.pickup.label
-            : context.l10n.kRouteSummary(
-                args.pickup.label,
-                dropOff.label,
-                NumberFormat('#,##0.#').format(distance),
-              ),
-        style: context.text.bodyLarge,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      pickup: draft.pickup.label,
+      dropOff: draft.type.isHourly ? null : draft.dropOff?.label,
     );
   }
 }
@@ -143,10 +161,18 @@ class _VehicleCard extends StatelessWidget {
     required this.option,
     required this.selected,
     required this.onTap,
+    this.estimating = false,
+    this.isEstimate = false,
     super.key,
   });
 
   final VehicleOption option;
+
+  /// The fare is still being estimated: its text shows a skeleton.
+  final bool estimating;
+
+  /// Shows "(Estimated Fare)" under the fare.
+  final bool isEstimate;
   final bool selected;
   final VoidCallback onTap;
 
@@ -155,7 +181,9 @@ class _VehicleCard extends StatelessWidget {
     final colors = context.colors;
     final text = context.text;
     final onCard = selected ? colors.onPrimary : colors.onSurface;
-    final imageUrl = option.imageUrl;
+    final (imageUrl, fare) = (option.imageUrl, option.fare);
+    final fareStyle = text.headlineSmall?.copyWith(color: onCard);
+    final noteStyle = text.bodySmall?.copyWith(color: onCard);
     return PressableContainer(
       onTap: onTap,
       child: AnimatedContainer(
@@ -200,18 +228,33 @@ class _VehicleCard extends StatelessWidget {
                     style: text.bodySmall?.copyWith(color: colors.tertiary),
                   ),
                   AppSpacing.vGapSm,
-                  Text(
-                    CurrencyUtils.format(
-                      option.fare,
-                      currencyCode: option.currencyCode,
-                    ),
-                    style: text.headlineSmall?.copyWith(color: onCard),
+                  // Counts up to the fare. While it's being estimated the
+                  // amount stays empty and a typed "Estimating fare…" takes
+                  // the "(Estimated Fare)" line.
+                  AppAnimatedSwitcher(
+                    child: fare != null
+                        ? CountUpText(
+                            fare,
+                            format: (value) => CurrencyUtils.format(
+                              value,
+                              currencyCode: option.currencyCode,
+                            ),
+                            style: fareStyle,
+                          )
+                        : estimating
+                        ? const SizedBox.shrink()
+                        : Text(AppStrings.emptyValue, style: fareStyle),
                   ),
-                  if (option.isEstimate)
-                    Text(
-                      context.l10n.kEstimatedFare,
-                      style: text.bodySmall?.copyWith(color: onCard),
-                    ),
+                  AppAnimatedSwitcher(
+                    child: fare == null && estimating
+                        ? TypewriterText(
+                            context.l10n.kEstimatingFare,
+                            style: noteStyle,
+                          )
+                        : isEstimate
+                        ? Text(context.l10n.kEstimatedFare, style: noteStyle)
+                        : const SizedBox.shrink(),
+                  ),
                 ],
               ),
             ),

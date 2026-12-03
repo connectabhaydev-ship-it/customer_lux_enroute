@@ -33,6 +33,19 @@ abstract final class CommonWidgetKeys {
   /// ⋮ button (default; a screen passes its own) | AppMoreMenu | tap | added 2026-12-02
   static const moreButton = ValueKey<String>('common_moreMenu_moreButton');
 
+  // ── Screen: Option sheet | lib/core/widgets/bottom_sheets/app_option_sheet.dart
+  /// Sheet root (title + options; a screen passes each option's key) | AppOptionSheet | wait | added 2026-12-03
+  static const optionSheet = ValueKey<String>('common_optionSheet_page');
+
+  /// Sheet title | Text | read | added 2026-12-03
+  static const optionSheetTitle = ValueKey<String>(
+    'common_optionSheet_titleText',
+  );
+
+  // ── Screen: Draggable sheet | lib/core/widgets/bottom_sheets/app_draggable_sheet.dart
+  /// Sheet over a map (large handle; drag to resize) | AppDraggableSheet | swipe | added 2026-12-03
+  static const draggableSheet = ValueKey<String>('common_draggableSheet_page');
+
   // ── Screen: Toast | lib/core/widgets/status/app_toast.dart
   /// Toast card root (swipe to dismiss, hold to pause) | AppToast | wait | added 2026-12-01
   static const toast = ValueKey<String>('common_toast_page');

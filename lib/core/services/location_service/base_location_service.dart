@@ -10,6 +10,10 @@ abstract interface class BaseLocationService {
   /// don't read the device again; reads [currentLocation] when there is none.
   Future<GeoPoint?> lastKnownLocation();
 
+  /// The last position read this session, without reading the device; null
+  /// when none was read yet. Lets a map open straight on it.
+  GeoPoint? get cachedLocation;
+
   /// Asks to turn location on and for the permission when needed (settings
   /// dialog if permanently denied); true when location can be read.
   /// Concurrent callers share one request, so dialogs never stack.

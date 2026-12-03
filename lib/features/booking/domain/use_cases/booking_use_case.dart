@@ -1,0 +1,39 @@
+import 'package:dartz/dartz.dart';
+
+import '../entities/booking_draft.dart';
+import '../entities/booking_entity.dart';
+import '../entities/booking_window.dart';
+import '../entities/cancellation_quote.dart';
+import '../entities/create_booking_params.dart';
+import '../entities/fare_estimate.dart';
+import '../entities/vehicle_option.dart';
+import '../repositories/booking_repository.dart';
+
+class BookingUseCase {
+  BookingUseCase(this._repository);
+
+  final BookingRepository _repository;
+
+  Future<Either<Exception, BookingWindow>> getBookingWindow() =>
+      _repository.getBookingWindow();
+
+  Future<Either<Exception, List<VehicleOption>>> getVehicles(
+    BookingDraft draft,
+  ) => _repository.getVehicles(draft);
+
+  Future<Either<Exception, FareEstimate>> estimateFare(
+    BookingDraft draft,
+    String vehicleId,
+  ) => _repository.estimateFare(draft, vehicleId);
+
+  Future<Either<Exception, ({BookingEntity booking, String message})>>
+  createBooking(CreateBookingParams params) =>
+      _repository.createBooking(params);
+
+  Future<Either<Exception, CancellationQuote>> getCancellationQuote(
+    String bookingId,
+  ) => _repository.getCancellationQuote(bookingId);
+
+  Future<Either<Exception, ({BookingEntity booking, String message})>>
+  cancelBooking(String bookingId) => _repository.cancelBooking(bookingId);
+}

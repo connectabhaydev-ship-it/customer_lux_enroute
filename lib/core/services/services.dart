@@ -13,6 +13,7 @@ export 'internet_service.dart';
 export 'location_service/location_service.dart';
 export 'logger_service/logger_service.dart';
 export 'maps_service/maps_service.dart';
+export 'navigation_service/focus_reset_observer.dart';
 export 'navigation_service/navigation_service.dart';
 export 'navigation_service/route_logger.dart';
 export 'notification_service/notification_service.dart';

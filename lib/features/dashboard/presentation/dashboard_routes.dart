@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/enums/enums.dart';
+import '../../../core/services/navigation_service/focus_reset_observer.dart';
 import '../../../core/services/navigation_service/router.dart';
 import '../../home/presentation/screens/home_screen.dart';
 import '../../profile/presentation/profile_routes.dart';
@@ -21,6 +22,7 @@ abstract final class DashboardRoutes {
         DashboardShell(navigationShell: navigationShell),
     branches: [
       StatefulShellBranch(
+        observers: [FocusResetObserver()],
         routes: [
           appRoute(
             path: HomeScreen.routeName,
@@ -29,6 +31,7 @@ abstract final class DashboardRoutes {
         ],
       ),
       StatefulShellBranch(
+        observers: [FocusResetObserver()],
         routes: [
           appRoute(
             path: TripHistoryScreen.routeName,
@@ -42,6 +45,7 @@ abstract final class DashboardRoutes {
         ],
       ),
       StatefulShellBranch(
+        observers: [FocusResetObserver()],
         routes: [
           appRoute(
             path: ProfileScreen.routeName,

@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
+import '../../../../core/network/network.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../../injection_container.dart';
 import '../../domain/entities/trip_entity.dart';
+import '../bloc/cancel_trip_cubit.dart';
+import '../bloc/cancel_trip_state.dart';
 import '../widgets/cancel_ride_dialog.dart';
 import '../widgets/trip_ride_summary.dart';
 import '../widgets/trip_route_map.dart';
@@ -34,16 +39,43 @@ class CancelTripScreen extends StatelessWidget {
   bool get _cancelled => trip.status == TripStatus.cancelled;
 
   Future<void> _confirm(BuildContext context) async {
-    if (!await confirmCancelRide(context) || !context.mounted) return;
-    // TODO(trips): call the cancel-trip API first; show this on success.
+    final cubit = context.read<CancelTripCubit>();
+    if (!await confirmCancelRide(context) || cubit.isClosed) return;
+    await cubit.cancel(trip.id);
+  }
+
+  /// Error → toast; cancelled → toast, then the cancelled view.
+  void _onStatus(BuildContext context, CancelTripState state) {
+    if (state.cancelStatus.isError) {
+      final message = state.errorMessage;
+      if (message != null) alertService.showErrorMessage(message);
+      return;
+    }
+    if (!state.cancelStatus.isSuccess) return;
+    final message = state.successMessage ?? '';
+    alertService.showSuccessMessage(
+      message.isEmpty ? context.l10n.kRideCancelledMessage : message,
+    );
     context.go(
       cancelledRouteName,
       extra: trip.copyWith(status: TripStatus.cancelled),
     );
   }
 
+  /// The cancelled view needs no API; Cancel Ride loads the charges preview.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => _cancelled
+      ? _buildPage(context)
+      : BlocProvider(
+          create: (_) => getIt<CancelTripCubit>()..loadQuote(trip.id),
+          child: BlocListener<CancelTripCubit, CancelTripState>(
+            listenWhen: (a, b) => a.cancelStatus != b.cancelStatus,
+            listener: _onStatus,
+            child: Builder(builder: _buildPage),
+          ),
+        );
+
+  Widget _buildPage(BuildContext context) {
     final l10n = context.l10n;
     final text = context.text;
     return AppScaffold(
@@ -64,14 +96,20 @@ class CancelTripScreen extends StatelessWidget {
             style: text.headlineSmall,
           ),
           AppSpacing.vGapSm,
-          Text(
-            // TODO(trips): show the cancellation fee once the API returns it.
-            _cancelled ? l10n.kNoCancellationCharge : l10n.kCancelRideSubtitle,
-            key: TripHistoryWidgetKeys.cancelSubtitleText,
-            style: text.bodyMedium?.copyWith(
-              color: context.colors.onSurfaceVariant,
+          if (_cancelled)
+            _Subtitle(text: l10n.kNoCancellationCharge)
+          else
+            // The server's charges message ("Full refund …") once loaded.
+            BlocBuilder<CancelTripCubit, CancelTripState>(
+              buildWhen: (a, b) =>
+                  a.quote != b.quote || a.quoteStatus != b.quoteStatus,
+              builder: (context, state) {
+                final message = state.quote?.message ?? '';
+                return _Subtitle(
+                  text: message.isEmpty ? l10n.kCancelRideSubtitle : message,
+                ).skeletonize(loading: state.quoteStatus.isLoading);
+              },
             ),
-          ),
           AppSpacing.vGapMd,
           TripRideSummary(
             trip: trip,
@@ -86,10 +124,14 @@ class CancelTripScreen extends StatelessWidget {
               onPressed: () => context.pop(),
             ),
             AppSpacing.vGapMd,
-            AppButton.secondary(
-              key: TripHistoryWidgetKeys.cancelConfirmButton,
-              label: l10n.kConfirmCancellation,
-              onPressed: () => _confirm(context),
+            BlocBuilder<CancelTripCubit, CancelTripState>(
+              buildWhen: (a, b) => a.cancelStatus != b.cancelStatus,
+              builder: (context, state) => AppButton.secondary(
+                key: TripHistoryWidgetKeys.cancelConfirmButton,
+                label: l10n.kConfirmCancellation,
+                isLoading: state.cancelStatus.isLoading,
+                onPressed: () => _confirm(context),
+              ),
             ),
             AppSpacing.vGapLg,
           ],
@@ -105,4 +147,20 @@ class CancelTripScreen extends StatelessWidget {
           : null,
     );
   }
+}
+
+/// Line under the title: the charges message, or "No cancellation charge".
+class _Subtitle extends StatelessWidget {
+  const _Subtitle({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    key: TripHistoryWidgetKeys.cancelSubtitleText,
+    style: context.text.bodyMedium?.copyWith(
+      color: context.colors.onSurfaceVariant,
+    ),
+  );
 }

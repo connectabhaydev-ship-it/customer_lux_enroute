@@ -46,6 +46,9 @@ class DeviceLocationService implements BaseLocationService {
       _last ?? await currentLocation();
 
   @override
+  GeoPoint? get cachedLocation => _last;
+
+  @override
   Future<bool> requestPermission() => _permissionRequest ??= _requestAccess()
       .whenComplete(() => _permissionRequest = null);
 

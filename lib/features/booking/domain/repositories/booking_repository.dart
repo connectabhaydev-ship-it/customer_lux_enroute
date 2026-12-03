@@ -1,0 +1,40 @@
+import 'package:dartz/dartz.dart';
+
+import '../entities/booking_draft.dart';
+import '../entities/booking_entity.dart';
+import '../entities/booking_window.dart';
+import '../entities/cancellation_quote.dart';
+import '../entities/create_booking_params.dart';
+import '../entities/fare_estimate.dart';
+import '../entities/vehicle_option.dart';
+
+/// The rider's bookings. Messages are the server's readable text, `''` when
+/// it sent only "Success".
+abstract class BookingRepository {
+  Future<Either<Exception, BookingWindow>> getBookingWindow();
+
+  /// The vehicle catalogue for the trip (all ride types; filter with
+  /// [VehicleOption.offers]).
+  Future<Either<Exception, List<VehicleOption>>> getVehicles(
+    BookingDraft draft,
+  );
+
+  /// Estimated fare of the trip on [vehicleId], with its breakdown.
+  Future<Either<Exception, FareEstimate>> estimateFare(
+    BookingDraft draft,
+    String vehicleId,
+  );
+
+  /// The new booking. Its status is `cancelled` when the fare couldn't be
+  /// held on the card.
+  Future<Either<Exception, ({BookingEntity booking, String message})>>
+  createBooking(CreateBookingParams params);
+
+  Future<Either<Exception, CancellationQuote>> getCancellationQuote(
+    String bookingId,
+  );
+
+  /// The cancelled booking, with its refund and charges.
+  Future<Either<Exception, ({BookingEntity booking, String message})>>
+  cancelBooking(String bookingId);
+}

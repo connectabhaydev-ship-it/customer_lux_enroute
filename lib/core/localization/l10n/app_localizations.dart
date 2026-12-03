@@ -1468,6 +1468,54 @@ abstract class AppLocalizations {
   /// **'Is it Airport Pickup Location'**
   String get kIsAirportPickupLocation;
 
+  /// No description provided for @kEnterTerminalNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Terminal Number'**
+  String get kEnterTerminalNumber;
+
+  /// No description provided for @kEnterFlightNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Flight Number'**
+  String get kEnterFlightNumber;
+
+  /// No description provided for @kMeetAndGreetService.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet & Greet Service'**
+  String get kMeetAndGreetService;
+
+  /// No description provided for @kBookedHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked Hours'**
+  String get kBookedHours;
+
+  /// No description provided for @kTerminalNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Terminal Number'**
+  String get kTerminalNumber;
+
+  /// No description provided for @kFlightNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight Number'**
+  String get kFlightNumber;
+
+  /// No description provided for @kKidsBoosterSeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Kids Booster Seat'**
+  String get kKidsBoosterSeat;
+
+  /// No description provided for @kIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get kIncluded;
+
   /// No description provided for @kContinue.
   ///
   /// In en, this message translates to:
@@ -1503,6 +1551,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'(Estimated Fare)'**
   String get kEstimatedFare;
+
+  /// No description provided for @kEstimatingFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimating fare…'**
+  String get kEstimatingFare;
 
   /// No description provided for @kBookNow.
   ///
@@ -1707,6 +1761,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account updates, offers and announcements.'**
   String get kNotificationChannelGeneralDescription;
+
+  /// Hourly ride: an hours option, e.g. "3 hours".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String kHoursOption(int count);
+
+  /// Where to? (hourly): warning title.
+  ///
+  /// In en, this message translates to:
+  /// **'Charged for all booked hours'**
+  String get kHourlyChargeTitle;
+
+  /// Where to? (hourly): warning message.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending the ride early doesn\'t lower the price. Need more time? Extend the hours during the ride.'**
+  String get kHourlyChargeMessage;
+
+  /// Where to?: pickup missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a pickup location'**
+  String get kPickupLocationRequired;
+
+  /// Where to?: drop-off missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a drop-off location'**
+  String get kDropOffLocationRequired;
+
+  /// Where to?: hourly ride without hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select the hours'**
+  String get kHoursRequired;
+
+  /// Where to?: pickup time missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select the pickup date & time'**
+  String get kPickupTimeRequired;
+
+  /// Where to?: airport pickup without terminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Terminal details are required'**
+  String get kTerminalRequired;
+
+  /// Where to?: airport pickup without flight number.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight number is required'**
+  String get kFlightNumberRequired;
+
+  /// Where to?: flight number format.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid flight number, e.g. AA123'**
+  String get kInvalidFlightNumber;
+
+  /// Choose your Ride: no vehicle for the trip.
+  ///
+  /// In en, this message translates to:
+  /// **'No rides available'**
+  String get kNoVehiclesTitle;
+
+  /// Choose your Ride: empty message.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicles are available for this trip. Try another time or ride type.'**
+  String get kNoVehiclesMessage;
+
+  /// Retry button.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get kRetry;
+
+  /// Book Now without a default card.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a payment card to book your ride.'**
+  String get kAddCardToBook;
+
+  /// Book Now: the card hold failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t hold the fare on your card. Please choose another card and try again.'**
+  String get kCardHoldFailed;
+
+  /// Cancel Ride: success toast when the server sends no message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ride has been cancelled.'**
+  String get kRideCancelledMessage;
+
+  /// Ride Summary: app bar title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride Summary'**
+  String get kRideSummary;
+
+  /// Ride Summary: section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Details'**
+  String get kCustomerDetails;
+
+  /// Ride Summary: customer name field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer name'**
+  String get kCustomerName;
+
+  /// Ride Summary: note for the driver, field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note for your driver (optional)'**
+  String get kNotes;
 }
 
 class _AppLocalizationsDelegate

@@ -25,6 +25,7 @@ class AppSelectField extends StatelessWidget {
     this.hintText,
     this.prefixIcon,
     this.validator,
+    this.autovalidateMode,
     this.enabled = true,
     this.contentPadding,
     super.key,
@@ -39,6 +40,10 @@ class AppSelectField extends StatelessWidget {
   /// Leading icon asset path.
   final String? prefixIcon;
   final FormFieldValidator<String>? validator;
+
+  /// E.g. `always` once a form was submitted, so the error clears as soon
+  /// as a value is picked.
+  final AutovalidateMode? autovalidateMode;
   final bool enabled;
 
   /// Inner padding; `AppSpacing.inputLg` for a 72 dp field. Theme default
@@ -52,6 +57,7 @@ class AppSelectField extends StatelessWidget {
     return FormField<String>(
       // Re-validate against the current value, not a stale copy.
       validator: validator == null ? null : (_) => validator!(value),
+      autovalidateMode: autovalidateMode,
       builder: (state) => Opacity(
         opacity: enabled ? 1 : AppOpacity.disabledContent,
         child: PressableContainer(

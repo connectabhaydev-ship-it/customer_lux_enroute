@@ -80,6 +80,7 @@ class _ScheduleCard extends StatelessWidget {
                     month: state.month,
                     selected: state.day,
                     firstDate: state.firstDate,
+                    lastDate: state.lastDate,
                     onMonthChanged: cubit.showMonth,
                     onSelected: cubit.selectDay,
                   ),

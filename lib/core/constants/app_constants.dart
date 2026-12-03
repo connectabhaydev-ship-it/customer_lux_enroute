@@ -63,4 +63,19 @@ abstract final class AppConstants {
   // Booking
   /// Gap between pickup time slots (10:30 am · 11:00 am …).
   static const Duration pickupSlotInterval = Duration(minutes: 30);
+
+  /// A ride can be scheduled no sooner than this from now.
+  static const Duration pickupMinLeadTime = Duration(hours: 2);
+
+  /// A ride can be scheduled no later than this from now.
+  static const Duration pickupMaxLeadTime = Duration(days: 60);
+
+  /// Hours offered for an hourly ride.
+  static const List<int> bookingHourOptions = [2, 3, 4];
+
+  /// Longest booking note (`note`, API limit).
+  static const int bookingNoteMaxLength = 500;
+
+  /// Currency of every fare (the API sends amounts without one).
+  static const String currencyCode = 'USD';
 }

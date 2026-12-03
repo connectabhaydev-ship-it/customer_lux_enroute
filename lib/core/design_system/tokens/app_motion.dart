@@ -32,6 +32,9 @@ abstract final class AppMotion {
   /// How long a toast stays on screen.
   static const Duration toastDuration = Duration(seconds: 3);
 
+  /// How long `CountUpText` takes to count up to its value.
+  static const Duration countUp = Durations.extralong2; // 900 ms
+
   /// Time per character of `TypewriterText`.
   static const Duration typewriterChar = Duration(milliseconds: 45);
 

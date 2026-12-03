@@ -38,6 +38,15 @@ abstract final class BookingWidgetKeys {
   /// "Select Hours" field (Hourly) | AppSelectField | tap | added 2026-12-02
   static const hoursField = ValueKey<String>('booking_whereTo_hoursField');
 
+  /// Hours option in the "Select Hours" sheet (2 / 3 / 4) | AppOptionSheet row | tap | added 2026-12-03
+  static ValueKey<String> hoursOption(int hours) =>
+      ValueKey<String>('booking_whereTo_hoursOption_$hours');
+
+  /// "Charged for all booked hours" warning (Hourly) | AppInfoBanner | read | added 2026-12-03
+  static const hourlyChargeBanner = ValueKey<String>(
+    'booking_whereTo_hourlyChargeBanner',
+  );
+
   /// Pickup date and time field | AppSelectField | tap | added 2026-12-02
   static const dateTimeField = ValueKey<String>(
     'booking_whereTo_dateTimeField',
@@ -51,6 +60,21 @@ abstract final class BookingWidgetKeys {
   /// "Is it Airport Pickup Location" | AppCheckbox | tap | added 2026-12-02
   static const airportPickupCheckbox = ValueKey<String>(
     'booking_whereTo_airportPickupCheckbox',
+  );
+
+  /// Terminal number (airport pickup only) | CustomFormField | type | added 2026-12-03
+  static const airportTerminalField = ValueKey<String>(
+    'booking_whereTo_airportTerminalField',
+  );
+
+  /// Flight number (airport pickup only) | CustomFormField | type | added 2026-12-03
+  static const flightNumberField = ValueKey<String>(
+    'booking_whereTo_flightNumberField',
+  );
+
+  /// "Meet & Greet Service" (airport pickup only) | AppCheckbox | tap | added 2026-12-03
+  static const meetAndGreetCheckbox = ValueKey<String>(
+    'booking_whereTo_meetAndGreetCheckbox',
   );
 
   /// Continue (enabled once the form is complete) | AppButton | tap | added 2026-12-02
@@ -151,7 +175,17 @@ abstract final class BookingWidgetKeys {
   static ValueKey<String> vehicleCard(String id) =>
       ValueKey<String>('booking_chooseVehicle_vehicleCard_$id');
 
-  /// "Book Now" | AppButton | tap | added 2026-12-02
+  /// "No rides available" (no vehicle for the trip, or loading failed) | AppEmptyState | read | added 2026-12-03
+  static const chooseVehicleEmptyState = ValueKey<String>(
+    'booking_chooseVehicle_emptyState',
+  );
+
+  /// Retry under the empty state | AppButton | tap | added 2026-12-03
+  static const chooseVehicleRetryButton = ValueKey<String>(
+    'booking_chooseVehicle_retryButton',
+  );
+
+  /// "Continue" (opens Ride Summary; was "Book Now", same key) | AppButton | tap | added 2026-12-02
   static const chooseVehicleBookNowButton = ValueKey<String>(
     'booking_chooseVehicle_bookNowButton',
   );
@@ -181,9 +215,92 @@ abstract final class BookingWidgetKeys {
     'booking_pickupDateTime_scheduleButton',
   );
 
+  // ── Screen: Ride Summary | lib/features/booking/presentation/screens/ride_summary_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-03
+  static const rideSummaryPage = ValueKey<String>('booking_rideSummary_page');
+
+  /// Car, vehicle name, time · distance and fare | TripVehicleRow | read | added 2026-12-03
+  static const rideSummaryVehicleRow = ValueKey<String>(
+    'booking_rideSummary_vehicleRow',
+  );
+
+  /// Pickup date and time | Text | read | added 2026-12-03
+  static const rideSummaryDateTimeText = ValueKey<String>(
+    'booking_rideSummary_dateTimeText',
+  );
+
+  /// Pickup / drop-off | TripRouteBox | read | added 2026-12-03
+  static const rideSummaryRouteBox = ValueKey<String>(
+    'booking_rideSummary_routeBox',
+  );
+
+  /// Customer name (prefilled with the rider's name) | CustomFormField | type | added 2026-12-03
+  static const rideSummaryNameField = ValueKey<String>(
+    'booking_rideSummary_nameField',
+  );
+
+  /// "Edit" on the customer name (unlocks and focuses the field) | FieldSuffixLink | tap | added 2026-12-03
+  static const rideSummaryNameEditLink = ValueKey<String>(
+    'booking_rideSummary_nameEditLink',
+  );
+
+  /// Notes for the driver | CustomFormField | type | added 2026-12-03
+  static const rideSummaryNotesField = ValueKey<String>(
+    'booking_rideSummary_notesField',
+  );
+
+  /// "Edit" on the notes (unlocks and focuses the field) | FieldSuffixLink | tap | added 2026-12-03
+  static const rideSummaryNotesEditLink = ValueKey<String>(
+    'booking_rideSummary_notesEditLink',
+  );
+
+  /// Booked hours line (hourly) | AppDetailRow | read | added 2026-12-03
+  static const rideSummaryHoursRow = ValueKey<String>(
+    'booking_rideSummary_hoursRow',
+  );
+
+  /// Airport terminal line (airport pickup) | AppDetailRow | read | added 2026-12-03
+  static const rideSummaryTerminalRow = ValueKey<String>(
+    'booking_rideSummary_terminalRow',
+  );
+
+  /// Flight number line (airport pickup) | AppDetailRow | read | added 2026-12-03
+  static const rideSummaryFlightNumberRow = ValueKey<String>(
+    'booking_rideSummary_flightNumberRow',
+  );
+
+  /// "Meet & Greet Service" line (when chosen) | AppDetailRow | read | added 2026-12-03
+  static const rideSummaryMeetAndGreetRow = ValueKey<String>(
+    'booking_rideSummary_meetAndGreetRow',
+  );
+
+  /// "Kids Booster Seat" line (when chosen) | AppDetailRow | read | added 2026-12-03
+  static const rideSummaryBoosterSeatRow = ValueKey<String>(
+    'booking_rideSummary_boosterSeatRow',
+  );
+
+  /// "Add card" (opens Add Card) | AppTextLink | tap | added 2026-12-03
+  static const rideSummaryAddCardLink = ValueKey<String>(
+    'booking_rideSummary_addCardLink',
+  );
+
+  /// Saved card row (tap selects it; radio on the end) | AppTile | tap | added 2026-12-03
+  static ValueKey<String> rideSummaryCardTile(String cardId) =>
+      ValueKey<String>('booking_rideSummary_cardTile_$cardId');
+
+  /// Continue (creates the booking) | AppButton | tap | added 2026-12-03
+  static const rideSummaryContinueButton = ValueKey<String>(
+    'booking_rideSummary_continueButton',
+  );
+
   // ── Screen: Booking confirmation | lib/features/booking/presentation/screens/booking_confirmation_screen.dart
   /// Page root | Scaffold | wait | added 2026-12-02
   static const confirmationPage = ValueKey<String>('booking_confirmation_page');
+
+  /// Back (goes Home) | AppCircleButton | tap | added 2026-12-03
+  static const confirmationBackButton = ValueKey<String>(
+    'booking_confirmation_backButton',
+  );
 
   /// "Your SUV Ride is booked." | Text | read | added 2026-12-02
   static const confirmationTitleText = ValueKey<String>(

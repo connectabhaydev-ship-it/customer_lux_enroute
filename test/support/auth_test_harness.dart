@@ -13,10 +13,13 @@ import 'package:customer_lux_enroute/features/auth/presentation/bloc/logout/logo
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/reset_password/reset_password_bloc.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/sign_up/sign_up_bloc.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/verify_otp/verify_otp_bloc.dart';
+import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/booking_request_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_location_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_on_map_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/pickup_date_time_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_summary_cubit.dart';
 import 'package:customer_lux_enroute/features/home/presentation/bloc/home_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/add_card_param.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/add_card_result.dart';
@@ -32,15 +35,16 @@ import 'package:customer_lux_enroute/features/profile/presentation/bloc/change_c
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/change_password/change_password_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/delete_account/delete_account_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile/profile_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
+import 'fake_booking_repository.dart';
 import 'fake_env_values.dart';
 import 'fake_map_services.dart';
-import 'fake_vehicle_options.dart';
 import 'in_memory_hydrated_storage.dart';
 
 /// In-memory saved cards; records adds, defaults and deletes. Set [failure]
@@ -267,8 +271,32 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     )
     ..registerFactory(
       () => ChooseVehicleCubit(
-        options: FakeVehicleOptions.options,
-        distanceKm: FakeVehicleOptions.distanceKm,
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+      ),
+    )
+    ..registerFactory(
+      () => RideSummaryCubit(
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+        cardUseCase: CardUseCase(
+          FakeCardRepository(const [
+            PaymentMethodEntity(
+              id: 'fake-card',
+              maskedCard: 'xxxx-xxxx-xxxx-4242',
+              isDefault: true,
+            ),
+          ]),
+        ),
+        authUseCase: useCase,
+      ),
+    )
+    ..registerFactory(
+      () => PickupDateTimeCubit(
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+      ),
+    )
+    ..registerFactory(
+      () => CancelTripCubit(
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
       ),
     );
   return repo;
