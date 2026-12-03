@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../../../../core/network/network.dart';
 import '../../domain/entities/booking_draft.dart';
 import '../../domain/entities/booking_entity.dart';
@@ -35,6 +36,16 @@ class BookingRepositoryImpl implements BookingRepository {
   Future<Either<Exception, ({BookingEntity booking, String message})>>
   createBooking(CreateBookingParams params) =>
       guardCall(() => _remote.createBooking(params));
+
+  @override
+  Future<Either<Exception, ({List<BookingEntity> bookings, int totalCount})>>
+  getBookings({
+    required BookingTimeFilter time,
+    required int offset,
+    required int limit,
+  }) => guardCall(
+    () => _remote.getBookings(time: time, offset: offset, limit: limit),
+  );
 
   @override
   Future<Either<Exception, CancellationQuote>> getCancellationQuote(

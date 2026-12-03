@@ -46,7 +46,7 @@ abstract final class ApiEndpoints {
   static const String vehicleSummary = '/api/vehicle/summary';
 
   // ── Bookings ──
-  /// `POST` creates a booking.
+  /// `POST` creates a booking; `GET` lists the rider's bookings (`time`).
   static const String bookings = '/api/booking';
 
   /// `POST`: estimated amount for a trip on one vehicle (create-booking body).

@@ -12,12 +12,16 @@ class RouteCard extends StatelessWidget {
     required this.pickup,
     this.dropOff,
     this.onCard = false,
+    this.addressMaxLines,
     super.key,
   });
 
   final String pickup;
   final String? dropOff;
   final bool onCard;
+
+  /// See [RouteStops.addressMaxLines].
+  final int? addressMaxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +41,7 @@ class RouteCard extends StatelessWidget {
       child: RouteStops(
         accentCaptions: true,
         divided: true,
+        addressMaxLines: addressMaxLines,
         stops: [
           RouteStop(caption: l10n.kPickupCaption, address: pickup),
           if (dropOff != null && dropOff.isNotEmpty)

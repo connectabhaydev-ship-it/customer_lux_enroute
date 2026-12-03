@@ -174,4 +174,20 @@ abstract final class CommonWidgetKeys {
   static const imageSourceGalleryButton = ValueKey<String>(
     'common_imageSource_galleryTile',
   );
+
+  // ── Screen: Update available | lib/core/widgets/dialogs/update_available_dialog.dart
+  /// Update available dialog root | AppDialog | wait | added 2026-12-03
+  static const updateAvailableDialog = ValueKey<String>(
+    'common_updateAvailable_page',
+  );
+
+  /// "Update Now" button | AppButton | tap | added 2026-12-03
+  static const updateAvailableUpdateNowButton = ValueKey<String>(
+    'common_updateAvailable_updateNowButton',
+  );
+
+  /// "Update Later" link | PressableContainer | tap | added 2026-12-03
+  static const updateAvailableUpdateLaterButton = ValueKey<String>(
+    'common_updateAvailable_updateLaterButton',
+  );
 }

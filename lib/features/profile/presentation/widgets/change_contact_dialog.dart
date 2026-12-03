@@ -8,6 +8,7 @@ import '../../../../core/extensions/extensions.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../bloc/change_contact/change_contact_cubit.dart';
 
@@ -115,6 +116,13 @@ class _ChangeContactDialogState extends State<ChangeContactDialog> {
         return AppDialogFrame(
           key: ProfileWidgetKeys.changeContactDialog,
           closeKey: ProfileWidgetKeys.changeContactCloseButton,
+          icon: AppDialogBadge(
+            icon: UniversalImage(
+              path: _isEmail
+                  ? Assets.svgs.emailChange.path
+                  : Assets.svgs.phoneChange.path,
+            ),
+          ),
           title: widget.channel.changeLabel(l10n),
           message: verifying
               ? l10n.kEnterCodeSentTo(AppConstants.otpLength, state.value ?? '')
@@ -138,7 +146,7 @@ class _ChangeContactDialogState extends State<ChangeContactDialog> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FieldTitle(_isEmail ? l10n.kNewEmailAddress : l10n.kNewPhoneNumber),
+        FieldTitle(_isEmail ? l10n.kNewEmailAddress : l10n.kPhoneNumber),
         if (_isEmail)
           EmailField(
             key: ProfileWidgetKeys.changeContactEmailField,

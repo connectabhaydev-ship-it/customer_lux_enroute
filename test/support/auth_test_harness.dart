@@ -37,6 +37,7 @@ import 'package:customer_lux_enroute/features/profile/presentation/bloc/delete_a
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile/profile_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_route_cubit.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
@@ -257,9 +258,16 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     ..registerFactory(
       () => HomeCubit(authUseCase: useCase, locationService: getIt()),
     )
-    ..registerFactory(TripHistoryCubit.new)
+    ..registerFactory(
+      () => TripHistoryCubit(
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+      ),
+    )
     ..registerLazySingleton<BaseLocationService>(FakeLocationService.new)
     ..registerLazySingleton<BaseMapsService>(FakeMapsService.new)
+    ..registerFactoryParam<TripRouteCubit, String, void>(
+      (id, _) => TripRouteCubit(tripId: id, mapsService: getIt()),
+    )
     ..registerFactory(
       () => BookingRequestCubit(locationService: getIt(), mapsService: getIt()),
     )

@@ -14,6 +14,9 @@ abstract final class AppStrings {
   /// Shown when a value is missing (e.g. no user name).
   static const String emptyValue = '--';
 
+  /// Cut-off mark for text drawn on a canvas (map labels).
+  static const String ellipsis = '…';
+
   /// Masked card number before the last four digits.
   static const String maskedCardPrefix = 'xxxx-xxxx-xxxx-';
 

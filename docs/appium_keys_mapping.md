@@ -2,7 +2,7 @@
 
 Generated 2026-12-03 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**245 keys** · 19 of them are key builders that end with an id (shown as `<id>`).
+**247 keys** · 19 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -21,6 +21,9 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-03 | added | `common_optionSheet_page` | Common | Option sheet | Sheet root (title + options; a screen passes each option's key) | `AppOptionSheet` | wait | `CommonWidgetKeys.optionSheet` | `lib/core/widgets/bottom_sheets/app_option_sheet.dart` |
 | 2026-12-03 | added | `common_optionSheet_titleText` | Common | Option sheet | Sheet title | `Text` | read | `CommonWidgetKeys.optionSheetTitle` | `lib/core/widgets/bottom_sheets/app_option_sheet.dart` |
 | 2026-12-03 | added | `common_draggableSheet_page` | Common | Draggable sheet | Sheet over a map (large handle; drag to resize) | `AppDraggableSheet` | swipe | `CommonWidgetKeys.draggableSheet` | `lib/core/widgets/bottom_sheets/app_draggable_sheet.dart` |
+| 2026-12-03 | added | `common_updateAvailable_page` | Common | Update available | Update available dialog root | `AppDialog` | wait | `CommonWidgetKeys.updateAvailableDialog` | `lib/core/widgets/dialogs/update_available_dialog.dart` |
+| 2026-12-03 | added | `common_updateAvailable_updateNowButton` | Common | Update available | "Update Now" button | `AppButton` | tap | `CommonWidgetKeys.updateAvailableUpdateNowButton` | `lib/core/widgets/dialogs/update_available_dialog.dart` |
+| 2026-12-03 | added | `common_updateAvailable_updateLaterButton` | Common | Update available | "Update Later" link | `PressableContainer` | tap | `CommonWidgetKeys.updateAvailableUpdateLaterButton` | `lib/core/widgets/dialogs/update_available_dialog.dart` |
 | 2026-12-03 | added | `booking_whereTo_backButton` | Booking | Where to | Floating back button above the sheet | `AppCircleButton.back` | tap | `BookingWidgetKeys.backButton` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
 | 2026-12-03 | added | `booking_whereTo_hoursOption_<hours>` | Booking | Where to | Hours option in the "Select Hours" sheet (2 / 3 / 4) | `AppOptionSheet row` | tap | `BookingWidgetKeys.hoursOption(int hours)` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
 | 2026-12-03 | added | `booking_whereTo_hourlyChargeBanner` | Booking | Where to | "Charged for all booked hours" warning (Hourly) | `AppInfoBanner` | read | `BookingWidgetKeys.hourlyChargeBanner` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
@@ -45,10 +48,12 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-03 | added | `booking_rideSummary_addCardLink` | Booking | Ride Summary | "Add card" (opens Add Card) | `AppTextLink` | tap | `BookingWidgetKeys.rideSummaryAddCardLink` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_cardTile_<cardId>` | Booking | Ride Summary | Saved card row (tap selects it; radio on the end) | `AppTile` | tap | `BookingWidgetKeys.rideSummaryCardTile(String cardId)` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_continueButton` | Booking | Ride Summary | Continue (creates the booking) | `AppButton` | tap | `BookingWidgetKeys.rideSummaryContinueButton` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_confirmation_backButton` | Booking | Booking confirmation | Back (goes Home) | `AppCircleButton` | tap | `BookingWidgetKeys.confirmationBackButton` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-03 | added | `booking_confirmation_homeButton` | Booking | Booking confirmation | "Back to Home" | `AppButton` | tap | `BookingWidgetKeys.confirmationHomeButton` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-03 | added | `profile_payment_cardMoreButton_<id>` | Profile | Payment | ⋮ on a saved card row (opens the card's actions dialog) by card id | `PressableContainer` | tap | `ProfileWidgetKeys.paymentCardMoreButton(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-03 | added | `profile_payment_cardSetDefaultItem_<id>` | Profile | Payment | "Set as default" in a card's actions dialog by card id | `AppButton` | tap | `ProfileWidgetKeys.paymentCardSetDefaultItem(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-03 | added | `profile_payment_cardDefaultChip_<id>` | Profile | Payment | "Default" badge on the default card row by card id | `AppToneBadge` | read | `ProfileWidgetKeys.paymentCardDefaultChip(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-03 | removed (replaced by the Back to Home button) | `booking_confirmation_backButton` | Booking | Booking confirmation |  |  |  |  | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-03 | removed (Share Ride hidden for now) | `booking_confirmation_shareButton` | Booking | Booking confirmation |  |  |  |  | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-03 | removed (card options moved to a dialog) | `common_actionSheet_page` | Profile | Payment |  |  |  |  | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `common_moreMenu_moreButton` | Common | More menu | ⋮ button (default; a screen passes its own) | `AppMoreMenu` | tap | `CommonWidgetKeys.moreButton` | `lib/core/widgets/dropdowns/app_more_menu.dart` |
 | 2026-12-02 | added | `common_dialog_secondaryButton` | Common | Confirmation dialog | Second button ("Choose from Gallery") | `AppButton` | tap | `CommonWidgetKeys.dialogSecondaryButton` | `lib/core/widgets/dialogs/app_dialog.dart` |
@@ -108,7 +113,6 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `booking_confirmation_route` | Booking | Booking confirmation | Pickup → drop-off | `RouteStops` | read | `BookingWidgetKeys.confirmationRoute` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_dateTimeText` | Booking | Booking confirmation | "Tue, 13 Oct · 9:00 AM" pickup time | `Text` | read | `BookingWidgetKeys.confirmationDateTimeText` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_status` | Booking | Booking confirmation | "Driver pending" status | `AppStatusLabel` | read | `BookingWidgetKeys.confirmationStatus` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
-| 2026-12-02 | added | `booking_confirmation_shareButton` | Booking | Booking confirmation | "Share Ride" | `AppButton` | tap | `BookingWidgetKeys.confirmationShareButton` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_cancelButton` | Booking | Booking confirmation | "Cancel Ride" | `AppButton` | tap | `BookingWidgetKeys.confirmationCancelButton` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `home_home_greetingText` | Home | Home | "Good Morning, Alex" greeting | `TypewriterText` | read | `HomeWidgetKeys.greetingText` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-02 | added | `home_home_notificationsButton` | Home | Home | Notifications bell | `AppCircleButton` | tap | `HomeWidgetKeys.notificationsButton` | `lib/features/home/presentation/screens/home_screen.dart` |
@@ -388,6 +392,16 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Take Photo" option | `AppButton` | tap | `common_imageSource_cameraTile` | `CommonWidgetKeys.imageSourceCameraButton` |
 | "Choose from Gallery" option | `AppButton` | tap | `common_imageSource_galleryTile` | `CommonWidgetKeys.imageSourceGalleryButton` |
 
+### Update available
+
+`lib/core/widgets/dialogs/update_available_dialog.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Update available dialog root | `AppDialog` | wait | `common_updateAvailable_page` | `CommonWidgetKeys.updateAvailableDialog` |
+| "Update Now" button | `AppButton` | tap | `common_updateAvailable_updateNowButton` | `CommonWidgetKeys.updateAvailableUpdateNowButton` |
+| "Update Later" link | `PressableContainer` | tap | `common_updateAvailable_updateLaterButton` | `CommonWidgetKeys.updateAvailableUpdateLaterButton` |
+
 ## Auth
 
 ### Welcome
@@ -579,12 +593,11 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `booking_confirmation_page` | `BookingWidgetKeys.confirmationPage` |
-| Back (goes Home) | `AppCircleButton` | tap | `booking_confirmation_backButton` | `BookingWidgetKeys.confirmationBackButton` |
 | "Your SUV Ride is booked." | `Text` | read | `booking_confirmation_titleText` | `BookingWidgetKeys.confirmationTitleText` |
 | Pickup → drop-off | `RouteStops` | read | `booking_confirmation_route` | `BookingWidgetKeys.confirmationRoute` |
 | "Tue, 13 Oct · 9:00 AM" pickup time | `Text` | read | `booking_confirmation_dateTimeText` | `BookingWidgetKeys.confirmationDateTimeText` |
 | "Driver pending" status | `AppStatusLabel` | read | `booking_confirmation_status` | `BookingWidgetKeys.confirmationStatus` |
-| "Share Ride" | `AppButton` | tap | `booking_confirmation_shareButton` | `BookingWidgetKeys.confirmationShareButton` |
+| "Back to Home" | `AppButton` | tap | `booking_confirmation_homeButton` | `BookingWidgetKeys.confirmationHomeButton` |
 | "Cancel Ride" | `AppButton` | tap | `booking_confirmation_cancelButton` | `BookingWidgetKeys.confirmationCancelButton` |
 
 ## Dashboard

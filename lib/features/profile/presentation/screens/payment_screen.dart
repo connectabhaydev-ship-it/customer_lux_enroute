@@ -177,8 +177,7 @@ class _CardTile extends StatelessWidget {
     final cubit = context.read<PaymentMethodsCubit>();
     final choice = await AppDialog.choose(
       context,
-      // TODO(icon): card icon for the dialog badge.
-      icon: const SizedBox.shrink(),
+      icon: UniversalImage(path: Assets.svgs.card.path),
       tone: AppDialogTone.accent,
       ringedIcon: false,
       title: card.scheme.label(l10n),

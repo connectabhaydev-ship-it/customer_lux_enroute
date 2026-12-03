@@ -8,11 +8,12 @@ import '../../domain/entities/booking_dispatch.dart';
 import '../../domain/entities/booking_entity.dart';
 import '../../domain/entities/booking_fare.dart';
 import '../../domain/entities/booking_payment.dart';
+import '../../domain/entities/booking_rider.dart';
 import 'fare_breakdown_item_model.dart';
 import 'vehicle_option_model.dart';
 
-/// `POST /api/booking` → `data.booking`, and `POST /api/booking/cancel` →
-/// `data`. Not read: `sourceLocationPoint` /
+/// `POST /api/booking` → `data.booking`, `GET /api/booking` →
+/// `data.bookingList[]` and `POST /api/booking/cancel` → `data`. Not read: `sourceLocationPoint` /
 /// `destLocationPoint` (GeoJSON copies of the locations) and Mongo's `__v`.
 @immutable
 class BookingModel extends BookingEntity {
@@ -57,6 +58,11 @@ class BookingModel extends BookingEntity {
     super.couponCode,
     super.couponId,
     super.couponDetails,
+    super.rider,
+    super.driverDetails,
+    super.ratingByDriver,
+    super.ratingByUser,
+    super.conversationId,
     super.createdAt,
     super.insertedAt,
   });
@@ -106,10 +112,28 @@ class BookingModel extends BookingEntity {
       couponCode: JsonUtils.toText(json['couponCode']),
       couponId: JsonUtils.toText(json['couponId']),
       couponDetails: JsonUtils.toMap(json['couponDetails']) ?? const {},
+      rider: _rider(JsonUtils.toMap(json['userDetails'])),
+      driverDetails: JsonUtils.toMap(json['driverDetails']) ?? const {},
+      ratingByDriver: JsonUtils.toMap(json['ratingByDriver']) ?? const {},
+      ratingByUser: JsonUtils.toMap(json['ratingByUser']) ?? const {},
+      conversationId: JsonUtils.toText(json['conversationId']),
       createdAt: JsonUtils.toDate(json['creationDate']),
       insertedAt: JsonUtils.fromEpochSeconds(json['insertDate']),
     );
   }
+
+  /// Null when absent or empty.
+  static BookingRider? _rider(Map<String, dynamic>? json) =>
+      json == null || json.isEmpty
+      ? null
+      : BookingRider(
+          id: JsonUtils.toText(json['userId']) ?? JsonUtils.toText(json['_id']),
+          firstName: JsonUtils.toText(json['firstName']),
+          mobile: JsonUtils.toText(json['mobile']),
+          email: JsonUtils.toText(json['email']),
+          profilePicUrl: JsonUtils.toText(json['profilePic']),
+          avgRating: JsonUtils.toNum(json['avgRating']),
+        );
 
   static BookingFare _fare(Map<String, dynamic> json) => BookingFare(
     estimatedAmount: JsonUtils.toNum(json['estimatedAmount']),

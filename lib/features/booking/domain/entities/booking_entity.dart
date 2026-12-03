@@ -7,9 +7,11 @@ import 'booking_cancellation.dart';
 import 'booking_dispatch.dart';
 import 'booking_fare.dart';
 import 'booking_payment.dart';
+import 'booking_rider.dart';
 import 'vehicle_option.dart';
 
-/// A booking (`POST /api/booking` → `data.booking`). Money, payment,
+/// A booking (`POST /api/booking` → `data.booking`, `GET /api/booking` →
+/// `data.bookingList[]`). Money, payment,
 /// cancellation and driver dispatch are grouped in their own parts.
 @immutable
 class BookingEntity extends Equatable {
@@ -54,6 +56,11 @@ class BookingEntity extends Equatable {
     this.couponCode,
     this.couponId,
     this.couponDetails = const {},
+    this.rider,
+    this.driverDetails = const {},
+    this.ratingByDriver = const {},
+    this.ratingByUser = const {},
+    this.conversationId,
     this.createdAt,
     this.insertedAt,
   });
@@ -119,6 +126,18 @@ class BookingEntity extends Equatable {
   /// Shape not documented; empty without a coupon.
   final Map<String, dynamic> couponDetails;
 
+  /// `userDetails` (booking list).
+  final BookingRider? rider;
+
+  /// The driver and both ratings (booking list). Empty until assigned /
+  /// rated; shape not documented yet.
+  final Map<String, dynamic> driverDetails;
+  final Map<String, dynamic> ratingByDriver;
+  final Map<String, dynamic> ratingByUser;
+
+  /// Chat between rider and driver.
+  final String? conversationId;
+
   /// `creationDate` and `insertDate`.
   final DateTime? createdAt;
   final DateTime? insertedAt;
@@ -165,6 +184,11 @@ class BookingEntity extends Equatable {
     couponCode,
     couponId,
     couponDetails,
+    rider,
+    driverDetails,
+    ratingByDriver,
+    ratingByUser,
+    conversationId,
     createdAt,
     insertedAt,
   ];

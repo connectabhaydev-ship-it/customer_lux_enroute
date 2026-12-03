@@ -23,6 +23,7 @@ class RouteStops extends StatelessWidget {
     this.onDark = false,
     this.accentCaptions = false,
     this.divided = false,
+    this.addressMaxLines,
     super.key,
   });
 
@@ -37,6 +38,10 @@ class RouteStops extends StatelessWidget {
   /// A divider under every stop but the last (design: trip history cards).
   final bool divided;
 
+  /// Cuts each address with an ellipsis after this many lines (trip cards).
+  /// Null shows it in full.
+  final int? addressMaxLines;
+
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,6 +54,7 @@ class RouteStops extends StatelessWidget {
           onDark: onDark,
           accentCaption: accentCaptions,
           divided: divided,
+          addressMaxLines: addressMaxLines,
         ),
     ],
   );
@@ -62,6 +68,7 @@ class _StopRow extends StatelessWidget {
     required this.onDark,
     required this.accentCaption,
     required this.divided,
+    required this.addressMaxLines,
   });
 
   final RouteStop stop;
@@ -70,6 +77,7 @@ class _StopRow extends StatelessWidget {
   final bool onDark;
   final bool accentCaption;
   final bool divided;
+  final int? addressMaxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -111,6 +119,10 @@ class _StopRow extends StatelessWidget {
                   AppSpacing.vGapXxs,
                   Text(
                     stop.address,
+                    maxLines: addressMaxLines,
+                    overflow: addressMaxLines == null
+                        ? null
+                        : TextOverflow.ellipsis,
                     style: context.text.bodyMedium?.copyWith(color: textColor),
                   ),
                   if (divided && !isLast) ...[

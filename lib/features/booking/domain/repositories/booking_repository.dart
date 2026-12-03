@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../entities/booking_draft.dart';
 import '../entities/booking_entity.dart';
 import '../entities/booking_window.dart';
@@ -29,6 +30,14 @@ abstract class BookingRepository {
   /// held on the card.
   Future<Either<Exception, ({BookingEntity booking, String message})>>
   createBooking(CreateBookingParams params);
+
+  /// One page of the rider's bookings for [time], with the total count.
+  Future<Either<Exception, ({List<BookingEntity> bookings, int totalCount})>>
+  getBookings({
+    required BookingTimeFilter time,
+    required int offset,
+    required int limit,
+  });
 
   Future<Either<Exception, CancellationQuote>> getCancellationQuote(
     String bookingId,

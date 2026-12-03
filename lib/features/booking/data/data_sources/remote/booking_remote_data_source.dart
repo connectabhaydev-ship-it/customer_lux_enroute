@@ -1,3 +1,4 @@
+import '../../../../../core/enums/enums.dart';
 import '../../../../../core/localization/app_l10n.dart';
 import '../../../../../core/network/network.dart';
 import '../../../../../core/utils/json_utils.dart';
@@ -19,6 +20,11 @@ abstract class BookingRemoteDataSource {
   Future<({BookingModel booking, String message})> createBooking(
     CreateBookingParams params,
   );
+  Future<({List<BookingModel> bookings, int totalCount})> getBookings({
+    required BookingTimeFilter time,
+    required int offset,
+    required int limit,
+  });
   Future<CancellationQuoteModel> getCancellationQuote(String bookingId);
   Future<({BookingModel booking, String message})> cancelBooking(
     String bookingId,
@@ -91,17 +97,45 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     );
   }
 
-  /// `GET /api/booking/cancel?bookingId=`.
+  /// `GET /api/booking?time=&offset=&limit=` → `data.{totalCount,
+  /// bookingList[]}`; the rider's own bookings (scoped by the token).
   @override
-  Future<CancellationQuoteModel> getCancellationQuote(String bookingId) async =>
-      CancellationQuoteModel.fromJson(
-        _data(
-          await _api.getApiService(
-            url: ApiEndpoints.cancelBooking,
-            queryParams: {'bookingId': bookingId},
-          ),
-        ),
-      );
+  Future<({List<BookingModel> bookings, int totalCount})> getBookings({
+    required BookingTimeFilter time,
+    required int offset,
+    required int limit,
+  }) async {
+    final data = _data(
+      await _api.getApiService(
+        url: ApiEndpoints.bookings,
+        queryParams: {'time': time.apiKey, 'offset': offset, 'limit': limit},
+      ),
+    );
+    final bookings = [
+      for (final item in JsonUtils.toMapList(data['bookingList']))
+        BookingModel.fromJson(item),
+    ];
+    return (
+      bookings: bookings,
+      totalCount: JsonUtils.toInt(data['totalCount']) ?? bookings.length,
+    );
+  }
+
+  /// `GET /api/booking/cancel?bookingId=`. No response sample yet: the
+  /// preview is read from `data`, or from the envelope itself when there is
+  /// no `data` object.
+  @override
+  Future<CancellationQuoteModel> getCancellationQuote(String bookingId) async {
+    final json = await _api.getApiService(
+      url: ApiEndpoints.cancelBooking,
+      queryParams: {'bookingId': bookingId},
+    );
+    final data = _data(json);
+    return CancellationQuoteModel.fromJson(
+      data.isEmpty && json is Map<String, dynamic> ? json : data,
+      fallbackMessage: ApiMessage.readable(json),
+    );
+  }
 
   /// `POST /api/booking/cancel` `{ bookingId }` → `data`: the cancelled
   /// booking. The role comes from the token and `deductCharges` is

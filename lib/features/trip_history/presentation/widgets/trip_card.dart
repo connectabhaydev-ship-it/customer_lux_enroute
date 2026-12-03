@@ -34,8 +34,11 @@ class TripCard extends StatelessWidget {
           TripRouteBox(trip: trip, onCard: true),
           AppSpacing.vGapSmd,
           Row(
+            // Both sides size to their content; the link sits on the
+            // trailing edge, level with the card's content.
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(
+              Flexible(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -48,19 +51,22 @@ class TripCard extends StatelessWidget {
                   ],
                 ),
               ),
-              AppTextLink(
-                key: TripHistoryWidgetKeys.viewDetailsLink(trip.id),
-                text: context.l10n.kViewTripDetails,
-                onTap: onViewDetails,
-                style: text.labelMedium,
-                // Design: 16 icon frame with a small chevron inside.
-                trailing: SizedBox.square(
-                  dimension: AppSizes.iconXs,
-                  child: Center(
-                    child: UniversalImage(
-                      path: Assets.svgs.arrowRight.path,
-                      height: AppSizes.chevronGlyph,
-                      color: colors.tertiary,
+              AppSpacing.hGapSm,
+              Flexible(
+                child: AppTextLink(
+                  key: TripHistoryWidgetKeys.viewDetailsLink(trip.id),
+                  text: context.l10n.kViewTripDetails,
+                  onTap: onViewDetails,
+                  style: text.labelMedium,
+                  // Design: 16 icon frame with a small chevron inside.
+                  trailing: SizedBox.square(
+                    dimension: AppSizes.iconXs,
+                    child: Center(
+                      child: UniversalImage(
+                        path: Assets.svgs.arrowRight.path,
+                        height: AppSizes.chevronGlyph,
+                        color: colors.tertiary,
+                      ),
                     ),
                   ),
                 ),

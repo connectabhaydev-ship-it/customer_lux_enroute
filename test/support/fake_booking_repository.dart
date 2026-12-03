@@ -26,6 +26,9 @@ class FakeBookingRepository implements BookingRepository {
   final BookingStatus createdStatus;
   final List<CreateBookingParams> created = [];
   final List<String> cancelled = [];
+
+  /// What [getBookings] returns for each filter (none = empty list).
+  final Map<BookingTimeFilter, List<BookingEntity>> bookings = {};
   Exception? failure;
 
   /// Calls to [getBookingWindow].
@@ -70,6 +73,17 @@ class FakeBookingRepository implements BookingRepository {
       booking: BookingEntity(id: 'fake-booking', status: createdStatus),
       message: '',
     );
+  });
+
+  @override
+  Future<Either<Exception, ({List<BookingEntity> bookings, int totalCount})>>
+  getBookings({
+    required BookingTimeFilter time,
+    required int offset,
+    required int limit,
+  }) => _run(() {
+    final list = bookings[time] ?? const <BookingEntity>[];
+    return (bookings: list, totalCount: list.length);
   });
 
   @override

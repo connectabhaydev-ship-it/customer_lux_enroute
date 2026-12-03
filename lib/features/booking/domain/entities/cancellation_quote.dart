@@ -7,15 +7,25 @@ import 'package:meta/meta.dart';
 class CancellationQuote extends Equatable {
   const CancellationQuote({
     required this.message,
+    this.refundPercentage,
+    this.cancellationChargesPercentage,
     this.refundAmount,
     this.cancellationCharges,
   });
 
   /// The server's explanation, shown to the rider.
   final String message;
+  final num? refundPercentage;
+  final num? cancellationChargesPercentage;
   final num? refundAmount;
   final num? cancellationCharges;
 
   @override
-  List<Object?> get props => [message, refundAmount, cancellationCharges];
+  List<Object?> get props => [
+    message,
+    refundPercentage,
+    cancellationChargesPercentage,
+    refundAmount,
+    cancellationCharges,
+  ];
 }
