@@ -802,6 +802,24 @@ abstract class AppLocalizations {
   /// **'Driver assigned'**
   String get kDriverAssigned;
 
+  /// No description provided for @kDriverEnRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver on the way'**
+  String get kDriverEnRoute;
+
+  /// No description provided for @kDriverArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver arrived'**
+  String get kDriverArrived;
+
+  /// No description provided for @kTripOnTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'On trip'**
+  String get kTripOnTrip;
+
   /// No description provided for @kTripCompleted.
   ///
   /// In en, this message translates to:
@@ -1653,6 +1671,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent Destinations'**
   String get kRecentDestinations;
+
+  /// No description provided for @kRemoveAddressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Address?'**
+  String get kRemoveAddressTitle;
+
+  /// No description provided for @kRemoveAddressMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to remove this address from your recent destinations?'**
+  String get kRemoveAddressMessage;
+
+  /// No description provided for @kAddressRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Address removed'**
+  String get kAddressRemoved;
 
   /// No description provided for @kMap.
   ///

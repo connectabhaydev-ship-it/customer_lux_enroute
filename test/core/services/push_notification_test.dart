@@ -2,7 +2,10 @@ import 'dart:convert';
 
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/services/notification_service/notification_service.dart';
-import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_history_screen.dart';
+import 'package:customer_lux_enroute/features/home/presentation/screens/home_screen.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/screens/cancel_trip_screen.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_details_screen.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_receipt_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -62,6 +65,49 @@ void main() {
       );
     });
 
+    test('every customer type parses; only ride types update a booking', () {
+      for (final type in PushNotificationType.values) {
+        expect(PushNotificationType.fromName(type.name), type);
+      }
+      expect(
+        PushNotificationType.fromName('RIDE_STARTED'),
+        PushNotificationType.rideStarted,
+      );
+      final notBooking = {
+        PushNotificationType.referralUsed,
+        PushNotificationType.referralRedeemed,
+        PushNotificationType.newMessage,
+        PushNotificationType.other,
+      };
+      for (final type in PushNotificationType.values) {
+        expect(
+          type.isBookingUpdate,
+          !notBooking.contains(type),
+          reason: '$type',
+        );
+      }
+    });
+
+    test('reads chat, waiting, extension and amount fields as types', () {
+      final push = PushNotificationModel.fromData(const {
+        'type': 'waitingStart',
+        'bookingId': 'b-1',
+        'conversationId': 'c-1',
+        'senderId': 's-1',
+        'freeWaitingMins': '15',
+        'waitingTimeStartAt': '1767225600',
+        'extendedHours': '2',
+        'amount': '42.5',
+      });
+      expect(push.type, PushNotificationType.waitingStart);
+      expect(push.conversationId, 'c-1');
+      expect(push.senderId, 's-1');
+      expect(push.freeWaitingMins, 15);
+      expect(push.waitingTimeStartAt?.toUtc(), DateTime.utc(2026));
+      expect(push.extendedHours, 2);
+      expect(push.amount, 42.5);
+    });
+
     test('payload round-trips', () {
       const push = PushNotificationModel(
         id: 'n-2',
@@ -88,15 +134,39 @@ void main() {
   });
 
   group('notification routing', () {
-    test('a booking push opens Trip history; others stay put', () {
-      final trip = resolveNotificationRoute(
-        const PushNotificationModel(id: '1', bookingId: 'b-1'),
-      );
-      expect(trip, isA<TripRoute>());
-      expect(trip.location, TripHistoryScreen.routeName);
+    test('each type opens its screen by booking id; the rest go Home', () {
+      String where(PushNotificationType type, {String? bookingId = 'b-1'}) =>
+          resolveNotificationRoute(
+            PushNotificationModel(id: '1', type: type, bookingId: bookingId),
+          ).location;
+      String trip(String route) => '$route?tripId=b-1';
+
+      for (final type in PushNotificationType.values.where(
+        (t) => t.isRideProgress,
+      )) {
+        expect(where(type), trip(TripDetailsScreen.routeName), reason: '$type');
+      }
       expect(
-        resolveNotificationRoute(const PushNotificationModel(id: '2')),
-        isA<NoNavigation>(),
+        where(PushNotificationType.rideCompletedPaymentSuccess),
+        trip(TripReceiptScreen.routeName),
+      );
+      expect(
+        where(PushNotificationType.rideCancelledToUser),
+        trip(CancelTripScreen.cancelledRouteName),
+      );
+      for (final type in [
+        PushNotificationType.rideCompletedPaymentFailed,
+        PushNotificationType.referralUsed,
+        PushNotificationType.referralRedeemed,
+        PushNotificationType.newMessage,
+        PushNotificationType.other,
+      ]) {
+        expect(where(type), HomeScreen.routeName, reason: '$type');
+      }
+      // A ride push without its booking can't open the ride.
+      expect(
+        where(PushNotificationType.driverArrived, bookingId: null),
+        HomeScreen.routeName,
       );
     });
 

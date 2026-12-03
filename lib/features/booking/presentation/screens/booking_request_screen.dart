@@ -13,6 +13,7 @@ import '../../../../core/validators/app_validators.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
+import '../args/booking_request_args.dart';
 import '../args/choose_location_args.dart';
 import '../args/choose_vehicle_args.dart';
 import '../args/pickup_date_time_args.dart';
@@ -24,15 +25,25 @@ import 'pickup_date_time_screen.dart';
 
 /// "Where to?" booking form, opened from the Home drop-off field: full-bleed
 /// map, Pickup / Drop Off ↔ Hourly switch on top, and the form in a sheet.
+/// [args] may start it with a drop-off (Home's recent destinations).
 class BookingRequestScreen extends StatelessWidget {
-  const BookingRequestScreen({super.key});
+  const BookingRequestScreen({
+    this.args = const BookingRequestArgs(),
+    super.key,
+  });
+
+  final BookingRequestArgs args;
 
   static const String routeName = '/booking';
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<BookingRequestCubit>()..locatePickup(),
+      create: (_) {
+        final cubit = getIt<BookingRequestCubit>();
+        unawaited(cubit.start(dropOff: args.dropOff));
+        return cubit;
+      },
       child: const _BookingRequestView(),
     );
   }
@@ -69,6 +80,14 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
         ? ''
         : (pickup.label.isEmpty ? context.l10n.kCurrentLocation : pickup.label);
     _dropOffController.text = state.dropOff?.label ?? '';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // A drop-off given on open is set before the listener subscribes.
+    _dropOffController.text =
+        context.read<BookingRequestCubit>().state.dropOff?.label ?? '';
   }
 
   @override

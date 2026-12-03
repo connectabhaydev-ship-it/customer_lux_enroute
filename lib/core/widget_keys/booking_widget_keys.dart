@@ -112,7 +112,7 @@ abstract final class BookingWidgetKeys {
     'booking_chooseLocation_recentDestinationsText',
   );
 
-  /// Recent destination by place id | AppTile | tap | added 2026-12-02
+  /// Recent destination by place id (long-press: remove) | AppTile | tap | added 2026-12-02
   static ValueKey<String> recentDestinationTile(String id) =>
       ValueKey<String>('booking_chooseLocation_recentDestinationTile_$id');
 

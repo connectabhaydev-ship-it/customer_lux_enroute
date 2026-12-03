@@ -36,10 +36,10 @@ iOS (`apns`):
 - `aps.thread-id`: the same value as the Android channel (`bookings_v2` / `general_v2`), so iOS groups them.
 
 ## 4. Notification types
-Received so far: `driverArrived` (camelCase; the app also accepts snake_case). It came without `notificationId`, which the app needs (section 2).
+Agreed customer types (backend `services/fcmModule.js`, 2026-12-03), all handled by the app (`PushNotificationType`):
+`newDriverAssignedYourRide`, `driverAccepted`, `driverCancelled`, `driverDeparted`, `driverArrived`, `waitingStart`, `rideStarted`, `rideHoursExtended`, `rideDestUpdated`, `rideCompletedPaymentSuccess`, `rideCompletedPaymentFailed`, `rideCancelledToUser`, `referralUsed`, `referralRedeemed`, `newMessage`.
 
-Please send the full list of `type` values for customers, with one example push for each. Suggested set:
-`driver_assigned`, `driver_arriving`, `driver_arrived`, `trip_started`, `trip_completed`, `booking_cancelled`, `booking_rescheduled`, `payment_success`, `payment_failed`, `general`.
+Still needed: one example push per type (only `driverArrived` has one), and `notificationId` on every push (section 2). `rideHoursExtended`, `rideDestUpdated` and `referralRedeemed` send no `ticketId`; `referralRedeemed` sends no `bookingId`.
 
 ## 5. Notification list and badge (customer access)
 These endpoints exist in Postman but are marked **admin** only. The customer app needs them for the customer's own notifications:

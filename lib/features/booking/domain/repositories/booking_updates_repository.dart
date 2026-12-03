@@ -1,0 +1,17 @@
+import 'package:dartz/dartz.dart';
+
+import '../entities/booking_entity.dart';
+
+/// Live booking changes. A booking is fetched by id (one call) when a push
+/// says it changed, or when a screen asks; every fetched booking goes out on
+/// [updates] so all screens showing it update without reloading a list.
+abstract class BookingUpdatesRepository {
+  /// Bookings fetched after a change. Pushes are only acted on while
+  /// something listens: no listener, no call.
+  Stream<BookingEntity> get updates;
+
+  /// Fetches one booking and sends it on [updates]. Calls for the same id
+  /// while one is running share it; a push that arrives meanwhile adds one
+  /// follow-up fetch, since the running one may predate it.
+  Future<Either<Exception, BookingEntity>> refresh(String bookingId);
+}

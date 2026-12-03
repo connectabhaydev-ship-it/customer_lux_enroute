@@ -12,7 +12,8 @@ import 'ride_summary_state.dart';
 
 /// Ride Summary: loads the rider's cards (the default selected), then
 /// Continue books the vehicle on the selected card. A booking the server
-/// returns as `cancelled` means the fare couldn't be held on the card.
+/// returns as `cancelled` means the fare couldn't be held on the card; a
+/// held booking's drop-off is saved for Choose Location's suggestions.
 // cache: off — payment details are sensitive, and booking is a payment
 class RideSummaryCubit extends Cubit<RideSummaryState> {
   RideSummaryCubit({
@@ -93,28 +94,32 @@ class RideSummaryCubit extends Cubit<RideSummaryState> {
       ),
     );
     if (isClosed) return;
-    result.fold(
-      (e) => emit(
+    final (failure, created) = result.fold(
+      (e) => (e, null),
+      (created) => (null, created),
+    );
+    if (created == null) {
+      return emit(
         state.copyWith(
           bookingStatus: ApiStatus.error,
-          errorMessage: _message(e),
+          errorMessage: failure == null ? null : _message(failure),
         ),
-      ),
-      (created) {
-        final booking = created.booking;
-        if (booking.status?.isCancelled ?? false) {
-          return emit(
-            state.copyWith(
-              bookingStatus: ApiStatus.error,
-              errorMessage: appL10n.kCardHoldFailed,
-            ),
-          );
-        }
-        emit(
-          state.copyWith(bookingStatus: ApiStatus.success, booking: booking),
-        );
-      },
-    );
+      );
+    }
+    final booking = created.booking;
+    if (booking.status?.isCancelled ?? false) {
+      return emit(
+        state.copyWith(
+          bookingStatus: ApiStatus.error,
+          errorMessage: appL10n.kCardHoldFailed,
+        ),
+      );
+    }
+    // Booked: its drop-off becomes a Choose Location suggestion.
+    final dropOff = draft.dropOff;
+    if (dropOff != null) await _bookings.saveRecentDropOff(dropOff);
+    if (isClosed) return;
+    emit(state.copyWith(bookingStatus: ApiStatus.success, booking: booking));
   }
 
   /// Null for a cancelled request (nothing to show).

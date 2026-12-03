@@ -45,6 +45,12 @@ class FcmNotificationService implements BaseNotificationService {
   /// Pushes already shown in the foreground, so a repeat isn't shown twice.
   final Set<String> _shownIds = {};
 
+  final StreamController<PushNotificationModel> _pushes =
+      StreamController<PushNotificationModel>.broadcast();
+
+  @override
+  Stream<PushNotificationModel> get pushes => _pushes.stream;
+
   /// Firebase is initialized in `bootstrap.dart`; without a config file for
   /// the flavor it isn't, and push notifications stay off.
   bool get _firebaseReady => Firebase.apps.isNotEmpty;
@@ -261,6 +267,7 @@ class FcmNotificationService implements BaseNotificationService {
 
         // 🔁 FCM can deliver the same message twice: show it once.
         if (!_shownIds.add(push.dedupeId)) return;
+        _pushes.add(push);
 
         if (defaultTargetPlatform == TargetPlatform.android) {
           await _local.show(push);
@@ -328,6 +335,7 @@ class FcmNotificationService implements BaseNotificationService {
   }
 
   /// Cancels the listeners (GetIt calls it on reset); [init] can run again.
+  /// [pushes] stays open: screens may still be listening.
   Future<void> dispose() async {
     await _onMessageSub?.cancel();
     await _onOpenedSub?.cancel();

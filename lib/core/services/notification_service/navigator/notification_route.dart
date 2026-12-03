@@ -1,7 +1,12 @@
 import 'package:meta/meta.dart';
 
-import '../../../../features/trip_history/presentation/screens/trip_history_screen.dart';
+import '../../../../features/home/presentation/screens/home_screen.dart';
+import '../../../../features/trip_history/presentation/screens/cancel_trip_screen.dart';
+import '../../../../features/trip_history/presentation/screens/trip_details_screen.dart';
+import '../../../../features/trip_history/presentation/screens/trip_receipt_screen.dart';
+import '../../../../features/trip_history/presentation/trip_history_routes.dart';
 import '../../../enums/notification_navigation_readiness.dart';
+import '../../../enums/push_notification_type.dart';
 import '../model/push_notification_model.dart';
 
 /// Where tapping a notification takes the user. Decided by
@@ -11,39 +16,57 @@ import '../model/push_notification_model.dart';
 sealed class NotificationRoute {
   const NotificationRoute();
 
-  /// The app location this route opens; null = stay where the user is.
-  String? get location;
+  /// The app location this route opens.
+  String get location;
 }
 
-/// Not sure where it belongs (no booking, unknown type): stay put.
-final class NoNavigation extends NotificationRoute {
-  const NoNavigation();
+/// No screen of its own (yet), or not about a booking: Home.
+final class HomeRoute extends NotificationRoute {
+  const HomeRoute();
 
   @override
-  String? get location => null;
+  String get location => HomeScreen.routeName;
 }
 
-/// A ride's push: the Trip history tab.
-// TODO(notifications): open Trip details for [bookingId] once a booking can
-// be loaded by id (the screen needs the whole trip today).
+/// A screen for one trip ([routeName]), opened by id: the screen loads the
+/// trip once ([TripHistoryRoutes.location]).
 final class TripRoute extends NotificationRoute {
-  const TripRoute(this.bookingId);
+  const TripRoute(this.bookingId, this.routeName);
 
   final String bookingId;
+  final String routeName;
 
   @override
-  String get location => TripHistoryScreen.routeName;
+  String get location => TripHistoryRoutes.location(routeName, bookingId);
 }
 
 /// =============================================================
 /// 🧭 Decide Where A Push Goes
 /// =============================================================
-/// Only from the push's own fields, never guessed: a push without a
-/// `bookingId` stays put ([NoNavigation]).
+/// From the push's `type` and `bookingId`, never guessed: a ride push
+/// without a `bookingId` opens Home.
 NotificationRoute resolveNotificationRoute(PushNotificationModel push) {
   final bookingId = push.bookingId;
-  if (bookingId != null) return TripRoute(bookingId);
-  return const NoNavigation();
+  final type = push.type;
+  if (bookingId == null) return const HomeRoute();
+  // TODO(tracking): live ride tracking once it exists; Trip details for now.
+  if (type.isRideProgress) {
+    return TripRoute(bookingId, TripDetailsScreen.routeName);
+  }
+  return switch (type) {
+    PushNotificationType.rideCompletedPaymentSuccess => TripRoute(
+      bookingId,
+      TripReceiptScreen.routeName,
+    ),
+    PushNotificationType.rideCancelledToUser => TripRoute(
+      bookingId,
+      CancelTripScreen.cancelledRouteName,
+    ),
+    // TODO(payment): open payment retry for [bookingId] once it exists.
+    // TODO(referrals): open Referrals once it exists (referral pushes).
+    // TODO(chat): open the chat (`conversationId`) once it exists.
+    _ => const HomeRoute(),
+  };
 }
 
 /// =============================================================

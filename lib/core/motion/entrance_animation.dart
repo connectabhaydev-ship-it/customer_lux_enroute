@@ -14,6 +14,8 @@ import '../design_system/tokens/app_motion.dart';
 /// ```
 ///
 /// Uses only opacity and translation (GPU-cheap, no relayout) and plays once.
+/// Inside a scrolled or scrolling list it shows [child] at once, so items
+/// built by scrolling never fade in from blank.
 /// With the system "reduce motion" setting on, [child] appears immediately.
 class EntranceAnimation extends StatefulWidget {
   const EntranceAnimation({
@@ -57,7 +59,7 @@ class _EntranceAnimationState extends State<EntranceAnimation>
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (MediaQuery.disableAnimationsOf(context) || _builtByScroll()) {
       _controller.value = 1;
     } else if (widget.delay == Duration.zero) {
       unawaited(_controller.forward());
@@ -66,6 +68,19 @@ class _EntranceAnimationState extends State<EntranceAnimation>
         if (mounted) unawaited(_controller.forward());
       });
     }
+  }
+
+  /// True when a lazy list builds this child because the user scrolled (the
+  /// list is scrolling or already away from its start). Such items appear
+  /// immediately, so a fast fling never shows blank, still-fading rows.
+  bool _builtByScroll() {
+    final position = Scrollable.maybeOf(context)?.position;
+    if (position == null || !position.hasPixels) return false;
+    if (position.isScrollingNotifier.value) return true;
+    // The first layout of a list builds its children before the extents
+    // exist: that is the initial build, not a scroll.
+    return position.hasContentDimensions &&
+        position.pixels != position.minScrollExtent;
   }
 
   @override

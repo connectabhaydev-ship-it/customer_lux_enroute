@@ -41,6 +41,15 @@ void main() {
     await c.close();
   });
 
+  test('a drop-off given on open is kept and the route is drawn', () async {
+    final c = cubit();
+    await c.start(dropOff: dropOff);
+    expect(c.state.dropOff, dropOff);
+    expect(c.state.pickup, isNotNull);
+    expect(c.state.route, [c.state.pickup!.point, dropOff.point]);
+    await c.close();
+  });
+
   test('hourly rides have no route', () async {
     final c = cubit();
     await c.setLocations(pickup, dropOff);

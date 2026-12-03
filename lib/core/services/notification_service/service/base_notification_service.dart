@@ -1,3 +1,5 @@
+import '../model/push_notification_model.dart';
+
 /// Push notifications contract. The implementation is
 /// `FcmNotificationService` (Firebase Cloud Messaging).
 abstract class BaseNotificationService {
@@ -14,4 +16,9 @@ abstract class BaseNotificationService {
   /// This device's push token, sent to the API as `deviceToken`. Null when
   /// push notifications are unavailable (no Firebase config, no network).
   Future<String?> deviceToken();
+
+  /// Pushes received while the app is open (foreground), once each. Screens
+  /// use it to update the data a push is about. Taps and background pushes
+  /// aren't on it: a tap opens its screen, which loads what it shows.
+  Stream<PushNotificationModel> get pushes;
 }

@@ -5,6 +5,7 @@ import 'package:meta/meta.dart';
 
 import '../../../enums/notification_channel_kind.dart';
 import '../../../enums/push_notification_type.dart';
+import '../../../utils/json_utils.dart';
 
 /// One push notification, from FCM ([PushNotificationModel.fromRemoteMessage])
 /// or from a tapped local notification's payload
@@ -23,6 +24,12 @@ class PushNotificationModel {
     this.bookingId,
     this.driverName,
     this.ticketId,
+    this.conversationId,
+    this.senderId,
+    this.freeWaitingMins,
+    this.waitingTimeStartAt,
+    this.extendedHours,
+    this.amount,
     this.data = const <String, dynamic>{},
   });
 
@@ -58,6 +65,14 @@ class PushNotificationModel {
       bookingId: _text(flat[_Keys.bookingId]),
       driverName: _text(flat[_Keys.driverName]),
       ticketId: _text(flat[_Keys.ticketId]),
+      conversationId: _text(flat[_Keys.conversationId]),
+      senderId: _text(flat[_Keys.senderId]),
+      freeWaitingMins: JsonUtils.toInt(flat[_Keys.freeWaitingMins]),
+      waitingTimeStartAt:
+          JsonUtils.fromEpochSeconds(flat[_Keys.waitingTimeStartAt]) ??
+          JsonUtils.toDate(flat[_Keys.waitingTimeStartAt]),
+      extendedHours: JsonUtils.toNum(flat[_Keys.extendedHours]),
+      amount: JsonUtils.toNum(flat[_Keys.amount]),
       data: flat,
     );
   }
@@ -78,7 +93,6 @@ class PushNotificationModel {
 
   /// The server's notification type; unknown values are `other`. The raw
   /// value stays in [data].
-  // TODO(notifications): add the other values once the backend lists them.
   final PushNotificationType type;
 
   /// The ride this push is about, when it is about one.
@@ -87,8 +101,23 @@ class PushNotificationModel {
   /// The driver's name on ride pushes (e.g. `driverArrived`).
   final String? driverName;
 
-  /// The ride's ticket number shown to the customer.
+  /// The ride's ticket number shown to the customer. Missing on
+  /// `rideHoursExtended`, `rideDestUpdated` and `referralRedeemed`.
   final String? ticketId;
+
+  /// Chat pushes (`newMessage`): the conversation and who wrote.
+  final String? conversationId;
+  final String? senderId;
+
+  /// `waitingStart`: free waiting minutes and when waiting began.
+  final int? freeWaitingMins;
+  final DateTime? waitingTimeStartAt;
+
+  /// `rideHoursExtended`: hours added.
+  final num? extendedHours;
+
+  /// Payment pushes: the amount charged / due.
+  final num? amount;
 
   /// Every `data` field, nested JSON decoded and flattened.
   final Map<String, dynamic> data;
@@ -168,6 +197,12 @@ abstract final class _Keys {
   static const String bookingId = 'bookingId';
   static const String driverName = 'driverName';
   static const String ticketId = 'ticketId';
+  static const String conversationId = 'conversationId';
+  static const String senderId = 'senderId';
+  static const String freeWaitingMins = 'freeWaitingMins';
+  static const String waitingTimeStartAt = 'waitingTimeStartAt';
+  static const String extendedHours = 'extendedHours';
+  static const String amount = 'amount';
   static const String data = 'data';
 }
 

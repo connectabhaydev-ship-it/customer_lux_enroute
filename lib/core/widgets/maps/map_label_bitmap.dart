@@ -16,6 +16,40 @@ abstract final class MapLabelBitmap {
   /// Room around the chip for its shadow.
   static const double _margin = AppSpacing.xs;
 
+  /// Logical size of the image [render] draws for [text]; lets the map keep
+  /// room for the chip before it is drawn.
+  static Size measure({
+    required String text,
+    required TextStyle style,
+    required double bottomInset,
+    required TextScaler textScaler,
+  }) {
+    final painter = _painter(text, style, textScaler);
+    final size = _imageSize(_chipSize(painter), bottomInset);
+    painter.dispose();
+    return size;
+  }
+
+  static TextPainter _painter(
+    String text,
+    TextStyle style,
+    TextScaler textScaler,
+  ) => TextPainter(
+    text: TextSpan(text: text, style: style),
+    textDirection: TextDirection.ltr,
+    textScaler: textScaler,
+    maxLines: 1,
+    ellipsis: AppStrings.ellipsis,
+  )..layout(maxWidth: AppSizes.mapLabelMaxWidth);
+
+  static Size _chipSize(TextPainter painter) => Size(
+    painter.width + AppSpacing.sm * 2,
+    painter.height + AppSpacing.xxs * 2,
+  );
+
+  static Size _imageSize(Size chip, double bottomInset) =>
+      Size(chip.width + _margin * 2, chip.height + _margin + bottomInset);
+
   static Future<BitmapDescriptor> render({
     required String text,
     required TextStyle style,
@@ -25,21 +59,9 @@ abstract final class MapLabelBitmap {
     required double pixelRatio,
     required TextScaler textScaler,
   }) async {
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
-      textDirection: TextDirection.ltr,
-      textScaler: textScaler,
-      maxLines: 1,
-      ellipsis: AppStrings.ellipsis,
-    )..layout(maxWidth: AppSizes.mapLabelMaxWidth);
-    final chip = Size(
-      painter.width + AppSpacing.sm * 2,
-      painter.height + AppSpacing.xxs * 2,
-    );
-    final size = Size(
-      chip.width + _margin * 2,
-      chip.height + _margin + bottomInset,
-    );
+    final painter = _painter(text, style, textScaler);
+    final chip = _chipSize(painter);
+    final size = _imageSize(chip, bottomInset);
 
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)..scale(pixelRatio);

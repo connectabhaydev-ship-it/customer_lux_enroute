@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/core/services/maps_service/maps_service.dart';
@@ -5,10 +7,12 @@ import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_dispatch.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_fare.dart';
+import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/trip_history/data/models/trip_model.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_state.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_route_cubit.dart';
@@ -17,12 +21,16 @@ import 'package:customer_lux_enroute/features/trip_history/presentation/screens/
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_details_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_history_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_receipt_screen.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/widgets/trip_scope.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
+import 'package:dartz/dartz.dart' show Either;
+import 'package:flutter/widgets.dart' show SizedBox;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import '../../../support/auth_test_harness.dart';
 import '../../../support/fake_booking_repository.dart';
+import '../../../support/fake_booking_updates_repository.dart';
 import '../../../support/fake_map_services.dart';
 import '../../../support/in_memory_hydrated_storage.dart';
 
@@ -45,6 +53,7 @@ TripHistoryCubit cubitWith(TripHistoryState state) => TripHistoryCubit(
   bookingUseCase: BookingUseCase(
     FakeBookingRepository()..failure = const RequestCancelledException(),
   ),
+  bookingUpdates: fakeBookingUpdates(),
   initialState: state,
 );
 
@@ -163,7 +172,10 @@ void main() {
           scheduledAt: at,
         ),
       ];
-      final cubit = TripHistoryCubit(bookingUseCase: BookingUseCase(repo));
+      final cubit = TripHistoryCubit(
+        bookingUseCase: BookingUseCase(repo),
+        bookingUpdates: fakeBookingUpdates(),
+      );
       await cubit.load();
 
       expect(cubit.state.apiStatus, ApiStatus.success);
@@ -188,6 +200,7 @@ void main() {
         bookingUseCase: BookingUseCase(
           FakeBookingRepository()..failure = Exception('offline'),
         ),
+        bookingUpdates: fakeBookingUpdates(),
         initialState: shown,
       );
       await cubit.load();
@@ -394,4 +407,31 @@ void main() {
     expect(TripHistoryTab.tryParse('past'), TripHistoryTab.past);
     expect(TripHistoryTab.tryParse('nope'), isNull);
   });
+
+  testWidgets('Trip loading page key is wired (opened by id only)', (
+    tester,
+  ) async {
+    await getIt.reset();
+    HydratedBloc.storage = InMemoryHydratedStorage();
+    getIt.registerFactoryParam<TripDetailsCubit, String, void>(
+      (id, _) => TripDetailsCubit(
+        tripId: id,
+        bookingUpdates: BookingUpdatesUseCase(_PendingUpdates()),
+      ),
+    );
+    await tester.pumpWidget(
+      authApp(
+        TripScope(tripId: 't1', builder: (_, _) => const SizedBox.shrink()),
+      ),
+    );
+    await tester.pump();
+    expect(find.byKey(TripHistoryWidgetKeys.tripLoadingPage), findsOneWidget);
+  });
+}
+
+/// A fetch that never answers: the trip stays loading.
+class _PendingUpdates extends FakeBookingUpdatesRepository {
+  @override
+  Future<Either<Exception, BookingEntity>> refresh(String bookingId) =>
+      Completer<Either<Exception, BookingEntity>>().future;
 }

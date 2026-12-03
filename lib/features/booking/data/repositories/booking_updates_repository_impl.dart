@@ -1,0 +1,91 @@
+import 'dart:async';
+
+import 'package:dartz/dartz.dart';
+
+import '../../../../core/network/network.dart';
+import '../../../../core/services/logger_service/logger_service.dart';
+import '../../../../core/services/notification_service/notification_service.dart';
+import '../../domain/entities/booking_entity.dart';
+import '../../domain/repositories/booking_updates_repository.dart';
+import '../data_sources/remote/booking_remote_data_source.dart';
+
+/// [BookingUpdatesRepository] fed by foreground pushes
+/// ([BaseNotificationService.pushes]). It listens to pushes only while a
+/// screen listens to [updates], so a push nobody shows costs no call.
+class BookingUpdatesRepositoryImpl implements BookingUpdatesRepository {
+  BookingUpdatesRepositoryImpl(this._remote, this._notifications) {
+    _updates = StreamController<BookingEntity>.broadcast(
+      onListen: _listenToPushes,
+      onCancel: _stopListening,
+    );
+  }
+
+  final BookingRemoteDataSource _remote;
+  final BaseNotificationService _notifications;
+  late final StreamController<BookingEntity> _updates;
+  StreamSubscription<PushNotificationModel>? _pushSub;
+
+  /// The running fetch per booking id.
+  final Map<String, Future<Either<Exception, BookingEntity>>> _running = {};
+
+  /// Ids that changed again while their fetch ran: fetched once more after.
+  final Set<String> _stale = {};
+
+  static const String _tag = 'BookingUpdates';
+
+  @override
+  Stream<BookingEntity> get updates => _updates.stream;
+
+  @override
+  Future<Either<Exception, BookingEntity>> refresh(String bookingId) {
+    final running = _running[bookingId];
+    if (running != null) return running;
+    final fetch = _fetch(bookingId);
+    _running[bookingId] = fetch;
+    return fetch;
+  }
+
+  Future<Either<Exception, BookingEntity>> _fetch(String bookingId) async {
+    final result = await guardCall<BookingEntity>(
+      () => _remote.getBooking(bookingId),
+    );
+    _running.removeWhere((id, _) => id == bookingId);
+    result.fold(
+      (error) => AppLogger.warning(
+        'Booking $bookingId refresh failed',
+        tag: _tag,
+        error: error,
+      ),
+      (booking) {
+        if (!_updates.isClosed) _updates.add(booking);
+      },
+    );
+    if (_stale.remove(bookingId)) unawaited(refresh(bookingId));
+    return result;
+  }
+
+  void _listenToPushes() => _pushSub ??= _notifications.pushes.listen(_onPush);
+
+  void _stopListening() {
+    unawaited(_pushSub?.cancel());
+    _pushSub = null;
+  }
+
+  void _onPush(PushNotificationModel push) {
+    final bookingId = push.bookingId;
+    if (bookingId == null || !push.type.isBookingUpdate) return;
+    if (!_updates.hasListener) return;
+    // A fetch already running may predate this change: fetch once more after.
+    if (_running.containsKey(bookingId)) {
+      _stale.add(bookingId);
+      return;
+    }
+    unawaited(refresh(bookingId));
+  }
+
+  /// Closes [updates] (GetIt calls it on reset).
+  Future<void> dispose() async {
+    _stopListening();
+    await _updates.close();
+  }
+}

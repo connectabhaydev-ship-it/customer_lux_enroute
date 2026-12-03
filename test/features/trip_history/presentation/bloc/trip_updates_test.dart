@@ -1,0 +1,152 @@
+import 'package:customer_lux_enroute/core/enums/enums.dart';
+import 'package:customer_lux_enroute/core/network/network.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_dispatch.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
+import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
+import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_state.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
+
+import '../../../../support/fake_booking_repository.dart';
+import '../../../../support/fake_booking_updates_repository.dart';
+import '../../../../support/in_memory_hydrated_storage.dart';
+
+final _at = DateTime(2026, 12, 10, 9);
+
+TripEntity _trip(String id, TripStatus status) => TripEntity(
+  id: id,
+  vehicleType: 'Sedan',
+  durationMinutes: 10,
+  distanceKm: 5,
+  fare: 20,
+  currencyCode: 'USD',
+  pickupAddress: 'A',
+  dropOffAddress: 'B',
+  scheduledAt: _at,
+  status: status,
+);
+
+BookingEntity _booking(
+  String id,
+  BookingStatus status, {
+  bool driver = false,
+}) => BookingEntity(
+  id: id,
+  status: status,
+  scheduledAt: _at,
+  dispatch: BookingDispatch(isDriverAllocated: driver),
+);
+
+void main() {
+  setUp(() => HydratedBloc.storage = InMemoryHydratedStorage());
+
+  group('TripHistoryCubit booking updates (no list reload)', () {
+    late FakeBookingUpdatesRepository updates;
+    late FakeBookingRepository bookings;
+    late TripHistoryCubit cubit;
+
+    setUp(() {
+      updates = FakeBookingUpdatesRepository();
+      bookings = FakeBookingRepository();
+      cubit = TripHistoryCubit(
+        bookingUseCase: BookingUseCase(bookings),
+        bookingUpdates: fakeBookingUpdates(updates),
+        initialState: TripHistoryState(
+          upcoming: [
+            _trip('u1', TripStatus.driverPending),
+            _trip('u2', TripStatus.driverPending),
+          ],
+          past: [_trip('p1', TripStatus.completed)],
+        ),
+      );
+    });
+
+    tearDown(() => cubit.close());
+
+    List<(String, TripStatus)> list(List<TripEntity> trips) => [
+      for (final t in trips) (t.id, t.status),
+    ];
+
+    test('replaces the trip in place', () {
+      updates.push(_booking('u2', BookingStatus.scheduled, driver: true));
+      expect(list(cubit.state.upcoming), [
+        ('u1', TripStatus.driverPending),
+        ('u2', TripStatus.driverAssigned),
+      ]);
+    });
+
+    test('live stages show their own status', () {
+      updates.push(_booking('u1', BookingStatus.enRoute));
+      expect(cubit.state.upcoming.first.status, TripStatus.driverEnRoute);
+      updates.push(_booking('u1', BookingStatus.arrived));
+      expect(cubit.state.upcoming.first.status, TripStatus.driverArrived);
+      updates.push(_booking('u1', BookingStatus.onTrip));
+      expect(cubit.state.upcoming.first.status, TripStatus.onTrip);
+      expect(TripStatus.onTrip.canCancel, isFalse);
+    });
+
+    test('a finished trip moves to the top of Past', () {
+      updates.push(_booking('u1', BookingStatus.completed));
+      expect(list(cubit.state.upcoming), [('u2', TripStatus.driverPending)]);
+      expect(list(cubit.state.past), [
+        ('u1', TripStatus.completed),
+        ('p1', TripStatus.completed),
+      ]);
+    });
+
+    test('a trip not shown yet is added at the top', () {
+      updates.push(_booking('n1', BookingStatus.scheduled, driver: true));
+      expect(cubit.state.upcoming.first.id, 'n1');
+      expect(cubit.state.upcoming, hasLength(3));
+    });
+  });
+
+  group('TripDetailsCubit', () {
+    late FakeBookingUpdatesRepository updates;
+
+    setUp(() => updates = FakeBookingUpdatesRepository());
+
+    TripDetailsCubit details(String id) => TripDetailsCubit(
+      tripId: id,
+      bookingUpdates: fakeBookingUpdates(updates),
+    );
+
+    test('opened with the trip: shown as is, no call', () async {
+      final cubit = details('b-1');
+      await cubit.open(_trip('b-1', TripStatus.driverPending));
+      expect(cubit.state.trip?.status, TripStatus.driverPending);
+      expect(updates.refreshed, isEmpty);
+      await cubit.close();
+    });
+
+    test(
+      'opened by id: fetched once; pushes for other trips ignored',
+      () async {
+        updates.bookings['b-1'] = _booking('b-1', BookingStatus.arrived);
+        final cubit = details('b-1');
+        await cubit.open();
+        expect(updates.refreshed, ['b-1']);
+        expect(cubit.state.trip?.status, TripStatus.driverArrived);
+        expect(cubit.state.apiStatus, ApiStatus.success);
+
+        updates.push(_booking('other', BookingStatus.completed));
+        expect(cubit.state.trip?.id, 'b-1');
+        updates.push(_booking('b-1', BookingStatus.onTrip));
+        expect(cubit.state.trip?.status, TripStatus.onTrip);
+        await cubit.close();
+      },
+    );
+
+    test('opened by id and not found: error, nothing shown', () async {
+      final cubit = details('gone');
+      await cubit.open();
+      expect(cubit.state.trip, isNull);
+      expect(cubit.state.apiStatus, ApiStatus.error);
+      expect(cubit.state.errorMessage, isNotNull);
+      await cubit.close();
+    });
+  });
+}

@@ -64,6 +64,9 @@ abstract final class AppConstants {
   /// Characters typed before place search starts.
   static const int placeSearchMinLength = 2;
 
+  /// Recent drop-offs kept for Choose Location's suggestions.
+  static const int recentDropOffsLimit = 5;
+
   // Booking
   /// Gap between pickup time slots (10:30 am · 11:00 am …).
   static const Duration pickupSlotInterval = Duration(minutes: 30);

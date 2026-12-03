@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:customer_lux_enroute/core/enums/enums.dart';
+import 'package:customer_lux_enroute/core/services/maps_service/place_address.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_draft.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_window.dart';
@@ -18,7 +21,11 @@ class FakeBookingRepository implements BookingRepository {
   FakeBookingRepository({
     this.window,
     this.createdStatus = BookingStatus.scheduled,
-  });
+    List<PlaceAddress> recentDropOffs = const [],
+  }) : recentDropOffs = [...recentDropOffs];
+
+  /// Saved drop-offs, newest first.
+  final List<PlaceAddress> recentDropOffs;
 
   final BookingWindow? window;
 
@@ -100,4 +107,24 @@ class FakeBookingRepository implements BookingRepository {
       message: '',
     );
   });
+
+  @override
+  Future<List<PlaceAddress>> getRecentDropOffs() async => [...recentDropOffs];
+
+  @override
+  Future<void> saveRecentDropOff(PlaceAddress place) async {
+    recentDropOffs.insert(0, place);
+    _changes.add([...recentDropOffs]);
+  }
+
+  final _changes = StreamController<List<PlaceAddress>>.broadcast();
+
+  @override
+  Stream<List<PlaceAddress>> get recentDropOffChanges => _changes.stream;
+
+  @override
+  Future<void> removeRecentDropOff(PlaceAddress place) async {
+    recentDropOffs.remove(place);
+    _changes.add([...recentDropOffs]);
+  }
 }

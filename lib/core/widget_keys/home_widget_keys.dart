@@ -38,5 +38,14 @@ abstract final class HomeWidgetKeys {
   static ValueKey<String> savedPlaceTile(String id) =>
       ValueKey<String>('home_home_savedPlaceTile_$id');
 
+  /// "Recent Destinations" title | Text | read | added 2026-12-03
+  static const recentDestinationsText = ValueKey<String>(
+    'home_home_recentDestinationsText',
+  );
+
+  /// Recent destination by place id (long-press: remove) | AppTile | tap | added 2026-12-03
+  static ValueKey<String> recentDestinationTile(String id) =>
+      ValueKey<String>('home_home_recentDestinationTile_$id');
+
   // removed 2026-12-01: home_home_logoutButton (Logout moved to Profile → profile_profile_logoutButton)
 }
