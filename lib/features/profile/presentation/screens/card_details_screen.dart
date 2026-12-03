@@ -120,7 +120,8 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
     );
   }
 
-  /// Toasts the result; on success returns `true` so Payment reloads.
+  /// Toasts the result; on success returns the [AddCardResult], so Payment
+  /// adds the card without refetching the list.
   void _onStatus(BuildContext context, AddCardState state) {
     if (state.apiStatus.isError) {
       alertService.showErrorMessage(state.errorMessage ?? '');
@@ -130,7 +131,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
       alertService.showSuccessMessage(
         message.isEmpty ? context.l10n.kCardAdded : message,
       );
-      context.pop(true);
+      context.pop(state.result);
     }
   }
 

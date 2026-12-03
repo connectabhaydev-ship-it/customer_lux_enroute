@@ -36,6 +36,8 @@ iOS (`apns`):
 - `aps.thread-id`: the same value as the Android channel (`bookings_v2` / `general_v2`), so iOS groups them.
 
 ## 4. Notification types
+Received so far: `driverArrived` (camelCase; the app also accepts snake_case). It came without `notificationId`, which the app needs (section 2).
+
 Please send the full list of `type` values for customers, with one example push for each. Suggested set:
 `driver_assigned`, `driver_arriving`, `driver_arrived`, `trip_started`, `trip_completed`, `booking_cancelled`, `booking_rescheduled`, `payment_success`, `payment_failed`, `general`.
 

@@ -71,9 +71,28 @@ void main() {
 
   test('addCard tokenizes, then posts the token without number/CVC', () async {
     final tokens = _FakeTokens();
-    final adapter = FakeHttpAdapter.fixed(200, {'message': 'Success'});
-    final result = await repository(adapter, tokens: tokens).addCard(params);
-    expect(result.isRight(), isTrue);
+    final adapter = FakeHttpAdapter.fixed(200, {
+      'statusCode': 200,
+      'message': 'Success',
+      'data': {
+        'cardId': 'c9',
+        'nameOnCard': 'John Doe',
+        'cardScheme': 'visa',
+        'cardType': 'credit',
+        'expiryMonth': 12,
+        'expiryYear': 2029,
+        'maskedCard': '**** **** **** 4242',
+        'isDefault': false,
+      },
+    });
+    final result = (await repository(adapter, tokens: tokens).addCard(params))
+        .getOrElse(() => throw StateError('failed'));
+    expect(result.message, '');
+    expect(result.card?.id, 'c9');
+    expect(result.card?.last4, '4242');
+    expect(result.card?.scheme, CardScheme.visa);
+    expect(result.card?.funding, CardFunding.credit);
+    expect(result.card?.holderName, 'John Doe');
     expect(tokens.requests.single.number, params.number);
     final request = adapter.requests.single;
     expect(request.method, 'POST');
@@ -86,6 +105,7 @@ void main() {
       'cardType': 'credit',
       'expiryMonth': 12,
       'expiryYear': 2029,
+      'isDefault': true,
     });
   });
 
@@ -99,11 +119,11 @@ void main() {
     expect(adapter.requests, isEmpty);
   });
 
-  test('setDefaultCard posts the cardId', () async {
+  test('setDefaultCard posts the cardId and isDefault', () async {
     final adapter = FakeHttpAdapter.fixed(200, {'message': 'Success'});
-    await repository(adapter).setDefaultCard('c1');
+    await repository(adapter).setDefaultCard('c1', isDefault: false);
     expect(adapter.requests.single.path, ApiEndpoints.setDefaultCard);
-    expect(adapter.requests.single.data, {'cardId': 'c1'});
+    expect(adapter.requests.single.data, {'cardId': 'c1', 'isDefault': false});
   });
 
   test('deleteCard: DELETE /api/card/{id}; server reason on failure', () async {

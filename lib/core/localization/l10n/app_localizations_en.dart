@@ -642,6 +642,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kRemoveCardMessage => 'Are you sure you want to remove this card?';
 
   @override
+  String get kDefaultCard => 'Default';
+
+  @override
+  String get kSetAsDefault => 'Set as default';
+
+  @override
+  String get kDefaultCardSet => 'Default card updated';
+
+  @override
+  String get kCardFundingCredit => 'Credit';
+
+  @override
+  String get kCardFundingDebit => 'Debit';
+
+  @override
+  String kCardExpiresOn(String date) {
+    return 'Expires $date';
+  }
+
+  @override
+  String kCardExpiredOn(String date) {
+    return 'Expired $date';
+  }
+
+  @override
   String get kDeleteAccount => 'Delete Account';
 
   @override

@@ -1,4 +1,5 @@
 import 'package:customer_lux_enroute/config/env/env.dart';
+import 'package:customer_lux_enroute/core/localization/app_l10n.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,6 +41,33 @@ void main() {
         _service(FakeHttpAdapter.fixed(status, {'message': 'x'}))
             .postApiService(url: '/a'),
         throwsA(matcher),
+      );
+    });
+  });
+
+  group('401 message', () {
+    Future<String> messageFor(String url) async {
+      try {
+        await _service(
+          FakeHttpAdapter.fixed(401, {
+            'message': 'Failure',
+            'data': 'Access denied. No authorization token provided',
+          }),
+        ).getApiService(url: url);
+      } on UnAuthorizedException catch (e) {
+        return e.toString();
+      }
+      fail('expected UnAuthorizedException');
+    }
+
+    test('protected endpoint shows the session-expired text', () async {
+      expect(await messageFor(ApiEndpoints.cards), appL10n.kSessionExpired);
+    });
+
+    test('public endpoint keeps the server message', () async {
+      expect(
+        await messageFor(ApiEndpoints.login),
+        'Access denied. No authorization token provided',
       );
     });
   });

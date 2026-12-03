@@ -1,3 +1,4 @@
+import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/payment_method_entity.dart';
@@ -227,10 +228,20 @@ void main() {
       maskedCard: '**** **** **** 1234',
     );
 
-    testWidgets('keys are wired; delete asks, confirm removes', (tester) async {
+    const defaultCard = PaymentMethodEntity(
+      id: 'c0',
+      maskedCard: '**** **** **** 0000',
+      isDefault: true,
+    );
+
+    testWidgets('keys are wired; long press → remove asks, confirm removes', (
+      tester,
+    ) async {
       getIt.registerFactory(
         () => PaymentMethodsCubit(
-          cardUseCase: CardUseCase(FakeCardRepository(const [card])),
+          cardUseCase: CardUseCase(
+            FakeCardRepository(const [defaultCard, card]),
+          ),
         ),
       );
       await tester.pumpWidget(authApp(const PaymentScreen()));
@@ -239,10 +250,22 @@ void main() {
         ProfileWidgetKeys.paymentPage,
         ProfileWidgetKeys.paymentAddButton,
         ProfileWidgetKeys.paymentCardTile(card.id),
-        ProfileWidgetKeys.paymentCardDeleteButton(card.id),
+        ProfileWidgetKeys.paymentCardDefaultChip(defaultCard.id),
       ]) {
         expect(find.byKey(key), findsOneWidget, reason: '$key');
       }
+      expect(
+        find.byKey(ProfileWidgetKeys.paymentCardDefaultChip(card.id)),
+        findsNothing,
+      );
+      await tester.longPress(
+        find.byKey(ProfileWidgetKeys.paymentCardTile(card.id)),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(ProfileWidgetKeys.paymentCardSetDefaultItem(card.id)),
+        findsOneWidget,
+      );
       await tester.tap(
         find.byKey(ProfileWidgetKeys.paymentCardDeleteButton(card.id)),
       );
@@ -253,6 +276,44 @@ void main() {
         find.byKey(ProfileWidgetKeys.paymentCardTile(card.id)),
         findsNothing,
       );
+      expect(
+        find.byKey(ProfileWidgetKeys.paymentCardTile(defaultCard.id)),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('tile shows funding, holder and expiry', (tester) async {
+      getIt.registerFactory(
+        () => PaymentMethodsCubit(
+          cardUseCase: CardUseCase(
+            FakeCardRepository(const [
+              PaymentMethodEntity(
+                id: 'c3',
+                maskedCard: '**** 4242',
+                scheme: CardScheme.visa,
+                funding: CardFunding.credit,
+                holderName: 'Jane Doe',
+                expiryMonth: 3,
+                expiryYear: 2020,
+              ),
+            ]),
+          ),
+        ),
+      );
+      await tester.pumpWidget(authApp(const PaymentScreen()));
+      await tester.pumpAndSettle();
+      expect(find.text('Visa · Credit'), findsOneWidget);
+      expect(find.text('Jane Doe'), findsOneWidget);
+      expect(find.text('Expired 03-2020'), findsOneWidget);
+    });
+
+    testWidgets('empty list shows the empty state keys', (tester) async {
+      getIt.registerFactory(
+        () =>
+            PaymentMethodsCubit(cardUseCase: CardUseCase(FakeCardRepository())),
+      );
+      await tester.pumpWidget(authApp(const PaymentScreen()));
+      await tester.pumpAndSettle();
       expect(find.byKey(ProfileWidgetKeys.paymentEmptyState), findsOneWidget);
       expect(
         find.byKey(ProfileWidgetKeys.paymentEmptyAddButton),

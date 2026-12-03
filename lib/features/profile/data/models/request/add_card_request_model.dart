@@ -3,7 +3,8 @@ import 'package:meta/meta.dart';
 import '../../../../../core/services/services.dart';
 
 /// `POST /api/card` body. Built from the provider's token and the safe card
-/// details it reports; the card number and CVC are never included.
+/// details it reports; the card number and CVC are never included. A new
+/// card is always sent as the default: adding one means the rider wants it.
 @immutable
 class AddCardRequestModel {
   const AddCardRequestModel({required this.token, required this.nameOnCard});
@@ -25,6 +26,7 @@ class AddCardRequestModel {
       if (funding != null) 'cardType': funding.apiValue,
       if (token.expiryMonth != null) 'expiryMonth': token.expiryMonth,
       if (token.expiryYear != null) 'expiryYear': token.expiryYear,
+      'isDefault': true,
     };
   }
 }

@@ -40,7 +40,8 @@ extension NotificationChannelKindX on NotificationChannelKind {
   };
 
   /// 🏷️ Name the user sees in the system notification settings.
-  String name(AppLocalizations l10n) => switch (this) {
+  /// (Not `name`: that would hide `Enum.name` and log a closure.)
+  String label(AppLocalizations l10n) => switch (this) {
     NotificationChannelKind.bookings => l10n.kNotificationChannelBookings,
     NotificationChannelKind.general => l10n.kNotificationChannelGeneral,
   };
@@ -58,7 +59,7 @@ extension NotificationChannelKindX on NotificationChannelKind {
   AndroidNotificationChannel androidChannel(AppLocalizations l10n) =>
       AndroidNotificationChannel(
         androidId,
-        name(l10n),
+        label(l10n),
         description: description(l10n),
         importance: importance,
         // No notification dot: the icon shows the server unread count

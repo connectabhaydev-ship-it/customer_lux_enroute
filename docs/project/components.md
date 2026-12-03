@@ -27,12 +27,12 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `RouteDot`, `RouteDashedLine` | Pickup (yellow) / drop-off (black) dot and the dashed yellow connector (used by `RouteStops` and the Choose Locations fields) |
 | `RouteStops` | Pickup → drop-off timeline (yellow → black dots, dashed yellow connector), `onDark` for dark screens; `accentCaptions` + `divided` for trip cards |
 | `AppStatusLabel` + `AppTone` | Small dot + Caption Medium (12/500) status text: trip statuses via `TripStatusX.tone`: pending = `warning` (yellow), assigned = `neutral` (gray), completed = `success` (green), cancelled = `error` (red), `warning` (yellow) = needs attention; `style:` for a larger label (trip details) |
-| `AppMoreMenu` + `AppMenuItem` | ⋮ circle button opening a small menu (`MenuAnchor`); hovered/focused row is a black pill. Default key `common_moreMenu_moreButton` |
+| `AppMoreMenu` + `AppMenuItem` | ⋮ button opening a small menu (`MenuAnchor`);  hovered/focused row is a black pill. Default key `common_moreMenu_moreButton` |
 | `AppInfoBanner` | Tinted notice box with title + message ("Driver assignment pending") |
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
-| `AppTile` (pill = places, 14/500 title + 14/400 gray subtitle / card; `leadingSize:` for a bigger leading box; `minHeight:` → `listTileHeightLg` 72 on Home) | Places, menu rows, payment methods, help options |
+| `AppTile` (pill = places, 14/500 title + 14/400 gray subtitle / card; `leadingSize:` for a bigger leading box; `minHeight:` → `listTileHeightLg` 72 on Home; `onLongPress:`; `titleBadge:` small badge after the title ("Default" card); `footer:` widget under the subtitle, e.g. card holder · expiry) | Places, menu rows, payment methods, help options |
 | `AppIconBox` | White rounded box (border + card shadow) around an icon or logo: profile menu icons, card logos; `height:` for a wide box, `elevated: false` for no shadow (trip card car image), `circle: true` for a round box (Pickup date icon) |
-| `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs; `AppDialog.choose` for two options (returns `AppDialogResult?`); `AppDialogFrame` is the same shell (✕, badge, title, message) around custom content such as a form |
+| `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs; `AppDialog.choose` for two options (returns `AppDialogResult?`); `onConfirm:` runs the action with a spinner on the main button, then closes; `AppDialogFrame` is the same shell (✕, badge, title, message) around custom content such as a form |
 | `ImageSourceDialog.show` | Camera / gallery choice (used by `BaseFilePickerService.pickImage`) |
 | `AppLoadingOverlay` (`.show` → hide callback) / `AppLoadingOverlayListener<B, S>` | Blocking full-screen loader (blur + white card, app logo in a yellow ring, "Please wait"); back button and taps blocked. Use the listener to drive it from bloc state |
 | `AppToast` (via `alertService.showSuccessMessage` / `showErrorMessage` / `showAlert`) | Toasts: white outlined card (max 360) with a rounded 4 dp tone bar on the start side (success green, error red, info yellow), bold title + gray message; swipe or ✕ to dismiss, hold to pause. Never build it directly |
@@ -41,6 +41,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
 | `TypewriterText` (`core/motion`) | Text typed in once, character by character, no layout jump (Home greeting) |
 | `VerticalTextCycler` (`core/motion`) | Texts that slide up one after another on a loop (rotating hints); pauses offstage, static with reduce motion |
+| `AppToneBadge` | Small fully rounded tone-tinted label (light tone fill + border, `labelSmall` text in `tone.textColor`, dark on yellow): "Default" on the default payment card |
 | `AppSheetHandle` (`core/widgets/bottom_sheets`) | Drag handle for custom sheets: black 134 × 4 pill from the bottom-sheet theme (same as modal sheets). Draggable sheets over a map use `DraggableScrollableSheet` with `AppSizes.draggableSheetMin/Initial/Max` |
 | `CountryPickerSheet.show` (`core/widgets/bottom_sheets`) | Searchable country list from `CountryPhones` (`core/constants`); opened by `PhoneField` |
 | `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav |

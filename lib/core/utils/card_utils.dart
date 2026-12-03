@@ -25,6 +25,17 @@ abstract final class CardUtils {
     );
   }
 
+  /// `MM-YYYY` text of an expiry (`03-2030`).
+  static String formatExpiry(int month, int year) =>
+      '${month.toString().padLeft(2, '0')}${AppStrings.groupSeparator}$year';
+
+  /// Whether a card expiring at the end of [month]/[year] has expired
+  /// ([now] for tests).
+  static bool isExpired(int month, int year, {DateTime? now}) {
+    final today = now ?? DateTime.now();
+    return year < today.year || (year == today.year && month < today.month);
+  }
+
   /// [number] without separators.
   static String digitsOnly(String number) => number.replaceAll(_nonDigits, '');
 

@@ -2,12 +2,16 @@ import '../../../../../core/network/network.dart';
 import '../../models/card_model.dart';
 import '../../models/request/add_card_request_model.dart';
 
-/// Cards API. Every call returns the server's readable message (`''` for a
-/// plain "Success"), except [getCards].
+/// Cards API. Calls return the server's readable message (`''` for a plain
+/// "Success"); [getCards] returns the list.
 abstract class CardRemoteDataSource {
   Future<List<CardModel>> getCards();
-  Future<String> addCard(AddCardRequestModel request);
-  Future<String> setDefaultCard(String cardId);
+
+  /// The saved card (null when `data` has none) and the message.
+  Future<({CardModel? card, String message})> addCard(
+    AddCardRequestModel request,
+  );
+  Future<String> setDefaultCard(String cardId, {required bool isDefault});
   Future<String> deleteCard(String cardId);
 }
 
@@ -29,22 +33,32 @@ class CardRemoteDataSourceImpl implements CardRemoteDataSource {
     ];
   }
 
-  /// `POST /api/card`. Stripe errors come back as `data.message`.
+  /// `POST /api/card`: `data` is the saved card. Stripe errors come back as
+  /// `data.message`.
   @override
-  Future<String> addCard(AddCardRequestModel request) async =>
-      ApiMessage.readable(
-        await _api.postApiService(
-          url: ApiEndpoints.cards,
-          body: request.toJson(),
-        ),
-      );
+  Future<({CardModel? card, String message})> addCard(
+    AddCardRequestModel request,
+  ) async {
+    final json = await _api.postApiService(
+      url: ApiEndpoints.cards,
+      body: request.toJson(),
+    );
+    final data = json is Map<String, dynamic> ? json['data'] : null;
+    final card = data is Map<String, dynamic> && data['cardId'] != null
+        ? CardModel.fromJson(data)
+        : null;
+    return (card: card, message: ApiMessage.readable(json));
+  }
 
-  /// `POST /api/card/default`.
+  /// `POST /api/card/default`: sets or clears the card's default flag.
   @override
-  Future<String> setDefaultCard(String cardId) async => ApiMessage.readable(
+  Future<String> setDefaultCard(
+    String cardId, {
+    required bool isDefault,
+  }) async => ApiMessage.readable(
     await _api.postApiService(
       url: ApiEndpoints.setDefaultCard,
-      body: {'cardId': cardId},
+      body: {'cardId': cardId, 'isDefault': isDefault},
     ),
   );
 

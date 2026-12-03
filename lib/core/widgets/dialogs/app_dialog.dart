@@ -43,9 +43,13 @@ enum AppDialogResult {
 /// Returns `true` for the main action, `false` for cancel, close or tapping
 /// outside. Outside a widget, use `getIt<BaseDialogService>().confirm(...)`.
 ///
+/// Pass [onConfirm] to run the action inside the dialog: the main button
+/// shows a spinner (close, cancel and back are blocked) until it completes,
+/// then the dialog closes and `true` is returned.
+///
 /// Two choices (e.g. camera / gallery): [AppDialog.choose] adds a second
 /// button and returns the [AppDialogResult], or null when dismissed.
-class AppDialog extends StatelessWidget {
+class AppDialog extends StatefulWidget {
   const AppDialog({
     required this.title,
     required this.confirmLabel,
@@ -57,6 +61,7 @@ class AppDialog extends StatelessWidget {
     this.ringedIcon = true,
     this.confirmKey = CommonWidgetKeys.dialogConfirmButton,
     this.secondaryKey = CommonWidgetKeys.dialogSecondaryButton,
+    this.onConfirm,
     super.key,
   });
 
@@ -81,6 +86,11 @@ class AppDialog extends StatelessWidget {
   final Key confirmKey;
   final Key secondaryKey;
 
+  /// Action run by the main button while it shows a spinner; the dialog
+  /// closes with [AppDialogResult.confirm] when it completes. When null the
+  /// dialog closes right away.
+  final Future<void> Function()? onConfirm;
+
   static Future<bool> show(
     BuildContext context, {
     required Widget icon,
@@ -90,6 +100,7 @@ class AppDialog extends StatelessWidget {
     String? cancelLabel,
     AppDialogTone tone = AppDialogTone.destructive,
     bool ringedIcon = true,
+    Future<void> Function()? onConfirm,
   }) async {
     final result = await showDialog<AppDialogResult>(
       context: context,
@@ -101,6 +112,7 @@ class AppDialog extends StatelessWidget {
         cancelLabel: cancelLabel,
         tone: tone,
         ringedIcon: ringedIcon,
+        onConfirm: onConfirm,
       ),
     );
     return result == AppDialogResult.confirm;
@@ -135,16 +147,68 @@ class AppDialog extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) {
+  State<AppDialog> createState() => _AppDialogState();
+}
+
+class _AppDialogState extends State<AppDialog> {
+  /// True while [AppDialog.onConfirm] runs.
+  final ValueNotifier<bool> _busy = ValueNotifier(false);
+
+  @override
+  void dispose() {
+    _busy.dispose();
+    super.dispose();
+  }
+
+  void _close([AppDialogResult? result]) {
+    if (_busy.value) return;
+    Navigator.of(context).pop(result);
+  }
+
+  Future<void> _confirm() async {
+    final action = widget.onConfirm;
+    if (action == null) return _close(AppDialogResult.confirm);
+    if (_busy.value) return;
+    _busy.value = true;
+    try {
+      await action();
+    } finally {
+      if (mounted) {
+        _busy.value = false;
+        _close(AppDialogResult.confirm);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+    valueListenable: _busy,
+    builder: (context, busy, _) =>
+        PopScope(canPop: !busy, child: _buildFrame(context, busy)),
+  );
+
+  Widget _buildFrame(BuildContext context, bool busy) {
     final colors = context.colors;
-    void close([AppDialogResult? result]) => Navigator.of(context).pop(result);
+    final AppDialog(
+      :icon,
+      :title,
+      :message,
+      :confirmLabel,
+      :secondaryLabel,
+      :cancelLabel,
+      :tone,
+      :ringedIcon,
+      :confirmKey,
+      :secondaryKey,
+    ) = widget;
+    void close([AppDialogResult? result]) => _close(result);
 
     return AppDialogFrame(
       title: title,
       message: message,
       icon: icon == null
           ? null
-          : _Badge(icon: icon!, tone: tone, ringed: ringedIcon),
+          : _Badge(icon: icon, tone: tone, ringed: ringedIcon),
       onClose: close,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -156,7 +220,8 @@ class AppDialog extends StatelessWidget {
             variant: tone == AppDialogTone.destructive
                 ? AppButtonVariant.destructive
                 : AppButtonVariant.primary,
-            onPressed: () => close(AppDialogResult.confirm),
+            isLoading: busy,
+            onPressed: _confirm,
           ),
           if (secondaryLabel case final secondary?) ...[
             AppSpacing.vGapSm,

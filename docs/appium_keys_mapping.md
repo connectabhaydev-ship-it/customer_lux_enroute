@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-02 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-03 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**213 keys** · 14 of them are key builders that end with an id (shown as `<id>`).
+**215 keys** · 16 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,10 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | added | `profile_payment_cardSetDefaultItem_<id>` | Profile | Payment | "Set as default" in a card's long-press dialog by card id | `AppButton` | tap | `ProfileWidgetKeys.paymentCardSetDefaultItem(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-03 | added | `profile_payment_cardDefaultChip_<id>` | Profile | Payment | "Default" badge on the default card row by card id | `AppToneBadge` | read | `ProfileWidgetKeys.paymentCardDefaultChip(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-03 | removed (⋮ replaced by long press) | `profile_payment_cardMoreButton_<id>` | Profile | Payment |  |  |  |  | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-03 | removed (card options moved to a dialog) | `common_actionSheet_page` | Profile | Payment |  |  |  |  | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `common_moreMenu_moreButton` | Common | More menu | ⋮ button (default; a screen passes its own) | `AppMoreMenu` | tap | `CommonWidgetKeys.moreButton` | `lib/core/widgets/dropdowns/app_more_menu.dart` |
 | 2026-12-02 | added | `common_dialog_secondaryButton` | Common | Confirmation dialog | Second button ("Choose from Gallery") | `AppButton` | tap | `CommonWidgetKeys.dialogSecondaryButton` | `lib/core/widgets/dialogs/app_dialog.dart` |
 | 2026-12-02 | added | `common_loadingOverlay_page` | Common | Loading overlay | Blocking loading overlay | `AppLoadingOverlay` | wait | `CommonWidgetKeys.loadingOverlay` | `lib/core/widgets/dialogs/app_loading_overlay.dart` |
@@ -115,7 +119,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `profile_payment_emptyState` | Profile | Payment | "No saved cards" | `AppEmptyState` | read | `ProfileWidgetKeys.paymentEmptyState` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `profile_payment_emptyAddButton` | Profile | Payment | "Add your card" (empty state) | `AppButton` | tap | `ProfileWidgetKeys.paymentEmptyAddButton` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `profile_payment_cardTile_<id>` | Profile | Payment | Saved card row by card id | `AppTile` | read | `ProfileWidgetKeys.paymentCardTile(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
-| 2026-12-02 | added | `profile_payment_cardDeleteButton_<id>` | Profile | Payment | Delete (bin) on a card row by card id | `PressableContainer` | tap | `ProfileWidgetKeys.paymentCardDeleteButton(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
+| 2026-12-02 | added | `profile_payment_cardDeleteButton_<id>` | Profile | Payment | "Remove card" in a card's long-press dialog by card id | `AppButton` | tap | `ProfileWidgetKeys.paymentCardDeleteButton(String id)` | `lib/features/profile/presentation/screens/payment_screen.dart` |
 | 2026-12-02 | added | `profile_addCard_page` | Profile | Card Details (add / view / edit) | Page root, add mode | `Scaffold` | wait | `ProfileWidgetKeys.addCardPage` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
 | 2026-12-02 | added | `profile_cardDetails_page` | Profile | Card Details (add / view / edit) | Page root, read-only mode | `Scaffold` | wait | `ProfileWidgetKeys.cardDetailsPage` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
 | 2026-12-02 | added | `profile_editCard_page` | Profile | Card Details (add / view / edit) | Page root, edit mode | `Scaffold` | wait | `ProfileWidgetKeys.editCardPage` | `lib/features/profile/presentation/screens/card_details_screen.dart` |
@@ -600,7 +604,9 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "No saved cards" | `AppEmptyState` | read | `profile_payment_emptyState` | `ProfileWidgetKeys.paymentEmptyState` |
 | "Add your card" (empty state) | `AppButton` | tap | `profile_payment_emptyAddButton` | `ProfileWidgetKeys.paymentEmptyAddButton` |
 | Saved card row by card id | `AppTile` | read | `profile_payment_cardTile_<id>` | `ProfileWidgetKeys.paymentCardTile(String id)` |
-| Delete (bin) on a card row by card id | `PressableContainer` | tap | `profile_payment_cardDeleteButton_<id>` | `ProfileWidgetKeys.paymentCardDeleteButton(String id)` |
+| "Remove card" in a card's long-press dialog by card id | `AppButton` | tap | `profile_payment_cardDeleteButton_<id>` | `ProfileWidgetKeys.paymentCardDeleteButton(String id)` |
+| "Set as default" in a card's long-press dialog by card id | `AppButton` | tap | `profile_payment_cardSetDefaultItem_<id>` | `ProfileWidgetKeys.paymentCardSetDefaultItem(String id)` |
+| "Default" badge on the default card row by card id | `AppToneBadge` | read | `profile_payment_cardDefaultChip_<id>` | `ProfileWidgetKeys.paymentCardDefaultChip(String id)` |
 
 ### Card Details (add / view / edit)
 

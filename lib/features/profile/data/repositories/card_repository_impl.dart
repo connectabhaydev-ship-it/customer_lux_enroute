@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/services/services.dart';
 import '../../domain/entities/add_card_param.dart';
+import '../../domain/entities/add_card_result.dart';
 import '../../domain/entities/payment_method_entity.dart';
 import '../../domain/repositories/card_repository.dart';
 import '../data_sources/remote/card_remote_data_source.dart';
@@ -22,7 +23,7 @@ class CardRepositoryImpl implements CardRepository {
       guardCall(_remote.getCards);
 
   @override
-  Future<Either<Exception, String>> addCard(AddCardParams params) =>
+  Future<Either<Exception, AddCardResult>> addCard(AddCardParams params) =>
       guardCall(() async {
         final token = await _tokens.createCardToken(
           CardTokenRequest(
@@ -33,14 +34,17 @@ class CardRepositoryImpl implements CardRepository {
             holderName: params.holderName,
           ),
         );
-        return _remote.addCard(
+        final saved = await _remote.addCard(
           AddCardRequestModel(token: token, nameOnCard: params.holderName),
         );
+        return AddCardResult(card: saved.card, message: saved.message);
       });
 
   @override
-  Future<Either<Exception, String>> setDefaultCard(String cardId) =>
-      guardCall(() => _remote.setDefaultCard(cardId));
+  Future<Either<Exception, String>> setDefaultCard(
+    String cardId, {
+    required bool isDefault,
+  }) => guardCall(() => _remote.setDefaultCard(cardId, isDefault: isDefault));
 
   @override
   Future<Either<Exception, String>> deleteCard(String cardId) =>
