@@ -1,6 +1,7 @@
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import '../../../../core/services/location_service/base_location_service.dart';
+import '../../../../core/services/location_service/geo_point.dart';
 import '../../../auth/domain/use_cases/auth_use_case.dart';
 import '../../data/models/saved_place_model.dart';
 import 'home_state.dart';
@@ -20,11 +21,17 @@ class HomeCubit extends HydratedCubit<HomeState> {
 
   final BaseLocationService _location;
 
-  /// Centres the map on the customer (asks for the location permission).
+  /// Centres the map on the customer once (asks for the location
+  /// permission).
   Future<void> locate() async {
-    if (state.location != null) return;
+    if (state.location == null) await focus();
+  }
+
+  /// The map's focus button: reads the position again and moves the pin.
+  Future<GeoPoint?> focus() async {
     final point = await _location.currentLocation();
     if (point != null && !isClosed) emit(state.copyWith(location: point));
+    return point;
   }
 
   static String _firstName(AuthUseCase authUseCase) {

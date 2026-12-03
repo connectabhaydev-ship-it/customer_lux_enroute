@@ -8,7 +8,6 @@ import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/extensions/widget_extensions.dart';
 import '../../../../core/motion/motion.dart';
-import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
@@ -18,9 +17,9 @@ import '../../domain/entities/payment_method_entity.dart';
 import '../bloc/payment_methods/payment_methods_cubit.dart';
 import 'card_details_screen.dart';
 
-/// Payment: saved cards (network · funding, masked number, holder · expiry,
-/// "Default" badge; long press for set as default / remove) and "+" to add
-/// one.
+/// Payment: saved cards (network · funding, masked number, "Default"
+/// badge; default card first; ⋮ or long press for set as default / remove)
+/// and "+" to add one.
 class PaymentScreen extends StatelessWidget {
   const PaymentScreen({super.key});
 
@@ -151,19 +150,29 @@ class _CardTile extends StatelessWidget {
           : '${card.scheme.label(l10n)} ${AppStrings.dotSeparator} '
                 '${funding.label(l10n)}',
       subtitle: '${AppStrings.maskedCardPrefix}${card.last4}',
-      footer: _CardFooter(card: card),
+      trailing: PressableContainer(
+        key: ProfileWidgetKeys.paymentCardMoreButton(card.id),
+        tooltip: l10n.kMoreOptions,
+        onTap: () => _showActions(context),
+        child: UniversalImage(
+          path: Assets.svgs.more.path,
+          width: AppSizes.iconMd,
+          height: AppSizes.iconMd,
+        ),
+      ),
       onLongPress: () => _showActions(context),
       titleBadge: card.isDefault
           ? AppToneBadge(
               key: ProfileWidgetKeys.paymentCardDefaultChip(card.id),
               label: l10n.kDefaultCard,
               tone: AppTone.warning,
+              filled: true,
             )
           : null,
     );
   }
 
-  /// Long press: a dialog with "Set as default" and "Remove card". The
+  /// ⋮ or long press: a dialog with "Set as default" and "Remove card". The
   /// default card has only "Remove", so it goes straight to the confirm.
   Future<void> _showActions(BuildContext context) async {
     if (card.isDefault) return _confirmRemove(context);
@@ -171,21 +180,21 @@ class _CardTile extends StatelessWidget {
     final cubit = context.read<PaymentMethodsCubit>();
     final choice = await AppDialog.choose(
       context,
+      // TODO(icon): card icon for the dialog badge.
+      icon: const SizedBox.shrink(),
+      tone: AppDialogTone.accent,
+      ringedIcon: false,
       title: card.scheme.label(l10n),
       message: '${AppStrings.maskedCardPrefix}${card.last4}',
       confirmLabel: l10n.kSetAsDefault,
       secondaryLabel: l10n.kRemoveCard,
       confirmKey: ProfileWidgetKeys.paymentCardSetDefaultItem(card.id),
       secondaryKey: ProfileWidgetKeys.paymentCardDeleteButton(card.id),
+      // The Set as default button shows a spinner until the call completes.
+      onConfirm: () => cubit.setDefault(card.id),
     );
-    if (!context.mounted) return;
-    switch (choice) {
-      case AppDialogResult.confirm:
-        await cubit.setDefault(card.id);
-      case AppDialogResult.secondary:
-        await _confirmRemove(context);
-      case null:
-        break;
+    if (choice == AppDialogResult.secondary && context.mounted) {
+      await _confirmRemove(context);
     }
   }
 
@@ -202,55 +211,6 @@ class _CardTile extends StatelessWidget {
       confirmLabel: l10n.kRemove,
       cancelLabel: l10n.kCancel,
       onConfirm: () => cubit.remove(card.id),
-    );
-  }
-}
-
-/// Holder name · "Expires 03-2030" (red "Expired …" once past). Null parts
-/// are left out; nothing shows when both are missing.
-class _CardFooter extends StatelessWidget {
-  const _CardFooter({required this.card});
-
-  final PaymentMethodEntity card;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    final style = context.text.bodySmall?.copyWith(
-      color: colors.onSurfaceVariant,
-    );
-    final holder = card.holderName?.trim() ?? '';
-    final month = card.expiryMonth;
-    final year = card.expiryYear;
-    final expiry = month == null || year == null
-        ? null
-        : CardUtils.formatExpiry(month, year);
-    final expired =
-        month != null && year != null && CardUtils.isExpired(month, year);
-    if (holder.isEmpty && expiry == null) return const SizedBox.shrink();
-    return Row(
-      children: [
-        if (holder.isNotEmpty)
-          Flexible(
-            child: Text(
-              holder,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: style,
-            ),
-          ),
-        if (holder.isNotEmpty && expiry != null) ...[
-          AppSpacing.hGapXs,
-          Text(AppStrings.dotSeparator, style: style),
-          AppSpacing.hGapXs,
-        ],
-        if (expiry != null)
-          Text(
-            expired ? l10n.kCardExpiredOn(expiry) : l10n.kCardExpiresOn(expiry),
-            style: expired ? style?.copyWith(color: colors.error) : style,
-          ),
-      ],
     );
   }
 }

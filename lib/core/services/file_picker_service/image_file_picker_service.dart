@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../../enums/enums.dart';
 import '../../extensions/context_extensions.dart';
@@ -15,9 +17,11 @@ import 'picked_image.dart';
 
 /// [BaseFilePickerService] on `image_picker` + `image_cropper`.
 ///
-/// Access is requested by the OS when the camera / gallery opens (iOS
-/// prompt; Android needs no runtime permission for either). A denial
-/// surfaces as a [PlatformException] and shows the "Open Settings" dialog.
+/// Before the camera / gallery opens, its permission is requested; when it
+/// isn't granted (denied or permanently denied) the themed "Open Settings"
+/// dialog shows and nothing opens. Android's gallery is the system photo
+/// picker, which needs no permission. A denial the OS still reports as a
+/// [PlatformException] shows the same dialog.
 class ImageFilePickerService implements BaseFilePickerService {
   ImageFilePickerService(this._navigationService, this._permissionService);
 
@@ -46,6 +50,8 @@ class ImageFilePickerService implements BaseFilePickerService {
       final chosen = source ?? await _askSource();
       if (chosen == null) return null;
 
+      if (!await _hasAccess(chosen)) return null;
+
       final picked = await _pick(chosen, crop);
       if (picked == null) return null;
 
@@ -61,6 +67,24 @@ class ImageFilePickerService implements BaseFilePickerService {
     final context = _navigationService.navigatorStateKey.currentContext;
     if (context == null) return null;
     return ImageSourceDialog.show(context);
+  }
+
+  /// Asks for [source]'s permission; true when it's granted (or limited).
+  Future<bool> _hasAccess(ImagePickSource source) async {
+    final permission = _permissionFor(source);
+    if (permission == null) return true;
+    return _permissionService.request(
+      permission,
+      message: source.deniedMessage(appL10n),
+    );
+  }
+
+  /// Null when the source needs no permission (Android photo picker).
+  Permission? _permissionFor(ImagePickSource source) {
+    if (source.isCamera) return Permission.camera;
+    return defaultTargetPlatform == TargetPlatform.iOS
+        ? Permission.photos
+        : null;
   }
 
   Future<XFile?> _pick(ImagePickSource source, ImageCropOptions crop) async {

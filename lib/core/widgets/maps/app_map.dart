@@ -10,23 +10,34 @@ import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 import '../../services/location_service/geo_point.dart';
 import '../../services/logger_service/logger_service.dart';
+import 'map_focus_button.dart';
 
-/// A pin on [AppMap]: yellow for the pickup, black for the drop-off.
+/// What an [AppMapMarker] marks; picks its icon.
+enum AppMapMarkerType {
+  /// Yellow ring.
+  pickup,
+
+  /// Black dot.
+  dropOff,
+
+  /// Yellow pin (the user's position); its tip sits on the point.
+  location,
+}
+
+/// A marker on [AppMap].
 @immutable
 class AppMapMarker {
-  const AppMapMarker({required this.point, required this.isPickup});
+  const AppMapMarker({required this.point, required this.type});
 
   final GeoPoint point;
-  final bool isPickup;
+  final AppMapMarkerType type;
 
   @override
   bool operator ==(Object other) =>
-      other is AppMapMarker &&
-      other.point == point &&
-      other.isPickup == isPickup;
+      other is AppMapMarker && other.point == point && other.type == type;
 
   @override
-  int get hashCode => Object.hash(point, isPickup);
+  int get hashCode => Object.hash(point, type);
 }
 
 /// The app's map (Google Maps). Shows [markers] and a [route] line and keeps
@@ -34,8 +45,9 @@ class AppMapMarker {
 /// returns [GeoPoint]s, so features never touch the maps package.
 ///
 /// ```dart
-/// AppMap(markers: [AppMapMarker(point: p, isPickup: true)], route: path)
+/// AppMap(markers: [AppMapMarker(point: p, type: AppMapMarkerType.pickup)], route: path)
 /// AppMap(initialTarget: here, onCameraIdle: cubit.cameraIdle) // pin picker
+/// AppMap(markers: …, onFocus: cubit.focus) // with the focus button
 /// ```
 class AppMap extends StatefulWidget {
   const AppMap({
@@ -43,9 +55,9 @@ class AppMap extends StatefulWidget {
     this.markers = const [],
     this.route = const [],
     this.padding = EdgeInsets.zero,
-    this.showMyLocation = false,
     this.onCameraMoveStarted,
     this.onCameraIdle,
+    this.onFocus,
     super.key,
   });
 
@@ -58,18 +70,22 @@ class AppMap extends StatefulWidget {
   /// content and Google logo clear of it.
   final EdgeInsets padding;
 
-  /// The blue "you are here" dot (needs the location permission).
-  final bool showMyLocation;
   final VoidCallback? onCameraMoveStarted;
 
   /// Camera stopped: the point now under the map centre.
   final ValueChanged<GeoPoint>? onCameraIdle;
 
+  /// Shows the [MapFocusButton]; a tap asks for the customer's position
+  /// (null when unavailable) and centres the map on it.
+  final Future<GeoPoint?> Function()? onFocus;
+
   @override
-  State<AppMap> createState() => _AppMapState();
+  State<AppMap> createState() => AppMapState();
 }
 
-class _AppMapState extends State<AppMap> {
+/// Public so a screen that places its own [MapFocusButton] (e.g. above a
+/// moving sheet) can call [focusOn] through a `GlobalKey<AppMapState>`.
+class AppMapState extends State<AppMap> {
   GoogleMapController? _controller;
   late LatLng _center = _latLng(
     widget.initialTarget ??
@@ -78,14 +94,23 @@ class _AppMapState extends State<AppMap> {
             : widget.markers.first.point),
   );
 
-  static final _pickupIcon = AssetMapBitmap(
-    Assets.images.markerYellow.path,
-    width: AppSizes.mapMarker,
-  );
-  static final _dropOffIcon = AssetMapBitmap(
-    Assets.images.markerBlack.path,
-    width: AppSizes.mapMarker,
-  );
+  static final _icons = {
+    AppMapMarkerType.pickup: AssetMapBitmap(
+      Assets.images.pickupMarker.path,
+      width: AppSizes.mapMarker,
+    ),
+    AppMapMarkerType.dropOff: AssetMapBitmap(
+      Assets.images.dropOffMarker.path,
+      width: AppSizes.mapMarker,
+    ),
+    AppMapMarkerType.location: AssetMapBitmap(
+      Assets.images.locationMarker.path,
+      height: AppSizes.mapMarker,
+    ),
+  };
+
+  /// Dots are centred on their point; the pin's tip sits on it.
+  static const _centreAnchor = Offset(0.5, 0.5);
 
   static LatLng _latLng(GeoPoint p) => LatLng(p.latitude, p.longitude);
 
@@ -117,6 +142,25 @@ class _AppMapState extends State<AppMap> {
     } on PlatformException catch (e, s) {
       AppLogger.warning(
         'Map camera fit failed',
+        tag: 'AppMap',
+        error: e,
+        stackTrace: s,
+      );
+    }
+  }
+
+  /// Centres the map on the point [locate] returns (null: stays put).
+  Future<void> focusOn(Future<GeoPoint?> Function() locate) async {
+    final point = await locate();
+    final controller = _controller;
+    if (point == null || controller == null || !mounted) return;
+    try {
+      await controller.animateCamera(
+        CameraUpdate.newLatLngZoom(_latLng(point), AppConstants.mapStreetZoom),
+      );
+    } on PlatformException catch (e, s) {
+      AppLogger.warning(
+        'Map focus failed',
         tag: 'AppMap',
         error: e,
         stackTrace: s,
@@ -161,13 +205,33 @@ class _AppMapState extends State<AppMap> {
 
   @override
   Widget build(BuildContext context) {
+    final map = _map(context);
+    if (widget.onFocus == null) return map;
+    // Kept clear of the overlays the map is padded for.
+    return Stack(
+      children: [
+        Positioned.fill(child: map),
+        Positioned(
+          // Same inset as the floating back buttons.
+          right: widget.padding.right + AppSpacing.screenHorizontal,
+          bottom: widget.padding.bottom + AppSpacing.lg,
+          child: MapFocusButton(
+            onTap: () => unawaited(focusOn(widget.onFocus!)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _map(BuildContext context) {
     return GoogleMap(
       initialCameraPosition: CameraPosition(
         target: _center,
         zoom: AppConstants.mapStreetZoom,
       ),
       padding: widget.padding,
-      myLocationEnabled: widget.showMyLocation,
+      // Only the app's own markers: never Google's blue location dot.
+      myLocationEnabled: false,
       myLocationButtonEnabled: false,
       zoomControlsEnabled: false,
       mapToolbarEnabled: false,
@@ -175,9 +239,12 @@ class _AppMapState extends State<AppMap> {
       markers: {
         for (final m in widget.markers)
           Marker(
-            markerId: MarkerId(m.isPickup ? 'pickup' : 'dropOff'),
+            markerId: MarkerId(m.type.name),
             position: _latLng(m.point),
-            icon: m.isPickup ? _pickupIcon : _dropOffIcon,
+            icon: _icons[m.type]!,
+            anchor: m.type == AppMapMarkerType.location
+                ? const Offset(0.5, 1)
+                : _centreAnchor,
           ),
       },
       polylines: {
@@ -185,7 +252,7 @@ class _AppMapState extends State<AppMap> {
           Polyline(
             polylineId: const PolylineId('route'),
             points: [for (final p in widget.route) _latLng(p)],
-            color: context.colors.primary,
+            color: context.colors.inverseSurface,
             width: AppSizes.mapRouteWidth,
           ),
       },

@@ -25,6 +25,10 @@ abstract final class CommonWidgetKeys {
   /// Close (✕) button of dialogs and sheets | AppCircleButton.close | tap
   static const closeButton = ValueKey<String>('common_shared_closeButton');
 
+  // ── Screen: Map focus button | lib/core/widgets/maps/map_focus_button.dart
+  /// Centre the map on my location (default) | MapFocusButton | tap | added 2026-12-03
+  static const mapFocusButton = ValueKey<String>('common_map_focusButton');
+
   // ── Screen: More menu | lib/core/widgets/dropdowns/app_more_menu.dart
   /// ⋮ button (default; a screen passes its own) | AppMoreMenu | tap | added 2026-12-02
   static const moreButton = ValueKey<String>('common_moreMenu_moreButton');

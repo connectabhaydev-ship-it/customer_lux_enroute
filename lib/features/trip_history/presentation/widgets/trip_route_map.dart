@@ -7,7 +7,7 @@ import '../../domain/entities/trip_entity.dart';
 /// Rounded route map at the top of trip details / cancel screens.
 ///
 /// TODO(map): placeholder box until a maps package is approved; then draw
-/// [trip]'s route with the `marker_black` / `marker_yellow` pins.
+/// [trip]'s route with the `pickup_marker` / `drop_off_marker` pins.
 class TripRouteMap extends StatelessWidget {
   const TripRouteMap({required this.trip, super.key});
 

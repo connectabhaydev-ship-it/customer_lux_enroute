@@ -32,4 +32,12 @@ enum AppTone {
     AppTone.warning => colors.onSurface,
     _ => color(colors),
   };
+
+  /// Readable text on a solid [color] fill (filled badges).
+  Color onColor(ColorScheme colors) => switch (this) {
+    AppTone.neutral || AppTone.info => colors.surface,
+    AppTone.success => colors.onSecondary,
+    AppTone.warning => colors.onTertiary,
+    AppTone.error => colors.onError,
+  };
 }

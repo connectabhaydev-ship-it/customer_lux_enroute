@@ -258,8 +258,8 @@ void main() {
         find.byKey(ProfileWidgetKeys.paymentCardDefaultChip(card.id)),
         findsNothing,
       );
-      await tester.longPress(
-        find.byKey(ProfileWidgetKeys.paymentCardTile(card.id)),
+      await tester.tap(
+        find.byKey(ProfileWidgetKeys.paymentCardMoreButton(card.id)),
       );
       await tester.pumpAndSettle();
       expect(
@@ -282,7 +282,7 @@ void main() {
       );
     });
 
-    testWidgets('tile shows funding, holder and expiry', (tester) async {
+    testWidgets('tile shows funding, hides holder and expiry', (tester) async {
       getIt.registerFactory(
         () => PaymentMethodsCubit(
           cardUseCase: CardUseCase(
@@ -303,8 +303,8 @@ void main() {
       await tester.pumpWidget(authApp(const PaymentScreen()));
       await tester.pumpAndSettle();
       expect(find.text('Visa · Credit'), findsOneWidget);
-      expect(find.text('Jane Doe'), findsOneWidget);
-      expect(find.text('Expired 03-2020'), findsOneWidget);
+      expect(find.text('Jane Doe'), findsNothing);
+      expect(find.text('Expired 03-2020'), findsNothing);
     });
 
     testWidgets('empty list shows the empty state keys', (tester) async {

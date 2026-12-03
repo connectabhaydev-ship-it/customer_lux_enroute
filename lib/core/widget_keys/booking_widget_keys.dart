@@ -23,6 +23,9 @@ abstract final class BookingWidgetKeys {
   /// "Pickup / Drop Off" ↔ "Option for Hourly" switch (options: `common_segmentedControl_option_<type>`) | AppSegmentedControl | tap | added 2026-12-02
   static const typeControl = ValueKey<String>('booking_whereTo_typeControl');
 
+  /// Floating back button above the sheet | AppCircleButton.back | tap | added 2026-12-03
+  static const backButton = ValueKey<String>('booking_whereTo_backButton');
+
   /// "Where to?" title | Text | read | added 2026-12-02
   static const whereToText = ValueKey<String>('booking_whereTo_whereToText');
 

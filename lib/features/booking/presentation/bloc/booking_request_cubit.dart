@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/enums/enums.dart';
 import '../../../../core/services/location_service/base_location_service.dart';
+import '../../../../core/services/location_service/geo_point.dart';
 import '../../../../core/services/logger_service/logger_service.dart';
 import '../../../../core/services/maps_service/base_maps_service.dart';
 import '../../../../core/services/maps_service/place_address.dart';
@@ -23,12 +24,21 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
 
   static const String _tag = 'Booking';
 
-  /// Sets the pickup to the current location (address looked up; the field
-  /// shows "Current Location" if that fails).
+  /// The map's focus button: the customer's current position.
+  Future<GeoPoint?> myLocation() => _location.currentLocation();
+
+  /// Sets the pickup to the current location, reusing the one Home already
+  /// read (address looked up; the field shows "Current Location" if that
+  /// fails). [BookingRequestState.locatingPickup] is true meanwhile.
   Future<void> locatePickup() async {
     if (state.pickup != null) return;
-    final point = await _location.currentLocation();
-    if (point == null || isClosed || state.pickup != null) return;
+    emit(state.copyWith(locatingPickup: true));
+    final point = await _location.lastKnownLocation();
+    if (isClosed) return;
+    if (point == null || state.pickup != null) {
+      emit(state.copyWith(locatingPickup: false));
+      return;
+    }
     PlaceAddress? address;
     try {
       address = await _maps.addressAt(point);
@@ -40,17 +50,24 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
         stackTrace: s,
       );
     }
-    if (isClosed || state.pickup != null) return;
+    if (isClosed) return;
+    if (state.pickup != null) {
+      emit(state.copyWith(locatingPickup: false));
+      return;
+    }
     emit(
       state.copyWith(
         pickup: address ?? PlaceAddress(name: '', address: '', point: point),
+        locatingPickup: false,
       ),
     );
     await _loadRoute();
   }
 
   Future<void> setLocations(PlaceAddress pickup, PlaceAddress? dropOff) async {
-    emit(state.copyWith(pickup: pickup, dropOff: dropOff));
+    emit(
+      state.copyWith(pickup: pickup, dropOff: dropOff, locatingPickup: false),
+    );
     await _loadRoute();
   }
 

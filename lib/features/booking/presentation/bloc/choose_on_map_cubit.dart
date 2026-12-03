@@ -31,10 +31,13 @@ class ChooseOnMapCubit extends Cubit<ChooseOnMapState> {
   Future<void> start(GeoPoint? initial) async {
     final start =
         initial ??
-        await _location.currentLocation() ??
+        await _location.lastKnownLocation() ??
         AppConstants.defaultMapCenter;
     if (!isClosed) emit(state.copyWith(start: start));
   }
+
+  /// The map's focus button: the customer's current position.
+  Future<GeoPoint?> myLocation() => _location.currentLocation();
 
   void cameraMoveStarted() =>
       emit(state.copyWith(apiStatus: ApiStatus.loading));

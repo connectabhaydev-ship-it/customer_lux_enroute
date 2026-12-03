@@ -12,7 +12,7 @@ class AppDialogService implements BaseDialogService {
 
   @override
   Future<bool> confirm({
-    required Widget icon,
+    Widget? icon,
     required String title,
     required String message,
     required String confirmLabel,

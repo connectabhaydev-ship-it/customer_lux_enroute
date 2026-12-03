@@ -86,8 +86,9 @@ abstract final class AppSizes {
   /// Route timeline: stop dot diameter and connector width.
   static const double routeDot = 10;
 
-  /// Map pins (pickup / drop-off markers and the centre pin of the picker).
-  static const double mapMarker = iconXl;
+  /// Every map marker: the pickup / drop-off dots' width and the location
+  /// pin's height (its width follows the image's aspect ratio).
+  static const double mapMarker = iconLg;
 
   /// Route line on maps, in logical pixels (the maps SDK takes an int).
   static const int mapRouteWidth = 4;

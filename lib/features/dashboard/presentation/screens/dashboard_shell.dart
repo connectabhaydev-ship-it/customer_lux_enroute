@@ -27,15 +27,20 @@ class _DashboardShellState extends State<DashboardShell> {
   @override
   void initState() {
     super.initState();
-    // Ride updates need notifications: ask once the rider reaches the
-    // dashboard, after the first frame so the dialog shows over it. The OS
-    // shows the dialog only the first time; later calls are silent.
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => getIt<BaseNotificationService>().requestPermission(),
-    );
+    // Ask for the permissions the app needs once the rider reaches the
+    // dashboard, after the first frame so the dialogs show over it.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _requestPermissions());
     // TODO(api): sync the icon badge (`BaseAppBadgeService.sync`) from
     // `GET /api/notification/unread-count` here and on resume, once the
     // backend opens it to customers (admin-only in Postman today).
+  }
+
+  /// One after another so system dialogs never stack: location (pickup,
+  /// map; shares the Home map's open request), then notifications (ride
+  /// updates). The OS shows each dialog only until it's answered.
+  Future<void> _requestPermissions() async {
+    await getIt<BaseLocationService>().requestPermission();
+    await getIt<BaseNotificationService>().requestPermission();
   }
 
   void _onTap(int index) => navigationShell.goBranch(

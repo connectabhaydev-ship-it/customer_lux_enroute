@@ -9,6 +9,9 @@
         tools:node="remove" />
     <!-- Push notifications (Android 13+ runtime permission). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Camera for profile photos, asked before the camera opens. The
+         gallery uses the system photo picker (no storage permission). -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"

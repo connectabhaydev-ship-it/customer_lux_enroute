@@ -205,14 +205,17 @@ abstract final class ProfileWidgetKeys {
   static ValueKey<String> paymentCardTile(String id) =>
       ValueKey<String>('profile_payment_cardTile_$id');
 
-  /// "Remove card" in a card's long-press dialog by card id | AppButton | tap | added 2026-12-02
+  /// "Remove card" in a card's actions dialog by card id | AppButton | tap | added 2026-12-02
   static ValueKey<String> paymentCardDeleteButton(String id) =>
       ValueKey<String>('profile_payment_cardDeleteButton_$id');
 
-  // removed 2026-12-03: profile_payment_cardMoreButton_<id> (⋮ replaced by long press)
+  /// ⋮ on a saved card row (opens the card's actions dialog) by card id | PressableContainer | tap | added 2026-12-03
+  static ValueKey<String> paymentCardMoreButton(String id) =>
+      ValueKey<String>('profile_payment_cardMoreButton_$id');
+
   // removed 2026-12-03: common_actionSheet_page (card options moved to a dialog)
 
-  /// "Set as default" in a card's long-press dialog by card id | AppButton | tap | added 2026-12-03
+  /// "Set as default" in a card's actions dialog by card id | AppButton | tap | added 2026-12-03
   static ValueKey<String> paymentCardSetDefaultItem(String id) =>
       ValueKey<String>('profile_payment_cardSetDefaultItem_$id');
 

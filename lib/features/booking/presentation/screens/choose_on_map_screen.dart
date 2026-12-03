@@ -35,7 +35,7 @@ class ChooseOnMapScreen extends StatelessWidget {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(child: _PinMap(isPickup: args.field.isPickup)),
+            const Expanded(child: _PinMap()),
             _PlacePanel(field: args.field),
           ],
         ),
@@ -46,9 +46,7 @@ class ChooseOnMapScreen extends StatelessWidget {
 
 /// Map with the fixed centre pin and the back button.
 class _PinMap extends StatelessWidget {
-  const _PinMap({required this.isPickup});
-
-  final bool isPickup;
+  const _PinMap();
 
   @override
   Widget build(BuildContext context) {
@@ -62,9 +60,9 @@ class _PinMap extends StatelessWidget {
               : AppMap(
                   key: BookingWidgetKeys.chooseOnMapMap,
                   initialTarget: start,
-                  showMyLocation: true,
                   onCameraMoveStarted: cubit.cameraMoveStarted,
                   onCameraIdle: cubit.cameraIdle,
+                  onFocus: cubit.myLocation,
                 ),
         ),
         // The pin's tip sits on the map centre.
@@ -75,11 +73,7 @@ class _PinMap extends StatelessWidget {
               child: SizedBox.square(
                 key: BookingWidgetKeys.chooseOnMapPin,
                 dimension: AppSizes.mapMarker,
-                child: UniversalImage(
-                  path: isPickup
-                      ? Assets.images.markerYellow.path
-                      : Assets.images.markerBlack.path,
-                ),
+                child: UniversalImage(path: Assets.images.locationMarker.path),
               ),
             ),
           ),

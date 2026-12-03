@@ -1576,6 +1576,12 @@ abstract class AppLocalizations {
   /// **'Current Location'**
   String get kCurrentLocation;
 
+  /// No description provided for @kFetchingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching location…'**
+  String get kFetchingLocation;
+
   /// No description provided for @kWhereAreYouGoing.
   ///
   /// In en, this message translates to:
@@ -1665,6 +1671,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No address here. Move the pin a little.'**
   String get kAddressNotFound;
+
+  /// No description provided for @kMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get kMyLocation;
 
   /// No description provided for @kLocationPermissionMessage.
   ///

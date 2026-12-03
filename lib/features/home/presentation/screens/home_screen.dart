@@ -37,7 +37,11 @@ class HomeScreen extends StatelessWidget {
             children: [
               _Header(firstName: state.firstName),
               AppSpacing.vGapLg,
-              HomeMap(key: HomeWidgetKeys.map, location: state.location),
+              HomeMap(
+                key: HomeWidgetKeys.map,
+                location: state.location,
+                onFocus: context.read<HomeCubit>().focus,
+              ),
               AppSpacing.vGapLg,
               Text(
                 l10n.kWhereTo,
