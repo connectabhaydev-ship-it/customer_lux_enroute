@@ -25,4 +25,11 @@ enum AppTone {
     AppTone.warning => colors.tertiary,
     AppTone.error => colors.error,
   };
+
+  /// Readable text on a light tint of [color] (badges): yellow text is too
+  /// faint there, so warning uses the normal text colour.
+  Color textColor(ColorScheme colors) => switch (this) {
+    AppTone.warning => colors.onSurface,
+    _ => color(colors),
+  };
 }

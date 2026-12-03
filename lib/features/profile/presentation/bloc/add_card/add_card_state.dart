@@ -5,15 +5,18 @@ class AddCardState extends Equatable {
   const AddCardState({
     this.apiStatus = ApiStatus.initial,
     this.errorMessage,
-    this.successMessage,
+    this.result,
   });
 
   final ApiStatus apiStatus;
   final String? errorMessage;
 
+  /// The saved card and message, after a success.
+  final AddCardResult? result;
+
   /// The server's readable message; empty when it sent only "Success".
-  final String? successMessage;
+  String? get successMessage => result?.message;
 
   @override
-  List<Object?> get props => [apiStatus, errorMessage, successMessage];
+  List<Object?> get props => [apiStatus, errorMessage, result];
 }

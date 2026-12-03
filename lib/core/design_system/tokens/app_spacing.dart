@@ -60,6 +60,7 @@ abstract final class AppSpacing {
   static const EdgeInsets hXl = EdgeInsets.symmetric(horizontal: xl);
 
   // ── EdgeInsets: vertical ──
+  static const EdgeInsets vXxs = EdgeInsets.symmetric(vertical: xxs);
   static const EdgeInsets vXs = EdgeInsets.symmetric(vertical: xs);
   static const EdgeInsets vSm = EdgeInsets.symmetric(vertical: sm);
   static const EdgeInsets vSmd = EdgeInsets.symmetric(vertical: smd);

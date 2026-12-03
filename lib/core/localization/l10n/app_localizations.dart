@@ -1282,6 +1282,48 @@ abstract class AppLocalizations {
   /// **'Are you sure you want to remove this card?'**
   String get kRemoveCardMessage;
 
+  /// No description provided for @kDefaultCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get kDefaultCard;
+
+  /// No description provided for @kSetAsDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as default'**
+  String get kSetAsDefault;
+
+  /// No description provided for @kDefaultCardSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Default card updated'**
+  String get kDefaultCardSet;
+
+  /// No description provided for @kCardFundingCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit'**
+  String get kCardFundingCredit;
+
+  /// No description provided for @kCardFundingDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'Debit'**
+  String get kCardFundingDebit;
+
+  /// No description provided for @kCardExpiresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}'**
+  String kCardExpiresOn(String date);
+
+  /// No description provided for @kCardExpiredOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired {date}'**
+  String kCardExpiredOn(String date);
+
   /// No description provided for @kDeleteAccount.
   ///
   /// In en, this message translates to:

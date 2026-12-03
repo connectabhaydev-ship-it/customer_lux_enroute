@@ -19,6 +19,7 @@ import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_o
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
 import 'package:customer_lux_enroute/features/home/presentation/bloc/home_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/add_card_param.dart';
+import 'package:customer_lux_enroute/features/profile/domain/entities/add_card_result.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/payment_method_entity.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/profile_update_result.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/update_profile_param.dart';
@@ -52,6 +53,7 @@ class FakeCardRepository implements CardRepository {
   final List<AddCardParams> added = [];
   final List<String> deleted = [];
   final List<String> defaults = [];
+  final List<String> unsetDefaults = [];
   Exception? failure;
   int loads = 0;
 
@@ -67,14 +69,18 @@ class FakeCardRepository implements CardRepository {
   }
 
   @override
-  Future<Either<Exception, String>> addCard(AddCardParams params) => _run(() {
-    added.add(params);
-    return '';
-  });
+  Future<Either<Exception, AddCardResult>> addCard(AddCardParams params) =>
+      _run(() {
+        added.add(params);
+        return const AddCardResult(card: null, message: '');
+      });
 
   @override
-  Future<Either<Exception, String>> setDefaultCard(String cardId) => _run(() {
-    defaults.add(cardId);
+  Future<Either<Exception, String>> setDefaultCard(
+    String cardId, {
+    required bool isDefault,
+  }) => _run(() {
+    (isDefault ? defaults : unsetDefaults).add(cardId);
     return '';
   });
 

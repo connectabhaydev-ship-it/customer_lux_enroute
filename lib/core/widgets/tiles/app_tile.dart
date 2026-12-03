@@ -24,10 +24,13 @@ enum AppTileShape {
 class AppTile extends StatelessWidget {
   const AppTile({
     required this.title,
+    this.titleBadge,
     this.subtitle,
+    this.footer,
     this.leading,
     this.trailing,
     this.onTap,
+    this.onLongPress,
     this.shape = AppTileShape.pill,
     this.leadingSize = AppSizes.iconMd,
     this.minHeight = AppSizes.listTileHeight,
@@ -36,7 +39,14 @@ class AppTile extends StatelessWidget {
   });
 
   final String title;
+
+  /// Small badge right after the title (e.g. "Default" on a card), so
+  /// the lines below keep the full width.
+  final Widget? titleBadge;
   final String? subtitle;
+
+  /// Extra line under the subtitle (e.g. card holder · expiry).
+  final Widget? footer;
 
   /// A provided asset widget or image, in a [leadingSize] box.
   final Widget? leading;
@@ -48,6 +58,9 @@ class AppTile extends StatelessWidget {
   final double minHeight;
   final Widget? trailing;
   final VoidCallback? onTap;
+
+  /// Long press (e.g. a card's actions sheet).
+  final VoidCallback? onLongPress;
 
   /// Press scale when tappable ([PressableContainer.noScale] = no shrink).
   final double pressedScale;
@@ -88,15 +101,22 @@ class AppTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style:
-                      (isPill
-                              ? context.text.labelLarge
-                              : context.text.titleMedium)
-                          ?.copyWith(color: colors.onSurface),
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style:
+                            (isPill
+                                    ? context.text.labelLarge
+                                    : context.text.titleMedium)
+                                ?.copyWith(color: colors.onSurface),
+                      ),
+                    ),
+                    if (titleBadge != null) ...[AppSpacing.hGapSm, titleBadge!],
+                  ],
                 ),
                 if (subtitle != null) ...[
                   AppSpacing.vGapXxs,
@@ -109,6 +129,7 @@ class AppTile extends StatelessWidget {
                     ),
                   ),
                 ],
+                if (footer != null) ...[AppSpacing.vGapXxs, footer!],
               ],
             ),
           ),
@@ -116,11 +137,12 @@ class AppTile extends StatelessWidget {
         ],
       ),
     );
-    return onTap == null
+    return onTap == null && onLongPress == null
         ? tile
         : MergeSemantics(
             child: PressableContainer(
               onTap: onTap,
+              onLongPress: onLongPress,
               pressedScale: pressedScale,
               child: tile,
             ),

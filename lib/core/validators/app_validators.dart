@@ -142,8 +142,7 @@ abstract final class AppValidators {
     if (month < DateTime.january || month > DateTime.december) {
       return appL10n.kInvalidExpiryDate;
     }
-    final today = now ?? DateTime.now();
-    if (year < today.year || (year == today.year && month < today.month)) {
+    if (CardUtils.isExpired(month, year, now: now)) {
       return appL10n.kCardExpired;
     }
     return null;

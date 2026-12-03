@@ -1,3 +1,4 @@
+import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/add_card_param.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/payment_method_entity.dart';
@@ -53,6 +54,108 @@ void main() {
       expect(cubit.state.cards, const [card]);
       expect(cubit.state.errorMessage, 'Default card');
     });
+  });
+
+  test(
+    'PaymentMethodsCubit.added puts the card first without a reload',
+    () async {
+      final repo = FakeCardRepository();
+      final cubit = PaymentMethodsCubit(cardUseCase: CardUseCase(repo));
+      await cubit.added(
+        const PaymentMethodEntity(
+          id: 'a',
+          maskedCard: '**** 1111',
+          isDefault: true,
+        ),
+      );
+      await cubit.added(
+        const PaymentMethodEntity(
+          id: 'b',
+          maskedCard: '**** 2222',
+          isDefault: true,
+        ),
+      );
+      expect(cubit.state.cards.map((c) => c.id), ['b', 'a']);
+      expect(cubit.state.cards.last.isDefault, isFalse);
+      expect(repo.loads, 0);
+      expect(repo.defaults, isEmpty);
+    },
+  );
+
+  test(
+    'an added card becomes the default without a set-default call',
+    () async {
+      final repo = FakeCardRepository();
+      final cubit = PaymentMethodsCubit(cardUseCase: CardUseCase(repo));
+      await cubit.added(card);
+      await cubit.added(other);
+      expect(cubit.state.cards.map((c) => (c.id, c.isDefault)), [
+        ('c2', true),
+        ('c1', false),
+      ]);
+      expect(repo.defaults, isEmpty);
+    },
+  );
+
+  test(
+    'deleting the default card moves the default to the next card first',
+    () async {
+      final repo = FakeCardRepository(const [
+        PaymentMethodEntity(id: 'c1', maskedCard: '**** 4242', isDefault: true),
+        other,
+      ]);
+      final cubit = PaymentMethodsCubit(cardUseCase: CardUseCase(repo));
+      await cubit.load();
+      await cubit.remove('c1');
+      expect(repo.defaults, ['c2']);
+      expect(repo.deleted, ['c1']);
+      expect(cubit.state.cards.single.isDefault, isTrue);
+      expect(cubit.state.successAction, PaymentCardAction.remove);
+    },
+  );
+
+  test('deleting the only (default) card deletes it directly', () async {
+    final repo = FakeCardRepository(const [
+      PaymentMethodEntity(id: 'c1', maskedCard: '**** 4242', isDefault: true),
+    ]);
+    final cubit = PaymentMethodsCubit(cardUseCase: CardUseCase(repo));
+    await cubit.load();
+    await cubit.remove('c1');
+    expect(repo.unsetDefaults, isEmpty);
+    expect(repo.defaults, isEmpty);
+    expect(repo.deleted, ['c1']);
+    expect(cubit.state.cards, isEmpty);
+    expect(cubit.state.successAction, PaymentCardAction.remove);
+  });
+
+  test('a failed default switch does not delete', () async {
+    final repo = FakeCardRepository(const [
+      PaymentMethodEntity(id: 'c1', maskedCard: '**** 4242', isDefault: true),
+      other,
+    ]);
+    final cubit = PaymentMethodsCubit(cardUseCase: CardUseCase(repo));
+    await cubit.load();
+    repo.failure = const BadRequestException('Nope');
+    await cubit.remove('c1');
+    expect(repo.deleted, isEmpty);
+    expect(cubit.state.cards.length, 2);
+    expect(cubit.state.errorMessage, 'Nope');
+  });
+
+  test('setDefault moves the flag locally and reports success', () async {
+    final repo = FakeCardRepository(const [
+      PaymentMethodEntity(id: 'c1', maskedCard: '**** 4242', isDefault: true),
+      other,
+    ]);
+    final cubit = PaymentMethodsCubit(cardUseCase: CardUseCase(repo));
+    await cubit.load();
+    await cubit.setDefault('c2');
+    expect(repo.defaults, ['c2']);
+    expect(cubit.state.cards.map((c) => c.isDefault), [false, true]);
+    expect(cubit.state.successMessage, '');
+    expect(cubit.state.successAction, PaymentCardAction.setDefault);
+    expect(cubit.state.defaultingId, isNull);
+    expect(repo.loads, 1);
   });
 
   group('AddCardCubit', () {

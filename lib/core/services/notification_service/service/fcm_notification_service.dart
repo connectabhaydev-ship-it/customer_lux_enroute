@@ -253,7 +253,10 @@ class FcmNotificationService implements BaseNotificationService {
   void _onMessage() {
     _onMessageSub ??= FirebaseMessaging.onMessage.listen(
       (message) async {
-        AppLogger.debug('📩 Foreground message received', tag: _tag);
+        AppLogger.debug(
+          '📩 Foreground message received: ${message.logSummary}',
+          tag: _tag,
+        );
         final push = PushNotificationModel.fromRemoteMessage(message);
 
         // 🔁 FCM can deliver the same message twice: show it once.
@@ -281,7 +284,10 @@ class FcmNotificationService implements BaseNotificationService {
   /// - Terminated → `getInitialMessage` ([_processInitialMessage])
   void _onMessageOpenedApp() {
     _onOpenedSub ??= FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      AppLogger.debug('📬 Notification tapped (background)', tag: _tag);
+      AppLogger.debug(
+        '📬 Notification tapped (background): ${message.logSummary}',
+        tag: _tag,
+      );
       _navigator.open(PushNotificationModel.fromRemoteMessage(message));
     });
   }
@@ -294,7 +300,10 @@ class FcmNotificationService implements BaseNotificationService {
     // 1️⃣ Launched by an FCM notification (shown by the OS).
     final message = await FirebaseMessaging.instance.getInitialMessage();
     if (message != null) {
-      AppLogger.debug('📬 App opened via notification (FCM)', tag: _tag);
+      AppLogger.debug(
+        '📬 App opened via notification (FCM): ${message.logSummary}',
+        tag: _tag,
+      );
       _navigator.open(PushNotificationModel.fromRemoteMessage(message));
       return; // Done, no need to check local notifications.
     }

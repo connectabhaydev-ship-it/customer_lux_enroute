@@ -197,7 +197,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Other Firebase services need the app initialized in this isolate too.
   if (Firebase.apps.isEmpty) await Firebase.initializeApp();
   AppLogger.debug(
-    '🌙 Background message received (id: ${message.messageId})',
+    '🌙 Background message received: ${message.logSummary}',
     tag: LocalNotificationService._tag,
   );
 

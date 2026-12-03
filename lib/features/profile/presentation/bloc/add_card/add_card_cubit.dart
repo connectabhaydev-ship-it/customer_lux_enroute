@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 
 import '../../../../../core/network/network.dart';
 import '../../../domain/entities/add_card_param.dart';
+import '../../../domain/entities/add_card_result.dart';
 import '../../../domain/use_cases/card_use_case.dart';
 
 part 'add_card_state.dart';
@@ -30,9 +31,8 @@ class AddCardCubit extends Cubit<AddCardState> {
                 errorMessage: e.toString(),
               ),
       ),
-      (message) => emit(
-        AddCardState(apiStatus: ApiStatus.success, successMessage: message),
-      ),
+      (result) =>
+          emit(AddCardState(apiStatus: ApiStatus.success, result: result)),
     );
   }
 }

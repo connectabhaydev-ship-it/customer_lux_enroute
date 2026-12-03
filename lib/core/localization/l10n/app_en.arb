@@ -246,6 +246,27 @@
   "kRemoveCard": "Remove card",
   "kRemoveCardTitle": "Remove Card?",
   "kRemoveCardMessage": "Are you sure you want to remove this card?",
+  "kDefaultCard": "Default",
+  "kSetAsDefault": "Set as default",
+  "kDefaultCardSet": "Default card updated",
+  "kCardFundingCredit": "Credit",
+  "kCardFundingDebit": "Debit",
+  "kCardExpiresOn": "Expires {date}",
+  "@kCardExpiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "kCardExpiredOn": "Expired {date}",
+  "@kCardExpiredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "kDeleteAccount": "Delete Account",
   "kDeleteAccountTitle": "Delete Account?",
   "kDeleteAccountMessage": "Are you sure you want to delete your account?",

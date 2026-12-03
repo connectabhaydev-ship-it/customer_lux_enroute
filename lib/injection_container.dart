@@ -224,8 +224,9 @@ class ServiceLocator {
         UnauthorizedInterceptor(
           dio: dio,
           authService: () => _authServiceOrNull,
-          onSessionExpired: (message) =>
-              alertService.showErrorMessage(message ?? appL10n.kSessionExpired),
+          // The server's 401 text is technical: always show the readable one.
+          onSessionExpired: (_) =>
+              alertService.showErrorMessage(appL10n.kSessionExpired),
         ),
         LoggingInterceptor(),
       ],

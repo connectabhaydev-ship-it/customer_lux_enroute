@@ -44,6 +44,19 @@ abstract final class ApiEndpoints {
   // ── File upload (public) ──
   static const String imageUpload = '/api/s3upload/image-upload';
 
+  /// Endpoints called without a session. A `401` from one of them is a
+  /// real answer (e.g. wrong password), so its server message is shown;
+  /// a `401` from any other endpoint means the session is gone.
+  static const Set<String> public = {
+    login,
+    resetPassword,
+    otpCreate,
+    otpVerify,
+    register,
+    checkUserAvailability,
+    imageUpload,
+  };
+
   // ── Auth (placeholder until integrated — docs/plans/auth_plan.md) ──
   static const String refreshToken = '/auth/refresh';
 }

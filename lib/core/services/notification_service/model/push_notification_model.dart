@@ -4,6 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:meta/meta.dart';
 
 import '../../../enums/notification_channel_kind.dart';
+import '../../../enums/push_notification_type.dart';
 
 /// One push notification, from FCM ([PushNotificationModel.fromRemoteMessage])
 /// or from a tapped local notification's payload
@@ -18,8 +19,10 @@ class PushNotificationModel {
     required this.id,
     this.title,
     this.body,
-    this.type,
+    this.type = PushNotificationType.other,
     this.bookingId,
+    this.driverName,
+    this.ticketId,
     this.data = const <String, dynamic>{},
   });
 
@@ -51,8 +54,10 @@ class PushNotificationModel {
       title: _text(flat[_Keys.title]) ?? _text(title),
       body:
           _text(flat[_Keys.message]) ?? _text(flat[_Keys.body]) ?? _text(body),
-      type: _text(flat[_Keys.type]),
+      type: PushNotificationType.fromName(_text(flat[_Keys.type])),
       bookingId: _text(flat[_Keys.bookingId]),
+      driverName: _text(flat[_Keys.driverName]),
+      ticketId: _text(flat[_Keys.ticketId]),
       data: flat,
     );
   }
@@ -71,12 +76,19 @@ class PushNotificationModel {
   final String? title;
   final String? body;
 
-  /// The server's notification type, passed through as sent.
-  // TODO(notifications): map to an enum once the API lists its types.
-  final String? type;
+  /// The server's notification type; unknown values are `other`. The raw
+  /// value stays in [data].
+  // TODO(notifications): add the other values once the backend lists them.
+  final PushNotificationType type;
 
   /// The ride this push is about, when it is about one.
   final String? bookingId;
+
+  /// The driver's name on ride pushes (e.g. `driverArrived`).
+  final String? driverName;
+
+  /// The ride's ticket number shown to the customer.
+  final String? ticketId;
 
   /// Every `data` field, nested JSON decoded and flattened.
   final Map<String, dynamic> data;
@@ -154,5 +166,24 @@ abstract final class _Keys {
   static const String body = 'body';
   static const String type = 'type';
   static const String bookingId = 'bookingId';
+  static const String driverName = 'driverName';
+  static const String ticketId = 'ticketId';
   static const String data = 'data';
+}
+
+/// Readable summary of an incoming FCM message for the console log.
+/// Logs are off in release builds (`ConsoleLoggerService`), so the content
+/// never reaches a production log.
+extension RemoteMessageLog on RemoteMessage {
+  String get logSummary {
+    final n = notification;
+    return [
+      'id: $messageId',
+      'from: $from',
+      'sentTime: $sentTime',
+      'title: ${n?.title}',
+      'body: ${n?.body}',
+      'data: $data',
+    ].join(' | ');
+  }
 }

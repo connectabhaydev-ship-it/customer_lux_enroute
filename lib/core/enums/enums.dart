@@ -12,6 +12,8 @@ export 'notification_channel_kind.dart';
 export 'notification_navigation_readiness.dart';
 export 'otp_channel.dart';
 export 'otp_purpose.dart';
+export 'payment_card_action.dart';
+export 'push_notification_type.dart';
 export 'ride_support_topic.dart';
 export 'trip_history_tab.dart';
 export 'trip_status.dart';

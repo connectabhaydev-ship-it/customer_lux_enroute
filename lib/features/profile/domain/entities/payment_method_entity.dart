@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
 
-/// A saved card (`GET /api/card` → `cardList[]`). The full number and CVV
+/// A saved card (`GET /api/card` → `cardList[]`, `POST /api/card` → `data`). The full number and CVV
 /// are never returned; only the masked number.
 @immutable
 class PaymentMethodEntity extends Equatable {
@@ -11,6 +11,7 @@ class PaymentMethodEntity extends Equatable {
     required this.id,
     required this.maskedCard,
     this.scheme = CardScheme.other,
+    this.funding,
     this.holderName,
     this.expiryMonth,
     this.expiryYear,
@@ -22,6 +23,9 @@ class PaymentMethodEntity extends Equatable {
   /// As sent by the API (e.g. `**** **** **** 4242`).
   final String maskedCard;
   final CardScheme scheme;
+
+  /// `cardType`; null when it is neither credit nor debit.
+  final CardFunding? funding;
   final String? holderName;
   final int? expiryMonth;
   final int? expiryYear;
@@ -35,6 +39,19 @@ class PaymentMethodEntity extends Equatable {
         : digits.substring(digits.length - _last4Length);
   }
 
+  /// The same card with [isDefault] changed (after another card becomes the
+  /// default).
+  PaymentMethodEntity copyWith({bool? isDefault}) => PaymentMethodEntity(
+    id: id,
+    maskedCard: maskedCard,
+    scheme: scheme,
+    funding: funding,
+    holderName: holderName,
+    expiryMonth: expiryMonth,
+    expiryYear: expiryYear,
+    isDefault: isDefault ?? this.isDefault,
+  );
+
   static const int _last4Length = 4;
   static final _nonDigits = RegExp(r'\D');
 
@@ -43,6 +60,7 @@ class PaymentMethodEntity extends Equatable {
     id,
     maskedCard,
     scheme,
+    funding,
     holderName,
     expiryMonth,
     expiryYear,
