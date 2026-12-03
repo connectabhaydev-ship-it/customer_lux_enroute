@@ -33,11 +33,11 @@ class $AssetsImagesGen {
   /// File path: assets/images/auth_form_logo.png
   AssetGenImage get authFormLogo => const AssetGenImage('assets/images/auth_form_logo.png');
 
-  /// File path: assets/images/marker_black.png
-  AssetGenImage get markerBlack => const AssetGenImage('assets/images/marker_black.png');
+  /// File path: assets/images/drop_off_marker.png
+  AssetGenImage get dropOffMarker => const AssetGenImage('assets/images/drop_off_marker.png');
 
-  /// File path: assets/images/marker_yellow.png
-  AssetGenImage get markerYellow => const AssetGenImage('assets/images/marker_yellow.png');
+  /// File path: assets/images/location_marker.png
+  AssetGenImage get locationMarker => const AssetGenImage('assets/images/location_marker.png');
 
   /// File path: assets/images/no_history.png
   AssetGenImage get noHistory => const AssetGenImage('assets/images/no_history.png');
@@ -45,14 +45,18 @@ class $AssetsImagesGen {
   /// File path: assets/images/no_saved_cards.png
   AssetGenImage get noSavedCards => const AssetGenImage('assets/images/no_saved_cards.png');
 
+  /// File path: assets/images/pickup_marker.png
+  AssetGenImage get pickupMarker => const AssetGenImage('assets/images/pickup_marker.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     appLogo,
     authFormLogo,
-    markerBlack,
-    markerYellow,
+    dropOffMarker,
+    locationMarker,
     noHistory,
     noSavedCards,
+    pickupMarker,
   ];
 }
 

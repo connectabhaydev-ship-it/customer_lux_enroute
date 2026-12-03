@@ -18,7 +18,7 @@ customer_lux_enroute/
 │   ├── fonts/               # one subfolder per family: poppins/ (400/500/600/700 + OFL.txt)
 │   ├── ic_launcher/          # launcher_icon.png — provided
 │   ├── splash/               # android12_logo.png (padded launcher icon for Android 12+ splash; not bundled)
-│   ├── images/               # app_logo (Lux Enroute logo), auth_form_logo, marker_black/yellow, no_history — provided
+│   ├── images/               # app_logo (Lux Enroute logo), auth_form_logo, pickup_marker, drop_off_marker, location_marker, no_history — provided
 │   ├── lottie/
 │   └── svgs/                 # provided icons + welcome_intro → Assets.svgs.<name>.svg()
 ├── docs/                    # Knowledge base (this folder); appium_keys_mapping.md/.xlsx are generated; api/ = backend Postman collection

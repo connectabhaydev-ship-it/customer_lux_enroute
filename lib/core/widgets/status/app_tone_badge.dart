@@ -4,12 +4,21 @@ import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 
 /// Small fully rounded label tinted with an [AppTone] (design: "Default" on
-/// the default payment card): tone text on a light tone fill and border.
+/// the default payment card): tone text on a light tone fill and border,
+/// or [filled] for a solid tone fill.
 class AppToneBadge extends StatelessWidget {
-  const AppToneBadge({required this.label, required this.tone, super.key});
+  const AppToneBadge({
+    required this.label,
+    required this.tone,
+    this.filled = false,
+    super.key,
+  });
 
   final String label;
   final AppTone tone;
+
+  /// Solid tone background instead of the light tint.
+  final bool filled;
 
   @override
   Widget build(BuildContext context) {
@@ -18,16 +27,22 @@ class AppToneBadge extends StatelessWidget {
     return Container(
       padding: AppSpacing.hSm.add(AppSpacing.vXxs),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: AppOpacity.toneContainer),
+        color: filled
+            ? color
+            : color.withValues(alpha: AppOpacity.toneContainer),
         borderRadius: AppRadius.rFull,
         border: Border.all(
-          color: color.withValues(alpha: AppOpacity.toneBorder),
+          color: filled
+              ? color
+              : color.withValues(alpha: AppOpacity.toneBorder),
           width: AppSizes.borderThin,
         ),
       ),
       child: Text(
         label,
-        style: context.text.labelSmall?.copyWith(color: tone.textColor(colors)),
+        style: context.text.labelSmall?.copyWith(
+          color: filled ? tone.onColor(colors) : tone.textColor(colors),
+        ),
       ),
     );
   }

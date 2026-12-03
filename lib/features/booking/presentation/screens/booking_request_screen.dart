@@ -47,6 +47,12 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
   final _pickupController = TextEditingController();
   final _dropOffController = TextEditingController();
 
+  /// Sheet height (fraction of its space); the back button rides on top.
+  final _sheetExtent = ValueNotifier<double>(AppSizes.draggableSheetInitial);
+
+  /// The map, so the focus button above the sheet can move its camera.
+  final _mapKey = GlobalKey<AppMapState>();
+
   /// Fields show the chosen places; "Current Location" until the pickup's
   /// address is known.
   void _syncFields(BuildContext context, BookingRequestState state) {
@@ -61,6 +67,7 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
   void dispose() {
     _pickupController.dispose();
     _dropOffController.dispose();
+    _sheetExtent.dispose();
     super.dispose();
   }
 
@@ -77,7 +84,7 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
           children: [
             // Display only: the route with its pins (places are chosen on
             // Choose Locations).
-            const Positioned.fill(child: _RouteMap()),
+            Positioned.fill(child: _RouteMap(mapKey: _mapKey)),
             SafeArea(
               bottom: false,
               child: Column(
@@ -109,18 +116,65 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
                         ),
                   ),
                   Expanded(
-                    // Drag the sheet down to see the map, up to open it fully;
-                    // it snaps to the design height in between.
-                    child: DraggableScrollableSheet(
-                      initialChildSize: AppSizes.draggableSheetInitial,
-                      minChildSize: AppSizes.draggableSheetMin,
-                      maxChildSize: AppSizes.draggableSheetMax,
-                      snap: true,
-                      snapSizes: const [AppSizes.draggableSheetInitial],
-                      builder: (context, scrollController) => _FormSheet(
-                        scrollController: scrollController,
-                        pickupController: _pickupController,
-                        dropOffController: _dropOffController,
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => Stack(
+                        children: [
+                          // Floating back (left) and focus (right) buttons
+                          // over the map, just above the sheet (as on Choose
+                          // on map); they slide out of view when the sheet
+                          // opens fully.
+                          ValueListenableBuilder<double>(
+                            valueListenable: _sheetExtent,
+                            builder: (context, extent, child) => Positioned(
+                              left: AppSpacing.screenHorizontal,
+                              right: AppSpacing.screenHorizontal,
+                              bottom:
+                                  constraints.maxHeight * extent +
+                                  AppSpacing.lg,
+                              child: child!,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                AppCircleButton.back(
+                                  key: BookingWidgetKeys.backButton,
+                                  onTap: () => context.pop(),
+                                ),
+                                MapFocusButton(
+                                  onTap: () => unawaited(
+                                    _mapKey.currentState?.focusOn(
+                                      context
+                                          .read<BookingRequestCubit>()
+                                          .myLocation,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          // Drag the sheet down to see the map, up to open
+                          // it fully; it snaps to the design height in
+                          // between.
+                          NotificationListener<DraggableScrollableNotification>(
+                            onNotification: (notification) {
+                              _sheetExtent.value = notification.extent;
+                              return false;
+                            },
+                            child: DraggableScrollableSheet(
+                              initialChildSize: AppSizes.draggableSheetInitial,
+                              minChildSize: AppSizes.draggableSheetMin,
+                              maxChildSize: AppSizes.draggableSheetMax,
+                              snap: true,
+                              snapSizes: const [AppSizes.draggableSheetInitial],
+                              builder: (context, scrollController) =>
+                                  _FormSheet(
+                                    scrollController: scrollController,
+                                    pickupController: _pickupController,
+                                    dropOffController: _dropOffController,
+                                  ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -137,7 +191,9 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
 /// Pickup and drop-off pins with the driving route, kept clear of the
 /// switch on top and the sheet below.
 class _RouteMap extends StatelessWidget {
-  const _RouteMap();
+  const _RouteMap({required this.mapKey});
+
+  final GlobalKey<AppMapState> mapKey;
 
   @override
   Widget build(BuildContext context) {
@@ -151,24 +207,33 @@ class _RouteMap extends StatelessWidget {
                 a.type != b.type,
             builder: (context, state) {
               final (pickup, dropOff) = (state.pickup, state.dropOff);
-              return AppMap(
+              // The Appium key sits on a wrapper; the map keeps [mapKey].
+              return KeyedSubtree(
                 key: BookingWidgetKeys.map,
-                initialTarget: pickup?.point,
-                showMyLocation: true,
-                markers: [
-                  if (pickup != null)
-                    AppMapMarker(point: pickup.point, isPickup: true),
-                  if (dropOff != null && !state.type.isHourly)
-                    AppMapMarker(point: dropOff.point, isPickup: false),
-                ],
-                route: state.route,
-                padding: EdgeInsets.only(
-                  top:
-                      MediaQuery.paddingOf(context).top +
-                      AppSizes.buttonHeightLg +
-                      AppSpacing.lg,
-                  bottom:
-                      constraints.maxHeight * AppSizes.draggableSheetInitial,
+                child: AppMap(
+                  key: mapKey,
+                  initialTarget: pickup?.point,
+                  markers: [
+                    if (pickup != null)
+                      AppMapMarker(
+                        point: pickup.point,
+                        type: AppMapMarkerType.pickup,
+                      ),
+                    if (dropOff != null && !state.type.isHourly)
+                      AppMapMarker(
+                        point: dropOff.point,
+                        type: AppMapMarkerType.dropOff,
+                      ),
+                  ],
+                  route: state.route,
+                  padding: EdgeInsets.only(
+                    top:
+                        MediaQuery.paddingOf(context).top +
+                        AppSizes.buttonHeightLg +
+                        AppSpacing.lg,
+                    bottom:
+                        constraints.maxHeight * AppSizes.draggableSheetInitial,
+                  ),
                 ),
               );
             },
@@ -220,7 +285,9 @@ class _FormSheet extends StatelessWidget {
                 CustomFormField(
                   key: BookingWidgetKeys.pickupField,
                   controller: pickupController,
-                  hintText: l10n.kEnterPickupLocation,
+                  hintText: state.locatingPickup
+                      ? l10n.kFetchingLocation
+                      : l10n.kEnterPickupLocation,
                   contentPadding: AppSpacing.inputLg,
                   readOnly: true,
                   greyOutWhenLocked: false,

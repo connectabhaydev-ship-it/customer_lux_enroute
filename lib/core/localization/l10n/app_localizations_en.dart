@@ -803,6 +803,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kCurrentLocation => 'Current Location';
 
   @override
+  String get kFetchingLocation => 'Fetching location…';
+
+  @override
   String get kWhereAreYouGoing => 'Where are you going?';
 
   @override
@@ -848,6 +851,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kAddressNotFound => 'No address here. Move the pin a little.';
+
+  @override
+  String get kMyLocation => 'My location';
 
   @override
   String get kLocationPermissionMessage =>

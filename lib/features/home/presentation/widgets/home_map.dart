@@ -4,13 +4,17 @@ import '../../../../core/design_system/design_system.dart';
 import '../../../../core/services/location_service/geo_point.dart';
 import '../../../../core/widgets/widgets.dart';
 
-/// Rounded map on Home centred on the customer's position (yellow pin).
+/// Rounded map on Home centred on the customer's position (location pin, no
+/// default my-location dot), with the focus button.
 class HomeMap extends StatelessWidget {
-  const HomeMap({this.location, super.key});
+  const HomeMap({this.location, this.onFocus, super.key});
 
   /// Null until the current location is known (the map shows a default
   /// area, then moves to the pin).
   final GeoPoint? location;
+
+  /// Focus button tap; see [AppMap.onFocus].
+  final Future<GeoPoint?> Function()? onFocus;
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +22,13 @@ class HomeMap extends StatelessWidget {
     return AspectRatio(
       aspectRatio: AppSizes.homeMapAspectRatio,
       child: ClipRRect(
-        borderRadius: AppRadius.tripCard,
+        borderRadius: AppRadius.rLg, // design: Home map corners
         child: AppMap(
           initialTarget: point,
-          showMyLocation: true,
+          onFocus: onFocus,
           markers: [
-            if (point != null) AppMapMarker(point: point, isPickup: true),
+            if (point != null)
+              AppMapMarker(point: point, type: AppMapMarkerType.location),
           ],
         ),
       ),

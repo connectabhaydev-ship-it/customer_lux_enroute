@@ -18,7 +18,7 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
 
   final CardUseCase _cardUseCase;
 
-  /// Loads the cards. With cards already shown this is a silent refresh:
+  /// Loads the cards, default first. With cards already shown this is a silent refresh:
   /// they stay until the new list arrives, and a failure only shows an alert.
   Future<void> load() async {
     if (state.apiStatus.isLoading) return;
@@ -32,8 +32,12 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
           errorMessage: e is RequestCancelledException ? null : e.toString(),
         ),
       ),
-      (cards) =>
-          emit(state.copyWith(cards: cards, apiStatus: ApiStatus.success)),
+      (cards) => emit(
+        state.copyWith(
+          cards: _defaultFirst(cards),
+          apiStatus: ApiStatus.success,
+        ),
+      ),
     );
   }
 
@@ -54,7 +58,8 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
   }
 
   /// Sets ([isDefault] true) or clears (false) the card's default flag on
-  /// the server, then updates the flags locally (no refetch). [silent] skips
+  /// the server, then updates the flags locally and moves the default card
+  /// to the top (no refetch). [silent] skips
   /// the success toast. Returns whether it succeeded.
   Future<bool> setDefault(
     String id, {
@@ -77,10 +82,10 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
       (message) {
         emit(
           state.copyWith(
-            cards: [
+            cards: _defaultFirst([
               for (final card in state.cards)
                 _withDefault(card, id: id, isDefault: isDefault),
-            ],
+            ]),
             successMessage: silent ? null : message,
             successAction: silent ? null : PaymentCardAction.setDefault,
           ),
@@ -122,6 +127,15 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
       ),
     );
   }
+
+  /// [cards] with the default card moved to the top; the rest keep their
+  /// order.
+  static List<PaymentMethodEntity> _defaultFirst(
+    List<PaymentMethodEntity> cards,
+  ) => [
+    ...cards.where((c) => c.isDefault),
+    ...cards.where((c) => !c.isDefault),
+  ];
 
   /// [card] after the default flag of [id] was set to [isDefault]: setting
   /// it moves the flag to [id]; clearing it only unflags [id].

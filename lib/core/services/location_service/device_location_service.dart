@@ -18,16 +18,18 @@ class DeviceLocationService implements BaseLocationService {
 
   static const String _tag = 'Location';
 
+  /// The open request, shared by concurrent callers (dashboard + map).
+  Future<bool>? _permissionRequest;
+
+  /// The last position read, shared by every screen (in memory only).
+  GeoPoint? _last;
+
   @override
   Future<GeoPoint?> currentLocation() async {
     try {
-      if (!await _location.serviceEnabled() &&
-          !await _location.requestService()) {
-        return null;
-      }
-      if (!await _hasPermission()) return null;
+      if (!await requestPermission()) return null;
       final data = await _location.getLocation();
-      return GeoPoint(data.latitude, data.longitude);
+      return _last = GeoPoint(data.latitude, data.longitude);
     } on Object catch (e, s) {
       AppLogger.warning(
         'Current location failed',
@@ -39,15 +41,43 @@ class DeviceLocationService implements BaseLocationService {
     }
   }
 
+  @override
+  Future<GeoPoint?> lastKnownLocation() async =>
+      _last ?? await currentLocation();
+
+  @override
+  Future<bool> requestPermission() => _permissionRequest ??= _requestAccess()
+      .whenComplete(() => _permissionRequest = null);
+
+  Future<bool> _requestAccess() async {
+    try {
+      if (!await _location.serviceEnabled() &&
+          !await _location.requestService()) {
+        return false;
+      }
+      return await _hasPermission();
+    } on Object catch (e, s) {
+      AppLogger.warning(
+        'Location permission failed',
+        tag: _tag,
+        error: e,
+        stackTrace: s,
+      );
+      return false;
+    }
+  }
+
   Future<bool> _hasPermission() async {
     var status = await _location.hasPermission();
     if (status == PermissionStatus.denied) {
       status = await _location.requestPermission();
     }
-    if (status == PermissionStatus.deniedForever) {
-      await _permissionService.showOpenSettingsDialog(
-        message: appL10n.kLocationPermissionMessage,
-      );
+    if (status == PermissionStatus.deniedForever &&
+        await _permissionService.showOpenSettingsDialog(
+          message: appL10n.kLocationPermissionMessage,
+        )) {
+      // Back from the settings: use what the customer chose there.
+      status = await _location.hasPermission();
     }
     return status == PermissionStatus.granted ||
         status == PermissionStatus.grantedLimited;

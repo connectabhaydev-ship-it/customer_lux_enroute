@@ -41,6 +41,8 @@ void main() {
         BookingWidgetKeys.page,
         BookingWidgetKeys.map,
         BookingWidgetKeys.typeControl,
+        BookingWidgetKeys.backButton,
+        CommonWidgetKeys.mapFocusButton,
         BookingWidgetKeys.whereToText,
         BookingWidgetKeys.pickupField,
         BookingWidgetKeys.dropOffField,

@@ -339,6 +339,7 @@
   "kPreviousMonth": "Previous month",
   "kNextMonth": "Next month",
   "kCurrentLocation": "Current Location",
+  "kFetchingLocation": "Fetching location…",
   "kWhereAreYouGoing": "Where are you going?",
   "kRecentDestinations": "Recent Destinations",
   "kMap": "Map",
@@ -354,6 +355,7 @@
   "kSelectPickup": "Select Pickup",
   "kSelectDrop": "Select Drop",
   "kAddressNotFound": "No address here. Move the pin a little.",
+  "kMyLocation": "My location",
   "kLocationPermissionMessage": "Allow location access so we can set your pickup to where you are.",
   "@kGreetingWithName": {
     "placeholders": {

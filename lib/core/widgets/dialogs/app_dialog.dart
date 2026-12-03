@@ -15,6 +15,9 @@ enum AppDialogTone {
 
   /// Gray badge + black button: delete account, neutral confirmations.
   neutral,
+
+  /// Yellow badge + black button: card actions.
+  accent,
 }
 
 /// Which button closed a [AppDialog.choose] dialog.
@@ -93,7 +96,7 @@ class AppDialog extends StatefulWidget {
 
   static Future<bool> show(
     BuildContext context, {
-    required Widget icon,
+    Widget? icon,
     required String title,
     required String message,
     required String confirmLabel,
@@ -120,6 +123,8 @@ class AppDialog extends StatefulWidget {
 
   /// Shows the dialog with two buttons; returns the one tapped, or null for
   /// close, cancel or tapping outside. [key] goes on the dialog root.
+  /// [onConfirm] runs inside the dialog as in [show] (spinner on the main
+  /// button, other actions blocked).
   static Future<AppDialogResult?> choose(
     BuildContext context, {
     required String title,
@@ -128,9 +133,11 @@ class AppDialog extends StatefulWidget {
     Widget? icon,
     String? message,
     AppDialogTone tone = AppDialogTone.neutral,
+    bool ringedIcon = true,
     Key confirmKey = CommonWidgetKeys.dialogConfirmButton,
     Key secondaryKey = CommonWidgetKeys.dialogSecondaryButton,
     Key? key,
+    Future<void> Function()? onConfirm,
   }) => showDialog<AppDialogResult>(
     context: context,
     builder: (_) => AppDialog(
@@ -141,8 +148,10 @@ class AppDialog extends StatefulWidget {
       confirmLabel: confirmLabel,
       secondaryLabel: secondaryLabel,
       tone: tone,
+      ringedIcon: ringedIcon,
       confirmKey: confirmKey,
       secondaryKey: secondaryKey,
+      onConfirm: onConfirm,
     ),
   );
 
@@ -361,12 +370,12 @@ class _Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final base = tone == AppDialogTone.destructive
-        ? colors.error
-        : colors.onSurface;
-    final iconColor = tone == AppDialogTone.destructive
-        ? colors.error
-        : colors.onSurface;
+    final base = switch (tone) {
+      AppDialogTone.destructive => colors.error,
+      AppDialogTone.neutral => colors.onSurface,
+      AppDialogTone.accent => colors.tertiary,
+    };
+    final iconColor = base;
     final tintedIcon = SizedBox.square(
       dimension: ringed ? AppSizes.iconXs : AppSizes.iconLg,
       child: ColorFiltered(

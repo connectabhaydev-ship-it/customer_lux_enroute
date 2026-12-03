@@ -7,8 +7,9 @@ import '../../widgets/dialogs/app_dialog.dart';
 abstract interface class BaseDialogService {
   /// Shows [AppDialog]; `true` for the main action, `false` otherwise
   /// (also when no navigator is mounted).
+  /// No icon badge when [icon] is null.
   Future<bool> confirm({
-    required Widget icon,
+    Widget? icon,
     required String title,
     required String message,
     required String confirmLabel,

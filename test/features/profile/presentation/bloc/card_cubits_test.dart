@@ -151,7 +151,8 @@ void main() {
     await cubit.load();
     await cubit.setDefault('c2');
     expect(repo.defaults, ['c2']);
-    expect(cubit.state.cards.map((c) => c.isDefault), [false, true]);
+    expect(cubit.state.cards.map((c) => c.id), ['c2', 'c1']);
+    expect(cubit.state.cards.map((c) => c.isDefault), [true, false]);
     expect(cubit.state.successMessage, '');
     expect(cubit.state.successAction, PaymentCardAction.setDefault);
     expect(cubit.state.defaultingId, isNull);
