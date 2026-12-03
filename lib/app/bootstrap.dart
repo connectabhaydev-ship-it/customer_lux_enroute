@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -9,6 +13,7 @@ import '../config/env/env.dart';
 import '../core/constants/constants.dart';
 import '../core/global/global.dart';
 import '../core/services/logger_service/logger_service.dart';
+import '../core/services/notification_service/notification_service.dart';
 import '../injection_container.dart';
 import 'app.dart';
 
@@ -26,14 +31,41 @@ Future<void> bootstrap(AppEnvironment environment, EnvValues values) async {
 
   final preferencesStorage = await _initLocalStorage();
 
-  // TODO(firebase): Firebase.initializeApp + NotificationService().init()
-  // once `flutterfire configure` has been run per flavor.
+  await _initFirebase();
 
   final serviceLocator = ServiceLocator();
   await serviceLocator.setup(preferencesStorage: preferencesStorage);
   serviceLocator.logStatus(startupTime: startup.elapsed);
 
   runApp(const App());
+
+  // After runApp: it may open the screen of the notification that launched
+  // the app. Permission is asked on the dashboard, not here. Never throws.
+  unawaited(getIt<BaseNotificationService>().init());
+}
+
+/// =============================================================
+/// 🔥 Firebase (push notifications)
+/// =============================================================
+/// Reads the flavor's config: Android
+/// `android/app/src/<flavor>/google-services.json`, iOS
+/// `ios/config/<flavor>/GoogleService-Info.plist` (copied into the app by a
+/// build phase). Without one, Firebase stays off
+/// and the app runs without push notifications.
+Future<void> _initFirebase() async {
+  if (kIsWeb) return;
+  try {
+    await Firebase.initializeApp();
+    // 🌙 Must be registered before runApp, with a top-level function.
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  } on Object catch (error, stackTrace) {
+    AppLogger.warning(
+      'Firebase not configured for this flavor: push notifications are off',
+      tag: 'Bootstrap',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
 }
 
 /// Local storage, all under app support (not Documents, which iOS can expose

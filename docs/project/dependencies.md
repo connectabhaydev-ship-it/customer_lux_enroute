@@ -25,6 +25,8 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | Card network detection | `credit_card_type_detector` (pure Dart; imported only in `core/utils/card_utils.dart`) | 3.0.0 |
 | Neumorphic shadow | `flutter_neumorphism_ui` | 1.0.2 (only in `AppCircleButton`; shadows only — taps stay on `PressableContainer`) |
 | Card tokenization | `flutter_stripe` | 15.0.0 (only in `core/services/card_token_service/stripe_card_token_service.dart`; Android: `FlutterFragmentActivity`, AppCompat themes, `proguard-rules.pro`; iOS ≥ 13) |
+| Push notifications | `firebase_core`, `firebase_messaging`, `flutter_local_notifications` | 5.2.0, 17.1.0, 23.0.4 (only in `core/services/notification_service/` + `bootstrap.dart`; Android: Google services Gradle plugin 4.4.4, core library desugaring `desugar_jdk_libs` 2.1.5, `POST_NOTIFICATIONS`; iOS: `remote-notification` background mode) |
+| App icon badge | `app_badge_plus` | 1.4.0 (only in `core/services/app_badge_service/`; launcher permissions come from the plugin's manifest) |
 | Logging | `logger` | 2.8.0 |
 | External links | `url_launcher` | 6.3.3 (only through `UrlLauncherUtils.open`; no native setup since `canLaunchUrl` isn't used) |
 | Annotations | `meta` | 1.19.0 (`@immutable` in pure-Dart files and the domain layer, which must not import Flutter) |
@@ -42,7 +44,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 
 ## Pending (add when needed)
 
-`firebase_core`, `firebase_messaging`, `flutter_local_notifications` (after `flutterfire configure`), `file_picker`.
+`file_picker`.
 
 ## Not used, by decision
 

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/services/services.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
@@ -11,10 +12,31 @@ import '../../../profile/presentation/bloc/profile/profile_cubit.dart';
 
 /// Signed-in shell: hosts the tab pages ([navigationShell], kept alive by
 /// `StatefulShellRoute.indexedStack`) above [AppBottomNavBar].
-class DashboardShell extends StatelessWidget {
+class DashboardShell extends StatefulWidget {
   const DashboardShell({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
+
+  @override
+  State<DashboardShell> createState() => _DashboardShellState();
+}
+
+class _DashboardShellState extends State<DashboardShell> {
+  StatefulNavigationShell get navigationShell => widget.navigationShell;
+
+  @override
+  void initState() {
+    super.initState();
+    // Ride updates need notifications: ask once the rider reaches the
+    // dashboard, after the first frame so the dialog shows over it. The OS
+    // shows the dialog only the first time; later calls are silent.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => getIt<BaseNotificationService>().requestPermission(),
+    );
+    // TODO(api): sync the icon badge (`BaseAppBadgeService.sync`) from
+    // `GET /api/notification/unread-count` here and on resume, once the
+    // backend opens it to customers (admin-only in Postman today).
+  }
 
   void _onTap(int index) => navigationShell.goBranch(
     index,

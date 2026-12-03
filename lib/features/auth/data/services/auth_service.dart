@@ -12,7 +12,7 @@ import '../data_sources/local/auth_local_data_source.dart';
 /// in secure storage, exposes [authState] for the router, and refreshes the
 /// access token with a **bare Dio** (never `ApiService` — rules → token refresh).
 class AuthService implements BaseAuthService {
-  AuthService(this._local, this._storage, {Dio? refreshDio})
+  AuthService(this._local, this._storage, this._badge, {Dio? refreshDio})
     : _refreshDio =
           refreshDio ??
           Dio(
@@ -27,6 +27,7 @@ class AuthService implements BaseAuthService {
 
   final AuthLocalDataSource _local;
   final BaseStorageService _storage;
+  final BaseAppBadgeService _badge;
   final Dio _refreshDio;
   final ValueNotifier<bool> _authState = ValueNotifier(false);
   SessionEntity? _session;
@@ -107,6 +108,7 @@ class AuthService implements BaseAuthService {
   Future<void> clearSession() async {
     _session = null;
     await _storage.clearUserData();
+    await _badge.clear(); // The unread count belonged to this user.
     _authState.value = false;
   }
 }

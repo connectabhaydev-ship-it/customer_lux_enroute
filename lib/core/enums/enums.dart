@@ -8,6 +8,8 @@ export 'greeting_period.dart';
 export 'image_crop_shape.dart';
 export 'image_pick_source.dart';
 export 'location_field.dart';
+export 'notification_channel_kind.dart';
+export 'notification_navigation_readiness.dart';
 export 'otp_channel.dart';
 export 'otp_purpose.dart';
 export 'ride_support_topic.dart';

@@ -33,10 +33,11 @@ abstract class AuthRemoteDataSource {
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
-  AuthRemoteDataSourceImpl(this._api, this._appInfo);
+  AuthRemoteDataSourceImpl(this._api, this._appInfo, this._notifications);
 
   final ApiService _api;
   final BaseAppInfoService _appInfo;
+  final BaseNotificationService _notifications;
 
   Map<String, dynamic> _map(Object? json) =>
       json is Map<String, dynamic> ? json : const <String, dynamic>{};
@@ -50,6 +51,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       body: LoginRequestModel.fromEntity(
         params,
         version: _appInfo.version,
+        deviceToken: await _notifications.deviceToken(),
       ).toJson(),
     ),
   );
@@ -89,6 +91,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       body: SignUpRequestModel.fromEntity(
         params,
         version: _appInfo.version,
+        deviceToken: await _notifications.deviceToken(),
       ).toJson(),
     ),
   );

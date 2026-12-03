@@ -5,6 +5,7 @@ import 'package:meta/meta.dart';
 
 import 'core/localization/app_l10n.dart';
 import 'core/network/network.dart';
+import 'core/services/navigation_service/router.dart';
 import 'core/services/services.dart';
 import 'features/auth/inject_auth.dart';
 import 'features/booking/inject_booking.dart';
@@ -79,6 +80,17 @@ class ServiceLocator {
         () => S3FileUploadService(getIt()),
       )
       ..registerLazySingleton<BaseCardTokenService>(StripeCardTokenService.new)
+      ..registerLazySingleton<LocalNotificationService>(
+        LocalNotificationService.new,
+      )
+      ..registerLazySingleton<NotificationNavigator>(
+        () => NotificationNavigator(router, getIt()),
+      )
+      ..registerLazySingleton<BaseAppBadgeService>(AppBadgePlusService.new)
+      ..registerLazySingleton<BaseNotificationService>(
+        () => FcmNotificationService(getIt(), getIt(), getIt()),
+        dispose: (service) => (service as FcmNotificationService).dispose(),
+      )
       ..registerLazySingleton<BaseFilePickerService>(
         () => ImageFilePickerService(getIt(), getIt()),
       )
@@ -121,6 +133,8 @@ class ServiceLocator {
       _line<BaseFilePickerService>(_ServiceLabel.filePicker, lazy: true),
       _line<BaseFileUploadService>(_ServiceLabel.fileUpload, lazy: true),
       _line<BaseCardTokenService>(_ServiceLabel.cardToken, lazy: true),
+      _line<BaseNotificationService>(_ServiceLabel.notifications, lazy: true),
+      _line<BaseAppBadgeService>(_ServiceLabel.badge, lazy: true),
       _line<BaseAuthService>(
         _ServiceLabel.auth,
         detail: (s) => s.isAuthenticated ? 'signed in' : 'signed out',
@@ -249,6 +263,8 @@ abstract final class _ServiceLabel {
   static const String filePicker = 'File picker';
   static const String fileUpload = 'File upload';
   static const String cardToken = 'Card tokens';
+  static const String notifications = 'Notifications';
+  static const String badge = 'App badge';
   static const String auth = 'Auth';
   static const String preferences = 'Preferences cache';
 }

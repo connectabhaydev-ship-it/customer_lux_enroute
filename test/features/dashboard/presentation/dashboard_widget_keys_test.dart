@@ -10,12 +10,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../support/auth_test_harness.dart';
+import '../../../support/fake_notification_service.dart';
 
 void main() {
+  late FakeNotificationService notifications;
+
   setUp(() async {
+    notifications = FakeNotificationService();
     await setUpAuthScreens();
     // Profile sub-routes open on the app's root navigator.
     getIt.registerLazySingleton<BaseNavigationService>(NavigationService.new);
+    getIt.registerSingleton<BaseNotificationService>(notifications);
   });
   tearDown(getIt.reset);
 
@@ -52,5 +57,9 @@ void main() {
       find.byKey(HomeWidgetKeys.page, skipOffstage: false),
       findsOneWidget,
     );
+
+    // Notification permission is asked once on reaching the dashboard,
+    // not again on tab switches.
+    expect(notifications.permissionRequests, 1);
   });
 }

@@ -827,4 +827,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kLocationPermissionMessage =>
       'Allow location access so we can set your pickup to where you are.';
+
+  @override
+  String get kNotificationChannelBookings => 'Ride updates';
+
+  @override
+  String get kNotificationChannelBookingsDescription =>
+      'Driver assigned, arrival and trip status updates.';
+
+  @override
+  String get kNotificationChannelGeneral => 'General';
+
+  @override
+  String get kNotificationChannelGeneralDescription =>
+      'Account updates, offers and announcements.';
 }

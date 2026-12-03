@@ -22,6 +22,8 @@ dart run build_runner build --delete-conflicting-outputs   # envied + flutter_ge
 flutter run --flavor development -t lib/main_development.dart --dart-define-from-file=env/.env.development
 ```
 
+Firebase (push notifications) config per flavor: `android/app/src/<flavor>/google-services.json` and `ios/config/<flavor>/GoogleService-Info.plist` (see `environments.md`). Without them the app runs with push off.
+
 Run configurations for all three flavors are committed:
 - Android Studio: `.idea/runConfigurations/{development,staging,production}.xml`
 - VS Code: `.vscode/launch.json`

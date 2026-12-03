@@ -19,9 +19,13 @@ abstract final class AppConstants {
   /// Digits in an SMS code (`/api/otp/verify`).
   static const int otpLength = 4;
 
-  /// Sent as `deviceToken` until push notifications give a real FCM token.
-  // TODO(auth): replace with the FCM token once push notifications are set up.
+  /// Sent as `deviceToken` (required at sign-up) when there is no FCM token:
+  /// no Firebase config for the flavor, or the token couldn't be fetched.
   static const String placeholderDeviceToken = 'pending-fcm-token';
+
+  /// iOS: tries × delay to wait for the APNs token before asking FCM.
+  static const int apnsTokenAttempts = 10;
+  static const Duration apnsTokenRetryDelay = Duration(milliseconds: 400);
 
   /// Wait before "Resend code" is enabled, and the countdown tick.
   static const Duration otpResendWait = Duration(seconds: 30);

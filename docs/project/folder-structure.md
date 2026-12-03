@@ -9,9 +9,11 @@ Source templates: `PROJECT_STRUCTURE.md` (Clean Architecture + BLoC) and `env_fl
 ```
 customer_lux_enroute/
 ├── android/                 # Flavors in app/build.gradle.kts (see environments.md)
+│   └── app/src/{development,staging,production}/  # google-services.json per flavor
 ├── ios/
+│   ├── config/{development,staging,production}/   # GoogleService-Info.plist per flavor
 │   ├── Flutter/             # {Debug,Release,Profile}-{flavor}.xcconfig
-│   └── scripts/             # write_dart_defines_xcconfig.sh (scheme pre-action)
+│   └── scripts/             # write_dart_defines_xcconfig.sh (scheme pre-action), copy_google_service_info.sh (build phase)
 ├── assets/
 │   ├── fonts/               # one subfolder per family: poppins/ (400/500/600/700 + OFL.txt)
 │   ├── ic_launcher/          # launcher_icon.png — provided
@@ -111,7 +113,8 @@ core/
 │   ├── navigation_service/
 │   │   ├── navigation_service.dart   ✅ BaseNavigationService + global navigatorKey
 │   │   └── router.dart               ✅ GoRouter + appRoute() helper (route args live in each feature's `presentation/args/`; tab shell is `features/dashboard`)
-│   ├── notification_service/  model/, navigator/, service/ — stubs (after Firebase)
+│   ├── app_badge_service/ ✅ BaseAppBadgeService + AppBadgePlusService (launcher icon count = server unread count; cleared on logout) + app_badge_service.dart barrel
+│   ├── notification_service/ ✅ BaseNotificationService + FcmNotificationService (FCM) + LocalNotificationService (channels, display, background handler) · model/PushNotificationModel · navigator/ (NotificationNavigator, notification_route.dart) + notification_service.dart barrel
 │   ├── storage_service/ ✅ BaseStorageService + HiveStorageService (Hive local, secure storage, screen-cache clearing) + storage_service.dart barrel
 │   ├── location_service/ ✅ BaseLocationService + DeviceLocationService (`location` pkg) + GeoPoint
 │   ├── maps_service/   ✅ BaseMapsService + GoogleMapsService (Geocoding, Places (New), Routes over its own ApiService) + PlaceAddress, PlaceSuggestion
