@@ -11,6 +11,7 @@ import '../../extensions/context_extensions.dart';
 import '../../services/location_service/geo_point.dart';
 import '../../services/logger_service/logger_service.dart';
 import 'map_focus_button.dart';
+import 'map_label_bitmap.dart';
 
 /// What an [AppMapMarker] marks; picks its icon.
 enum AppMapMarkerType {
@@ -27,17 +28,23 @@ enum AppMapMarkerType {
 /// A marker on [AppMap].
 @immutable
 class AppMapMarker {
-  const AppMapMarker({required this.point, required this.type});
+  const AppMapMarker({required this.point, required this.type, this.label});
 
   final GeoPoint point;
   final AppMapMarkerType type;
 
-  @override
-  bool operator ==(Object other) =>
-      other is AppMapMarker && other.point == point && other.type == type;
+  /// Small chip shown above the marker, always open; none when null.
+  final String? label;
 
   @override
-  int get hashCode => Object.hash(point, type);
+  bool operator ==(Object other) =>
+      other is AppMapMarker &&
+      other.point == point &&
+      other.type == type &&
+      other.label == label;
+
+  @override
+  int get hashCode => Object.hash(point, type, label);
 }
 
 /// The app's map (Google Maps). Shows [markers] and a [route] line and keeps
@@ -111,6 +118,50 @@ class AppMapState extends State<AppMap> {
 
   /// Dots are centred on their point; the pin's tip sits on it.
   static const _centreAnchor = Offset(0.5, 0.5);
+  static const _bottomAnchor = Offset(0.5, 1);
+
+  /// Label chips drawn so far, by [_labelKey]; redrawn on a theme change.
+  final _labels = ValueNotifier<Map<String, BitmapDescriptor>>(const {});
+
+  static String _labelKey(AppMapMarker m) => '${m.type.name}|${m.label}';
+
+  /// How far above its point a marker's image reaches.
+  static double _markerTop(AppMapMarkerType type) =>
+      type == AppMapMarkerType.location
+      ? AppSizes.mapMarker
+      : AppSizes.mapMarker / 2;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _labels.value = const {};
+    unawaited(_drawLabels());
+  }
+
+  /// Draws the chips of labelled markers not drawn yet.
+  Future<void> _drawLabels() async {
+    final colors = context.colors;
+    final style = context.text.labelSmall?.copyWith(color: colors.onSurface);
+    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+    final textScaler = MediaQuery.textScalerOf(context);
+    if (style == null) return;
+    for (final m in widget.markers) {
+      final label = m.label;
+      final key = _labelKey(m);
+      if (label == null || _labels.value.containsKey(key)) continue;
+      final icon = await MapLabelBitmap.render(
+        text: label,
+        style: style,
+        background: colors.surface,
+        shadow: colors.shadow,
+        bottomInset: _markerTop(m.type) + AppSpacing.xs,
+        pixelRatio: pixelRatio,
+        textScaler: textScaler,
+      );
+      if (!mounted) return;
+      _labels.value = {..._labels.value, key: icon};
+    }
+  }
 
   static LatLng _latLng(GeoPoint p) => LatLng(p.latitude, p.longitude);
 
@@ -121,6 +172,9 @@ class AppMapState extends State<AppMap> {
         !_sameList(oldWidget.markers, widget.markers) ||
         !_sameList(oldWidget.route, widget.route);
     if (moved) _fitContent();
+    if (!_sameList(oldWidget.markers, widget.markers)) {
+      unawaited(_drawLabels());
+    }
   }
 
   static bool _sameList<T>(List<T> a, List<T> b) =>
@@ -130,6 +184,7 @@ class AppMapState extends State<AppMap> {
   @override
   void dispose() {
     _controller?.dispose();
+    _labels.dispose();
     super.dispose();
   }
 
@@ -225,6 +280,16 @@ class AppMapState extends State<AppMap> {
   }
 
   Widget _map(BuildContext context) {
+    return ValueListenableBuilder(
+      valueListenable: _labels,
+      builder: (context, labels, _) => _googleMap(context, labels),
+    );
+  }
+
+  Widget _googleMap(
+    BuildContext context,
+    Map<String, BitmapDescriptor> labels,
+  ) {
     return GoogleMap(
       initialCameraPosition: CameraPosition(
         target: _center,
@@ -244,9 +309,20 @@ class AppMapState extends State<AppMap> {
             position: _latLng(m.point),
             icon: _icons[m.type]!,
             anchor: m.type == AppMapMarkerType.location
-                ? const Offset(0.5, 1)
+                ? _bottomAnchor
                 : _centreAnchor,
           ),
+        // Chips above their markers; display only (a tap does nothing).
+        for (final m in widget.markers)
+          if (labels[_labelKey(m)] case final icon?)
+            Marker(
+              markerId: MarkerId('${m.type.name}_label'),
+              position: _latLng(m.point),
+              icon: icon,
+              anchor: _bottomAnchor,
+              consumeTapEvents: true,
+              zIndexInt: 1,
+            ),
       },
       polylines: {
         if (widget.route.length > 1)

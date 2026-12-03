@@ -434,6 +434,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kNoCancellationCharge => 'No cancellation charge';
 
   @override
+  String get kBackToHome => 'Back to Home';
+
+  @override
   String get kBackToPastRides => 'Back to past rides';
 
   @override
@@ -851,18 +854,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kNewEmailAddress => 'New email address';
 
   @override
-  String get kNewPhoneNumber => 'New phone number';
-
-  @override
   String get kChangeEmailHint =>
       'We\'ll send a code to your new email to verify it.';
 
   @override
   String get kChangePhoneHint =>
-      'We\'ll send a code to your new number to verify it.';
+      'We\'ll send a code to your new phone number to verify it.';
 
   @override
   String get kSendCode => 'Send Code';
+
+  @override
+  String get kNewUpdateAvailable => 'New Update Available';
+
+  @override
+  String get kNewUpdateAvailableMessage =>
+      'A new version of LUX Enroute is here! Update now for improved performance, new features, and a smoother ride experience.';
+
+  @override
+  String get kUpdateNow => 'Update Now';
+
+  @override
+  String get kUpdateLater => 'Update Later';
 
   @override
   String get kEditNumber => 'Edit number';

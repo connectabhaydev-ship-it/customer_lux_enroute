@@ -39,6 +39,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/location_marker.png
   AssetGenImage get locationMarker => const AssetGenImage('assets/images/location_marker.png');
 
+  /// File path: assets/images/master_card.png
+  AssetGenImage get masterCard => const AssetGenImage('assets/images/master_card.png');
+
   /// File path: assets/images/no_history.png
   AssetGenImage get noHistory => const AssetGenImage('assets/images/no_history.png');
 
@@ -48,15 +51,20 @@ class $AssetsImagesGen {
   /// File path: assets/images/pickup_marker.png
   AssetGenImage get pickupMarker => const AssetGenImage('assets/images/pickup_marker.png');
 
+  /// File path: assets/images/visa_card.png
+  AssetGenImage get visaCard => const AssetGenImage('assets/images/visa_card.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     appLogo,
     authFormLogo,
     dropOffMarker,
     locationMarker,
+    masterCard,
     noHistory,
     noSavedCards,
     pickupMarker,
+    visaCard,
   ];
 }
 
@@ -100,6 +108,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/calendar.svg
   SvgGenImage get calendar => const SvgGenImage('assets/svgs/calendar.svg');
 
+  /// File path: assets/svgs/card.svg
+  SvgGenImage get card => const SvgGenImage('assets/svgs/card.svg');
+
   /// File path: assets/svgs/clock.svg
   SvgGenImage get clock => const SvgGenImage('assets/svgs/clock.svg');
 
@@ -109,17 +120,26 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/email.svg
   SvgGenImage get email => const SvgGenImage('assets/svgs/email.svg');
 
+  /// File path: assets/svgs/email_change.svg
+  SvgGenImage get emailChange => const SvgGenImage('assets/svgs/email_change.svg');
+
   /// File path: assets/svgs/eye.svg
   SvgGenImage get eye => const SvgGenImage('assets/svgs/eye.svg');
 
   /// File path: assets/svgs/eye_slash.svg
   SvgGenImage get eyeSlash => const SvgGenImage('assets/svgs/eye_slash.svg');
 
+  /// File path: assets/svgs/gallery.svg
+  SvgGenImage get gallery => const SvgGenImage('assets/svgs/gallery.svg');
+
   /// File path: assets/svgs/google.svg
   SvgGenImage get google => const SvgGenImage('assets/svgs/google.svg');
 
   /// File path: assets/svgs/home.svg
   SvgGenImage get home => const SvgGenImage('assets/svgs/home.svg');
+
+  /// File path: assets/svgs/import.svg
+  SvgGenImage get import => const SvgGenImage('assets/svgs/import.svg');
 
   /// File path: assets/svgs/location_pin.svg
   SvgGenImage get locationPin => const SvgGenImage('assets/svgs/location_pin.svg');
@@ -145,6 +165,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/phone.svg
   SvgGenImage get phone => const SvgGenImage('assets/svgs/phone.svg');
 
+  /// File path: assets/svgs/phone_change.svg
+  SvgGenImage get phoneChange => const SvgGenImage('assets/svgs/phone_change.svg');
+
   /// File path: assets/svgs/profile.svg
   SvgGenImage get profile => const SvgGenImage('assets/svgs/profile.svg');
 
@@ -168,13 +191,17 @@ class $AssetsSvgsGen {
     bell,
     bin,
     calendar,
+    card,
     clock,
     cross,
     email,
+    emailChange,
     eye,
     eyeSlash,
+    gallery,
     google,
     home,
+    import,
     locationPin,
     lock,
     lock1,
@@ -183,6 +210,7 @@ class $AssetsSvgsGen {
     more,
     person,
     phone,
+    phoneChange,
     profile,
     profile1,
     profileImageEdit,

@@ -297,10 +297,7 @@ abstract final class BookingWidgetKeys {
   /// Page root | Scaffold | wait | added 2026-12-02
   static const confirmationPage = ValueKey<String>('booking_confirmation_page');
 
-  /// Back (goes Home) | AppCircleButton | tap | added 2026-12-03
-  static const confirmationBackButton = ValueKey<String>(
-    'booking_confirmation_backButton',
-  );
+  // removed 2026-12-03: booking_confirmation_backButton (replaced by the Back to Home button)
 
   /// "Your SUV Ride is booked." | Text | read | added 2026-12-02
   static const confirmationTitleText = ValueKey<String>(
@@ -322,9 +319,11 @@ abstract final class BookingWidgetKeys {
     'booking_confirmation_status',
   );
 
-  /// "Share Ride" | AppButton | tap | added 2026-12-02
-  static const confirmationShareButton = ValueKey<String>(
-    'booking_confirmation_shareButton',
+  // removed 2026-12-03: booking_confirmation_shareButton (Share Ride hidden for now)
+
+  /// "Back to Home" | AppButton | tap | added 2026-12-03
+  static const confirmationHomeButton = ValueKey<String>(
+    'booking_confirmation_homeButton',
   );
 
   /// "Cancel Ride" | AppButton | tap | added 2026-12-02

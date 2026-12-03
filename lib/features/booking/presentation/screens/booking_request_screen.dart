@@ -214,6 +214,7 @@ class _RouteMap extends StatelessWidget {
               final single = (pickup == null || dropOff == null)
                   ? (pickup ?? dropOff)
                   : null;
+              final l10n = context.l10n;
               // The Appium key sits on a wrapper; the map keeps [mapKey].
               return KeyedSubtree(
                 key: BookingWidgetKeys.map,
@@ -225,15 +226,20 @@ class _RouteMap extends StatelessWidget {
                       AppMapMarker(
                         point: single.point,
                         type: AppMapMarkerType.location,
+                        label: single == pickup
+                            ? l10n.kPickupCaption
+                            : l10n.kDropOffCaption,
                       )
                     else if (pickup != null && dropOff != null) ...[
                       AppMapMarker(
                         point: pickup.point,
                         type: AppMapMarkerType.pickup,
+                        label: l10n.kPickupCaption,
                       ),
                       AppMapMarker(
                         point: dropOff.point,
                         type: AppMapMarkerType.dropOff,
+                        label: l10n.kDropOffCaption,
                       ),
                     ],
                   ],

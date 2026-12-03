@@ -5,7 +5,10 @@ enum DispatchStatus {
   none,
   searching,
   accepted,
-  manual;
+  manual,
+
+  /// Every dispatch round ended without a driver.
+  exhausted;
 
   /// The API value, or null when unknown.
   static DispatchStatus? fromApi(String? value) =>

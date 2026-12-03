@@ -64,6 +64,7 @@ class AppDialog extends StatefulWidget {
     this.ringedIcon = true,
     this.confirmKey = CommonWidgetKeys.dialogConfirmButton,
     this.secondaryKey = CommonWidgetKeys.dialogSecondaryButton,
+    this.cancelKey = CommonWidgetKeys.dialogCancelButton,
     this.onConfirm,
     super.key,
   });
@@ -77,7 +78,8 @@ class AppDialog extends StatefulWidget {
   /// Optional second button under the main one ([AppDialogResult.secondary]).
   final String? secondaryLabel;
 
-  /// Optional red text action under the button ("Cancel").
+  /// Optional text action under the button ("Cancel"): red, or the accent
+  /// colour for [AppDialogTone.accent] ("Update Later").
   final String? cancelLabel;
   final AppDialogTone tone;
 
@@ -88,6 +90,7 @@ class AppDialog extends StatefulWidget {
   /// Appium keys of the two buttons; callers with their own keys pass them.
   final Key confirmKey;
   final Key secondaryKey;
+  final Key cancelKey;
 
   /// Action run by the main button while it shows a spinner; the dialog
   /// closes with [AppDialogResult.confirm] when it completes. When null the
@@ -103,11 +106,15 @@ class AppDialog extends StatefulWidget {
     String? cancelLabel,
     AppDialogTone tone = AppDialogTone.destructive,
     bool ringedIcon = true,
+    Key? key,
+    Key confirmKey = CommonWidgetKeys.dialogConfirmButton,
+    Key cancelKey = CommonWidgetKeys.dialogCancelButton,
     Future<void> Function()? onConfirm,
   }) async {
     final result = await showDialog<AppDialogResult>(
       context: context,
       builder: (_) => AppDialog(
+        key: key,
         icon: icon,
         title: title,
         message: message,
@@ -115,6 +122,8 @@ class AppDialog extends StatefulWidget {
         cancelLabel: cancelLabel,
         tone: tone,
         ringedIcon: ringedIcon,
+        confirmKey: confirmKey,
+        cancelKey: cancelKey,
         onConfirm: onConfirm,
       ),
     );
@@ -209,6 +218,7 @@ class _AppDialogState extends State<AppDialog> {
       :ringedIcon,
       :confirmKey,
       :secondaryKey,
+      :cancelKey,
     ) = widget;
     void close([AppDialogResult? result]) => _close(result);
 
@@ -217,7 +227,7 @@ class _AppDialogState extends State<AppDialog> {
       message: message,
       icon: icon == null
           ? null
-          : _Badge(icon: icon, tone: tone, ringed: ringedIcon),
+          : AppDialogBadge(icon: icon, tone: tone, ringed: ringedIcon),
       onClose: close,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -245,14 +255,16 @@ class _AppDialogState extends State<AppDialog> {
             AppSpacing.vGapSm,
             Center(
               child: PressableContainer(
-                key: CommonWidgetKeys.dialogCancelButton,
+                key: cancelKey,
                 onTap: close,
                 child: Padding(
                   padding: AppSpacing.vSm,
                   child: Text(
                     cancel,
                     style: context.text.labelLarge?.copyWith(
-                      color: colors.error,
+                      color: tone == AppDialogTone.accent
+                          ? colors.tertiary
+                          : colors.error,
                     ),
                   ),
                 ),
@@ -360,8 +372,16 @@ class AppDialogFrame extends StatelessWidget {
 }
 
 /// Icon in a tinted circle, optionally with an inner ring.
-class _Badge extends StatelessWidget {
-  const _Badge({required this.icon, required this.tone, required this.ringed});
+/// The dialog's round icon badge: a pale [tone] circle (with an inner ring
+/// when [ringed]) holding the tinted [icon]. Used by [AppDialog] and by
+/// dialogs built on [AppDialogFrame].
+class AppDialogBadge extends StatelessWidget {
+  const AppDialogBadge({
+    required this.icon,
+    this.tone = AppDialogTone.accent,
+    this.ringed = false,
+    super.key,
+  });
 
   final Widget icon;
   final AppDialogTone tone;

@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
+import '../../../../core/services/location_service/geo_point.dart';
 
 /// A booked trip as shown in Trip History.
 @immutable
@@ -19,6 +20,8 @@ class TripEntity extends Equatable {
     required this.status,
     this.vehicleImageUrl,
     this.amountPaid,
+    this.pickupPoint,
+    this.dropOffPoint,
   });
 
   final String id;
@@ -42,6 +45,10 @@ class TripEntity extends Equatable {
   /// What the rider was charged (completed trips); null until paid.
   final num? amountPaid;
 
+  /// Map pins (drop-off absent on hourly rides).
+  final GeoPoint? pickupPoint;
+  final GeoPoint? dropOffPoint;
+
   /// A copy with a new [status] (e.g. after cancelling).
   TripEntity copyWith({TripStatus? status}) => TripEntity(
     id: id,
@@ -56,6 +63,8 @@ class TripEntity extends Equatable {
     scheduledAt: scheduledAt,
     status: status ?? this.status,
     amountPaid: amountPaid,
+    pickupPoint: pickupPoint,
+    dropOffPoint: dropOffPoint,
   );
 
   @override
@@ -72,5 +81,7 @@ class TripEntity extends Equatable {
     scheduledAt,
     status,
     amountPaid,
+    pickupPoint,
+    dropOffPoint,
   ];
 }

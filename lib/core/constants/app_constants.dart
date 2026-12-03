@@ -19,6 +19,10 @@ abstract final class AppConstants {
   /// Digits in an SMS code (`/api/otp/verify`).
   static const int otpLength = 4;
 
+  /// Lines an address shows on a trip card before the ellipsis (trip
+  /// details and other screens show it in full).
+  static const int addressPreviewMaxLines = 2;
+
   /// Sent as `deviceToken` (required at sign-up) when there is no FCM token:
   /// no Firebase config for the flavor, or the token couldn't be fetched.
   static const String placeholderDeviceToken = 'pending-fcm-token';
@@ -78,4 +82,7 @@ abstract final class AppConstants {
 
   /// Currency of every fare (the API sends amounts without one).
   static const String currencyCode = 'USD';
+
+  /// Kilometres in a mile (the API meters trips in miles; the app shows km).
+  static const double kmPerMile = 1.609344;
 }

@@ -15,6 +15,8 @@ class FareBreakdownItem extends Equatable {
     this.totalAmount,
     this.percentage,
     this.unit,
+    this.perUnitCharge,
+    this.consumedUnits,
   });
 
   /// Null when the server sent an unknown type.
@@ -32,11 +34,16 @@ class FareBreakdownItem extends Equatable {
   final num? milesCovered;
 
   /// Percentage lines (cancellation charges): the amount the percentage
-  /// applies to, the percentage, and its `unit` (`percentage`; the API doc
-  /// lists no values).
+  /// applies to, the percentage, and its `unit` (`percentage`, or `mile` on
+  /// metered lines; the API doc lists no values).
   final num? totalAmount;
   final num? percentage;
   final String? unit;
+
+  /// Metered lines (`pickDropDistance`): price per [unit] (`mile`) and the
+  /// units charged.
+  final num? perUnitCharge;
+  final num? consumedUnits;
 
   @override
   List<Object?> get props => [
@@ -48,5 +55,7 @@ class FareBreakdownItem extends Equatable {
     totalAmount,
     percentage,
     unit,
+    perUnitCharge,
+    consumedUnits,
   ];
 }

@@ -391,12 +391,11 @@ void main() {
 
     for (final key in [
       BookingWidgetKeys.confirmationPage,
-      BookingWidgetKeys.confirmationBackButton,
       BookingWidgetKeys.confirmationTitleText,
       BookingWidgetKeys.confirmationRoute,
       BookingWidgetKeys.confirmationDateTimeText,
       BookingWidgetKeys.confirmationStatus,
-      BookingWidgetKeys.confirmationShareButton,
+      BookingWidgetKeys.confirmationHomeButton,
       BookingWidgetKeys.confirmationCancelButton,
     ]) {
       expect(find.byKey(key), findsOneWidget, reason: '$key');

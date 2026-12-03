@@ -90,6 +90,9 @@ abstract final class AppSizes {
   /// pin's height (its width follows the image's aspect ratio).
   static const double mapMarker = iconLg;
 
+  /// Widest a map label chip gets before its text is cut off.
+  static const double mapLabelMaxWidth = 160;
+
   /// Route line on maps, in logical pixels (the maps SDK takes an int).
   static const int mapRouteWidth = 4;
   static const double routeLine = borderThin;
@@ -110,6 +113,10 @@ abstract final class AppSizes {
   static const double emptyStateImage = 240;
   static const double vehicleThumbWidth = 120; // design: trip card car image
   static const double vehicleThumbHeight = 80;
+
+  /// Narrow screens: the car image and the fare each take at most this share
+  /// of the vehicle row, so the vehicle name keeps room.
+  static const double vehicleRowSideFactor = 0.3;
   static const double vehicleCardImageWidthFactor =
       0.55; // design: Choose your Ride car image
 

@@ -1,6 +1,6 @@
 # Trip History plan
 
-Date: 2026-12-02 · Branch: `feature/2026-12-01-profile` · Status: **UI done, no API** (2026-12-02)
+Date: 2026-12-02 · Branch: `feature/2026-12-01-profile` · Status: **UI done; list API integrated** (2026-12-03)
 
 - `/trip-history` tab: centred title, Upcoming / Past `AppSegmentedControl`, `TripCard` list per tab, `AppEmptyState` when a list is empty.
 - `TripHistoryCubit` (HydratedCubit) holds the upcoming and past lists, starting empty. `TripModel` maps JSON for the cache and later the API.
@@ -16,3 +16,9 @@ Date: 2026-12-02 · Branch: `feature/2026-12-01-profile` · Status: **UI done, n
 - Cancel flow: details "Cancel Ride" → Cancel Ride screen → "Confirm Cancellation" opens `confirmCancelRide` (`AppDialog`) → "Yes, Cancel" → Cancelled Ride screen.
 - Ride Support (2026-12-02): ⋮ "Get help with this ride" → `/trip-history/details/support`; one `AppTile` (card) per `RideSupportTopic`, "Back to trip details" pops.
 - Open: map is a placeholder (`TODO(map)`, no maps package yet); the support topic tiles are no-ops (`TODO(support)`) until a support request screen/API exists.
+
+## Booking list API (2026-12-03)
+
+- `GET /api/booking` via `BookingUseCase.getBookings` (time, offset, limit): Upcoming = `presentAndFuture`, Past = `past`, first page (`AppConstants.defaultPageSize`) each, loaded in parallel. Each booking → `TripModel.fromBooking`.
+- `TripHistoryCubit` refreshes silently over the cache on first open of the tab; skeleton cards only while nothing is stored; failure → error toast, trips kept.
+- Open: pull to refresh, further pages, updating the lists after a cancel without a refetch, details screens from `bookingId`, the `driverDetails` / rating shapes (empty in the samples).

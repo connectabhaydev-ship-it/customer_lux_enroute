@@ -880,6 +880,12 @@ abstract class AppLocalizations {
   /// **'No cancellation charge'**
   String get kNoCancellationCharge;
 
+  /// No description provided for @kBackToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get kBackToHome;
+
   /// No description provided for @kBackToPastRides.
   ///
   /// In en, this message translates to:
@@ -1672,12 +1678,6 @@ abstract class AppLocalizations {
   /// **'New email address'**
   String get kNewEmailAddress;
 
-  /// No description provided for @kNewPhoneNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'New phone number'**
-  String get kNewPhoneNumber;
-
   /// No description provided for @kChangeEmailHint.
   ///
   /// In en, this message translates to:
@@ -1687,7 +1687,7 @@ abstract class AppLocalizations {
   /// No description provided for @kChangePhoneHint.
   ///
   /// In en, this message translates to:
-  /// **'We\'ll send a code to your new number to verify it.'**
+  /// **'We\'ll send a code to your new phone number to verify it.'**
   String get kChangePhoneHint;
 
   /// No description provided for @kSendCode.
@@ -1695,6 +1695,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send Code'**
   String get kSendCode;
+
+  /// No description provided for @kNewUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'New Update Available'**
+  String get kNewUpdateAvailable;
+
+  /// No description provided for @kNewUpdateAvailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of LUX Enroute is here! Update now for improved performance, new features, and a smoother ride experience.'**
+  String get kNewUpdateAvailableMessage;
+
+  /// No description provided for @kUpdateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get kUpdateNow;
+
+  /// No description provided for @kUpdateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Later'**
+  String get kUpdateLater;
 
   /// No description provided for @kEditNumber.
   ///

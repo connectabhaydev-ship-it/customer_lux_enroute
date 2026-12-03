@@ -16,6 +16,8 @@ class FareBreakdownItemModel extends FareBreakdownItem {
     super.totalAmount,
     super.percentage,
     super.unit,
+    super.perUnitCharge,
+    super.consumedUnits,
   });
 
   factory FareBreakdownItemModel.fromJson(Map<String, dynamic> json) =>
@@ -28,6 +30,8 @@ class FareBreakdownItemModel extends FareBreakdownItem {
         totalAmount: JsonUtils.toNum(json['totalAmount']),
         percentage: JsonUtils.toNum(json['cancellationChargesPercentage']),
         unit: JsonUtils.toText(json['unit']),
+        perUnitCharge: JsonUtils.toNum(json['perUnitCharge']),
+        consumedUnits: JsonUtils.toNum(json['consumedUnits']),
       );
 
   /// Every item of an `amountBreakdown` list.

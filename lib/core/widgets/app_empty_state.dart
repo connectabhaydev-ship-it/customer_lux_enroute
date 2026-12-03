@@ -22,6 +22,7 @@ class AppEmptyState extends StatelessWidget {
     this.image,
     this.message,
     this.action,
+    this.physics,
     super.key,
   });
 
@@ -33,40 +34,56 @@ class AppEmptyState extends StatelessWidget {
   /// Optional button under the text, e.g. an [AppButton].
   final Widget? action;
 
+  /// Pass [AlwaysScrollableScrollPhysics] under a pull to refresh, so the
+  /// empty state can be pulled even when it fits the screen.
+  final ScrollPhysics? physics;
+
   @override
-  Widget build(BuildContext context) => Center(
-    child: SingleChildScrollView(
+  Widget build(BuildContext context) => LayoutBuilder(
+    // Fills the available height (content centred) so the whole area can be
+    // dragged; falls back to the content's own height when unbounded.
+    builder: (context, constraints) => SingleChildScrollView(
+      physics: physics,
       padding: AppSpacing.screen,
-      child: EntranceAnimation(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (image != null) ...[
-              SizedBox.square(
-                dimension: AppSizes.emptyStateImage,
-                child: image,
-              ),
-              AppSpacing.vGapXs,
-            ],
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: context.text.headlineSmall,
-            ),
-            if (message != null) ...[
-              AppSpacing.vGapSmd,
-              Text(
-                message!,
-                textAlign: TextAlign.center,
-                style: context.text.bodyMedium?.copyWith(
-                  color: context.colors.onSurfaceVariant,
-                ),
-              ),
-            ],
-            if (action != null) ...[AppSpacing.vGapXxxl, action!],
-          ],
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: constraints.hasBoundedHeight
+              ? (constraints.maxHeight - AppSpacing.screen.vertical).clamp(
+                  0,
+                  double.infinity,
+                )
+              : 0,
         ),
+        child: Center(child: _content(context)),
       ),
+    ),
+  );
+
+  Widget _content(BuildContext context) => EntranceAnimation(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (image != null) ...[
+          SizedBox.square(dimension: AppSizes.emptyStateImage, child: image),
+          AppSpacing.vGapXs,
+        ],
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: context.text.headlineSmall,
+        ),
+        if (message != null) ...[
+          AppSpacing.vGapSmd,
+          Text(
+            message!,
+            textAlign: TextAlign.center,
+            style: context.text.bodyMedium?.copyWith(
+              color: context.colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+        if (action != null) ...[AppSpacing.vGapXxxl, action!],
+      ],
     ),
   );
 }

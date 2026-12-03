@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../generated/assets.gen.dart';
 import '../../enums/enums.dart';
 import '../../extensions/extensions.dart';
 import '../../widget_keys/widget_keys.dart';
+import '../universal_image.dart';
 import 'app_dialog.dart';
 
 /// "Upload Photo" dialog: take a photo or choose one from the gallery.
@@ -16,7 +18,9 @@ abstract final class ImageSourceDialog {
     final result = await AppDialog.choose(
       context,
       key: CommonWidgetKeys.imageSourceDialog,
-      // TODO(icon): camera / photo icon for the dialog badge.
+      icon: UniversalImage(path: Assets.svgs.gallery.path),
+      tone: AppDialogTone.accent,
+      ringedIcon: false,
       title: l10n.kUploadPhoto,
       confirmLabel: ImagePickSource.camera.label(l10n),
       secondaryLabel: ImagePickSource.gallery.label(l10n),

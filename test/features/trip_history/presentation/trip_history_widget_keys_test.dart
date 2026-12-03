@@ -1,11 +1,17 @@
 import 'package:customer_lux_enroute/core/enums/enums.dart';
+import 'package:customer_lux_enroute/core/network/network.dart';
+import 'package:customer_lux_enroute/core/services/maps_service/maps_service.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_dispatch.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_fare.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/trip_history/data/models/trip_model.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_state.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_route_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/cancel_trip_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/ride_support_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_details_screen.dart';
@@ -17,6 +23,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import '../../../support/auth_test_harness.dart';
 import '../../../support/fake_booking_repository.dart';
+import '../../../support/fake_map_services.dart';
 import '../../../support/in_memory_hydrated_storage.dart';
 
 TripEntity trip(String id, TripStatus status, {num? amountPaid}) => TripEntity(
@@ -33,15 +40,27 @@ TripEntity trip(String id, TripStatus status, {num? amountPaid}) => TripEntity(
   amountPaid: amountPaid,
 );
 
+/// A cubit showing [state]; its refresh is cancelled, so [state] stays.
+TripHistoryCubit cubitWith(TripHistoryState state) => TripHistoryCubit(
+  bookingUseCase: BookingUseCase(
+    FakeBookingRepository()..failure = const RequestCancelledException(),
+  ),
+  initialState: state,
+);
+
 Future<void> pumpScreen(WidgetTester tester, TripHistoryState state) async {
   await getIt.reset();
   HydratedBloc.storage = InMemoryHydratedStorage();
   getIt
-    ..registerFactory(() => TripHistoryCubit(state))
+    ..registerFactory(() => cubitWith(state))
     ..registerFactory(
       () => CancelTripCubit(
         bookingUseCase: BookingUseCase(FakeBookingRepository()),
       ),
+    )
+    ..registerLazySingleton<BaseMapsService>(FakeMapsService.new)
+    ..registerFactoryParam<TripRouteCubit, String, void>(
+      (id, _) => TripRouteCubit(tripId: id, mapsService: getIt()),
     );
   await tester.pumpWidget(authApp(const TripHistoryScreen()));
   await tester.pumpAndSettle();
@@ -100,9 +119,83 @@ void main() {
       upcoming: [TripModel.fromEntity(trip('u1', TripStatus.driverAssigned))],
       past: [TripModel.fromEntity(trip('p1', TripStatus.completed))],
     );
-    final cubit = TripHistoryCubit();
+    final cubit = cubitWith(const TripHistoryState());
     expect(cubit.fromJson(cubit.toJson(state)!), state);
     expect(cubit.fromJson({'upcoming': 'bad'}), isNull);
+  });
+
+  group('TripHistoryCubit.load', () {
+    final at = DateTime(2026, 12, 10, 9);
+
+    test('maps upcoming and past bookings into trips', () async {
+      HydratedBloc.storage = InMemoryHydratedStorage();
+      final repo = FakeBookingRepository();
+      repo.bookings[BookingTimeFilter.presentAndFuture] = [
+        BookingEntity(
+          id: 'b1',
+          status: BookingStatus.scheduled,
+          scheduledAt: at,
+        ),
+        BookingEntity(
+          id: 'b2',
+          status: BookingStatus.scheduled,
+          scheduledAt: at,
+          dispatch: const BookingDispatch(isDriverAllocated: true),
+        ),
+        // No date at all: skipped.
+        const BookingEntity(id: 'b3', status: BookingStatus.scheduled),
+      ];
+      repo.bookings[BookingTimeFilter.past] = [
+        BookingEntity(
+          id: 'p1',
+          status: BookingStatus.completed,
+          scheduledAt: at,
+          fare: const BookingFare(
+            estimatedAmount: 50,
+            totalPayableAmount: 55,
+            timeTaken: 600,
+            milesCovered: 10,
+          ),
+        ),
+        BookingEntity(
+          id: 'p2',
+          status: BookingStatus.rescheduled,
+          scheduledAt: at,
+        ),
+      ];
+      final cubit = TripHistoryCubit(bookingUseCase: BookingUseCase(repo));
+      await cubit.load();
+
+      expect(cubit.state.apiStatus, ApiStatus.success);
+      expect(cubit.state.upcoming.map((t) => (t.id, t.status)), [
+        ('b1', TripStatus.driverPending),
+        ('b2', TripStatus.driverAssigned),
+      ]);
+      final done = cubit.state.past.first;
+      expect(done.status, TripStatus.completed);
+      expect(done.amountPaid, 55);
+      expect(done.durationMinutes, 10);
+      expect(done.distanceKm, closeTo(16.09, 0.01));
+      expect(cubit.state.past.last.status, TripStatus.cancelled);
+    });
+
+    test('a failure keeps the shown trips and reports the error', () async {
+      HydratedBloc.storage = InMemoryHydratedStorage();
+      final shown = TripHistoryState(
+        upcoming: [trip('u1', TripStatus.driverAssigned)],
+      );
+      final cubit = TripHistoryCubit(
+        bookingUseCase: BookingUseCase(
+          FakeBookingRepository()..failure = Exception('offline'),
+        ),
+        initialState: shown,
+      );
+      await cubit.load();
+
+      expect(cubit.state.upcoming, shown.upcoming);
+      expect(cubit.state.apiStatus, ApiStatus.error);
+      expect(cubit.state.errorMessage, isNotNull);
+    });
   });
 
   group('TripDetails', () {
@@ -285,7 +378,7 @@ void main() {
   testWidgets('a ?tab= update switches the Trip History tab', (tester) async {
     await getIt.reset();
     HydratedBloc.storage = InMemoryHydratedStorage();
-    getIt.registerFactory(() => TripHistoryCubit(const TripHistoryState()));
+    getIt.registerFactory(() => cubitWith(const TripHistoryState()));
     await tester.pumpWidget(authApp(const TripHistoryScreen()));
     await tester.pumpAndSettle();
     expect(

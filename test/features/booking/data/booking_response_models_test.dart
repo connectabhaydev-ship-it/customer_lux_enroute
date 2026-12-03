@@ -148,4 +148,51 @@ void main() {
     expect(b.dispatch.driverStatus, DriverStatus.assignmentPending);
     expect(b.dispatch.dispatchStatus, DispatchStatus.none);
   });
+
+  test('BookingModel reads a booking list item (sample)', () {
+    final b = BookingModel.fromJson(const {
+      'bookingId': 'b2',
+      'status': 'cancelled',
+      'estimatedTimeTaken': 591,
+      'estimatedMilesCovered': 1.94,
+      'estimatedAmountBreakdown': [
+        {
+          'type': 'pickDropDistance',
+          'isCalculated': true,
+          'amount': 8432.4,
+          'perUnitCharge': 10,
+          'consumedUnits': 843.24,
+          'unit': 'mile',
+        },
+      ],
+      'dispatchStatus': 'exhausted',
+      'cancelledBy': 'system',
+      'refundStatus': 'refunded',
+      'userDetails': {
+        '_id': 'u1',
+        'firstName': 'Test User',
+        'mobile': '+12024243242',
+        'email': 'test@example.com',
+        'profilePic': 'https://example.com/p.jpg',
+        'userId': 'u1',
+        'avgRating': 0,
+      },
+      'driverDetails': <String, dynamic>{},
+      'ratingByDriver': <String, dynamic>{},
+      'ratingByUser': <String, dynamic>{},
+      'conversationId': '.u1',
+    });
+    expect(b.fare.estimatedTimeTakenSecs, 591);
+    final line = b.fare.estimatedBreakdown.single;
+    expect(line.perUnitCharge, 10);
+    expect(line.consumedUnits, 843.24);
+    expect(line.unit, 'mile');
+    expect(b.dispatch.dispatchStatus, DispatchStatus.exhausted);
+    expect(b.cancellation.cancelledBy, 'system');
+    expect(b.rider?.id, 'u1');
+    expect(b.rider?.firstName, 'Test User');
+    expect(b.rider?.profilePicUrl, 'https://example.com/p.jpg');
+    expect(b.driverDetails, isEmpty);
+    expect(b.conversationId, '.u1');
+  });
 }
