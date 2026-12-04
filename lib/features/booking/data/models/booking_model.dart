@@ -9,6 +9,7 @@ import '../../domain/entities/booking_entity.dart';
 import '../../domain/entities/booking_fare.dart';
 import '../../domain/entities/booking_payment.dart';
 import '../../domain/entities/booking_rider.dart';
+import 'cancellation_breakdown_model.dart';
 import 'fare_breakdown_item_model.dart';
 import 'fare_details_model.dart';
 import 'vehicle_option_model.dart';
@@ -199,6 +200,9 @@ class BookingModel extends BookingEntity {
         ),
         charges: JsonUtils.toNum(json['cancellationCharges']),
         voidOriginalHold: JsonUtils.toBool(json['voidOriginalHold']),
+        breakdown: CancellationBreakdownModel.fromJson(
+          json['cancellationBreakdown'],
+        ),
       );
 
   static BookingDispatch _dispatch(

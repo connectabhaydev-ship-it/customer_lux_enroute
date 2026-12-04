@@ -91,7 +91,17 @@ void main() {
         'transactionStatusForTip': 'notPaid',
         'cancelledBy': 'system',
         'refundStatus': 'failed',
-        'cancellationCharges': 12.5,
+        'cancellationBreakdown': const {
+          'label': 'Cancellation charge (50% of \$400)',
+          'amount': 200,
+          'percentage': 50,
+          'bookingAmount': 400,
+          'refundAmount': 200,
+          'refundPercentage': 50,
+          'cancelledBy': 'system',
+          'cancelledAt': 1796000000,
+          'reason': 'Plans changed',
+        },
       }),
     )!;
     expect(trip.status, TripStatus.cancelled);
@@ -100,7 +110,8 @@ void main() {
     expect(trip.tipStatus, TipStatus.notPaid);
     expect(trip.cancelledBy, CancelledBy.system);
     expect(trip.refundStatus, RefundStatus.feeCharged);
-    expect(trip.cancellationCharges, 12.5);
+    expect(trip.cancellationBreakdown!.amount, 200);
+    expect(trip.cancellationBreakdown!.isCharged, isTrue);
     expect(TripModel.fromJson(trip.toJson()), trip);
   });
 
@@ -114,45 +125,43 @@ void main() {
         'refundStatus': 'refunded',
         'refundPercentage': 100,
         'refundAmount': 45,
-        'cancellationCharges': 0,
         'voidOriginalHold': true,
+        // Since 2026-12-04 `fareBreakdown` stays the ride's fare and the
+        // fee is its own `cancellationBreakdown` (0 = free cancellation).
         'fareBreakdown': const {
           'currency': 'usd',
           'charges': [
-            {
-              'key': 'cancellationCharges',
-              'label': 'Cancellation charge (0% of \$45)',
-              'amount': 0,
-              'percentage': 0,
-              'bookingAmount': 45,
-              'note': '',
-            },
+            {'key': 'baseFare', 'label': 'Base fare', 'amount': 45},
           ],
-          'subtotal': 0,
-          'minimumFare': null,
-          'minimumFareApplied': false,
+          'subtotal': 45,
           'discounts': <Object>[],
           'totalDiscount': 0,
-          'total': 0,
+          'total': 45,
         },
-        'payableAmountBreakdown': const [
-          {
-            'type': 'cancellationCharges',
-            'isCalculated': true,
-            'amount': 0,
-            'totalAmount': 45,
-            'cancellationChargesPercentage': 0,
-            'unit': 'percentage',
-          },
-        ],
+        'cancellationBreakdown': const {
+          'label': 'Cancellation charge (0% of \$45)',
+          'amount': 0,
+          'percentage': 0,
+          'bookingAmount': 45,
+          'refundAmount': 45,
+          'refundPercentage': 100,
+          'cancelledBy': 'user',
+          'cancelledAt': 1796000000,
+          'reason': 'Plans changed',
+        },
       }),
     )!;
     expect(trip.status, TripStatus.cancelled);
-    final fee = trip.fareDetails!.charges.single;
-    expect(fee.key, FareComponentType.cancellationCharges.name);
-    expect(fee.bookingAmount, 45);
-    expect(fee.percentage, 0);
-    expect(trip.fareDetails!.total, 0);
+    expect(trip.fareDetails!.total, 45);
+    final bill = trip.cancellationBreakdown!;
+    expect(bill.amount, 0);
+    expect(bill.isCharged, isFalse);
+    expect(bill.bookingAmount, 45);
+    expect(bill.refundAmount, 45);
+    expect(bill.refundPercentage, 100);
+    expect(bill.cancelledBy, CancelledBy.user);
+    expect(bill.cancelledAt, isNotNull);
+    expect(bill.reason, 'Plans changed');
     expect(TripModel.fromJson(trip.toJson()), trip);
     expect(trip.refundStatus, RefundStatus.refunded);
     expect(trip.refundAmount, 45);
