@@ -27,4 +27,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(taps, 1);
   });
+
+  testWidgets('MapFocusButton.recenter carries its key and tooltip', (
+    tester,
+  ) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppLightTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: Center(child: MapFocusButton.recenter(onTap: () => taps++)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(CommonWidgetKeys.mapRecenterButton), findsOneWidget);
+    expect(find.byTooltip('Re-center map'), findsOneWidget);
+    await tester.tap(find.byKey(CommonWidgetKeys.mapRecenterButton));
+    await tester.pumpAndSettle();
+    expect(taps, 1);
+  });
 }

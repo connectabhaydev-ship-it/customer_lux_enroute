@@ -152,6 +152,10 @@
   "kTripCompleted": "Completed",
   "kTripCancelled": "Cancelled",
   "kTripDetails": "Trip Details",
+  "kBookingId": "Booking ID",
+  "@kBookingId": {
+    "description": "Trip details: label of the booking's short code line."
+  },
   "kCancelRide": "Cancel Ride",
   "kCancelRideMessage": "Are you sure you want to cancel this ride?",
   "kYesCancel": "Yes, Cancel",
@@ -182,7 +186,7 @@
   "kSupportFarePaymentHint": "Include the booking reference with your support request.",
   "kBackToTripDetails": "Back to trip details",
   "kMoreOptions": "More options",
-  "kTripDurationDistance": "{minutes} min - {distance} Km",
+  "kTripDurationDistance": "{minutes} min - {distance} km",
   "@kTripDurationDistance": {
     "placeholders": {
       "minutes": {
@@ -323,6 +327,20 @@
   },
   "kEstimatedFare": "(Estimated Fare)",
   "kEstimatingFare": "Estimating fare…",
+  "kFareUnavailable": "We couldn't get a price for this ride. We're trying again. Please wait a moment or choose another vehicle.",
+  "kFareBreakdown": "Fare Breakdown",
+  "kCancellationChargesTitle": "Cancellation Charges",
+  "kTotal": "Total",
+  "kSubtotal": "Subtotal",
+  "kBaseFare": "Base fare",
+  "kDistanceFare": "Distance fare",
+  "kMinimumFare": "Minimum fare",
+  "kHourlyFare": "Hourly fare",
+  "kAirportFee": "Airport fee",
+  "kWaitingCharges": "Waiting charges",
+  "kCouponDiscount": "Coupon discount",
+  "kReferralDiscount": "Referral discount",
+  "kCancellationCharges": "Cancellation charges",
   "kBookNow": "Book Now",
   "kRideBooked": "Your {vehicle} Ride is booked.",
   "@kRideBooked": {
@@ -375,6 +393,7 @@
   "kSelectDrop": "Select Drop",
   "kAddressNotFound": "No address here. Move the pin a little.",
   "kMyLocation": "My location",
+  "kRecenterMap": "Re-center map",
   "kLocationPermissionMessage": "Allow location access so we can set your pickup to where you are.",
   "@kGreetingWithName": {
     "placeholders": {
@@ -493,8 +512,48 @@
   "@kCustomerName": {
     "description": "Ride Summary: customer name field hint."
   },
+  "kNotesTitle": "Notes",
+  "@kNotesTitle": {
+    "description": "Ride Summary: title above the note field."
+  },
   "kNotes": "Add a note for your driver (optional)",
   "@kNotes": {
     "description": "Ride Summary: note for the driver, field hint."
-  }
+  },
+  "kPaymentStatus": "Payment status",
+  "kPaymentOnHold": "On hold",
+  "kPaymentPaid": "Paid",
+  "kPaymentPending": "Pending",
+  "kPaymentFailed": "Failed",
+  "kDriverTip": "Driver tip",
+  "kNoTip": "No tip",
+  "kRefund": "Refund",
+  "kNoRefund": "No refund",
+  "kFullRefund": "Full refund",
+  "kPartialRefund": "Partial refund",
+  "kCancellationFeeCharged": "Cancellation fee charged",
+  "kCancelledBy": "Cancelled by",
+  "kCancelledOn": "Cancelled on",
+  "kCancellationReason": "Reason",
+  "kRefundAmount": "Refund amount",
+  "kPercentOfFare": "{percent}% of fare",
+  "@kPercentOfFare": {
+    "placeholders": {
+      "percent": {"type": "num", "format": "decimalPattern"}
+    }
+  },
+  "kHoldReleased": "Card hold released",
+  "kHoldReleasedMessage": "The amount held on your card was released. Your bank may take a few days to show it.",
+  "kCancellationFeeChargedAmount": "A cancellation fee of {amount} was charged.",
+  "@kCancellationFeeChargedAmount": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "kCancellationFeeUnpaid": "Cancellation fee unpaid",
+  "kCancellationFeeUnpaidMessage": "We couldn't charge the cancellation fee to your card. Please check your payment method.",
+  "kCancelledByYou": "You",
+  "kCancelledByDriver": "Driver",
+  "kCancelledBySupport": "Lux Enroute support",
+  "kCancelledBySystem": "Automatically (no driver available)"
 }

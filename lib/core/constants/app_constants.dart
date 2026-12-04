@@ -83,6 +83,9 @@ abstract final class AppConstants {
   /// Longest booking note (`note`, API limit).
   static const int bookingNoteMaxLength = 500;
 
+  /// Most lines the booking note field shows.
+  static const int bookingNoteMaxLines = 1;
+
   /// Currency of every fare (the API sends amounts without one).
   static const String currencyCode = 'USD';
 

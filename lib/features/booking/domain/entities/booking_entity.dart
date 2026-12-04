@@ -63,6 +63,7 @@ class BookingEntity extends Equatable {
     this.conversationId,
     this.createdAt,
     this.insertedAt,
+    this.updatedAt,
   });
 
   /// `bookingId`: used for cancelling and the details screen.
@@ -142,6 +143,9 @@ class BookingEntity extends Equatable {
   final DateTime? createdAt;
   final DateTime? insertedAt;
 
+  /// `updatedAt`: when the booking was last changed.
+  final DateTime? updatedAt;
+
   @override
   List<Object?> get props => [
     id,
@@ -191,5 +195,6 @@ class BookingEntity extends Equatable {
     conversationId,
     createdAt,
     insertedAt,
+    updatedAt,
   ];
 }

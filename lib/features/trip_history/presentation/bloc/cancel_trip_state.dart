@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import '../../../../core/network/network.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
 import '../../../booking/domain/entities/cancellation_quote.dart';
+import '../../data/models/trip_model.dart';
+import '../../domain/entities/trip_entity.dart';
 
 /// Cancel Ride: the server's cancellation preview, then the cancel call.
 @immutable
@@ -24,6 +26,12 @@ class CancelTripState extends Equatable {
 
   /// The cancelled booking the server returned (null until cancelled).
   final BookingEntity? booking;
+
+  /// [booking] as a trip, with its refund and fee (null until cancelled).
+  TripEntity? get cancelledTrip => switch (booking) {
+    final b? => TripModel.fromBooking(b),
+    null => null,
+  };
 
   /// Shown once as an error toast; cleared before each request.
   final String? errorMessage;

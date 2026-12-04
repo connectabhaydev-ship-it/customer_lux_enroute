@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../support/auth_test_harness.dart';
 import '../../../../support/fake_booking_repository.dart';
+import '../../../../support/fake_booking_updates_repository.dart';
 import '../../../../support/fake_map_services.dart';
 
 void main() {
@@ -43,8 +44,10 @@ void main() {
   RideSummaryCubit cubit(
     FakeBookingRepository bookings, {
     List<PaymentMethodEntity> cards = const [other, defaultCard],
+    FakeBookingUpdatesRepository? updates,
   }) => RideSummaryCubit(
     bookingUseCase: BookingUseCase(bookings),
+    bookingUpdates: fakeBookingUpdates(updates),
     cardUseCase: CardUseCase(FakeCardRepository(cards)),
     authUseCase: AuthUseCase(RecordingAuthRepository()),
   );
@@ -74,6 +77,33 @@ void main() {
     expect(params.draft.boosterSeat, draft.boosterSeat);
     expect(params.draft.note, 'Gate 2');
     expect(params.draft.meetAndGreetName, 'Ann');
+    await c.close();
+  });
+
+  test('a booked ride is published for the Upcoming trips list', () async {
+    final updates = FakeBookingUpdatesRepository();
+    final published = <String?>[];
+    final sub = updates.updates.listen((b) => published.add(b.id));
+    final c = cubit(FakeBookingRepository(), updates: updates);
+    await c.loadCards();
+    await book(c);
+    expect(published, ['fake-booking']);
+    await sub.cancel();
+    await c.close();
+  });
+
+  test('a failed card hold publishes nothing', () async {
+    final updates = FakeBookingUpdatesRepository();
+    final published = <String?>[];
+    final sub = updates.updates.listen((b) => published.add(b.id));
+    final c = cubit(
+      FakeBookingRepository(createdStatus: BookingStatus.cancelled),
+      updates: updates,
+    );
+    await c.loadCards();
+    await book(c);
+    expect(published, isEmpty);
+    await sub.cancel();
     await c.close();
   });
 

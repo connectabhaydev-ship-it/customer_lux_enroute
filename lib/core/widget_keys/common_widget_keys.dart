@@ -29,6 +29,11 @@ abstract final class CommonWidgetKeys {
   /// Centre the map on my location (default) | MapFocusButton | tap | added 2026-12-03
   static const mapFocusButton = ValueKey<String>('common_map_focusButton');
 
+  /// Re-centre the map on its route / pins (default) | MapFocusButton.recenter | tap | added 2026-12-04
+  static const mapRecenterButton = ValueKey<String>(
+    'common_map_recenterButton',
+  );
+
   // ── Screen: More menu | lib/core/widgets/dropdowns/app_more_menu.dart
   /// ⋮ button (default; a screen passes its own) | AppMoreMenu | tap | added 2026-12-02
   static const moreButton = ValueKey<String>('common_moreMenu_moreButton');

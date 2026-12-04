@@ -34,6 +34,34 @@ class FareBreakdownItemModel extends FareBreakdownItem {
         consumedUnits: JsonUtils.toNum(json['consumedUnits']),
       );
 
+  factory FareBreakdownItemModel.fromEntity(FareBreakdownItem e) =>
+      FareBreakdownItemModel(
+        type: e.type,
+        amount: e.amount,
+        isCalculated: e.isCalculated,
+        timeTakenMins: e.timeTakenMins,
+        milesCovered: e.milesCovered,
+        totalAmount: e.totalAmount,
+        percentage: e.percentage,
+        unit: e.unit,
+        perUnitCharge: e.perUnitCharge,
+        consumedUnits: e.consumedUnits,
+      );
+
+  /// Same keys as [FareBreakdownItemModel.fromJson] (HydratedBloc cache).
+  Map<String, dynamic> toJson() => {
+    'type': type?.name,
+    'amount': amount,
+    'isCalculated': isCalculated,
+    'timeTakenMins': timeTakenMins,
+    'milesCovered': milesCovered,
+    'totalAmount': totalAmount,
+    'cancellationChargesPercentage': percentage,
+    'unit': unit,
+    'perUnitCharge': perUnitCharge,
+    'consumedUnits': consumedUnits,
+  };
+
   /// Every item of an `amountBreakdown` list.
   static List<FareBreakdownItem> listFromJson(Object? json) => [
     for (final item in JsonUtils.toMapList(json))

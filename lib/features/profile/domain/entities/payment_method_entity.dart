@@ -98,3 +98,12 @@ class PaymentMethodEntity extends Equatable {
     insertedAt,
   ];
 }
+
+/// Card-list helpers shared by every screen that lists saved cards.
+extension PaymentMethodListX on Iterable<PaymentMethodEntity> {
+  /// The cards with the default card first; the rest keep their order.
+  List<PaymentMethodEntity> get defaultFirst => [
+    ...where((c) => c.isDefault),
+    ...where((c) => !c.isDefault),
+  ];
+}

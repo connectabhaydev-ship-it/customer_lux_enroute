@@ -4,6 +4,7 @@ import 'package:customer_lux_enroute/features/booking/domain/entities/booking_di
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_state.dart';
@@ -59,7 +60,10 @@ void main() {
             _trip('u1', TripStatus.driverPending),
             _trip('u2', TripStatus.driverPending),
           ],
-          past: [_trip('p1', TripStatus.completed)],
+          past: [
+            _trip('p1', TripStatus.completed),
+            _trip('p2', TripStatus.completed),
+          ],
         ),
       );
     });
@@ -70,11 +74,11 @@ void main() {
       for (final t in trips) (t.id, t.status),
     ];
 
-    test('replaces the trip in place', () {
+    test('an updated trip moves to index 0 (latest updated first)', () {
       updates.push(_booking('u2', BookingStatus.scheduled, driver: true));
       expect(list(cubit.state.upcoming), [
-        ('u1', TripStatus.driverPending),
         ('u2', TripStatus.driverAssigned),
+        ('u1', TripStatus.driverPending),
       ]);
     });
 
@@ -94,6 +98,28 @@ void main() {
       expect(list(cubit.state.past), [
         ('u1', TripStatus.completed),
         ('p1', TripStatus.completed),
+        ('p2', TripStatus.completed),
+      ]);
+    });
+
+    test('an updated past trip moves to the top (latest updated first)', () {
+      updates.push(_booking('p2', BookingStatus.completed));
+      expect(cubit.state.past.map((t) => t.id), ['p2', 'p1']);
+    });
+
+    test('a cancelled ride leaves Upcoming for the top of Past', () async {
+      final cancel = CancelTripCubit(
+        bookingUseCase: BookingUseCase(bookings),
+        bookingUpdates: fakeBookingUpdates(updates),
+      );
+      addTearDown(cancel.close);
+      await cancel.cancel('u1');
+      expect(bookings.cancelled, ['u1']);
+      expect(list(cubit.state.upcoming), [('u2', TripStatus.driverPending)]);
+      expect(list(cubit.state.past), [
+        ('u1', TripStatus.cancelled),
+        ('p1', TripStatus.completed),
+        ('p2', TripStatus.completed),
       ]);
     });
 
@@ -147,6 +173,63 @@ void main() {
       expect(cubit.state.apiStatus, ApiStatus.error);
       expect(cubit.state.errorMessage, isNotNull);
       await cubit.close();
+    });
+  });
+
+  group('TripHistoryCubit refresh', () {
+    late FakeBookingRepository bookings;
+    late TripHistoryCubit cubit;
+    final upcoming = [_trip('u1', TripStatus.driverPending)];
+    final past = [_trip('p1', TripStatus.completed)];
+
+    setUp(() {
+      bookings = FakeBookingRepository()
+        ..bookings[BookingTimeFilter.presentAndFuture] = [
+          _booking('u9', BookingStatus.scheduled),
+        ]
+        ..bookings[BookingTimeFilter.past] = [
+          _booking('p9', BookingStatus.completed),
+        ];
+      cubit = TripHistoryCubit(
+        bookingUseCase: BookingUseCase(bookings),
+        bookingUpdates: fakeBookingUpdates(FakeBookingUpdatesRepository()),
+        initialState: TripHistoryState(upcoming: upcoming, past: past),
+      );
+    });
+
+    tearDown(() => cubit.close());
+
+    test('upcoming reloads only upcoming', () async {
+      await cubit.refresh(TripHistoryTab.upcoming);
+      expect(bookings.bookingCalls, [BookingTimeFilter.presentAndFuture]);
+      expect(bookings.bookingSorts[BookingTimeFilter.presentAndFuture], (
+        BookingSortBy.updatedDate,
+        SortOrder.desc,
+      ));
+      expect(cubit.state.upcoming.map((t) => t.id), ['u9']);
+      expect(cubit.state.past, past);
+    });
+
+    test('past reloads only past', () async {
+      await cubit.refresh(TripHistoryTab.past);
+      expect(bookings.bookingCalls, [BookingTimeFilter.past]);
+      expect(bookings.bookingSorts[BookingTimeFilter.past], (
+        BookingSortBy.updatedDate,
+        SortOrder.desc,
+      ));
+      expect(cubit.state.past.map((t) => t.id), ['p9']);
+      expect(cubit.state.upcoming, upcoming);
+    });
+
+    test('load fetches both', () async {
+      await cubit.load();
+      expect(
+        bookings.bookingCalls,
+        unorderedEquals([
+          BookingTimeFilter.presentAndFuture,
+          BookingTimeFilter.past,
+        ]),
+      );
     });
   });
 }

@@ -24,6 +24,8 @@ abstract class BookingRemoteDataSource {
     required BookingTimeFilter time,
     required int offset,
     required int limit,
+    BookingSortBy? sortBy,
+    SortOrder? sortOrder,
   });
   Future<BookingModel> getBooking(String bookingId);
   Future<CancellationQuoteModel> getCancellationQuote(String bookingId);
@@ -98,18 +100,27 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     );
   }
 
-  /// `GET /api/booking?time=&offset=&limit=` → `data.{totalCount,
-  /// bookingList[]}`; the rider's own bookings (scoped by the token).
+  /// `GET /api/booking?time=&offset=&limit=[&sortBy=&sortOrder=]` →
+  /// `data.{totalCount, bookingList[]}`; the rider's own bookings (scoped by
+  /// the token). Without [sortBy] the server's default order is kept.
   @override
   Future<({List<BookingModel> bookings, int totalCount})> getBookings({
     required BookingTimeFilter time,
     required int offset,
     required int limit,
+    BookingSortBy? sortBy,
+    SortOrder? sortOrder,
   }) async {
     final data = _data(
       await _api.getApiService(
         url: ApiEndpoints.bookings,
-        queryParams: {'time': time.apiKey, 'offset': offset, 'limit': limit},
+        queryParams: {
+          'time': time.apiKey,
+          'offset': offset,
+          'limit': limit,
+          'sortBy': ?sortBy?.apiKey,
+          'sortOrder': ?sortOrder?.apiKey,
+        },
       ),
     );
     final bookings = [

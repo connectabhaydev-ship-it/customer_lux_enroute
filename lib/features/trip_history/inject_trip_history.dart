@@ -10,7 +10,9 @@ void injectTripHistory() {
     ..registerFactory(
       () => TripHistoryCubit(bookingUseCase: getIt(), bookingUpdates: getIt()),
     )
-    ..registerFactory(() => CancelTripCubit(bookingUseCase: getIt()))
+    ..registerFactory(
+      () => CancelTripCubit(bookingUseCase: getIt(), bookingUpdates: getIt()),
+    )
     // param1: the trip id (cached and kept live per trip).
     ..registerFactoryParam<TripDetailsCubit, String, void>(
       (tripId, _) => TripDetailsCubit(tripId: tripId, bookingUpdates: getIt()),

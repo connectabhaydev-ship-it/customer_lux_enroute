@@ -7,25 +7,31 @@ import '../../../profile/domain/entities/payment_method_entity.dart';
 import '../../../profile/domain/use_cases/card_use_case.dart';
 import '../../domain/entities/booking_draft.dart';
 import '../../domain/entities/create_booking_params.dart';
+import '../../domain/use_cases/booking_updates_use_case.dart';
 import '../../domain/use_cases/booking_use_case.dart';
 import 'ride_summary_state.dart';
 
 /// Ride Summary: loads the rider's cards (the default selected), then
 /// Continue books the vehicle on the selected card. A booking the server
 /// returns as `cancelled` means the fare couldn't be held on the card; a
-/// held booking's drop-off is saved for Choose Location's suggestions.
+/// held booking's drop-off is saved for Choose Location's suggestions, and
+/// the booking is published on [BookingUpdatesUseCase] so Trip History's
+/// Upcoming list shows it at once, without reloading the list.
 // cache: off — payment details are sensitive, and booking is a payment
 class RideSummaryCubit extends Cubit<RideSummaryState> {
   RideSummaryCubit({
     required BookingUseCase bookingUseCase,
+    required BookingUpdatesUseCase bookingUpdates,
     required CardUseCase cardUseCase,
     required AuthUseCase authUseCase,
   }) : _bookings = bookingUseCase,
+       _updates = bookingUpdates,
        _cards = cardUseCase,
        _auth = authUseCase,
        super(const RideSummaryState());
 
   final BookingUseCase _bookings;
+  final BookingUpdatesUseCase _updates;
   final CardUseCase _cards;
   final AuthUseCase _auth;
 
@@ -43,7 +49,7 @@ class RideSummaryCubit extends Cubit<RideSummaryState> {
       ),
       (cards) => emit(
         state.copyWith(
-          cards: cards,
+          cards: cards.defaultFirst,
           cardsStatus: ApiStatus.success,
           selectedCardId:
               state.selectedCardId ??
@@ -115,7 +121,9 @@ class RideSummaryCubit extends Cubit<RideSummaryState> {
         ),
       );
     }
-    // Booked: its drop-off becomes a Choose Location suggestion.
+    // Booked: Trip History's Upcoming list adds it from the response.
+    _updates.publish(booking);
+    // Its drop-off becomes a Choose Location suggestion.
     final dropOff = draft.dropOff;
     if (dropOff != null) await _bookings.saveRecentDropOff(dropOff);
     if (isClosed) return;

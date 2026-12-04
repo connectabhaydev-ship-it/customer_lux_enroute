@@ -7,6 +7,7 @@ import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_dispatch.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_fare.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/fare_breakdown_item.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/trip_history/data/models/trip_model.dart';
@@ -24,6 +25,7 @@ import 'package:customer_lux_enroute/features/trip_history/presentation/screens/
 import 'package:customer_lux_enroute/features/trip_history/presentation/widgets/trip_scope.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:dartz/dartz.dart' show Either;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show SizedBox;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -65,6 +67,7 @@ Future<void> pumpScreen(WidgetTester tester, TripHistoryState state) async {
     ..registerFactory(
       () => CancelTripCubit(
         bookingUseCase: BookingUseCase(FakeBookingRepository()),
+        bookingUpdates: fakeBookingUpdates(),
       ),
     )
     ..registerLazySingleton<BaseMapsService>(FakeMapsService.new)
@@ -263,6 +266,164 @@ void main() {
       );
     });
 
+    testWidgets('TripHistoryWidgetKeys are wired (details summary)', (
+      tester,
+    ) async {
+      final full = TripEntity(
+        id: 't1',
+        vehicleType: 'Sedan',
+        durationMinutes: 12,
+        distanceKm: 4.6,
+        fare: 80,
+        currencyCode: 'USD',
+        pickupAddress: 'Pickup address',
+        dropOffAddress: 'Drop-off address',
+        scheduledAt: DateTime(2026, 10, 13, 9),
+        status: TripStatus.driverAssigned,
+        ticketId: '61K6XKAZ',
+        bookedHours: 3,
+        airportPickup: true,
+        airportTerminal: 'T1',
+        flightNumber: 'AA100',
+        meetAndGreet: true,
+        meetAndGreetName: 'Jane',
+        boosterSeat: true,
+        note: 'Gate 4',
+        fareBreakdown: const [
+          FareBreakdownItem(
+            type: FareComponentType.baseFare,
+            amount: 80,
+            isCalculated: true,
+          ),
+        ],
+        cardScheme: CardScheme.visa,
+        maskedCard: 'xxxx-xxxx-xxxx-4242',
+        paymentStatus: PaymentStatus.hold,
+      );
+      await tester.pumpWidget(authApp(TripDetailsScreen(trip: full)));
+      await tester.pumpAndSettle();
+      for (final key in [
+        TripHistoryWidgetKeys.detailsBookingIdRow,
+        TripHistoryWidgetKeys.detailsHoursRow,
+        TripHistoryWidgetKeys.detailsTerminalRow,
+        TripHistoryWidgetKeys.detailsFlightNumberRow,
+        TripHistoryWidgetKeys.detailsMeetAndGreetRow,
+        TripHistoryWidgetKeys.detailsMeetAndGreetNameRow,
+        TripHistoryWidgetKeys.detailsBoosterSeatRow,
+        TripHistoryWidgetKeys.detailsNotesText,
+        TripHistoryWidgetKeys.detailsFareRow(FareComponentType.baseFare.name),
+        TripHistoryWidgetKeys.detailsFareTotalRow,
+        TripHistoryWidgetKeys.detailsPaymentCardTile,
+        TripHistoryWidgetKeys.detailsPaymentStatusRow,
+      ]) {
+        expect(
+          find.byKey(key, skipOffstage: false),
+          findsOneWidget,
+          reason: '$key',
+        );
+      }
+    });
+
+    testWidgets('TripHistoryWidgetKeys are wired (payment statuses)', (
+      tester,
+    ) async {
+      Future<void> expectRows(TripEntity t, List<ValueKey<String>> keys) async {
+        await tester.pumpWidget(authApp(TripDetailsScreen(trip: t)));
+        await tester.pumpAndSettle();
+        for (final key in keys) {
+          expect(
+            find.byKey(key, skipOffstage: false),
+            findsOneWidget,
+            reason: '$key',
+          );
+        }
+      }
+
+      await expectRows(
+        TripEntity(
+          id: 't2',
+          vehicleType: 'Sedan',
+          durationMinutes: 12,
+          distanceKm: 4.6,
+          fare: 80,
+          currencyCode: 'USD',
+          pickupAddress: 'Pickup address',
+          dropOffAddress: 'Drop-off address',
+          scheduledAt: DateTime(2026, 10, 13, 9),
+          status: TripStatus.completed,
+          transactionStatus: TransactionStatus.completed,
+          tipStatus: TipStatus.notPaid,
+        ),
+        [
+          TripHistoryWidgetKeys.detailsPaymentStatusRow,
+          TripHistoryWidgetKeys.detailsTipRow,
+        ],
+      );
+      await expectRows(
+        TripEntity(
+          id: 't2',
+          vehicleType: 'Sedan',
+          durationMinutes: 12,
+          distanceKm: 4.6,
+          fare: 80,
+          currencyCode: 'USD',
+          pickupAddress: 'Pickup address',
+          dropOffAddress: 'Drop-off address',
+          scheduledAt: DateTime(2026, 10, 13, 9),
+          status: TripStatus.cancelled,
+          transactionStatus: TransactionStatus.failure,
+          cancelledBy: CancelledBy.driver,
+          refundStatus: RefundStatus.feeCharged,
+          refundAmount: 65,
+          refundPercentage: 80,
+          fareBreakdown: const [
+            FareBreakdownItem(
+              amount: 15,
+              type: FareComponentType.cancellationCharges,
+              isCalculated: true,
+            ),
+          ],
+          cancellationCharges: 15,
+          cancellationChargesPercentage: 20,
+          cancelledAt: DateTime(2026, 10, 12, 18),
+          cancellationReason: 'Change of plans',
+        ),
+        [
+          TripHistoryWidgetKeys.detailsCancelledByRow,
+          TripHistoryWidgetKeys.detailsCancelledAtRow,
+          TripHistoryWidgetKeys.detailsCancellationReasonRow,
+          TripHistoryWidgetKeys.detailsRefundRow,
+          TripHistoryWidgetKeys.detailsRefundAmountRow,
+          TripHistoryWidgetKeys.detailsCancellationChargesRow,
+          TripHistoryWidgetKeys.detailsPaymentStatusRow,
+          TripHistoryWidgetKeys.detailsFeeUnpaidBanner,
+        ],
+      );
+      await expectRows(
+        TripEntity(
+          id: 't3',
+          vehicleType: 'Sedan',
+          durationMinutes: 12,
+          distanceKm: 4.6,
+          fare: 80,
+          currencyCode: 'USD',
+          pickupAddress: 'Pickup address',
+          dropOffAddress: 'Drop-off address',
+          scheduledAt: DateTime(2026, 10, 13, 9),
+          status: TripStatus.cancelled,
+          refundStatus: RefundStatus.refunded,
+          refundAmount: 80,
+          refundPercentage: 100,
+          holdReleased: true,
+        ),
+        [
+          TripHistoryWidgetKeys.detailsRefundRow,
+          TripHistoryWidgetKeys.detailsNoCancellationChargeText,
+          TripHistoryWidgetKeys.detailsHoldReleasedBanner,
+        ],
+      );
+    });
+
     testWidgets('completed trips show amount paid, receipt and book again', (
       tester,
     ) async {
@@ -367,6 +528,35 @@ void main() {
     expect(find.text('How can we help?'), findsOneWidget);
   });
 
+  testWidgets('cancelled view shows the fee charged', (tester) async {
+    await tester.pumpWidget(
+      authApp(
+        CancelTripScreen(
+          trip: TripEntity(
+            id: 't1',
+            vehicleType: 'Sedan',
+            durationMinutes: 12,
+            distanceKm: 4.6,
+            fare: 80,
+            currencyCode: 'USD',
+            pickupAddress: 'Pickup address',
+            dropOffAddress: 'Drop-off address',
+            scheduledAt: DateTime(2026, 10, 13, 9),
+            status: TripStatus.cancelled,
+            refundStatus: RefundStatus.feeCharged,
+            cancellationCharges: 15,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.text('A cancellation fee of \$15 was charged.'),
+      findsOneWidget,
+    );
+    expect(find.text('No cancellation charge'), findsNothing);
+  });
+
   testWidgets('cancelled trip shows the cancelled view', (tester) async {
     await tester.pumpWidget(
       authApp(CancelTripScreen(trip: trip('t1', TripStatus.cancelled))),
@@ -376,11 +566,17 @@ void main() {
       TripHistoryWidgetKeys.cancelPage,
       TripHistoryWidgetKeys.cancelTitleText,
       TripHistoryWidgetKeys.cancelSubtitleText,
+      TripHistoryWidgetKeys.cancelViewDetailsButton,
       TripHistoryWidgetKeys.cancelBackToPastButton,
     ]) {
-      expect(find.byKey(key), findsOneWidget, reason: '$key');
+      expect(
+        find.byKey(key, skipOffstage: false),
+        findsOneWidget,
+        reason: '$key',
+      );
     }
     expect(find.text('This ride was cancelled'), findsOneWidget);
+    expect(find.text('No cancellation charge'), findsOneWidget);
     expect(find.byKey(TripHistoryWidgetKeys.cancelConfirmButton), findsNothing);
     expect(
       find.byKey(TripHistoryWidgetKeys.cancelKeepRideButton),

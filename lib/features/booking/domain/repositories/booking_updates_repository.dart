@@ -14,4 +14,8 @@ abstract class BookingUpdatesRepository {
   /// while one is running share it; a push that arrives meanwhile adds one
   /// follow-up fetch, since the running one may predate it.
   Future<Either<Exception, BookingEntity>> refresh(String bookingId);
+
+  /// Sends a booking the app already has fresh (e.g. the response of a
+  /// cancel) on [updates], without a fetch.
+  void publish(BookingEntity booking);
 }

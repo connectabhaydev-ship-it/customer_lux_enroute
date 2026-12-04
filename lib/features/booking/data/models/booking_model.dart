@@ -10,6 +10,7 @@ import '../../domain/entities/booking_fare.dart';
 import '../../domain/entities/booking_payment.dart';
 import '../../domain/entities/booking_rider.dart';
 import 'fare_breakdown_item_model.dart';
+import 'fare_details_model.dart';
 import 'vehicle_option_model.dart';
 
 /// `POST /api/booking` → `data.booking`, `GET /api/booking` →
@@ -65,6 +66,7 @@ class BookingModel extends BookingEntity {
     super.conversationId,
     super.createdAt,
     super.insertedAt,
+    super.updatedAt,
   });
 
   factory BookingModel.fromJson(Map<String, dynamic> json) {
@@ -119,6 +121,7 @@ class BookingModel extends BookingEntity {
       conversationId: JsonUtils.toText(json['conversationId']),
       createdAt: JsonUtils.toDate(json['creationDate']),
       insertedAt: JsonUtils.fromEpochSeconds(json['insertDate']),
+      updatedAt: JsonUtils.toDate(json['updatedAt']),
     );
   }
 
@@ -159,6 +162,7 @@ class BookingModel extends BookingEntity {
     waitingStartFcmSent: JsonUtils.toBool(json['waitingStartFcmSent']),
     tipForDriver: JsonUtils.toNum(json['tipForDriver']),
     isTipIncluded: JsonUtils.toBool(json['isTipIncluded']),
+    details: FareDetailsModel.fromJson(json['fareBreakdown']),
   );
 
   static BookingPayment _payment(Map<String, dynamic> json) => BookingPayment(
@@ -171,19 +175,23 @@ class BookingModel extends BookingEntity {
     paymentMethodId: JsonUtils.toText(json['paymentMethodId']),
     servicePaymentId: JsonUtils.toText(json['servicePaymentId']),
     stripeId: JsonUtils.toText(json['stripeId']),
-    paymentStatus: JsonUtils.toText(json['paymentStatus']),
-    transactionStatus: JsonUtils.toText(json['transactionStatus']),
-    transactionStatusForTip: JsonUtils.toText(json['transactionStatusForTip']),
+    paymentStatus: PaymentStatus.fromApi(json['paymentStatus'] as String?),
+    transactionStatus: TransactionStatus.fromApi(
+      json['transactionStatus'] as String?,
+    ),
+    transactionStatusForTip: TipStatus.fromApi(
+      json['transactionStatusForTip'] as String?,
+    ),
   );
 
   static BookingCancellation _cancellation(Map<String, dynamic> json) =>
       BookingCancellation(
         cancelledAt: JsonUtils.fromEpochSeconds(json['cancellationTime']),
         cancelledById: JsonUtils.toText(json['cancelledById']),
-        cancelledBy: JsonUtils.toText(json['cancelledBy']),
+        cancelledBy: CancelledBy.fromApi(json['cancelledBy'] as String?),
         cancelledByName: JsonUtils.toText(json['cancelledByName']),
         reason: JsonUtils.toText(json['cancellationReason']),
-        refundStatus: JsonUtils.toText(json['refundStatus']),
+        refundStatus: RefundStatus.fromApi(json['refundStatus'] as String?),
         refundPercentage: JsonUtils.toNum(json['refundPercentage']),
         refundAmount: JsonUtils.toNum(json['refundAmount']),
         chargesPercentage: JsonUtils.toNum(

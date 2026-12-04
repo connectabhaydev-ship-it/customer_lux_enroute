@@ -47,6 +47,7 @@ void injectBooking() {
     ..registerFactory(
       () => RideSummaryCubit(
         bookingUseCase: getIt(),
+        bookingUpdates: getIt(),
         cardUseCase: getIt(),
         authUseCase: getIt(),
       ),

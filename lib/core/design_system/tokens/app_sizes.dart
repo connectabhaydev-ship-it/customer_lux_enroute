@@ -153,6 +153,10 @@ abstract final class AppSizes {
   static const double draggableSheetMin = 0.3;
   static const double draggableSheetInitial = 0.7;
   static const double draggableSheetMax = 1;
+
+  /// `AppDetailRow` value: the widest it gets, as a fraction of the row;
+  /// the label takes the rest.
+  static const double detailRowValueMaxFraction = 0.4;
   static const double progressIndicatorSm = 16;
   static const double progressIndicatorMd = 24;
   static const double progressIndicatorLg = 48;

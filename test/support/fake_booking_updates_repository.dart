@@ -22,6 +22,9 @@ class FakeBookingUpdatesRepository implements BookingUpdatesRepository {
   void push(BookingEntity booking) => _updates.add(booking);
 
   @override
+  void publish(BookingEntity booking) => push(booking);
+
+  @override
   Future<Either<Exception, BookingEntity>> refresh(String bookingId) async {
     refreshed.add(bookingId);
     final booking = bookings[bookingId];

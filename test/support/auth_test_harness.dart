@@ -299,6 +299,7 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     ..registerFactory(
       () => RideSummaryCubit(
         bookingUseCase: BookingUseCase(FakeBookingRepository()),
+        bookingUpdates: fakeBookingUpdates(),
         cardUseCase: CardUseCase(
           FakeCardRepository(const [
             PaymentMethodEntity(
@@ -319,6 +320,7 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     ..registerFactory(
       () => CancelTripCubit(
         bookingUseCase: BookingUseCase(FakeBookingRepository()),
+        bookingUpdates: fakeBookingUpdates(),
       ),
     );
   return repo;

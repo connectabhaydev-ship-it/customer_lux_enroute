@@ -80,4 +80,32 @@ void main() {
     expect(reopened.state.errorMessage, isNotEmpty);
     await reopened.close();
   });
+
+  test('continue without a fare explains it on every tap and estimates '
+      'that vehicle again', () async {
+    final first = ChooseVehicleCubit(
+      bookingUseCase: BookingUseCase(FakeBookingRepository()),
+    );
+    await first.load(draft);
+    await first.close();
+
+    final repo = FakeBookingRepository()..failure = Exception('offline');
+    final c = ChooseVehicleCubit(bookingUseCase: BookingUseCase(repo));
+    await c.load(draft);
+    expect(c.state.selected?.fare, isNull);
+
+    final messages = <String?>[];
+    final sub = c.stream.listen((s) => messages.add(s.errorMessage));
+    await c.fareUnavailable();
+    repo.failure = null;
+    await c.fareUnavailable();
+    await sub.cancel();
+
+    // Cleared before each message, so the same toast shows twice.
+    expect(messages.whereType<String>().toSet(), hasLength(1));
+    expect(messages.where((m) => m == null), isNotEmpty);
+    expect(c.state.selected?.fare, FakeBookingRepository.fares['fake-sedan']);
+    expect(c.state.estimating, isFalse);
+    await c.close();
+  });
 }

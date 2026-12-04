@@ -238,6 +238,10 @@ class AppMapState extends State<AppMap> {
     }
   }
 
+  /// Moves the camera back onto the route / markers (e.g. after the user
+  /// panned away). Markers and route are left as they are.
+  Future<void> recenter() => _fitContent();
+
   /// Centres the map on the point [locate] returns (null: stays put).
   Future<void> focusOn(Future<GeoPoint?> Function() locate) async {
     final point = await locate();

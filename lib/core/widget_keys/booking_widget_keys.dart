@@ -279,6 +279,20 @@ abstract final class BookingWidgetKeys {
     'booking_rideSummary_boosterSeatRow',
   );
 
+  /// Fare breakdown line, by its charge key | AppDetailRow | read | added 2026-12-04
+  static ValueKey<String> rideSummaryFareRow(String fareType) =>
+      ValueKey<String>('booking_rideSummary_fareRow_$fareType');
+
+  /// Subtotal (only when there are discounts) | AppDetailRow | read | added 2026-12-04
+  static const rideSummaryFareSubtotalRow = ValueKey<String>(
+    'booking_rideSummary_fareSubtotalRow',
+  );
+
+  /// Fare total | AppDetailRow | read | added 2026-12-04
+  static const rideSummaryFareTotalRow = ValueKey<String>(
+    'booking_rideSummary_fareTotalRow',
+  );
+
   /// "Add card" (opens Add Card) | AppTextLink | tap | added 2026-12-03
   static const rideSummaryAddCardLink = ValueKey<String>(
     'booking_rideSummary_addCardLink',

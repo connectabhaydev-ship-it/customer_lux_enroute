@@ -838,6 +838,12 @@ abstract class AppLocalizations {
   /// **'Trip Details'**
   String get kTripDetails;
 
+  /// Trip details: label of the booking's short code line.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking ID'**
+  String get kBookingId;
+
   /// No description provided for @kCancelRide.
   ///
   /// In en, this message translates to:
@@ -1021,7 +1027,7 @@ abstract class AppLocalizations {
   /// No description provided for @kTripDurationDistance.
   ///
   /// In en, this message translates to:
-  /// **'{minutes} min - {distance} Km'**
+  /// **'{minutes} min - {distance} km'**
   String kTripDurationDistance(int minutes, String distance);
 
   /// No description provided for @kTripDateTime.
@@ -1582,6 +1588,90 @@ abstract class AppLocalizations {
   /// **'Estimating fare…'**
   String get kEstimatingFare;
 
+  /// No description provided for @kFareUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t get a price for this ride. We\'re trying again. Please wait a moment or choose another vehicle.'**
+  String get kFareUnavailable;
+
+  /// No description provided for @kFareBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare Breakdown'**
+  String get kFareBreakdown;
+
+  /// No description provided for @kCancellationChargesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation Charges'**
+  String get kCancellationChargesTitle;
+
+  /// No description provided for @kTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get kTotal;
+
+  /// No description provided for @kSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get kSubtotal;
+
+  /// No description provided for @kBaseFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Base fare'**
+  String get kBaseFare;
+
+  /// No description provided for @kDistanceFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance fare'**
+  String get kDistanceFare;
+
+  /// No description provided for @kMinimumFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum fare'**
+  String get kMinimumFare;
+
+  /// No description provided for @kHourlyFare.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly fare'**
+  String get kHourlyFare;
+
+  /// No description provided for @kAirportFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Airport fee'**
+  String get kAirportFee;
+
+  /// No description provided for @kWaitingCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting charges'**
+  String get kWaitingCharges;
+
+  /// No description provided for @kCouponDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon discount'**
+  String get kCouponDiscount;
+
+  /// No description provided for @kReferralDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral discount'**
+  String get kReferralDiscount;
+
+  /// No description provided for @kCancellationCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation charges'**
+  String get kCancellationCharges;
+
   /// No description provided for @kBookNow.
   ///
   /// In en, this message translates to:
@@ -1792,6 +1882,12 @@ abstract class AppLocalizations {
   /// **'My location'**
   String get kMyLocation;
 
+  /// No description provided for @kRecenterMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-center map'**
+  String get kRecenterMap;
+
   /// No description provided for @kLocationPermissionMessage.
   ///
   /// In en, this message translates to:
@@ -1936,11 +2032,173 @@ abstract class AppLocalizations {
   /// **'Customer name'**
   String get kCustomerName;
 
+  /// Ride Summary: title above the note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get kNotesTitle;
+
   /// Ride Summary: note for the driver, field hint.
   ///
   /// In en, this message translates to:
   /// **'Add a note for your driver (optional)'**
   String get kNotes;
+
+  /// No description provided for @kPaymentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment status'**
+  String get kPaymentStatus;
+
+  /// No description provided for @kPaymentOnHold.
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get kPaymentOnHold;
+
+  /// No description provided for @kPaymentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get kPaymentPaid;
+
+  /// No description provided for @kPaymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get kPaymentPending;
+
+  /// No description provided for @kPaymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get kPaymentFailed;
+
+  /// No description provided for @kDriverTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver tip'**
+  String get kDriverTip;
+
+  /// No description provided for @kNoTip.
+  ///
+  /// In en, this message translates to:
+  /// **'No tip'**
+  String get kNoTip;
+
+  /// No description provided for @kRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get kRefund;
+
+  /// No description provided for @kNoRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'No refund'**
+  String get kNoRefund;
+
+  /// No description provided for @kFullRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Full refund'**
+  String get kFullRefund;
+
+  /// No description provided for @kPartialRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial refund'**
+  String get kPartialRefund;
+
+  /// No description provided for @kCancellationFeeCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation fee charged'**
+  String get kCancellationFeeCharged;
+
+  /// No description provided for @kCancelledBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by'**
+  String get kCancelledBy;
+
+  /// No description provided for @kCancelledOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled on'**
+  String get kCancelledOn;
+
+  /// No description provided for @kCancellationReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get kCancellationReason;
+
+  /// No description provided for @kRefundAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund amount'**
+  String get kRefundAmount;
+
+  /// No description provided for @kPercentOfFare.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of fare'**
+  String kPercentOfFare(num percent);
+
+  /// No description provided for @kHoldReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Card hold released'**
+  String get kHoldReleased;
+
+  /// No description provided for @kHoldReleasedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount held on your card was released. Your bank may take a few days to show it.'**
+  String get kHoldReleasedMessage;
+
+  /// No description provided for @kCancellationFeeChargedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'A cancellation fee of {amount} was charged.'**
+  String kCancellationFeeChargedAmount(String amount);
+
+  /// No description provided for @kCancellationFeeUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation fee unpaid'**
+  String get kCancellationFeeUnpaid;
+
+  /// No description provided for @kCancellationFeeUnpaidMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t charge the cancellation fee to your card. Please check your payment method.'**
+  String get kCancellationFeeUnpaidMessage;
+
+  /// No description provided for @kCancelledByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get kCancelledByYou;
+
+  /// No description provided for @kCancelledByDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get kCancelledByDriver;
+
+  /// No description provided for @kCancelledBySupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Lux Enroute support'**
+  String get kCancelledBySupport;
+
+  /// No description provided for @kCancelledBySystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically (no driver available)'**
+  String get kCancelledBySystem;
 }
 
 class _AppLocalizationsDelegate

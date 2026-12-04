@@ -1,5 +1,6 @@
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
+import '../../../../core/localization/app_l10n.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/services/logger_service/logger_service.dart';
 import '../../data/models/vehicle_option_model.dart';
@@ -58,6 +59,18 @@ class ChooseVehicleCubit extends HydratedCubit<ChooseVehicleState> {
   }
 
   void select(String id) => emit(state.copyWith(selectedId: id));
+
+  /// Continue on a vehicle whose fare couldn't be estimated: explains it
+  /// (shown again on every tap) and estimates that vehicle again.
+  Future<void> fareUnavailable() async {
+    emit(state.copyWith(clearError: true));
+    emit(state.copyWith(errorMessage: appL10n.kFareUnavailable));
+    final (draft, id) = (_draft, state.selectedId);
+    if (draft == null || id == null || state.estimating) return;
+    emit(state.copyWith(estimating: true));
+    await _estimate(draft, id);
+    if (!isClosed) emit(state.copyWith(estimating: false));
+  }
 
   /// The vehicles that offer [draft], keeping fares already estimated and
   /// the selection while it's still offered.

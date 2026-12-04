@@ -6,8 +6,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
-import '../../../../core/localization/l10n/app_localizations.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -17,6 +17,7 @@ import '../../../profile/domain/entities/payment_method_entity.dart';
 import '../../../profile/presentation/screens/card_details_screen.dart';
 import '../../../profile/presentation/widgets/payment_card_text.dart';
 import '../../../trip_history/presentation/widgets/trip_date_time.dart';
+import '../../../trip_history/presentation/widgets/trip_extra_details.dart';
 import '../../../trip_history/presentation/widgets/trip_route_box.dart';
 import '../../../trip_history/presentation/widgets/trip_section.dart';
 import '../../../trip_history/presentation/widgets/trip_vehicle_row.dart';
@@ -25,11 +26,13 @@ import '../args/booking_trip.dart';
 import '../args/ride_summary_args.dart';
 import '../bloc/ride_summary_cubit.dart';
 import '../bloc/ride_summary_state.dart';
+import '../widgets/fare_breakdown_card.dart';
 import 'booking_confirmation_screen.dart';
 import 'choose_vehicle_screen.dart';
 
 /// Ride Summary: the vehicle, time and route plus the Where to? choices
-/// (hours, airport details, extras) as read-only lines; customer name and
+/// (hours, airport details, extras) as read-only lines; the fare breakdown;
+/// customer name and
 /// notes, locked until "Edit"; the payment card (radio) with Add card; Continue books.
 class RideSummaryScreen extends StatelessWidget {
   const RideSummaryScreen({required this.args, super.key});
@@ -56,9 +59,7 @@ class _RideSummaryView extends StatefulWidget {
 }
 
 class _RideSummaryViewState extends State<_RideSummaryView> {
-  late final _nameController = TextEditingController(
-    text: context.read<RideSummaryCubit>().customerName,
-  );
+  late final TextEditingController _nameController;
   final _notesController = TextEditingController();
   final _nameFocus = FocusNode();
   final _notesFocus = FocusNode();
@@ -71,6 +72,16 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
     for (var i = 0; i < AppConstants.skeletonItemCount; i++)
       PaymentMethodEntity(id: '$i', maskedCard: AppStrings.maskedCardPrefix),
   ]);
+
+  @override
+  void initState() {
+    super.initState();
+    // Eager: the field may never build (no meet & greet), and dispose()
+    // must not read the context.
+    _nameController = TextEditingController(
+      text: context.read<RideSummaryCubit>().customerName,
+    );
+  }
 
   @override
   void dispose() {
@@ -90,44 +101,6 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) focus.requestFocus();
     });
-  }
-
-  /// The Where to? choices as read-only lines (only those that apply).
-  List<Widget> _tripDetails(AppLocalizations l10n) {
-    final draft = _args.draft;
-    final hours = draft.bookedHours;
-    return [
-      if (draft.type.isHourly && hours != null)
-        AppDetailRow(
-          key: BookingWidgetKeys.rideSummaryHoursRow,
-          label: l10n.kBookedHours,
-          value: l10n.kHoursOption(hours),
-        ),
-      if (draft.airportPickup) ...[
-        AppDetailRow(
-          key: BookingWidgetKeys.rideSummaryTerminalRow,
-          label: l10n.kTerminalNumber,
-          value: draft.airportTerminal,
-        ),
-        AppDetailRow(
-          key: BookingWidgetKeys.rideSummaryFlightNumberRow,
-          label: l10n.kFlightNumber,
-          value: draft.flightNumber,
-        ),
-        if (draft.meetAndGreet)
-          AppDetailRow(
-            key: BookingWidgetKeys.rideSummaryMeetAndGreetRow,
-            label: l10n.kMeetAndGreetService,
-            value: l10n.kIncluded,
-          ),
-      ],
-      if (draft.boosterSeat)
-        AppDetailRow(
-          key: BookingWidgetKeys.rideSummaryBoosterSeatRow,
-          label: l10n.kKidsBoosterSeat,
-          value: l10n.kIncluded,
-        ),
-    ];
   }
 
   Future<void> _addCard() async {
@@ -179,7 +152,8 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
     final text = context.text;
     final cubit = context.read<RideSummaryCubit>();
     final trip = bookingTrip(draft: _args.draft, vehicle: _args.vehicle);
-    final details = _tripDetails(l10n);
+    // Calculated on Choose your Ride; no breakdown when it wasn't.
+    final estimate = _args.vehicle.estimate;
     return BlocListener<RideSummaryCubit, RideSummaryState>(
       listenWhen: (a, b) =>
           a.errorMessage != b.errorMessage ||
@@ -214,34 +188,64 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
                       trip: trip,
                       onCard: true,
                     ),
-                    for (final row in details) ...[AppSpacing.vGapSmd, row],
+                    if (trip.hasExtras) ...[
+                      AppSpacing.vGapSmd,
+                      TripExtraDetails(
+                        trip: trip,
+                        hoursKey: BookingWidgetKeys.rideSummaryHoursRow,
+                        terminalKey: BookingWidgetKeys.rideSummaryTerminalRow,
+                        flightNumberKey:
+                            BookingWidgetKeys.rideSummaryFlightNumberRow,
+                        meetAndGreetKey:
+                            BookingWidgetKeys.rideSummaryMeetAndGreetRow,
+                        boosterSeatKey:
+                            BookingWidgetKeys.rideSummaryBoosterSeatRow,
+                      ),
+                    ],
                   ],
                 ),
               ),
-              AppSpacing.vGapLg,
-              Text(l10n.kCustomerDetails, style: text.titleMedium),
-              AppSpacing.vGapMd,
-              ValueListenableBuilder<bool>(
-                valueListenable: _nameUnlocked,
-                builder: (context, unlocked, _) => CustomFormField(
-                  key: BookingWidgetKeys.rideSummaryNameField,
-                  controller: _nameController,
-                  focusNode: _nameFocus,
-                  readOnly: !unlocked,
-                  hintText: l10n.kCustomerName,
-                  contentPadding: AppSpacing.inputLg,
-                  textCapitalization: TextCapitalization.words,
-                  textInputAction: TextInputAction.done,
-                  suffix: unlocked
-                      ? null
-                      : FieldSuffixLink(
-                          key: BookingWidgetKeys.rideSummaryNameEditLink,
-                          text: l10n.kEdit,
-                          color: context.colors.tertiary,
-                          onTap: () => _unlock(_nameUnlocked, _nameFocus),
-                        ),
+              if (estimate != null) ...[
+                AppSpacing.vGapLg,
+                Text(l10n.kFareBreakdown, style: text.titleMedium),
+                AppSpacing.vGapMd,
+                FareBreakdownCard(
+                  fare: estimate,
+                  currencyCode: _args.vehicle.currencyCode,
+                  rowKey: BookingWidgetKeys.rideSummaryFareRow,
+                  subtotalKey: BookingWidgetKeys.rideSummaryFareSubtotalRow,
+                  totalKey: BookingWidgetKeys.rideSummaryFareTotalRow,
                 ),
-              ),
+              ],
+              AppSpacing.vGapLg,
+              // Meet & greet sign name: only when the service was chosen.
+              if (_args.draft.meetAndGreet) ...[
+                Text(l10n.kCustomerDetails, style: text.titleMedium),
+                AppSpacing.vGapMd,
+                ValueListenableBuilder<bool>(
+                  valueListenable: _nameUnlocked,
+                  builder: (context, unlocked, _) => CustomFormField(
+                    key: BookingWidgetKeys.rideSummaryNameField,
+                    controller: _nameController,
+                    focusNode: _nameFocus,
+                    readOnly: !unlocked,
+                    hintText: l10n.kCustomerName,
+                    contentPadding: AppSpacing.inputLg,
+                    textCapitalization: TextCapitalization.words,
+                    textInputAction: TextInputAction.done,
+                    suffix: unlocked
+                        ? null
+                        : FieldSuffixLink(
+                            key: BookingWidgetKeys.rideSummaryNameEditLink,
+                            text: l10n.kEdit,
+                            color: context.colors.tertiary,
+                            onTap: () => _unlock(_nameUnlocked, _nameFocus),
+                          ),
+                  ),
+                ),
+                AppSpacing.vGapLg,
+              ],
+              Text(l10n.kNotesTitle, style: text.titleMedium),
               AppSpacing.vGapMd,
               CustomFormField(
                 key: BookingWidgetKeys.rideSummaryNotesField,
@@ -250,9 +254,9 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
                 hintText: l10n.kNotes,
                 contentPadding: AppSpacing.inputLg,
                 textCapitalization: TextCapitalization.sentences,
-                keyboardType: TextInputType.multiline,
-                textInputAction: TextInputAction.newline,
-                maxLines: null,
+                textInputAction: TextInputAction.done,
+                minLines: 1,
+                maxLines: AppConstants.bookingNoteMaxLines,
                 maxLength: AppConstants.bookingNoteMaxLength,
               ),
               AppSpacing.vGapLg,
@@ -279,12 +283,14 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
           ),
         ),
         bottomAction: BlocBuilder<RideSummaryCubit, RideSummaryState>(
-          buildWhen: (a, b) => a.bookingStatus != b.bookingStatus,
+          buildWhen: (a, b) =>
+              a.bookingStatus != b.bookingStatus ||
+              a.loadingCards != b.loadingCards,
           builder: (context, state) => AppButton.primary(
             key: BookingWidgetKeys.rideSummaryContinueButton,
             label: l10n.kContinue,
             isLoading: state.bookingStatus.isLoading,
-            onPressed: _continue,
+            onPressed: state.loadingCards ? null : _continue,
           ),
         ),
       ),
@@ -317,8 +323,9 @@ class _CardList extends StatelessWidget {
               key: BookingWidgetKeys.rideSummaryCardTile(card.id),
               shape: AppTileShape.card,
               leadingSize: AppSizes.menuIconBox,
-              // TODO(icon): card network logos, picked by card.scheme.
-              leading: const AppIconBox(child: SizedBox.shrink()),
+              leading: AppIconBox(
+                child: UniversalImage(path: card.scheme.logoPath),
+              ),
               title: card.title(l10n),
               subtitle: card.maskedLabel,
               trailing: AppRadio(selected: card.id == selectedId),

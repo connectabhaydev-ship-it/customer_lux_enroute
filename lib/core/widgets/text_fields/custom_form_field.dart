@@ -38,6 +38,7 @@ class CustomFormField extends StatelessWidget {
     this.readOnly = false,
     this.enabled = true,
     this.greyOutWhenLocked = true,
+    this.minLines,
     this.maxLines = 1,
     this.maxLength,
     super.key,
@@ -91,6 +92,7 @@ class CustomFormField extends StatelessWidget {
   /// or search (home "Where to?", booking pickup / drop-off).
   final bool greyOutWhenLocked;
 
+  final int? minLines;
   final int? maxLines;
   final int? maxLength;
 
@@ -123,6 +125,7 @@ class CustomFormField extends StatelessWidget {
       obscureText: obscureText,
       readOnly: readOnly,
       enabled: enabled,
+      minLines: obscureText ? null : minLines,
       maxLines: obscureText ? 1 : maxLines,
       maxLength: maxLength,
       style: AppTextStyles.input.copyWith(color: theme.colorScheme.onSurface),

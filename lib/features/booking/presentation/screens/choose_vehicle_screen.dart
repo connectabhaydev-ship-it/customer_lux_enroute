@@ -114,14 +114,29 @@ class ChooseVehicleScreen extends StatelessWidget {
             },
           ),
           bottomAction: BlocBuilder<ChooseVehicleCubit, ChooseVehicleState>(
-            buildWhen: (a, b) => a.selectedId != b.selectedId,
-            builder: (context, state) => AppButton.primary(
-              key: BookingWidgetKeys.chooseVehicleBookNowButton,
-              label: l10n.kContinue,
-              onPressed: state.selected == null
-                  ? null
-                  : () => _continue(context, state.selected!),
-            ),
+            buildWhen: (a, b) =>
+                a.selected != b.selected || a.estimating != b.estimating,
+            builder: (context, state) {
+              final selected = state.selected;
+              // Disabled while the selected fare is still being estimated;
+              // a vehicle without a fare can't be booked.
+              final VoidCallback? onPressed = switch (selected) {
+                null => null,
+                VehicleOption(fare: null) when state.estimating => null,
+                VehicleOption(fare: null) => () => unawaited(
+                  context.read<ChooseVehicleCubit>().fareUnavailable(),
+                ),
+                final VehicleOption vehicle => () => _continue(
+                  context,
+                  vehicle,
+                ),
+              };
+              return AppButton.primary(
+                key: BookingWidgetKeys.chooseVehicleBookNowButton,
+                label: l10n.kContinue,
+                onPressed: onPressed,
+              );
+            },
           ),
         ),
       ),

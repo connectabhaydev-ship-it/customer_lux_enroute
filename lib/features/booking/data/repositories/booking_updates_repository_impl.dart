@@ -45,6 +45,11 @@ class BookingUpdatesRepositoryImpl implements BookingUpdatesRepository {
     return fetch;
   }
 
+  @override
+  void publish(BookingEntity booking) {
+    if (!_updates.isClosed) _updates.add(booking);
+  }
+
   Future<Either<Exception, BookingEntity>> _fetch(String bookingId) async {
     final result = await guardCall<BookingEntity>(
       () => _remote.getBooking(bookingId),
@@ -56,9 +61,7 @@ class BookingUpdatesRepositoryImpl implements BookingUpdatesRepository {
         tag: _tag,
         error: error,
       ),
-      (booking) {
-        if (!_updates.isClosed) _updates.add(booking);
-      },
+      publish,
     );
     if (_stale.remove(bookingId)) unawaited(refresh(bookingId));
     return result;

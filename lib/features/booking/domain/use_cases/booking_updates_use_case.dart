@@ -15,4 +15,8 @@ class BookingUpdatesUseCase {
   /// Fetches one booking by id; the result also goes out on [updates].
   Future<Either<Exception, BookingEntity>> refresh(String bookingId) =>
       _repository.refresh(bookingId);
+
+  /// Sends a booking already fresh from another call (e.g. cancel) on
+  /// [updates], so every screen showing it moves it without a reload.
+  void publish(BookingEntity booking) => _repository.publish(booking);
 }

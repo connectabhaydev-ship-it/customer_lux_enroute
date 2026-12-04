@@ -90,6 +90,120 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_routeBox',
   );
 
+  /// Booking code line | AppDetailRow | read | added 2026-12-04
+  static const detailsBookingIdRow = ValueKey<String>(
+    'tripHistory_tripDetails_bookingIdRow',
+  );
+
+  /// Booked hours line (hourly rides) | AppDetailRow | read | added 2026-12-04
+  static const detailsHoursRow = ValueKey<String>(
+    'tripHistory_tripDetails_hoursRow',
+  );
+
+  /// Airport terminal line (airport pickup) | AppDetailRow | read | added 2026-12-04
+  static const detailsTerminalRow = ValueKey<String>(
+    'tripHistory_tripDetails_terminalRow',
+  );
+
+  /// Flight number line (airport pickup) | AppDetailRow | read | added 2026-12-04
+  static const detailsFlightNumberRow = ValueKey<String>(
+    'tripHistory_tripDetails_flightNumberRow',
+  );
+
+  /// Meet & greet line (when chosen) | AppDetailRow | read | added 2026-12-04
+  static const detailsMeetAndGreetRow = ValueKey<String>(
+    'tripHistory_tripDetails_meetAndGreetRow',
+  );
+
+  /// Meet & greet sign name line | AppDetailRow | read | added 2026-12-04
+  static const detailsMeetAndGreetNameRow = ValueKey<String>(
+    'tripHistory_tripDetails_meetAndGreetNameRow',
+  );
+
+  /// Kids booster seat line (when chosen) | AppDetailRow | read | added 2026-12-04
+  static const detailsBoosterSeatRow = ValueKey<String>(
+    'tripHistory_tripDetails_boosterSeatRow',
+  );
+
+  /// Rider notes (when sent) | Text | read | added 2026-12-04
+  static const detailsNotesText = ValueKey<String>(
+    'tripHistory_tripDetails_notesText',
+  );
+
+  /// Fare line by fare type | AppDetailRow | read | added 2026-12-04
+  static ValueKey<String> detailsFareRow(String fareType) =>
+      ValueKey<String>('tripHistory_tripDetails_fareRow_$fareType');
+
+  /// Fare subtotal (only with discounts) | AppDetailRow | read | added 2026-12-04
+  static const detailsFareSubtotalRow = ValueKey<String>(
+    'tripHistory_tripDetails_fareSubtotalRow',
+  );
+
+  /// Fare total | AppDetailRow | read | added 2026-12-04
+  static const detailsFareTotalRow = ValueKey<String>(
+    'tripHistory_tripDetails_fareTotalRow',
+  );
+
+  /// Card the ride is paid with | AppTile | read | added 2026-12-04
+  static const detailsPaymentCardTile = ValueKey<String>(
+    'tripHistory_tripDetails_paymentCardTile',
+  );
+
+  /// Who cancelled (cancelled trips) | AppDetailRow | read | added 2026-12-04
+  static const detailsCancelledByRow = ValueKey<String>(
+    'tripHistory_tripDetails_cancelledByRow',
+  );
+
+  /// Payment status (card hold, fare or fee) | AppDetailRow | read | added 2026-12-04
+  static const detailsPaymentStatusRow = ValueKey<String>(
+    'tripHistory_tripDetails_paymentStatusRow',
+  );
+
+  /// Driver tip status (completed trips) | AppDetailRow | read | added 2026-12-04
+  static const detailsTipRow = ValueKey<String>(
+    'tripHistory_tripDetails_tipRow',
+  );
+
+  /// Refund (cancelled trips) | AppDetailRow | read | added 2026-12-04
+  static const detailsRefundRow = ValueKey<String>(
+    'tripHistory_tripDetails_refundRow',
+  );
+
+  /// Cancellation fee amount (Cancellation Charges section) | AppDetailRow | read | added 2026-12-04
+  static const detailsCancellationChargesRow = ValueKey<String>(
+    'tripHistory_tripDetails_cancellationChargesRow',
+  );
+
+  /// "No cancellation charge" (cancelled, no fee) | Text | read | added 2026-12-04
+  static const detailsNoCancellationChargeText = ValueKey<String>(
+    'tripHistory_tripDetails_noCancellationChargeText',
+  );
+
+  /// When the trip was cancelled | AppDetailRow | read | added 2026-12-04
+  static const detailsCancelledAtRow = ValueKey<String>(
+    'tripHistory_tripDetails_cancelledAtRow',
+  );
+
+  /// Cancellation reason | AppDetailRow | read | added 2026-12-04
+  static const detailsCancellationReasonRow = ValueKey<String>(
+    'tripHistory_tripDetails_cancellationReasonRow',
+  );
+
+  /// Amount refunded (cancelled trips) | AppDetailRow | read | added 2026-12-04
+  static const detailsRefundAmountRow = ValueKey<String>(
+    'tripHistory_tripDetails_refundAmountRow',
+  );
+
+  /// "Card hold released" notice (cancelled, no fee) | AppInfoBanner | read | added 2026-12-04
+  static const detailsHoldReleasedBanner = ValueKey<String>(
+    'tripHistory_tripDetails_holdReleasedBanner',
+  );
+
+  /// "Cancellation fee unpaid" notice (fee charge failed) | AppInfoBanner | read | added 2026-12-04
+  static const detailsFeeUnpaidBanner = ValueKey<String>(
+    'tripHistory_tripDetails_feeUnpaidBanner',
+  );
+
   /// "Driver assignment pending" notice (pending trips) | AppInfoBanner | read | added 2026-12-02
   static const detailsPendingBanner = ValueKey<String>(
     'tripHistory_tripDetails_pendingBanner',
@@ -174,6 +288,11 @@ abstract final class TripHistoryWidgetKeys {
   /// "Confirm Cancellation" (opens the confirm dialog) | AppButton | tap | added 2026-12-02
   static const cancelConfirmButton = ValueKey<String>(
     'tripHistory_cancelRide_confirmButton',
+  );
+
+  /// "View trip details" (cancelled view; payment / refund) | AppButton | tap | added 2026-12-04
+  static const cancelViewDetailsButton = ValueKey<String>(
+    'tripHistory_cancelRide_viewDetailsButton',
   );
 
   /// "Back to past rides" (cancelled view; Trip History, Past tab) | AppButton | tap | added 2026-12-02

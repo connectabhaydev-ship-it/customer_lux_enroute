@@ -23,4 +23,12 @@ TripEntity bookingTrip({
   dropOffAddress: draft.dropOff?.label ?? '',
   scheduledAt: draft.scheduledAt,
   status: TripStatus.driverPending,
+  pickupPoint: draft.pickup.point,
+  dropOffPoint: draft.dropOff?.point,
+  bookedHours: draft.type.isHourly ? draft.bookedHours : null,
+  airportPickup: draft.airportPickup,
+  airportTerminal: draft.airportTerminal,
+  flightNumber: draft.flightNumber,
+  meetAndGreet: draft.airportPickup && draft.meetAndGreet,
+  boosterSeat: draft.boosterSeat,
 );

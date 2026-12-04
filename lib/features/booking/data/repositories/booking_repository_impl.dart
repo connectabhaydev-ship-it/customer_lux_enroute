@@ -46,8 +46,16 @@ class BookingRepositoryImpl implements BookingRepository {
     required BookingTimeFilter time,
     required int offset,
     required int limit,
+    BookingSortBy? sortBy,
+    SortOrder? sortOrder,
   }) => guardCall(
-    () => _remote.getBookings(time: time, offset: offset, limit: limit),
+    () => _remote.getBookings(
+      time: time,
+      offset: offset,
+      limit: limit,
+      sortBy: sortBy,
+      sortOrder: sortOrder,
+    ),
   );
 
   @override
