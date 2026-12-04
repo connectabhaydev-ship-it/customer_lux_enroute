@@ -10,6 +10,8 @@ class AppInfoBanner extends StatelessWidget {
     required this.title,
     this.message,
     this.tone = AppTone.warning,
+    this.padding = AppSpacing.card,
+    this.borderRadius = AppRadius.card,
     super.key,
   });
 
@@ -17,16 +19,20 @@ class AppInfoBanner extends StatelessWidget {
   final String? message;
   final AppTone tone;
 
+  /// Inner padding; pass the field padding to line text up with fields.
+  final EdgeInsetsGeometry padding;
+  final BorderRadius borderRadius;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final color = tone.color(colors);
     return Container(
       width: double.infinity,
-      padding: AppSpacing.card,
+      padding: padding,
       decoration: BoxDecoration(
         color: color.withValues(alpha: AppOpacity.hover),
-        borderRadius: AppRadius.card,
+        borderRadius: borderRadius,
         border: Border.all(color: color, width: AppSizes.borderThin),
       ),
       child: Column(

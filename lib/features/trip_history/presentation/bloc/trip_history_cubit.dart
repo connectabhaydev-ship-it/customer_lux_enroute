@@ -15,7 +15,8 @@ import 'trip_history_state.dart';
 
 /// Upcoming and past trips, cached so the tab opens with the last data, then
 /// refreshed silently from `GET /api/booking` (upcoming =
-/// `presentAndFuture`, past = `past`; first page each). A booking that
+/// `presentAndFuture`, past = `past`; first page each). Pull to refresh
+/// reloads only the tab it's on. A booking that
 /// changes (push) is replaced in place from [BookingUpdatesUseCase], never by
 /// reloading the lists.
 class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
@@ -31,26 +32,47 @@ class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
   final BookingUseCase _bookings;
   late final StreamSubscription<BookingEntity> _updatesSub;
 
-  /// Loads both lists in parallel: once when the tab is first opened, and
-  /// silently on pull to refresh. Shown trips stay until the new ones arrive
-  /// and on a failure (toast only).
+  /// Tabs whose list is being fetched, so a tab never loads twice at once.
+  final Set<TripHistoryTab> _inFlight = {};
+
+  /// Loads both lists in parallel, once when the screen is first opened.
   // TODO(trips): loading further pages.
-  Future<void> load() async {
-    if (state.apiStatus.isLoading) return;
+  Future<void> load() => _fetch(TripHistoryTab.values);
+
+  /// Pull to refresh on [tab]: reloads that tab's list only.
+  Future<void> refresh(TripHistoryTab tab) => _fetch([tab]);
+
+  /// Fetches the first page of [tabs] silently: shown trips stay until the
+  /// new ones arrive, and on a failure (toast only). Other tabs are untouched.
+  Future<void> _fetch(List<TripHistoryTab> tabs) async {
+    final pending = [
+      for (final t in tabs)
+        if (!_inFlight.contains(t)) t,
+    ];
+    if (pending.isEmpty) return;
+    _inFlight.addAll(pending);
     emit(state.copyWith(apiStatus: ApiStatus.loading, clearError: true));
-    final (upcoming, past) = await (
-      _page(BookingTimeFilter.presentAndFuture),
-      _page(BookingTimeFilter.past),
-    ).wait;
+    final results = await [for (final t in pending) _page(t)].wait;
+    _inFlight.removeAll(pending);
     if (isClosed) return;
-    final error =
-        upcoming.fold((e) => e, (_) => null) ??
-        past.fold((e) => e, (_) => null);
+    final byTab = {
+      for (var i = 0; i < pending.length; i++) pending[i]: results[i],
+    };
+    List<TripEntity>? trips(TripHistoryTab tab) =>
+        byTab[tab]?.fold((_) => null, (trips) => trips);
+    final error = results
+        .map((r) => r.fold((e) => e, (_) => null))
+        .nonNulls
+        .firstOrNull;
     emit(
       state.copyWith(
-        upcoming: upcoming.fold((_) => null, (trips) => trips),
-        past: past.fold((_) => null, (trips) => trips),
-        apiStatus: error == null ? ApiStatus.success : ApiStatus.error,
+        upcoming: trips(TripHistoryTab.upcoming),
+        past: trips(TripHistoryTab.past),
+        apiStatus: _inFlight.isNotEmpty
+            ? ApiStatus.loading
+            : error == null
+            ? ApiStatus.success
+            : ApiStatus.error,
         errorMessage: error == null || error is RequestCancelledException
             ? null
             : error.toString(),
@@ -58,13 +80,13 @@ class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
     );
   }
 
-  Future<Either<Exception, List<TripEntity>>> _page(
-    BookingTimeFilter time,
-  ) async {
+  Future<Either<Exception, List<TripEntity>>> _page(TripHistoryTab tab) async {
     final result = await _bookings.getBookings(
-      time: time,
+      time: tab.timeFilter,
       offset: 0,
       limit: AppConstants.defaultPageSize,
+      sortBy: tab.sortBy,
+      sortOrder: SortOrder.desc,
     );
     return result.map(
       (page) => [
@@ -73,19 +95,14 @@ class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
     );
   }
 
-  /// Puts the changed trip where its status belongs: replaced in place in
-  /// its list, else moved to the top of the other one (Upcoming ↔ Past). A
-  /// trip not shown yet (e.g. just assigned) is added at the top.
+  /// Puts the changed trip at the top of the list its status belongs to
+  /// (both tabs are sorted latest updated first), removing it from the other.
   void _onBookingUpdated(BookingEntity booking) {
     final trip = TripModel.fromBooking(booking);
     if (trip == null || isClosed) return;
     final upcoming = [...state.upcoming]..removeWhere((t) => t.id == trip.id);
     final past = [...state.past]..removeWhere((t) => t.id == trip.id);
-    final (from, into) = trip.status.isUpcoming
-        ? (state.upcoming, upcoming)
-        : (state.past, past);
-    final index = from.indexWhere((t) => t.id == trip.id);
-    into.insert(index < 0 ? 0 : index, trip);
+    (trip.status.isUpcoming ? upcoming : past).insert(0, trip);
     emit(state.copyWith(upcoming: upcoming, past: past));
   }
 

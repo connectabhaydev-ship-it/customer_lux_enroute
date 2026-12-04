@@ -33,10 +33,7 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
         ),
       ),
       (cards) => emit(
-        state.copyWith(
-          cards: _defaultFirst(cards),
-          apiStatus: ApiStatus.success,
-        ),
+        state.copyWith(cards: cards.defaultFirst, apiStatus: ApiStatus.success),
       ),
     );
   }
@@ -82,10 +79,10 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
       (message) {
         emit(
           state.copyWith(
-            cards: _defaultFirst([
+            cards: [
               for (final card in state.cards)
                 _withDefault(card, id: id, isDefault: isDefault),
-            ]),
+            ].defaultFirst,
             successMessage: silent ? null : message,
             successAction: silent ? null : PaymentCardAction.setDefault,
           ),
@@ -127,15 +124,6 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
       ),
     );
   }
-
-  /// [cards] with the default card moved to the top; the rest keep their
-  /// order.
-  static List<PaymentMethodEntity> _defaultFirst(
-    List<PaymentMethodEntity> cards,
-  ) => [
-    ...cards.where((c) => c.isDefault),
-    ...cards.where((c) => !c.isDefault),
-  ];
 
   /// [card] after the default flag of [id] was set to [isDefault]: setting
   /// it moves the flag to [id]; clearing it only unflags [id].

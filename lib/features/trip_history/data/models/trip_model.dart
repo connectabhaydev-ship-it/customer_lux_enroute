@@ -3,6 +3,9 @@ import 'package:meta/meta.dart';
 import '../../../../core/constants/constants.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/services/location_service/geo_point.dart';
+import '../../../../core/utils/json_utils.dart';
+import '../../../booking/data/models/fare_breakdown_item_model.dart';
+import '../../../booking/data/models/fare_details_model.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
 import '../../domain/entities/trip_entity.dart';
 
@@ -24,6 +27,31 @@ class TripModel extends TripEntity {
     super.amountPaid,
     super.pickupPoint,
     super.dropOffPoint,
+    super.ticketId,
+    super.bookedHours,
+    super.airportPickup,
+    super.airportTerminal,
+    super.flightNumber,
+    super.meetAndGreet,
+    super.meetAndGreetName,
+    super.boosterSeat,
+    super.note,
+    super.fareBreakdown,
+    super.fareDetails,
+    super.cardScheme,
+    super.maskedCard,
+    super.paymentStatus,
+    super.transactionStatus,
+    super.tipStatus,
+    super.cancelledBy,
+    super.refundStatus,
+    super.cancellationCharges,
+    super.cancelledAt,
+    super.cancellationReason,
+    super.refundAmount,
+    super.refundPercentage,
+    super.cancellationChargesPercentage,
+    super.holdReleased,
   });
 
   /// Throws [FormatException] on a missing date or unknown status.
@@ -44,6 +72,37 @@ class TripModel extends TripEntity {
     amountPaid: json['amountPaid'] as num?,
     pickupPoint: _point(json['pickupPoint']),
     dropOffPoint: _point(json['dropOffPoint']),
+    ticketId: JsonUtils.toText(json['ticketId']),
+    bookedHours: JsonUtils.toInt(json['bookedHours']),
+    airportPickup: JsonUtils.toBool(json['airportPickup']),
+    airportTerminal: JsonUtils.toText(json['airportTerminal']),
+    flightNumber: JsonUtils.toText(json['flightNumber']),
+    meetAndGreet: JsonUtils.toBool(json['meetAndGreet']),
+    meetAndGreetName: JsonUtils.toText(json['meetAndGreetName']),
+    boosterSeat: JsonUtils.toBool(json['boosterSeat']),
+    note: JsonUtils.toText(json['note']),
+    fareBreakdown: FareBreakdownItemModel.listFromJson(json['fareBreakdown']),
+    fareDetails: FareDetailsModel.fromJson(json['fareDetails']),
+    cardScheme: json['cardScheme'] == null
+        ? null
+        : CardScheme.fromName(json['cardScheme'] as String?),
+    maskedCard: JsonUtils.toText(json['maskedCard']),
+    paymentStatus: PaymentStatus.fromApi(json['paymentStatus'] as String?),
+    transactionStatus: TransactionStatus.fromApi(
+      json['transactionStatus'] as String?,
+    ),
+    tipStatus: TipStatus.fromApi(json['tipStatus'] as String?),
+    cancelledBy: CancelledBy.fromApi(json['cancelledBy'] as String?),
+    refundStatus: RefundStatus.fromApi(json['refundStatus'] as String?),
+    cancellationCharges: JsonUtils.toNum(json['cancellationCharges']),
+    cancelledAt: JsonUtils.toDate(json['cancelledAt']),
+    cancellationReason: JsonUtils.toText(json['cancellationReason']),
+    refundAmount: JsonUtils.toNum(json['refundAmount']),
+    refundPercentage: JsonUtils.toNum(json['refundPercentage']),
+    cancellationChargesPercentage: JsonUtils.toNum(
+      json['cancellationChargesPercentage'],
+    ),
+    holdReleased: JsonUtils.toBool(json['holdReleased']),
   );
 
   static GeoPoint? _point(Object? json) =>
@@ -79,6 +138,35 @@ class TripModel extends TripEntity {
           : null,
       pickupPoint: b.sourceLocation,
       dropOffPoint: b.destLocation,
+      ticketId: b.ticketId,
+      bookedHours: b.type == BookingType.hourly
+          ? b.fare.bookedHours?.round()
+          : null,
+      airportPickup: b.isAirportBooking,
+      airportTerminal: b.airportTerminalDetails,
+      flightNumber: b.flightNumber,
+      meetAndGreet: b.isMeetAndGreetService,
+      meetAndGreetName: b.meetAndGreetUserName,
+      boosterSeat: b.hasBoosterSeat,
+      note: b.note,
+      fareBreakdown: completed && b.fare.payableBreakdown.isNotEmpty
+          ? b.fare.payableBreakdown
+          : b.fare.estimatedBreakdown,
+      fareDetails: b.fare.details,
+      cardScheme: b.payment.maskedCard == null ? null : b.payment.cardScheme,
+      maskedCard: b.payment.maskedCard,
+      paymentStatus: b.payment.paymentStatus,
+      transactionStatus: b.payment.transactionStatus,
+      tipStatus: b.payment.transactionStatusForTip,
+      cancelledBy: b.cancellation.cancelledBy,
+      refundStatus: b.cancellation.refundStatus,
+      cancellationCharges: b.cancellation.charges,
+      cancelledAt: b.cancellation.cancelledAt,
+      cancellationReason: b.cancellation.reason,
+      refundAmount: b.cancellation.refundAmount,
+      refundPercentage: b.cancellation.refundPercentage,
+      cancellationChargesPercentage: b.cancellation.chargesPercentage,
+      holdReleased: b.cancellation.voidOriginalHold,
     );
   }
 
@@ -112,6 +200,31 @@ class TripModel extends TripEntity {
     amountPaid: e.amountPaid,
     pickupPoint: e.pickupPoint,
     dropOffPoint: e.dropOffPoint,
+    ticketId: e.ticketId,
+    bookedHours: e.bookedHours,
+    airportPickup: e.airportPickup,
+    airportTerminal: e.airportTerminal,
+    flightNumber: e.flightNumber,
+    meetAndGreet: e.meetAndGreet,
+    meetAndGreetName: e.meetAndGreetName,
+    boosterSeat: e.boosterSeat,
+    note: e.note,
+    fareBreakdown: e.fareBreakdown,
+    fareDetails: e.fareDetails,
+    cardScheme: e.cardScheme,
+    maskedCard: e.maskedCard,
+    paymentStatus: e.paymentStatus,
+    transactionStatus: e.transactionStatus,
+    tipStatus: e.tipStatus,
+    cancelledBy: e.cancelledBy,
+    refundStatus: e.refundStatus,
+    cancellationCharges: e.cancellationCharges,
+    cancelledAt: e.cancelledAt,
+    cancellationReason: e.cancellationReason,
+    refundAmount: e.refundAmount,
+    refundPercentage: e.refundPercentage,
+    cancellationChargesPercentage: e.cancellationChargesPercentage,
+    holdReleased: e.holdReleased,
   );
 
   Map<String, dynamic> toJson() => {
@@ -129,5 +242,36 @@ class TripModel extends TripEntity {
     'amountPaid': amountPaid,
     'pickupPoint': pickupPoint?.toJson(),
     'dropOffPoint': dropOffPoint?.toJson(),
+    'ticketId': ticketId,
+    'bookedHours': bookedHours,
+    'airportPickup': airportPickup,
+    'airportTerminal': airportTerminal,
+    'flightNumber': flightNumber,
+    'meetAndGreet': meetAndGreet,
+    'meetAndGreetName': meetAndGreetName,
+    'boosterSeat': boosterSeat,
+    'note': note,
+    'fareBreakdown': [
+      for (final item in fareBreakdown)
+        FareBreakdownItemModel.fromEntity(item).toJson(),
+    ],
+    'fareDetails': switch (fareDetails) {
+      final d? => FareDetailsModel.fromEntity(d).toJson(),
+      null => null,
+    },
+    'cardScheme': cardScheme?.apiValue,
+    'maskedCard': maskedCard,
+    'paymentStatus': paymentStatus?.apiKey,
+    'transactionStatus': transactionStatus?.name,
+    'tipStatus': tipStatus?.name,
+    'cancelledBy': cancelledBy?.name,
+    'refundStatus': refundStatus?.apiKey,
+    'cancellationCharges': cancellationCharges,
+    'cancelledAt': cancelledAt?.toUtc().toIso8601String(),
+    'cancellationReason': cancellationReason,
+    'refundAmount': refundAmount,
+    'refundPercentage': refundPercentage,
+    'cancellationChargesPercentage': cancellationChargesPercentage,
+    'holdReleased': holdReleased,
   };
 }

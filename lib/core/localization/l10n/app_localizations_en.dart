@@ -412,6 +412,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kTripDetails => 'Trip Details';
 
   @override
+  String get kBookingId => 'Booking ID';
+
+  @override
   String get kCancelRide => 'Cancel Ride';
 
   @override
@@ -507,7 +510,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String kTripDurationDistance(int minutes, String distance) {
-    return '$minutes min - $distance Km';
+    return '$minutes min - $distance km';
   }
 
   @override
@@ -802,6 +805,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kEstimatingFare => 'Estimating fare…';
 
   @override
+  String get kFareUnavailable =>
+      'We couldn\'t get a price for this ride. We\'re trying again. Please wait a moment or choose another vehicle.';
+
+  @override
+  String get kFareBreakdown => 'Fare Breakdown';
+
+  @override
+  String get kCancellationChargesTitle => 'Cancellation Charges';
+
+  @override
+  String get kTotal => 'Total';
+
+  @override
+  String get kSubtotal => 'Subtotal';
+
+  @override
+  String get kBaseFare => 'Base fare';
+
+  @override
+  String get kDistanceFare => 'Distance fare';
+
+  @override
+  String get kMinimumFare => 'Minimum fare';
+
+  @override
+  String get kHourlyFare => 'Hourly fare';
+
+  @override
+  String get kAirportFee => 'Airport fee';
+
+  @override
+  String get kWaitingCharges => 'Waiting charges';
+
+  @override
+  String get kCouponDiscount => 'Coupon discount';
+
+  @override
+  String get kReferralDiscount => 'Referral discount';
+
+  @override
+  String get kCancellationCharges => 'Cancellation charges';
+
+  @override
   String get kBookNow => 'Book Now';
 
   @override
@@ -915,6 +961,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kMyLocation => 'My location';
 
   @override
+  String get kRecenterMap => 'Re-center map';
+
+  @override
   String get kLocationPermissionMessage =>
       'Allow location access so we can set your pickup to where you are.';
 
@@ -1001,5 +1050,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kCustomerName => 'Customer name';
 
   @override
+  String get kNotesTitle => 'Notes';
+
+  @override
   String get kNotes => 'Add a note for your driver (optional)';
+
+  @override
+  String get kPaymentStatus => 'Payment status';
+
+  @override
+  String get kPaymentOnHold => 'On hold';
+
+  @override
+  String get kPaymentPaid => 'Paid';
+
+  @override
+  String get kPaymentPending => 'Pending';
+
+  @override
+  String get kPaymentFailed => 'Failed';
+
+  @override
+  String get kDriverTip => 'Driver tip';
+
+  @override
+  String get kNoTip => 'No tip';
+
+  @override
+  String get kRefund => 'Refund';
+
+  @override
+  String get kNoRefund => 'No refund';
+
+  @override
+  String get kFullRefund => 'Full refund';
+
+  @override
+  String get kPartialRefund => 'Partial refund';
+
+  @override
+  String get kCancellationFeeCharged => 'Cancellation fee charged';
+
+  @override
+  String get kCancelledBy => 'Cancelled by';
+
+  @override
+  String get kCancelledOn => 'Cancelled on';
+
+  @override
+  String get kCancellationReason => 'Reason';
+
+  @override
+  String get kRefundAmount => 'Refund amount';
+
+  @override
+  String kPercentOfFare(num percent) {
+    final intl.NumberFormat percentNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String percentString = percentNumberFormat.format(percent);
+
+    return '$percentString% of fare';
+  }
+
+  @override
+  String get kHoldReleased => 'Card hold released';
+
+  @override
+  String get kHoldReleasedMessage =>
+      'The amount held on your card was released. Your bank may take a few days to show it.';
+
+  @override
+  String kCancellationFeeChargedAmount(String amount) {
+    return 'A cancellation fee of $amount was charged.';
+  }
+
+  @override
+  String get kCancellationFeeUnpaid => 'Cancellation fee unpaid';
+
+  @override
+  String get kCancellationFeeUnpaidMessage =>
+      'We couldn\'t charge the cancellation fee to your card. Please check your payment method.';
+
+  @override
+  String get kCancelledByYou => 'You';
+
+  @override
+  String get kCancelledByDriver => 'Driver';
+
+  @override
+  String get kCancelledBySupport => 'Lux Enroute support';
+
+  @override
+  String get kCancelledBySystem => 'Automatically (no driver available)';
 }

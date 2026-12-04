@@ -1,3 +1,4 @@
+import '../../generated/assets.gen.dart';
 import '../localization/l10n/app_localizations.dart';
 
 /// Card network of a saved card (`cardScheme` in the cards API).
@@ -28,7 +29,7 @@ enum CardScheme {
   static final _nonLetters = RegExp('[^a-z]');
 }
 
-/// UI text for [CardScheme].
+/// UI text and logo for [CardScheme].
 extension CardSchemeX on CardScheme {
   /// "Visa", "Mastercard", "American Express", "Discover", "Card".
   String label(AppLocalizations l10n) => switch (this) {
@@ -37,5 +38,15 @@ extension CardSchemeX on CardScheme {
     CardScheme.amex => l10n.kCardSchemeAmex,
     CardScheme.discover => l10n.kCardSchemeDiscover,
     CardScheme.other => l10n.kCardSchemeOther,
+  };
+
+  /// Network logo asset; the generic card image when there is no logo for
+  /// this network (amex, discover, other).
+  String get logoPath => switch (this) {
+    CardScheme.visa => Assets.images.visaCard.path,
+    CardScheme.mastercard => Assets.images.masterCard.path,
+    CardScheme.amex ||
+    CardScheme.discover ||
+    CardScheme.other => Assets.svgs.card.path,
   };
 }

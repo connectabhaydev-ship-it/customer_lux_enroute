@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
 
-/// The card a booking is charged to and the payment's progress. Status
-/// values are kept as sent: the API doc doesn't list them.
+/// The card a booking is charged to and the payment's progress. Each status
+/// is null when missing or unknown.
 @immutable
 class BookingPayment extends Equatable {
   const BookingPayment({
@@ -30,7 +30,7 @@ class BookingPayment extends Equatable {
   final String? nameOnCard;
   final int? expiryMonth;
 
-  /// Two digits here (`30`).
+  /// Sent as a string; four digits (`"2030"`) in `POST /api/booking`.
   final int? expiryYear;
 
   /// Stripe payment method and payment intent (`servicePaymentId`).
@@ -38,12 +38,14 @@ class BookingPayment extends Equatable {
   final String? servicePaymentId;
   final String? stripeId;
 
-  /// e.g. `hold`.
-  final String? paymentStatus;
+  /// The card hold (`paymentStatus`).
+  final PaymentStatus? paymentStatus;
 
-  /// e.g. `pending`.
-  final String? transactionStatus;
-  final String? transactionStatusForTip;
+  /// Whether the fare or cancellation fee is settled.
+  final TransactionStatus? transactionStatus;
+
+  /// The tip's payment (`transactionStatusForTip`).
+  final TipStatus? transactionStatusForTip;
 
   @override
   List<Object?> get props => [

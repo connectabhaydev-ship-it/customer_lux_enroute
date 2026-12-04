@@ -37,7 +37,15 @@ class BookingUseCase {
     required BookingTimeFilter time,
     required int offset,
     required int limit,
-  }) => _repository.getBookings(time: time, offset: offset, limit: limit);
+    BookingSortBy? sortBy,
+    SortOrder? sortOrder,
+  }) => _repository.getBookings(
+    time: time,
+    offset: offset,
+    limit: limit,
+    sortBy: sortBy,
+    sortOrder: sortOrder,
+  );
 
   Future<Either<Exception, CancellationQuote>> getCancellationQuote(
     String bookingId,

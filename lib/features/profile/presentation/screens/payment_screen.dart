@@ -142,9 +142,7 @@ class _CardTile extends StatelessWidget {
       key: ProfileWidgetKeys.paymentCardTile(card.id),
       shape: AppTileShape.card,
       leadingSize: AppSizes.menuIconBox,
-      // TODO(icon): card network logos (visa, mastercard, amex, discover,
-      // other), picked by card.scheme.
-      leading: const AppIconBox(child: SizedBox.shrink()),
+      leading: AppIconBox(child: UniversalImage(path: card.scheme.logoPath)),
       title: card.title(l10n),
       subtitle: card.maskedLabel,
       trailing: PressableContainer(

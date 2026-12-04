@@ -1,0 +1,170 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
+import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/localization/l10n/app_localizations.dart';
+import '../../../../core/utils/utils.dart';
+import '../../../../core/widget_keys/widget_keys.dart';
+import '../../../../core/widgets/widgets.dart';
+import '../../domain/entities/trip_entity.dart';
+import 'trip_section.dart';
+
+/// Trip Details' "Payment" section: the card, then only the statuses that
+/// apply to the trip's stage. Upcoming → the card hold. Completed → the
+/// fare's payment and the tip (hidden while pending). Cancelled → the
+/// refund (badge) and amount; with a fee, whether it was collected (badge;
+/// the fee has its own section), then a banner: hold
+/// released, or fee unpaid. Nothing
+/// shows when there is no card, no status and no banner.
+class TripPaymentDetails extends StatelessWidget {
+  const TripPaymentDetails({required this.trip, super.key});
+
+  final TripEntity trip;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = context.text;
+    final card = trip.maskedCard;
+    final scheme = trip.cardScheme ?? CardScheme.other;
+    final rows = _rows(l10n);
+    final banner = _banner(l10n);
+    if ((card == null || card.isEmpty) && rows.isEmpty && banner == null) {
+      return const SizedBox.shrink();
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSpacing.vGapLg,
+        Text(l10n.kPayment, style: text.titleMedium),
+        if (card != null && card.isNotEmpty) ...[
+          AppSpacing.vGapMd,
+          AppTile(
+            key: TripHistoryWidgetKeys.detailsPaymentCardTile,
+            shape: AppTileShape.card,
+            leadingSize: AppSizes.menuIconBox,
+            leading: AppIconBox(child: UniversalImage(path: scheme.logoPath)),
+            title: scheme.label(l10n),
+            subtitle: card,
+          ),
+        ],
+        if (rows.isNotEmpty) ...[
+          AppSpacing.vGapMd,
+          TripSection(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final row in rows) ...[
+                  row,
+                  if (row != rows.last) AppSpacing.vGapSmd,
+                ],
+              ],
+            ),
+          ),
+        ],
+        if (banner != null) ...[AppSpacing.vGapMd, banner],
+      ],
+    );
+  }
+
+  /// Cancelled trips only: the fee couldn't be charged, or the hold was
+  /// released with nothing charged.
+  Widget? _banner(AppLocalizations l10n) {
+    if (trip.status != TripStatus.cancelled) return null;
+    final feeCharged = trip.refundStatus == RefundStatus.feeCharged;
+    if (feeCharged && trip.transactionStatus == TransactionStatus.failure) {
+      return AppInfoBanner(
+        key: TripHistoryWidgetKeys.detailsFeeUnpaidBanner,
+        tone: AppTone.error,
+        title: l10n.kCancellationFeeUnpaid,
+        message: l10n.kCancellationFeeUnpaidMessage,
+      );
+    }
+    if (!feeCharged &&
+        (trip.holdReleased || trip.refundStatus == RefundStatus.refunded)) {
+      return AppInfoBanner(
+        key: TripHistoryWidgetKeys.detailsHoldReleasedBanner,
+        tone: AppTone.success,
+        title: l10n.kHoldReleased,
+        message: l10n.kHoldReleasedMessage,
+      );
+    }
+    return null;
+  }
+
+  List<Widget> _rows(AppLocalizations l10n) {
+    final settled = trip.transactionStatus;
+    final settledRow = settled == null
+        ? null
+        : _row(
+            TripHistoryWidgetKeys.detailsPaymentStatusRow,
+            l10n.kPaymentStatus,
+            settled.label(l10n),
+          );
+    return switch (trip.status) {
+      TripStatus.completed => [
+        ?settledRow,
+        if (trip.tipStatus case final tip? when tip != TipStatus.pending)
+          _row(
+            TripHistoryWidgetKeys.detailsTipRow,
+            l10n.kDriverTip,
+            tip.label(l10n),
+          ),
+      ],
+      TripStatus.cancelled => [
+        if (trip.refundStatus case final refund?
+            when refund != RefundStatus.noRefund)
+          _row(
+            TripHistoryWidgetKeys.detailsRefundRow,
+            l10n.kRefund,
+            refund.label(l10n, refundAmount: trip.refundAmount),
+            tone: refund.tone,
+          ),
+        // A fee-free cancellation only released the hold (nothing was
+        // charged), so the banner says it all; no "refund amount" row.
+        if (trip.refundAmount case final amount?
+            when amount > 0 && trip.refundStatus == RefundStatus.feeCharged)
+          _row(
+            TripHistoryWidgetKeys.detailsRefundAmountRow,
+            l10n.kRefundAmount,
+            CurrencyUtils.format(amount, currencyCode: trip.currencyCode),
+            note: _percentNote(l10n, trip.refundPercentage),
+          ),
+        if (trip.refundStatus == RefundStatus.feeCharged && settled != null)
+          _row(
+            TripHistoryWidgetKeys.detailsPaymentStatusRow,
+            l10n.kPaymentStatus,
+            settled.label(l10n),
+            tone: settled.tone,
+          ),
+      ],
+      _ => [
+        if (trip.paymentStatus case final hold?)
+          _row(
+            TripHistoryWidgetKeys.detailsPaymentStatusRow,
+            l10n.kPaymentStatus,
+            hold.label(l10n),
+          ),
+      ],
+    };
+  }
+
+  static Widget _row(
+    Key key,
+    String label,
+    String value, {
+    String? note,
+    AppTone? tone,
+  }) => AppDetailRow(
+    key: key,
+    label: label,
+    value: value,
+    note: note,
+    valueTone: tone,
+  );
+
+  /// "25% of fare", or null without a share.
+  static String? _percentNote(AppLocalizations l10n, num? percent) =>
+      percent != null && percent > 0 ? l10n.kPercentOfFare(percent) : null;
+}

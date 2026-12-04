@@ -149,10 +149,11 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
                     child: LayoutBuilder(
                       builder: (context, constraints) => Stack(
                         children: [
-                          // Floating back (left) and focus (right) buttons over
-                          // the map, just above the sheet (as on Choose on
-                          // map); they slide out of view when the sheet opens
-                          // fully.
+                          // Floating back (left) and re-center (right) buttons
+                          // over the map, just above the sheet (as on Choose
+                          // on map); they slide out of view when the sheet
+                          // opens fully. Re-center moves the camera back onto
+                          // the route / pins without changing them.
                           ValueListenableBuilder<double>(
                             valueListenable: _sheetExtent,
                             builder: (context, extent, child) => Positioned(
@@ -170,13 +171,9 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
                                   key: BookingWidgetKeys.backButton,
                                   onTap: () => context.pop(),
                                 ),
-                                MapFocusButton(
+                                MapFocusButton.recenter(
                                   onTap: () => unawaited(
-                                    _mapKey.currentState?.focusOn(
-                                      context
-                                          .read<BookingRequestCubit>()
-                                          .myLocation,
-                                    ),
+                                    _mapKey.currentState?.recenter(),
                                   ),
                                 ),
                               ],
@@ -214,6 +211,21 @@ class _RouteMap extends StatelessWidget {
   const _RouteMap({required this.mapKey});
 
   final GlobalKey<AppMapState> mapKey;
+
+  /// The map's free strip: below the type switch, above the resting sheet.
+  /// The sheet rests at a fraction of the space under the switch (not of the
+  /// whole screen), so its height is measured from there; otherwise the
+  /// camera fits a far smaller strip and the pins look too close together.
+  static EdgeInsets _padding(BuildContext context, BoxConstraints constraints) {
+    final top =
+        MediaQuery.paddingOf(context).top +
+        AppSpacing.screenWithVertical.vertical +
+        AppSizes.minTouchTarget;
+    return EdgeInsets.only(
+      top: top,
+      bottom: (constraints.maxHeight - top) * AppSizes.draggableSheetInitial,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -263,14 +275,7 @@ class _RouteMap extends StatelessWidget {
                     ],
                   ],
                   route: state.route,
-                  padding: EdgeInsets.only(
-                    top:
-                        MediaQuery.paddingOf(context).top +
-                        AppSizes.buttonHeightLg +
-                        AppSpacing.lg,
-                    bottom:
-                        constraints.maxHeight * AppSizes.draggableSheetInitial,
-                  ),
+                  padding: _padding(context, constraints),
                 ),
               );
             },
@@ -334,25 +339,14 @@ class _FormSheet extends StatelessWidget {
             AppSpacing.vGapSmd,
             AppAnimatedSwitcher(
               child: state.type.isHourly
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AppSelectField(
-                          key: BookingWidgetKeys.hoursField,
-                          hintText: l10n.kSelectHours,
-                          value: _hoursLabel(context, state.bookedHours),
-                          contentPadding: AppSpacing.inputLg,
-                          validator: AppValidators.bookingHours,
-                          autovalidateMode: _autovalidate(state),
-                          onTap: () => _pickHours(context),
-                        ),
-                        AppSpacing.vGapSmd,
-                        AppInfoBanner(
-                          key: BookingWidgetKeys.hourlyChargeBanner,
-                          title: l10n.kHourlyChargeTitle,
-                          message: l10n.kHourlyChargeMessage,
-                        ),
-                      ],
+                  ? AppSelectField(
+                      key: BookingWidgetKeys.hoursField,
+                      hintText: l10n.kSelectHours,
+                      value: _hoursLabel(context, state.bookedHours),
+                      contentPadding: AppSpacing.inputLg,
+                      validator: AppValidators.bookingHours,
+                      autovalidateMode: _autovalidate(state),
+                      onTap: () => _pickHours(context),
                     )
                   : CustomFormField(
                       key: BookingWidgetKeys.dropOffField,
@@ -377,6 +371,29 @@ class _FormSheet extends StatelessWidget {
               validator: AppValidators.pickupTime,
               autovalidateMode: _autovalidate(state),
               onTap: () => _pickDateTime(context),
+            ),
+            // Hourly note sits after the last field, with the same gap
+            // the fields use between each other.
+            AnimatedSize(
+              duration: AppMotion.normal,
+              curve: AppMotion.standard,
+              alignment: Alignment.topCenter,
+              child: state.type.isHourly
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AppSpacing.vGapSmd,
+                        AppInfoBanner(
+                          key: BookingWidgetKeys.hourlyChargeBanner,
+                          title: l10n.kHourlyChargeTitle,
+                          message: l10n.kHourlyChargeMessage,
+                          // Text starts where the field text starts.
+                          padding: AppSpacing.allLg,
+                          borderRadius: AppRadius.dialog,
+                        ),
+                      ],
+                    )
+                  : const SizedBox.shrink(),
             ),
             // Checkbox rows carry their own touch-target slack, so a
             // small gap on both sides keeps the spacing even.

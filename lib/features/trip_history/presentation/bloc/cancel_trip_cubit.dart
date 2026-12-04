@@ -2,18 +2,25 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/network/network.dart';
 import '../../../../core/services/logger_service/logger_service.dart';
+import '../../../booking/domain/use_cases/booking_updates_use_case.dart';
 import '../../../booking/domain/use_cases/booking_use_case.dart';
 import 'cancel_trip_state.dart';
 
 /// Cancel Ride: `GET /api/booking/cancel` (charges preview, shown as the
-/// server words it), then `POST /api/booking/cancel`.
+/// server words it), then `POST /api/booking/cancel`. The cancelled booking
+/// is published on [BookingUpdatesUseCase], so Trip History moves it from
+/// Upcoming to the top of Past without reloading.
 // cache: off — the charges depend on the time left before pickup
 class CancelTripCubit extends Cubit<CancelTripState> {
-  CancelTripCubit({required BookingUseCase bookingUseCase})
-    : _bookings = bookingUseCase,
-      super(const CancelTripState());
+  CancelTripCubit({
+    required BookingUseCase bookingUseCase,
+    required BookingUpdatesUseCase bookingUpdates,
+  }) : _bookings = bookingUseCase,
+       _updates = bookingUpdates,
+       super(const CancelTripState());
 
   final BookingUseCase _bookings;
+  final BookingUpdatesUseCase _updates;
 
   /// Loads the preview; on failure the screen keeps its own wording.
   Future<void> loadQuote(String bookingId) async {
@@ -42,13 +49,16 @@ class CancelTripCubit extends Cubit<CancelTripState> {
           errorMessage: e is RequestCancelledException ? null : e.toString(),
         ),
       ),
-      (result) => emit(
-        state.copyWith(
-          cancelStatus: ApiStatus.success,
-          booking: result.booking,
-          successMessage: result.message,
-        ),
-      ),
+      (result) {
+        _updates.publish(result.booking);
+        emit(
+          state.copyWith(
+            cancelStatus: ApiStatus.success,
+            booking: result.booking,
+            successMessage: result.message,
+          ),
+        );
+      },
     );
   }
 

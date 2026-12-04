@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
 import 'fare_breakdown_item.dart';
+import 'fare_details.dart';
 
 /// A booking's money and metering: the estimate made at booking, the
 /// payable fare after the ride, waiting, extras and the tip.
@@ -27,6 +28,7 @@ class BookingFare extends Equatable {
     this.waitingStartFcmSent = false,
     this.tipForDriver,
     this.isTipIncluded = false,
+    this.details,
   });
 
   /// Held on the card at booking (`estimatedAmount`).
@@ -58,6 +60,9 @@ class BookingFare extends Equatable {
   final num? tipForDriver;
   final bool isTipIncluded;
 
+  /// The itemised fare (`fareBreakdown`); null when not sent.
+  final FareDetails? details;
+
   @override
   List<Object?> get props => [
     estimatedAmount,
@@ -79,5 +84,6 @@ class BookingFare extends Equatable {
     waitingStartFcmSent,
     tipForDriver,
     isTipIncluded,
+    details,
   ];
 }

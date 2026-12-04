@@ -95,11 +95,8 @@ class _ScheduleCard extends StatelessWidget {
                   children: [
                     for (final at in state.slots) ...[
                       if (at != state.slots.first) AppSpacing.hGapSmd,
-                      AppChip(
-                        key: BookingWidgetKeys.pickupTimeSlot(
-                          DateTimeUtils.format(at, 'HH:mm'),
-                        ),
-                        label: _slotTime(at),
+                      _TimeSlotChip(
+                        at: at,
                         selected: at == selected,
                         onTap: () => cubit.selectSlot(at),
                       ),
@@ -143,6 +140,68 @@ class _ScheduleCard extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+/// A time slot chip that scrolls itself into view of the slot row when it is
+/// the selected one: on open (jump) and when the selection changes (animated).
+class _TimeSlotChip extends StatefulWidget {
+  const _TimeSlotChip({
+    required this.at,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final DateTime at;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  State<_TimeSlotChip> createState() => _TimeSlotChipState();
+}
+
+class _TimeSlotChipState extends State<_TimeSlotChip> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.selected) _reveal(animate: false);
+  }
+
+  @override
+  void didUpdateWidget(_TimeSlotChip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.selected && (!oldWidget.selected || oldWidget.at != widget.at)) {
+      _reveal(animate: true);
+    }
+  }
+
+  /// Centres this chip in the horizontal slot row only (not the page).
+  void _reveal({required bool animate}) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final box = context.findRenderObject();
+      final scrollable = Scrollable.maybeOf(context);
+      if (box == null || scrollable == null) return;
+      final reduceMotion = MediaQuery.disableAnimationsOf(context);
+      scrollable.position.ensureVisible(
+        box,
+        alignment: 0.5,
+        duration: animate && !reduceMotion ? AppMotion.normal : Duration.zero,
+        curve: AppMotion.standard,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppChip(
+      key: BookingWidgetKeys.pickupTimeSlot(
+        DateTimeUtils.format(widget.at, 'HH:mm'),
+      ),
+      label: _slotTime(widget.at),
+      selected: widget.selected,
+      onTap: widget.onTap,
     );
   }
 }

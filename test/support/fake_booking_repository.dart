@@ -36,6 +36,12 @@ class FakeBookingRepository implements BookingRepository {
 
   /// What [getBookings] returns for each filter (none = empty list).
   final Map<BookingTimeFilter, List<BookingEntity>> bookings = {};
+
+  /// The filters [getBookings] was called with, in order.
+  final List<BookingTimeFilter> bookingCalls = [];
+
+  /// The `sortBy` / `sortOrder` sent per `time`.
+  final Map<BookingTimeFilter, (BookingSortBy?, SortOrder?)> bookingSorts = {};
   Exception? failure;
 
   /// Calls to [getBookingWindow].
@@ -88,7 +94,11 @@ class FakeBookingRepository implements BookingRepository {
     required BookingTimeFilter time,
     required int offset,
     required int limit,
+    BookingSortBy? sortBy,
+    SortOrder? sortOrder,
   }) => _run(() {
+    bookingCalls.add(time);
+    bookingSorts[time] = (sortBy, sortOrder);
     final list = bookings[time] ?? const <BookingEntity>[];
     return (bookings: list, totalCount: list.length);
   });
@@ -103,7 +113,11 @@ class FakeBookingRepository implements BookingRepository {
   cancelBooking(String bookingId) => _run(() {
     cancelled.add(bookingId);
     return (
-      booking: BookingEntity(id: bookingId, status: BookingStatus.cancelled),
+      booking: BookingEntity(
+        id: bookingId,
+        status: BookingStatus.cancelled,
+        scheduledAt: DateTime(2026, 12, 10, 9),
+      ),
       message: '',
     );
   });

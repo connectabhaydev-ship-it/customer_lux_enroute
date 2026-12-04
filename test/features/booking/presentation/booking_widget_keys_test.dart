@@ -48,7 +48,7 @@ void main() {
         BookingWidgetKeys.map,
         BookingWidgetKeys.typeControl,
         BookingWidgetKeys.backButton,
-        CommonWidgetKeys.mapFocusButton,
+        CommonWidgetKeys.mapRecenterButton,
         CommonWidgetKeys.draggableSheet,
         BookingWidgetKeys.whereToText,
         BookingWidgetKeys.pickupField,
@@ -308,6 +308,12 @@ void main() {
       BookingWidgetKeys.rideSummaryFlightNumberRow,
       BookingWidgetKeys.rideSummaryMeetAndGreetRow,
       BookingWidgetKeys.rideSummaryBoosterSeatRow,
+      BookingWidgetKeys.rideSummaryFareRow('baseFare'),
+      BookingWidgetKeys.rideSummaryFareRow('meetAndGreetService'),
+      BookingWidgetKeys.rideSummaryFareRow('distance'),
+      BookingWidgetKeys.rideSummaryFareSubtotalRow,
+      BookingWidgetKeys.rideSummaryFareRow('couponDiscount'),
+      BookingWidgetKeys.rideSummaryFareTotalRow,
       BookingWidgetKeys.rideSummaryAddCardLink,
       BookingWidgetKeys.rideSummaryCardTile('fake-card'),
       BookingWidgetKeys.rideSummaryContinueButton,
@@ -317,7 +323,32 @@ void main() {
     expect(find.text('Test User'), findsOneWidget);
     expect(find.text('T4'), findsOneWidget);
     expect(find.text('AA100'), findsOneWidget);
-    expect(find.text(r'$80'), findsOneWidget);
+    Finder within(Key key, String text) =>
+        find.descendant(of: find.byKey(key), matching: find.text(text));
+    expect(within(BookingWidgetKeys.rideSummaryVehicleRow, r'$80'), findsOne);
+    expect(
+      within(BookingWidgetKeys.rideSummaryFareRow('baseFare'), r'$20'),
+      findsOne,
+    );
+    expect(
+      within(
+        BookingWidgetKeys.rideSummaryFareRow('meetAndGreetService'),
+        'Included with SUV',
+      ),
+      findsOne,
+    );
+    expect(
+      within(BookingWidgetKeys.rideSummaryFareSubtotalRow, r'$90'),
+      findsOne,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(BookingWidgetKeys.rideSummaryFareRow('couponDiscount')),
+        matching: find.textContaining(RegExp(r'^-.*10')),
+      ),
+      findsOne,
+    );
+    expect(within(BookingWidgetKeys.rideSummaryFareTotalRow, r'$80'), findsOne);
     final cubit = BlocProvider.of<RideSummaryCubit>(
       tester.element(find.byKey(BookingWidgetKeys.rideSummaryNameField)),
     );
@@ -364,6 +395,10 @@ void main() {
       find.byKey(BookingWidgetKeys.rideSummaryBoosterSeatRow),
       findsNothing,
     );
+    // No meet & greet → no Customer Details title or sign-name field.
+    expect(find.text('Customer Details'), findsNothing);
+    expect(find.byKey(BookingWidgetKeys.rideSummaryNameField), findsNothing);
+    expect(find.text('Notes'), findsOneWidget);
   });
 
   testWidgets('Booking confirmation keys are wired', (tester) async {

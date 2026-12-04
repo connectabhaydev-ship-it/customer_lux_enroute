@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-03 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-04 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**250 keys** · 20 of them are key builders that end with an id (shown as `<id>`).
+**278 keys** · 22 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,34 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | added | `common_map_recenterButton` | Common | Map focus button | Re-centre the map on its route / pins (default) | `MapFocusButton.recenter` | tap | `CommonWidgetKeys.mapRecenterButton` | `lib/core/widgets/maps/map_focus_button.dart` |
+| 2026-12-04 | added | `booking_rideSummary_fareRow_<fareType>` | Booking | Ride Summary | Fare breakdown line, by its charge key | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareRow(String fareType)` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-04 | added | `booking_rideSummary_fareSubtotalRow` | Booking | Ride Summary | Subtotal (only when there are discounts) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareSubtotalRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-04 | added | `booking_rideSummary_fareTotalRow` | Booking | Ride Summary | Fare total | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareTotalRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_bookingIdRow` | Trip History | Trip Details | Booking code line | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsBookingIdRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_hoursRow` | Trip History | Trip Details | Booked hours line (hourly rides) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsHoursRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_terminalRow` | Trip History | Trip Details | Airport terminal line (airport pickup) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsTerminalRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_flightNumberRow` | Trip History | Trip Details | Flight number line (airport pickup) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsFlightNumberRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_meetAndGreetRow` | Trip History | Trip Details | Meet & greet line (when chosen) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsMeetAndGreetRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_meetAndGreetNameRow` | Trip History | Trip Details | Meet & greet sign name line | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsMeetAndGreetNameRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_boosterSeatRow` | Trip History | Trip Details | Kids booster seat line (when chosen) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsBoosterSeatRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_notesText` | Trip History | Trip Details | Rider notes (when sent) | `Text` | read | `TripHistoryWidgetKeys.detailsNotesText` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_fareRow_<fareType>` | Trip History | Trip Details | Fare line by fare type | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsFareRow(String fareType)` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_fareSubtotalRow` | Trip History | Trip Details | Fare subtotal (only with discounts) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsFareSubtotalRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_fareTotalRow` | Trip History | Trip Details | Fare total | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsFareTotalRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_paymentCardTile` | Trip History | Trip Details | Card the ride is paid with | `AppTile` | read | `TripHistoryWidgetKeys.detailsPaymentCardTile` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_cancelledByRow` | Trip History | Trip Details | Who cancelled (cancelled trips) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsCancelledByRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_paymentStatusRow` | Trip History | Trip Details | Payment status (card hold, fare or fee) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsPaymentStatusRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_tipRow` | Trip History | Trip Details | Driver tip status (completed trips) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsTipRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_refundRow` | Trip History | Trip Details | Refund (cancelled trips) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsRefundRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_cancellationChargesRow` | Trip History | Trip Details | Cancellation fee amount (Cancellation Charges section) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsCancellationChargesRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_noCancellationChargeText` | Trip History | Trip Details | "No cancellation charge" (cancelled, no fee) | `Text` | read | `TripHistoryWidgetKeys.detailsNoCancellationChargeText` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_cancelledAtRow` | Trip History | Trip Details | When the trip was cancelled | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsCancelledAtRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_cancellationReasonRow` | Trip History | Trip Details | Cancellation reason | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsCancellationReasonRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_refundAmountRow` | Trip History | Trip Details | Amount refunded (cancelled trips) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsRefundAmountRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_holdReleasedBanner` | Trip History | Trip Details | "Card hold released" notice (cancelled, no fee) | `AppInfoBanner` | read | `TripHistoryWidgetKeys.detailsHoldReleasedBanner` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_feeUnpaidBanner` | Trip History | Trip Details | "Cancellation fee unpaid" notice (fee charge failed) | `AppInfoBanner` | read | `TripHistoryWidgetKeys.detailsFeeUnpaidBanner` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_cancelRide_viewDetailsButton` | Trip History | Cancel Ride / Cancelled Ride | "View trip details" (cancelled view; payment / refund) | `AppButton` | tap | `TripHistoryWidgetKeys.cancelViewDetailsButton` | `lib/features/trip_history/presentation/screens/cancel_trip_screen.dart` |
 | 2026-12-03 | added | `common_map_focusButton` | Common | Map focus button | Centre the map on my location (default) | `MapFocusButton` | tap | `CommonWidgetKeys.mapFocusButton` | `lib/core/widgets/maps/map_focus_button.dart` |
 | 2026-12-03 | added | `common_optionSheet_page` | Common | Option sheet | Sheet root (title + options; a screen passes each option's key) | `AppOptionSheet` | wait | `CommonWidgetKeys.optionSheet` | `lib/core/widgets/bottom_sheets/app_option_sheet.dart` |
 | 2026-12-03 | added | `common_optionSheet_titleText` | Common | Option sheet | Sheet title | `Text` | read | `CommonWidgetKeys.optionSheetTitle` | `lib/core/widgets/bottom_sheets/app_option_sheet.dart` |
@@ -250,6 +278,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Centre the map on my location (default) | `MapFocusButton` | tap | `common_map_focusButton` | `CommonWidgetKeys.mapFocusButton` |
+| Re-centre the map on its route / pins (default) | `MapFocusButton.recenter` | tap | `common_map_recenterButton` | `CommonWidgetKeys.mapRecenterButton` |
 
 ### More menu
 
@@ -585,6 +614,9 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Flight number line (airport pickup) | `AppDetailRow` | read | `booking_rideSummary_flightNumberRow` | `BookingWidgetKeys.rideSummaryFlightNumberRow` |
 | "Meet & Greet Service" line (when chosen) | `AppDetailRow` | read | `booking_rideSummary_meetAndGreetRow` | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` |
 | "Kids Booster Seat" line (when chosen) | `AppDetailRow` | read | `booking_rideSummary_boosterSeatRow` | `BookingWidgetKeys.rideSummaryBoosterSeatRow` |
+| Fare breakdown line, by its charge key | `AppDetailRow` | read | `booking_rideSummary_fareRow_<fareType>` | `BookingWidgetKeys.rideSummaryFareRow(String fareType)` |
+| Subtotal (only when there are discounts) | `AppDetailRow` | read | `booking_rideSummary_fareSubtotalRow` | `BookingWidgetKeys.rideSummaryFareSubtotalRow` |
+| Fare total | `AppDetailRow` | read | `booking_rideSummary_fareTotalRow` | `BookingWidgetKeys.rideSummaryFareTotalRow` |
 | "Add card" (opens Add Card) | `AppTextLink` | tap | `booking_rideSummary_addCardLink` | `BookingWidgetKeys.rideSummaryAddCardLink` |
 | Saved card row (tap selects it; radio on the end) | `AppTile` | tap | `booking_rideSummary_cardTile_<cardId>` | `BookingWidgetKeys.rideSummaryCardTile(String cardId)` |
 | Continue (creates the booking) | `AppButton` | tap | `booking_rideSummary_continueButton` | `BookingWidgetKeys.rideSummaryContinueButton` |
@@ -773,6 +805,29 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Trip status ("Driver assigned") | `TripStatusLabel` | read | `tripHistory_tripDetails_statusLabel` | `TripHistoryWidgetKeys.detailsStatusLabel` |
 | Vehicle type, time, distance and fare | `TripVehicleRow` | read | `tripHistory_tripDetails_vehicleRow` | `TripHistoryWidgetKeys.detailsVehicleRow` |
 | Pickup / drop-off | `TripRouteBox` | read | `tripHistory_tripDetails_routeBox` | `TripHistoryWidgetKeys.detailsRouteBox` |
+| Booking code line | `AppDetailRow` | read | `tripHistory_tripDetails_bookingIdRow` | `TripHistoryWidgetKeys.detailsBookingIdRow` |
+| Booked hours line (hourly rides) | `AppDetailRow` | read | `tripHistory_tripDetails_hoursRow` | `TripHistoryWidgetKeys.detailsHoursRow` |
+| Airport terminal line (airport pickup) | `AppDetailRow` | read | `tripHistory_tripDetails_terminalRow` | `TripHistoryWidgetKeys.detailsTerminalRow` |
+| Flight number line (airport pickup) | `AppDetailRow` | read | `tripHistory_tripDetails_flightNumberRow` | `TripHistoryWidgetKeys.detailsFlightNumberRow` |
+| Meet & greet line (when chosen) | `AppDetailRow` | read | `tripHistory_tripDetails_meetAndGreetRow` | `TripHistoryWidgetKeys.detailsMeetAndGreetRow` |
+| Meet & greet sign name line | `AppDetailRow` | read | `tripHistory_tripDetails_meetAndGreetNameRow` | `TripHistoryWidgetKeys.detailsMeetAndGreetNameRow` |
+| Kids booster seat line (when chosen) | `AppDetailRow` | read | `tripHistory_tripDetails_boosterSeatRow` | `TripHistoryWidgetKeys.detailsBoosterSeatRow` |
+| Rider notes (when sent) | `Text` | read | `tripHistory_tripDetails_notesText` | `TripHistoryWidgetKeys.detailsNotesText` |
+| Fare line by fare type | `AppDetailRow` | read | `tripHistory_tripDetails_fareRow_<fareType>` | `TripHistoryWidgetKeys.detailsFareRow(String fareType)` |
+| Fare subtotal (only with discounts) | `AppDetailRow` | read | `tripHistory_tripDetails_fareSubtotalRow` | `TripHistoryWidgetKeys.detailsFareSubtotalRow` |
+| Fare total | `AppDetailRow` | read | `tripHistory_tripDetails_fareTotalRow` | `TripHistoryWidgetKeys.detailsFareTotalRow` |
+| Card the ride is paid with | `AppTile` | read | `tripHistory_tripDetails_paymentCardTile` | `TripHistoryWidgetKeys.detailsPaymentCardTile` |
+| Who cancelled (cancelled trips) | `AppDetailRow` | read | `tripHistory_tripDetails_cancelledByRow` | `TripHistoryWidgetKeys.detailsCancelledByRow` |
+| Payment status (card hold, fare or fee) | `AppDetailRow` | read | `tripHistory_tripDetails_paymentStatusRow` | `TripHistoryWidgetKeys.detailsPaymentStatusRow` |
+| Driver tip status (completed trips) | `AppDetailRow` | read | `tripHistory_tripDetails_tipRow` | `TripHistoryWidgetKeys.detailsTipRow` |
+| Refund (cancelled trips) | `AppDetailRow` | read | `tripHistory_tripDetails_refundRow` | `TripHistoryWidgetKeys.detailsRefundRow` |
+| Cancellation fee amount (Cancellation Charges section) | `AppDetailRow` | read | `tripHistory_tripDetails_cancellationChargesRow` | `TripHistoryWidgetKeys.detailsCancellationChargesRow` |
+| "No cancellation charge" (cancelled, no fee) | `Text` | read | `tripHistory_tripDetails_noCancellationChargeText` | `TripHistoryWidgetKeys.detailsNoCancellationChargeText` |
+| When the trip was cancelled | `AppDetailRow` | read | `tripHistory_tripDetails_cancelledAtRow` | `TripHistoryWidgetKeys.detailsCancelledAtRow` |
+| Cancellation reason | `AppDetailRow` | read | `tripHistory_tripDetails_cancellationReasonRow` | `TripHistoryWidgetKeys.detailsCancellationReasonRow` |
+| Amount refunded (cancelled trips) | `AppDetailRow` | read | `tripHistory_tripDetails_refundAmountRow` | `TripHistoryWidgetKeys.detailsRefundAmountRow` |
+| "Card hold released" notice (cancelled, no fee) | `AppInfoBanner` | read | `tripHistory_tripDetails_holdReleasedBanner` | `TripHistoryWidgetKeys.detailsHoldReleasedBanner` |
+| "Cancellation fee unpaid" notice (fee charge failed) | `AppInfoBanner` | read | `tripHistory_tripDetails_feeUnpaidBanner` | `TripHistoryWidgetKeys.detailsFeeUnpaidBanner` |
 | "Driver assignment pending" notice (pending trips) | `AppInfoBanner` | read | `tripHistory_tripDetails_pendingBanner` | `TripHistoryWidgetKeys.detailsPendingBanner` |
 | "$70.99" amount paid (completed trips) | `Text` | read | `tripHistory_tripDetails_amountPaidText` | `TripHistoryWidgetKeys.detailsAmountPaidText` |
 | "Book this route again" (completed trips) | `AppButton` | tap | `tripHistory_tripDetails_bookAgainButton` | `TripHistoryWidgetKeys.detailsBookAgainButton` |
@@ -805,6 +860,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Pickup / drop-off | `TripRouteBox` | read | `tripHistory_cancelRide_routeBox` | `TripHistoryWidgetKeys.cancelRouteBox` |
 | "Keep my ride" (back to details) | `AppButton` | tap | `tripHistory_cancelRide_keepRideButton` | `TripHistoryWidgetKeys.cancelKeepRideButton` |
 | "Confirm Cancellation" (opens the confirm dialog) | `AppButton` | tap | `tripHistory_cancelRide_confirmButton` | `TripHistoryWidgetKeys.cancelConfirmButton` |
+| "View trip details" (cancelled view; payment / refund) | `AppButton` | tap | `tripHistory_cancelRide_viewDetailsButton` | `TripHistoryWidgetKeys.cancelViewDetailsButton` |
 | "Back to past rides" (cancelled view; Trip History, Past tab) | `AppButton` | tap | `tripHistory_cancelRide_backToPastButton` | `TripHistoryWidgetKeys.cancelBackToPastButton` |
 
 ### Trip Loading

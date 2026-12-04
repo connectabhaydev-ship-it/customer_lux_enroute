@@ -38,6 +38,8 @@ abstract class BookingRepository {
     required BookingTimeFilter time,
     required int offset,
     required int limit,
+    BookingSortBy? sortBy,
+    SortOrder? sortOrder,
   });
 
   Future<Either<Exception, CancellationQuote>> getCancellationQuote(

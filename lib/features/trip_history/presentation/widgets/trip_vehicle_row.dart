@@ -10,7 +10,7 @@ import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 import '../../domain/entities/trip_entity.dart';
 
-/// Car image, vehicle type, "12 min - 4.6 Km" and fare (design: top row of
+/// Car image, vehicle type, "12 min - 4.6 km" and fare (design: top row of
 /// the trip card and the vehicle box of trip details).
 class TripVehicleRow extends StatelessWidget {
   const TripVehicleRow({required this.trip, super.key});

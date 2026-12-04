@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
+import '../../../../core/localization/l10n/app_localizations.dart';
 import '../../../../core/network/network.dart';
+import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
@@ -21,7 +23,8 @@ import 'trip_history_screen.dart';
 /// Cancel Ride / Cancelled Ride, driven by the trip's [TripStatus]:
 /// - not cancelled: "Cancel this scheduled ride?" with "Keep my ride" (back)
 ///   and "Confirm Cancellation" (confirm dialog, then the cancelled view);
-/// - cancelled: "This ride was cancelled" with "Back to past rides" pinned.
+/// - cancelled: "This ride was cancelled", the fee charged (or none),
+///   "View trip details" (payment / refund), then "Back to past rides".
 class CancelTripScreen extends StatelessWidget {
   const CancelTripScreen({required this.trip, super.key});
 
@@ -58,7 +61,7 @@ class CancelTripScreen extends StatelessWidget {
     );
     context.go(
       cancelledRouteName,
-      extra: trip.copyWith(status: TripStatus.cancelled),
+      extra: state.cancelledTrip ?? trip.copyWith(status: TripStatus.cancelled),
     );
   }
 
@@ -74,6 +77,20 @@ class CancelTripScreen extends StatelessWidget {
             child: Builder(builder: _buildPage),
           ),
         );
+
+  /// The fee charged ("A cancellation fee of \$15 was charged."), or
+  /// "No cancellation charge".
+  String _cancelledOutcome(AppLocalizations l10n) {
+    if (trip.refundStatus != RefundStatus.feeCharged) {
+      return l10n.kNoCancellationCharge;
+    }
+    return switch (trip.cancellationCharges) {
+      final fee? when fee > 0 => l10n.kCancellationFeeChargedAmount(
+        CurrencyUtils.format(fee, currencyCode: trip.currencyCode),
+      ),
+      _ => l10n.kCancellationFeeCharged,
+    };
+  }
 
   Widget _buildPage(BuildContext context) {
     final l10n = context.l10n;
@@ -97,7 +114,7 @@ class CancelTripScreen extends StatelessWidget {
           ),
           AppSpacing.vGapSm,
           if (_cancelled)
-            _Subtitle(text: l10n.kNoCancellationCharge)
+            _Subtitle(text: _cancelledOutcome(l10n))
           else
             // The server's charges message ("Full refund …") once loaded.
             BlocBuilder<CancelTripCubit, CancelTripState>(
@@ -117,6 +134,22 @@ class CancelTripScreen extends StatelessWidget {
             routeKey: TripHistoryWidgetKeys.cancelRouteBox,
           ),
           AppSpacing.vGapLg,
+          if (_cancelled) ...[
+            AppButton.secondary(
+              key: TripHistoryWidgetKeys.cancelViewDetailsButton,
+              label: l10n.kViewTripDetails,
+              onPressed: () =>
+                  context.push(TripDetailsScreen.routeName, extra: trip),
+            ),
+            AppSpacing.vGapMd,
+            AppButton.primary(
+              key: TripHistoryWidgetKeys.cancelBackToPastButton,
+              label: l10n.kBackToPastRides,
+              onPressed: () =>
+                  context.go(TripHistoryScreen.location(TripHistoryTab.past)),
+            ),
+            AppSpacing.vGapLg,
+          ],
           if (!_cancelled) ...[
             AppButton.primary(
               key: TripHistoryWidgetKeys.cancelKeepRideButton,
@@ -137,14 +170,6 @@ class CancelTripScreen extends StatelessWidget {
           ],
         ],
       ),
-      bottomAction: _cancelled
-          ? AppButton.primary(
-              key: TripHistoryWidgetKeys.cancelBackToPastButton,
-              label: l10n.kBackToPastRides,
-              onPressed: () =>
-                  context.go(TripHistoryScreen.location(TripHistoryTab.past)),
-            )
-          : null,
     );
   }
 }

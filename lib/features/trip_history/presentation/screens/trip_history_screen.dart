@@ -15,7 +15,6 @@ import '../../domain/entities/trip_entity.dart';
 import '../bloc/trip_history_cubit.dart';
 import '../bloc/trip_history_state.dart';
 import '../widgets/trip_card.dart';
-import 'cancel_trip_screen.dart';
 import 'trip_details_screen.dart';
 
 /// Trip History tab of the dashboard: Upcoming / Past switch and trip cards,
@@ -91,6 +90,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                       child: switch (tab) {
                         TripHistoryTab.upcoming => _TripList(
                           key: TripHistoryWidgetKeys.upcomingList,
+                          tab: TripHistoryTab.upcoming,
                           trips: state.upcoming,
                           loading: state.isFirstLoad,
                           empty: AppEmptyState(
@@ -105,6 +105,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                         ),
                         TripHistoryTab.past => _TripList(
                           key: TripHistoryWidgetKeys.pastList,
+                          tab: TripHistoryTab.past,
                           trips: state.past,
                           loading: state.isFirstLoad,
                           empty: AppEmptyState(
@@ -132,18 +133,22 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
 
 /// Trip cards, or [empty] when there are none; placeholder cards under a
 /// skeleton while [loading]. Loaded or empty lists can be pulled to refresh
-/// silently (shown trips stay until the new ones arrive).
+/// [tab] only, silently (shown trips stay until the new ones arrive).
 class _TripList extends StatelessWidget {
   const _TripList({
     required this.trips,
     required this.empty,
     required this.loading,
+    required this.tab,
     required super.key,
   });
 
   final List<TripEntity> trips;
   final Widget empty;
   final bool loading;
+
+  /// The tab this list shows; pull to refresh reloads only this one.
+  final TripHistoryTab tab;
 
   static final List<TripEntity> _placeholders = List.unmodifiable([
     for (var i = 0; i < AppConstants.skeletonItemCount; i++)
@@ -184,17 +189,13 @@ class _TripList extends StatelessWidget {
               child: TripCard(
                 key: TripHistoryWidgetKeys.tripCard(trips[i].id),
                 trip: trips[i],
-                onViewDetails: () => context.push(
-                  trips[i].status == TripStatus.cancelled
-                      ? CancelTripScreen.cancelledRouteName
-                      : TripDetailsScreen.routeName,
-                  extra: trips[i],
-                ),
+                onViewDetails: () =>
+                    context.push(TripDetailsScreen.routeName, extra: trips[i]),
               ),
             ),
           );
     return list.withPullToRefresh(
-      onRefresh: context.read<TripHistoryCubit>().load,
+      onRefresh: () => context.read<TripHistoryCubit>().refresh(tab),
     );
   }
 }

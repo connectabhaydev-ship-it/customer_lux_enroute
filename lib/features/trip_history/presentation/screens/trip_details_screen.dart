@@ -7,8 +7,12 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../booking/presentation/widgets/fare_breakdown_card.dart';
 import '../../domain/entities/trip_entity.dart';
+import '../widgets/trip_cancellation_charges.dart';
 import '../widgets/trip_date_time.dart';
+import '../widgets/trip_extra_details.dart';
+import '../widgets/trip_payment_details.dart';
 import '../widgets/trip_ride_summary.dart';
 import '../widgets/trip_route_map.dart';
 import '../widgets/trip_section.dart';
@@ -18,8 +22,10 @@ import 'ride_support_screen.dart';
 import 'trip_history_screen.dart';
 import 'trip_receipt_screen.dart';
 
-/// Trip details: route map, pickup time and status, vehicle, route and the
-/// actions for the trip's [TripStatus] (pending → notice banner, upcoming →
+/// Trip details: route map, pickup time and status, vehicle, route, the
+/// booking choices, notes, fare breakdown (cancelled: the booked fare,
+/// then the fee in its own section), payment card and payment /
+/// refund statuses (who cancelled, under the status), and the actions for the trip's [TripStatus] (pending → notice banner, upcoming →
 /// "Cancel Ride", completed → amount paid, receipt and "Book this route again").
 class TripDetailsScreen extends StatelessWidget {
   const TripDetailsScreen({required this.trip, super.key});
@@ -28,6 +34,10 @@ class TripDetailsScreen extends StatelessWidget {
 
   static const String path = 'details';
   static const String routeName = '${TripHistoryScreen.routeName}/$path';
+
+  /// Booking code or any booking choice to list.
+  bool get _hasDetails =>
+      (trip.ticketId?.isNotEmpty ?? false) || trip.hasExtras;
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +90,33 @@ class TripDetailsScreen extends StatelessWidget {
                   status: trip.status,
                   style: text.titleMedium,
                 ),
+                if (trip.status == TripStatus.cancelled) ...[
+                  if (trip.cancelledBy case final by?) ...[
+                    AppSpacing.vGapSmd,
+                    AppDetailRow(
+                      key: TripHistoryWidgetKeys.detailsCancelledByRow,
+                      label: l10n.kCancelledBy,
+                      value: by.label(l10n),
+                    ),
+                  ],
+                  if (trip.cancelledAt case final at?) ...[
+                    AppSpacing.vGapSmd,
+                    AppDetailRow(
+                      key: TripHistoryWidgetKeys.detailsCancelledAtRow,
+                      label: l10n.kCancelledOn,
+                      value: context.pickupDateTime(at),
+                    ),
+                  ],
+                  if (trip.cancellationReason case final reason?
+                      when reason.isNotEmpty) ...[
+                    AppSpacing.vGapSmd,
+                    AppDetailRow(
+                      key: TripHistoryWidgetKeys.detailsCancellationReasonRow,
+                      label: l10n.kCancellationReason,
+                      value: reason,
+                    ),
+                  ],
+                ],
               ],
             ),
           ),
@@ -89,6 +126,49 @@ class TripDetailsScreen extends StatelessWidget {
             vehicleKey: TripHistoryWidgetKeys.detailsVehicleRow,
             routeKey: TripHistoryWidgetKeys.detailsRouteBox,
           ),
+          if (_hasDetails) ...[
+            AppSpacing.vGapMd,
+            TripSection(
+              child: TripExtraDetails(
+                trip: trip,
+                bookingIdKey: TripHistoryWidgetKeys.detailsBookingIdRow,
+                hoursKey: TripHistoryWidgetKeys.detailsHoursRow,
+                terminalKey: TripHistoryWidgetKeys.detailsTerminalRow,
+                flightNumberKey: TripHistoryWidgetKeys.detailsFlightNumberRow,
+                meetAndGreetKey: TripHistoryWidgetKeys.detailsMeetAndGreetRow,
+                meetAndGreetNameKey:
+                    TripHistoryWidgetKeys.detailsMeetAndGreetNameRow,
+                boosterSeatKey: TripHistoryWidgetKeys.detailsBoosterSeatRow,
+              ),
+            ),
+          ],
+          if (trip.note case final note? when note.isNotEmpty) ...[
+            AppSpacing.vGapLg,
+            Text(l10n.kNotesTitle, style: text.titleMedium),
+            AppSpacing.vGapMd,
+            TripSection(
+              child: Text(
+                note,
+                key: TripHistoryWidgetKeys.detailsNotesText,
+                style: text.bodyMedium,
+              ),
+            ),
+          ],
+          if (trip.rideFare.hasFareBreakdown) ...[
+            AppSpacing.vGapLg,
+            Text(l10n.kFareBreakdown, style: text.titleMedium),
+            AppSpacing.vGapMd,
+            FareBreakdownCard(
+              fare: trip.rideFare,
+              currencyCode: trip.currencyCode,
+              rowKey: TripHistoryWidgetKeys.detailsFareRow,
+              subtotalKey: TripHistoryWidgetKeys.detailsFareSubtotalRow,
+              totalKey: TripHistoryWidgetKeys.detailsFareTotalRow,
+            ),
+          ],
+          if (trip.status == TripStatus.cancelled)
+            TripCancellationCharges(trip: trip),
+          TripPaymentDetails(trip: trip),
           if (trip.status == TripStatus.driverPending) ...[
             AppSpacing.vGapMd,
             AppInfoBanner(

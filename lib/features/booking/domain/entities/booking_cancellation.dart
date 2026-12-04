@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
+import '../../../../core/enums/enums.dart';
+
 /// Who cancelled a booking, when, and the refund / charges that followed.
 /// All empty until it is cancelled.
 @immutable
@@ -22,14 +24,13 @@ class BookingCancellation extends Equatable {
   final DateTime? cancelledAt;
   final String? cancelledById;
 
-  /// Role that cancelled (`user`, `driver`, `admin`); the API doc lists no
-  /// values.
-  final String? cancelledBy;
+  /// Null until cancelled (the API sends `""`) or when unknown.
+  final CancelledBy? cancelledBy;
   final String? cancelledByName;
   final String? reason;
 
-  /// e.g. `noRefund`; the API doc lists no values.
-  final String? refundStatus;
+  /// Null when unknown.
+  final RefundStatus? refundStatus;
   final num? refundPercentage;
   final num? refundAmount;
   final num? chargesPercentage;

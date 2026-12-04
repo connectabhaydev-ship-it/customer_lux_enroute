@@ -11,17 +11,27 @@ import '../universal_image.dart';
 class MapFocusButton extends StatelessWidget {
   /// Carries [CommonWidgetKeys.mapFocusButton] unless a `key` is passed.
   const MapFocusButton({required this.onTap, Key? key})
-    : super(key: key ?? CommonWidgetKeys.mapFocusButton);
+    : _recenter = false,
+      super(key: key ?? CommonWidgetKeys.mapFocusButton);
+
+  /// Re-centres the map on its content (route / pins), e.g. after the user
+  /// panned away. Carries [CommonWidgetKeys.mapRecenterButton] by default.
+  const MapFocusButton.recenter({required this.onTap, Key? key})
+    : _recenter = true,
+      super(key: key ?? CommonWidgetKeys.mapRecenterButton);
 
   final VoidCallback onTap;
+  final bool _recenter;
 
   @override
   Widget build(BuildContext context) {
     return AppCircleButton(
-      // TODO(icon): my-location / focus icon; the location pin stands in
-      // until it's provided.
+      // TODO(icon): my-location / re-center icons; the location pin stands
+      // in until they're provided.
       icon: UniversalImage(path: Assets.svgs.locationPin.path),
-      semanticLabel: context.l10n.kMyLocation,
+      semanticLabel: _recenter
+          ? context.l10n.kRecenterMap
+          : context.l10n.kMyLocation,
       onTap: onTap,
     );
   }
