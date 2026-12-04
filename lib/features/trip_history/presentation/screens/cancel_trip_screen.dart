@@ -80,17 +80,17 @@ class CancelTripScreen extends StatelessWidget {
 
   /// The fee charged ("A cancellation fee of \$15 was charged."), or
   /// "No cancellation charge".
-  String _cancelledOutcome(AppLocalizations l10n) {
-    if (trip.refundStatus != RefundStatus.feeCharged) {
-      return l10n.kNoCancellationCharge;
-    }
-    return switch (trip.cancellationCharges) {
-      final fee? when fee > 0 => l10n.kCancellationFeeChargedAmount(
-        CurrencyUtils.format(fee, currencyCode: trip.currencyCode),
-      ),
-      _ => l10n.kCancellationFeeCharged,
-    };
-  }
+  /// The amount is `cancellationBreakdown.amount`; without the bill (an
+  /// older cached trip) a fee shows without its amount.
+  String _cancelledOutcome(AppLocalizations l10n) =>
+      switch (trip.cancellationBreakdown) {
+        final bill? when bill.isCharged => l10n.kCancellationFeeChargedAmount(
+          CurrencyUtils.format(bill.amount, currencyCode: trip.currencyCode),
+        ),
+        null when trip.refundStatus == RefundStatus.feeCharged =>
+          l10n.kCancellationFeeCharged,
+        _ => l10n.kNoCancellationCharge,
+      };
 
   Widget _buildPage(BuildContext context) {
     final l10n = context.l10n;

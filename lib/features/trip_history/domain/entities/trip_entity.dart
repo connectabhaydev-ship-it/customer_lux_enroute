@@ -2,8 +2,8 @@ import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
-import '../../../../core/localization/l10n/app_localizations.dart';
 import '../../../../core/services/location_service/geo_point.dart';
+import '../../../booking/domain/entities/cancellation_breakdown.dart';
 import '../../../booking/domain/entities/fare_breakdown_item.dart';
 import '../../../booking/domain/entities/fare_breakdown_mixin.dart';
 import '../../../booking/domain/entities/fare_details.dart';
@@ -44,12 +44,11 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     this.tipStatus,
     this.cancelledBy,
     this.refundStatus,
-    this.cancellationCharges,
     this.cancelledAt,
     this.cancellationReason,
     this.refundAmount,
     this.refundPercentage,
-    this.cancellationChargesPercentage,
+    this.cancellationBreakdown,
     this.holdReleased = false,
   });
 
@@ -123,7 +122,6 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   /// Cancelled trips: who cancelled, the refund and any fee charged.
   final CancelledBy? cancelledBy;
   final RefundStatus? refundStatus;
-  final num? cancellationCharges;
   final DateTime? cancelledAt;
   final String? cancellationReason;
 
@@ -131,8 +129,9 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   final num? refundAmount;
   final num? refundPercentage;
 
-  /// The fee's share of the fare.
-  final num? cancellationChargesPercentage;
+  /// The fee bill; null when not cancelled. Its `amount` is what was
+  /// charged (0 for a free cancellation).
+  final CancellationBreakdown? cancellationBreakdown;
 
   /// Whether the fare hold on the card was released instead of captured.
   final bool holdReleased;
@@ -140,36 +139,13 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   /// Whether any booking choice (hours, airport, extras) applies.
   bool get hasExtras => bookedHours != null || airportPickup || boosterSeat;
 
-  bool get _isCancelled => status == TripStatus.cancelled;
-
-  /// The ride's fare ("Fare Breakdown"). A cancelled trip's `fareBreakdown`
-  /// is the cancellation bill, so its fare comes from the booked
-  /// (`amountBreakdown`) lines instead; the fee shows on its own.
-  FareBreakdownMixin get rideFare => _isCancelled
-      ? LineItemFare(
-          fareItems: [
-            for (final item in fareBreakdown)
-              if (item.type != FareComponentType.cancellationCharges) item,
-          ],
-          fareAmount: fare,
-        )
-      : this;
-
-  /// A cancelled trip's fee: the server's bill line, else one built from
-  /// `cancellationCharges`. Null when nothing was charged.
-  FareCharge? cancellationFee(AppLocalizations l10n) {
-    if (!_isCancelled) return null;
-    const type = FareComponentType.cancellationCharges;
-    final line =
-        fareCharges(l10n).where((c) => c.key == type.name).firstOrNull ??
-        FareCharge(
-          key: type.name,
-          label: type.label(l10n),
-          amount: cancellationCharges ?? 0,
-          percentage: cancellationChargesPercentage,
-        );
-    return line.amount > 0 ? line : null;
-  }
+  /// The refund of a cancelled trip: from [cancellationBreakdown] (the
+  /// booking's own fields are wrong on older bookings), else the booking's
+  /// (a trip cached before the bill existed).
+  num? get refundedAmount =>
+      cancellationBreakdown?.refundAmount ?? refundAmount;
+  num? get refundedPercentage =>
+      cancellationBreakdown?.refundPercentage ?? refundPercentage;
 
   /// A copy with a new [status] (e.g. after cancelling).
   TripEntity copyWith({TripStatus? status}) => TripEntity(
@@ -205,12 +181,11 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     tipStatus: tipStatus,
     cancelledBy: cancelledBy,
     refundStatus: refundStatus,
-    cancellationCharges: cancellationCharges,
     cancelledAt: cancelledAt,
     cancellationReason: cancellationReason,
     refundAmount: refundAmount,
     refundPercentage: refundPercentage,
-    cancellationChargesPercentage: cancellationChargesPercentage,
+    cancellationBreakdown: cancellationBreakdown,
     holdReleased: holdReleased,
   );
 
@@ -248,12 +223,11 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     tipStatus,
     cancelledBy,
     refundStatus,
-    cancellationCharges,
     cancelledAt,
     cancellationReason,
     refundAmount,
     refundPercentage,
-    cancellationChargesPercentage,
+    cancellationBreakdown,
     holdReleased,
   ];
 }

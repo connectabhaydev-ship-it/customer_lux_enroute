@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
@@ -9,8 +10,9 @@ import '../../domain/entities/trip_entity.dart';
 import 'trip_section.dart';
 
 /// Trip Details' "Cancellation Charges" section (cancelled trips), kept
-/// apart from the ride's Fare Breakdown: the fee charged with its share of
-/// the fare, or "No cancellation charge".
+/// apart from the ride's Fare Breakdown: `cancellationBreakdown.amount`
+/// (not the fare total) with the server's label, or "No cancellation
+/// charge" when it is 0 or missing.
 class TripCancellationCharges extends StatelessWidget {
   const TripCancellationCharges({required this.trip, super.key});
 
@@ -20,8 +22,8 @@ class TripCancellationCharges extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = context.text;
-    final fee = trip.cancellationFee(l10n);
-    final percent = fee?.percentage;
+    final bill = trip.cancellationBreakdown;
+    final charged = bill != null && bill.isCharged;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -29,24 +31,23 @@ class TripCancellationCharges extends StatelessWidget {
         Text(l10n.kCancellationChargesTitle, style: text.titleMedium),
         AppSpacing.vGapMd,
         TripSection(
-          child: fee == null
-              ? Text(
+          child: charged
+              ? AppDetailRow(
+                  key: TripHistoryWidgetKeys.detailsCancellationChargesRow,
+                  // The server's label carries the share and fare
+                  // ("Cancellation charge (50% of \$400)").
+                  label:
+                      bill.label ??
+                      FareComponentType.cancellationCharges.label(l10n),
+                  value: CurrencyUtils.format(
+                    bill.amount,
+                    currencyCode: trip.currencyCode,
+                  ),
+                )
+              : Text(
                   l10n.kNoCancellationCharge,
                   key: TripHistoryWidgetKeys.detailsNoCancellationChargeText,
                   style: text.bodyMedium,
-                )
-              : AppDetailRow(
-                  key: TripHistoryWidgetKeys.detailsCancellationChargesRow,
-                  label: fee.label,
-                  note:
-                      fee.note ??
-                      (percent != null && percent > 0
-                          ? l10n.kPercentOfFare(percent)
-                          : null),
-                  value: CurrencyUtils.format(
-                    fee.amount,
-                    currencyCode: trip.currencyCode,
-                  ),
                 ),
         ),
       ],

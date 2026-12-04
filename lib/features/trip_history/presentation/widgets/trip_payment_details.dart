@@ -118,18 +118,18 @@ class TripPaymentDetails extends StatelessWidget {
           _row(
             TripHistoryWidgetKeys.detailsRefundRow,
             l10n.kRefund,
-            refund.label(l10n, refundAmount: trip.refundAmount),
+            refund.label(l10n, refundAmount: trip.refundedAmount),
             tone: refund.tone,
           ),
         // A fee-free cancellation only released the hold (nothing was
         // charged), so the banner says it all; no "refund amount" row.
-        if (trip.refundAmount case final amount?
+        if (trip.refundedAmount case final amount?
             when amount > 0 && trip.refundStatus == RefundStatus.feeCharged)
           _row(
             TripHistoryWidgetKeys.detailsRefundAmountRow,
             l10n.kRefundAmount,
             CurrencyUtils.format(amount, currencyCode: trip.currencyCode),
-            note: _percentNote(l10n, trip.refundPercentage),
+            note: _percentNote(l10n, trip.refundedPercentage),
           ),
         if (trip.refundStatus == RefundStatus.feeCharged && settled != null)
           _row(

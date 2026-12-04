@@ -154,12 +154,12 @@ class TripDetailsScreen extends StatelessWidget {
               ),
             ),
           ],
-          if (trip.rideFare.hasFareBreakdown) ...[
+          if (trip.hasFareBreakdown) ...[
             AppSpacing.vGapLg,
             Text(l10n.kFareBreakdown, style: text.titleMedium),
             AppSpacing.vGapMd,
             FareBreakdownCard(
-              fare: trip.rideFare,
+              fare: trip,
               currencyCode: trip.currencyCode,
               rowKey: TripHistoryWidgetKeys.detailsFareRow,
               subtotalKey: TripHistoryWidgetKeys.detailsFareSubtotalRow,

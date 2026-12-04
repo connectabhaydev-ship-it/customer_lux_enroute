@@ -1,5 +1,3 @@
-import 'package:meta/meta.dart';
-
 import '../../../../core/enums/enums.dart';
 import '../../../../core/localization/l10n/app_localizations.dart';
 import 'fare_breakdown_item.dart';
@@ -43,20 +41,4 @@ mixin FareBreakdownMixin {
   num get fareSubtotal => fareDetails?.subtotal ?? fareAmount;
 
   num get fareTotal => fareDetails?.total ?? fareAmount;
-}
-
-/// A fare made of `amountBreakdown` lines only, e.g. the booked fare of a
-/// cancelled trip, whose `fareBreakdown` is the cancellation bill.
-@immutable
-class LineItemFare with FareBreakdownMixin {
-  const LineItemFare({required this.fareItems, required this.fareAmount});
-
-  @override
-  final List<FareBreakdownItem> fareItems;
-
-  @override
-  final num fareAmount;
-
-  @override
-  FareDetails? get fareDetails => null;
 }

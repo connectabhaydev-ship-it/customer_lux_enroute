@@ -4,6 +4,7 @@ import '../../../../core/constants/constants.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/services/location_service/geo_point.dart';
 import '../../../../core/utils/json_utils.dart';
+import '../../../booking/data/models/cancellation_breakdown_model.dart';
 import '../../../booking/data/models/fare_breakdown_item_model.dart';
 import '../../../booking/data/models/fare_details_model.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
@@ -45,12 +46,11 @@ class TripModel extends TripEntity {
     super.tipStatus,
     super.cancelledBy,
     super.refundStatus,
-    super.cancellationCharges,
     super.cancelledAt,
     super.cancellationReason,
     super.refundAmount,
     super.refundPercentage,
-    super.cancellationChargesPercentage,
+    super.cancellationBreakdown,
     super.holdReleased,
   });
 
@@ -94,13 +94,12 @@ class TripModel extends TripEntity {
     tipStatus: TipStatus.fromApi(json['tipStatus'] as String?),
     cancelledBy: CancelledBy.fromApi(json['cancelledBy'] as String?),
     refundStatus: RefundStatus.fromApi(json['refundStatus'] as String?),
-    cancellationCharges: JsonUtils.toNum(json['cancellationCharges']),
     cancelledAt: JsonUtils.toDate(json['cancelledAt']),
     cancellationReason: JsonUtils.toText(json['cancellationReason']),
     refundAmount: JsonUtils.toNum(json['refundAmount']),
     refundPercentage: JsonUtils.toNum(json['refundPercentage']),
-    cancellationChargesPercentage: JsonUtils.toNum(
-      json['cancellationChargesPercentage'],
+    cancellationBreakdown: CancellationBreakdownModel.fromJson(
+      json['cancellationBreakdown'],
     ),
     holdReleased: JsonUtils.toBool(json['holdReleased']),
   );
@@ -160,12 +159,11 @@ class TripModel extends TripEntity {
       tipStatus: b.payment.transactionStatusForTip,
       cancelledBy: b.cancellation.cancelledBy,
       refundStatus: b.cancellation.refundStatus,
-      cancellationCharges: b.cancellation.charges,
       cancelledAt: b.cancellation.cancelledAt,
       cancellationReason: b.cancellation.reason,
       refundAmount: b.cancellation.refundAmount,
       refundPercentage: b.cancellation.refundPercentage,
-      cancellationChargesPercentage: b.cancellation.chargesPercentage,
+      cancellationBreakdown: b.cancellation.breakdown,
       holdReleased: b.cancellation.voidOriginalHold,
     );
   }
@@ -218,12 +216,11 @@ class TripModel extends TripEntity {
     tipStatus: e.tipStatus,
     cancelledBy: e.cancelledBy,
     refundStatus: e.refundStatus,
-    cancellationCharges: e.cancellationCharges,
     cancelledAt: e.cancelledAt,
     cancellationReason: e.cancellationReason,
     refundAmount: e.refundAmount,
     refundPercentage: e.refundPercentage,
-    cancellationChargesPercentage: e.cancellationChargesPercentage,
+    cancellationBreakdown: e.cancellationBreakdown,
     holdReleased: e.holdReleased,
   );
 
@@ -266,12 +263,14 @@ class TripModel extends TripEntity {
     'tipStatus': tipStatus?.name,
     'cancelledBy': cancelledBy?.name,
     'refundStatus': refundStatus?.apiKey,
-    'cancellationCharges': cancellationCharges,
     'cancelledAt': cancelledAt?.toUtc().toIso8601String(),
     'cancellationReason': cancellationReason,
     'refundAmount': refundAmount,
     'refundPercentage': refundPercentage,
-    'cancellationChargesPercentage': cancellationChargesPercentage,
+    'cancellationBreakdown': switch (cancellationBreakdown) {
+      final c? => CancellationBreakdownModel.fromEntity(c).toJson(),
+      null => null,
+    },
     'holdReleased': holdReleased,
   };
 }

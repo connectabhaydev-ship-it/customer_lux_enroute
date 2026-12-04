@@ -7,6 +7,7 @@ import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_dispatch.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_fare.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/cancellation_breakdown.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/fare_breakdown_item.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
@@ -374,17 +375,17 @@ void main() {
           transactionStatus: TransactionStatus.failure,
           cancelledBy: CancelledBy.driver,
           refundStatus: RefundStatus.feeCharged,
-          refundAmount: 65,
-          refundPercentage: 80,
-          fareBreakdown: const [
-            FareBreakdownItem(
-              amount: 15,
-              type: FareComponentType.cancellationCharges,
-              isCalculated: true,
-            ),
-          ],
-          cancellationCharges: 15,
-          cancellationChargesPercentage: 20,
+          // Old booking fields are wrong; the bill wins.
+          refundAmount: 0,
+          refundPercentage: 0,
+          cancellationBreakdown: const CancellationBreakdown(
+            label: r'Cancellation charge (20% of $80)',
+            amount: 15,
+            percentage: 20,
+            bookingAmount: 80,
+            refundAmount: 65,
+            refundPercentage: 80,
+          ),
           cancelledAt: DateTime(2026, 10, 12, 18),
           cancellationReason: 'Change of plans',
         ),
@@ -544,7 +545,7 @@ void main() {
             scheduledAt: DateTime(2026, 10, 13, 9),
             status: TripStatus.cancelled,
             refundStatus: RefundStatus.feeCharged,
-            cancellationCharges: 15,
+            cancellationBreakdown: const CancellationBreakdown(amount: 15),
           ),
         ),
       ),
