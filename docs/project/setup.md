@@ -6,9 +6,9 @@
 |---|---|
 | Flutter | 3.47.5 (stable) |
 | Dart | 3.13.4 |
-| Android Gradle Plugin | 9.2.1 |
+| Android Gradle Plugin | 9.3.1 |
 | Gradle | 9.8.1 |
-| Kotlin | 2.4.0 |
+| Kotlin | 2.4.20 |
 | Android compileSdk / targetSdk | 37 / 37 |
 | iOS plugin integration | Swift Package Manager (Flutter default; no Podfile) |
 
