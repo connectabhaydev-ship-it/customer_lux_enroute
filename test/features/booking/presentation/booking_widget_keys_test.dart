@@ -25,10 +25,10 @@ import 'package:customer_lux_enroute/features/booking/presentation/screens/choos
 import 'package:customer_lux_enroute/features/booking/presentation/screens/pickup_date_time_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/ride_summary_screen.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../support/auth_test_harness.dart';
 import '../../../support/fake_booking_repository.dart';
@@ -130,16 +130,15 @@ void main() {
       address: 'Queens',
       point: GeoPoint(40.64, -73.77),
     );
-    getIt
-      ..unregister<ChooseLocationCubit>()
-      ..registerFactory(
-        () => ChooseLocationCubit(
-          mapsService: getIt(),
-          bookingUseCase: BookingUseCase(
-            FakeBookingRepository(recentDropOffs: [recent]),
-          ),
+    await getIt.unregister<ChooseLocationCubit>();
+    getIt.registerFactory(
+      () => ChooseLocationCubit(
+        mapsService: getIt(),
+        bookingUseCase: BookingUseCase(
+          FakeBookingRepository(recentDropOffs: [recent]),
         ),
-      );
+      ),
+    );
     ChosenLocations? result;
     // Pushed on top of an empty page, so it can pop with its result.
     await tester.pumpWidget(authApp(const SizedBox()));
@@ -258,15 +257,14 @@ void main() {
 
   testWidgets('Choose vehicle empty state keys are wired', (tester) async {
     await setUpAuthScreens();
-    getIt
-      ..unregister<ChooseVehicleCubit>()
-      ..registerFactory(
-        () => ChooseVehicleCubit(
-          bookingUseCase: BookingUseCase(
-            FakeBookingRepository()..failure = Exception('offline'),
-          ),
+    await getIt.unregister<ChooseVehicleCubit>();
+    getIt.registerFactory(
+      () => ChooseVehicleCubit(
+        bookingUseCase: BookingUseCase(
+          FakeBookingRepository()..failure = Exception('offline'),
         ),
-      );
+      ),
+    );
     await tester.pumpWidget(
       authApp(ChooseVehicleScreen(args: ChooseVehicleArgs(draft: _draft))),
     );

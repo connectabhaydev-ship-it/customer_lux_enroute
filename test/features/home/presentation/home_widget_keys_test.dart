@@ -17,31 +17,30 @@ import '../../../support/fake_booking_repository.dart';
 void main() {
   testWidgets('HomeWidgetKeys are wired', (tester) async {
     final repo = await setUpAuthScreens();
-    getIt
-      ..unregister<HomeCubit>()
-      ..registerFactory(
-        () => HomeCubit(
-          authUseCase: AuthUseCase(repo),
-          locationService: getIt(),
-          bookingUseCase: BookingUseCase(
-            FakeBookingRepository(
-              recentDropOffs: const [
-                PlaceAddress(
-                  placeId: 'r1',
-                  name: 'JFK Airport',
-                  address: 'Queens',
-                  point: GeoPoint(40.64, -73.77),
-                ),
-              ],
-            ),
-          ),
-          initialState: const HomeState(
-            savedPlaces: [
-              SavedPlaceEntity(id: 'p1', name: 'Home', address: 'Address'),
+    await getIt.unregister<HomeCubit>();
+    getIt.registerFactory(
+      () => HomeCubit(
+        authUseCase: AuthUseCase(repo),
+        locationService: getIt(),
+        bookingUseCase: BookingUseCase(
+          FakeBookingRepository(
+            recentDropOffs: const [
+              PlaceAddress(
+                placeId: 'r1',
+                name: 'JFK Airport',
+                address: 'Queens',
+                point: GeoPoint(40.64, -73.77),
+              ),
             ],
           ),
         ),
-      );
+        initialState: const HomeState(
+          savedPlaces: [
+            SavedPlaceEntity(id: 'p1', name: 'Home', address: 'Address'),
+          ],
+        ),
+      ),
+    );
     await tester.pumpWidget(authApp(const HomeScreen()));
     // The drop-off hint cycles forever, so pump a fixed time, not settle.
     await tester.pump(AppMotion.textCycleInterval);
