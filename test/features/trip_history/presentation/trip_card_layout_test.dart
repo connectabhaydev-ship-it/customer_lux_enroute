@@ -1,7 +1,7 @@
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/widgets/trip_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/auth_test_harness.dart';

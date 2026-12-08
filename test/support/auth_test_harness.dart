@@ -41,7 +41,7 @@ import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/tri
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_route_cubit.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import 'fake_booking_repository.dart';
