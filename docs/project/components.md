@@ -55,7 +55,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav |
 | `AppBottomNavBar` | Bottom tabs (Home / Trip History / Profile), yellow active + indicator |
 | `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit"); `centerTitle` for tab screens |
-| `AppScreenHeader` | Screen title + gray subtitle ("Welcome back" / "Sign in to …") |
+| `AppScreenHeader` | Screen title + gray subtitle ("Welcome back" / "Sign in to …"). The only place title/subtitle styles live: never restyle them per screen. `textAlign: center`, `gap`, `titleKey` / `subtitleKey` for success screens |
 | `AppEmptyState` | Illustration + title + message + optional action ("No upcoming rides") |
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
 | `UniversalImage`, `CommonDivider` | Images from any source; divider |

@@ -1,11 +1,11 @@
 import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets(
-    'title uses Heading 2, subtitle is gray Body at 100% line height',
+    "title uses Heading 2, subtitle is gray Body at Poppins' own line height",
     (tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -22,7 +22,13 @@ void main() {
       expect(subtitle?.color, AppLightTheme.colorScheme.onSurfaceVariant);
       expect(subtitle?.fontSize, 14);
       expect(subtitle?.fontWeight, FontWeight.w400);
-      expect(subtitle?.height, AppTextStyles.solidLineHeight);
+      expect(
+        subtitle?.height,
+        Theme.of(tester.element(find.text('Sign in')))
+            .textTheme
+            .bodyMedium
+            ?.height,
+      );
       expect(subtitle?.letterSpacing, 0);
     },
   );
