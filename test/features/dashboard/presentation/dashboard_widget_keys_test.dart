@@ -5,7 +5,7 @@ import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/dashboard/presentation/dashboard_routes.dart';
 import 'package:customer_lux_enroute/features/home/presentation/screens/home_screen.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
