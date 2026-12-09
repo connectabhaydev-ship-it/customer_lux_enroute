@@ -33,5 +33,5 @@ extension MediaQueryContextX on BuildContext {
 }
 
 extension FocusContextX on BuildContext {
-  void unfocus() => FocusScope.of(this).unfocus();
+  void unfocus() => FocusManager.instance.primaryFocus?.unfocus();
 }

@@ -69,7 +69,8 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpState> {
     ResendOtpRequested event,
     Emitter<VerifyOtpState> emit,
   ) async {
-    emit(state.copyWith(clearResendMessage: true));
+    // Clear both messages first so an identical one toasts again.
+    emit(state.copyWith(clearError: true, clearResendMessage: true));
     final result = await _authUseCase.resendOtp(
       ResendOtpParams(mobile: event.mobile, purpose: event.purpose),
     );

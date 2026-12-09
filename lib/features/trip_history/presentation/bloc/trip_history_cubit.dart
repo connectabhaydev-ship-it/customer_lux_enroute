@@ -86,7 +86,7 @@ class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
       offset: 0,
       limit: AppConstants.defaultPageSize,
       sortBy: tab.sortBy,
-      sortOrder: SortOrder.desc,
+      sortOrder: tab.sortOrder,
     );
     return result.map(
       (page) => [

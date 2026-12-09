@@ -23,6 +23,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | Loading UI | `skeletonizer`, `lottie` | 3.0.0, 3.8.2 |
 | SVG | `flutter_svg` | 2.5.1 |
 | Card network detection | `credit_card_type_detector` (pure Dart; imported only in `core/utils/card_utils.dart`) | 3.0.0 |
+| Network image disk cache | `cached_network_image` (brings `flutter_cache_manager`, `sqflite`) | 4.1.1 |
 | Neumorphic shadow | `flutter_neumorphism_ui` | 1.0.2 (only in `AppCircleButton`; shadows only — taps stay on `PressableContainer`) |
 | Card tokenization | `flutter_stripe` | 15.0.0 (only in `core/services/card_token_service/stripe_card_token_service.dart`; Android: `FlutterFragmentActivity`, AppCompat themes, `proguard-rules.pro`; iOS ≥ 13) |
 | Push notifications | `firebase_core`, `firebase_messaging`, `flutter_local_notifications` | 5.2.0, 17.1.0, 23.0.4 (only in `core/services/notification_service/` + `bootstrap.dart`; Android: Google services Gradle plugin 4.4.4, core library desugaring `desugar_jdk_libs` 2.1.5, `POST_NOTIFICATIONS`; iOS: `remote-notification` background mode) |
@@ -53,6 +54,5 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | `shared_preferences` | Replaced by Hive (`hive_ce`), which is faster, synchronous after open, and already in the app via `hydrated_bloc` |
 | `hive_ce_flutter` | `Hive.init(path)` with the existing `path_provider` is enough |
 | `animations`, `flutter_animate` | Flutter's built-in animation APIs + `core/motion` cover our needs; keeps the app light |
-| `cached_network_image`, `flutter_cache_manager` | Extra weight (pulls in `sqflite`); network images use Flutter's in-memory cache |
 | Any local database (`sqflite`, `drift`, `isar` …) | Offline-first uses the HydratedBloc cache instead |
 

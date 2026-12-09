@@ -203,8 +203,8 @@ void main() {
       await cubit.refresh(TripHistoryTab.upcoming);
       expect(bookings.bookingCalls, [BookingTimeFilter.presentAndFuture]);
       expect(bookings.bookingSorts[BookingTimeFilter.presentAndFuture], (
-        BookingSortBy.updatedDate,
-        SortOrder.desc,
+        BookingSortBy.scheduledDate,
+        SortOrder.asc,
       ));
       expect(cubit.state.upcoming.map((t) => t.id), ['u9']);
       expect(cubit.state.past, past);
@@ -214,7 +214,7 @@ void main() {
       await cubit.refresh(TripHistoryTab.past);
       expect(bookings.bookingCalls, [BookingTimeFilter.past]);
       expect(bookings.bookingSorts[BookingTimeFilter.past], (
-        BookingSortBy.updatedDate,
+        BookingSortBy.scheduledDate,
         SortOrder.desc,
       ));
       expect(cubit.state.past.map((t) => t.id), ['p9']);

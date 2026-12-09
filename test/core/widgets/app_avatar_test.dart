@@ -26,7 +26,13 @@ void main() {
         ),
       ),
     );
-    expect(find.byType(UniversalImage), findsNothing);
+    // No photo: only the person placeholder asset, never a network image.
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is UniversalImage && w.sourceType == ImageSourceType.network,
+      ),
+      findsNothing,
+    );
     expect(find.byKey(const ValueKey<String>('badge')), findsOneWidget);
     expect(tester.getSize(find.byType(ClipOval)).width, AppSizes.avatarXl);
     await tester.tap(find.byType(AppAvatar));

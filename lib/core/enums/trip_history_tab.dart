@@ -1,6 +1,7 @@
 import '../localization/l10n/app_localizations.dart';
 import 'booking_sort_by.dart';
 import 'booking_time_filter.dart';
+import 'sort_order.dart';
 
 /// The Upcoming / Past switch of Trip History. UI text: [TripHistoryTabX].
 enum TripHistoryTab {
@@ -16,9 +17,14 @@ enum TripHistoryTab {
     TripHistoryTab.past => BookingTimeFilter.past,
   };
 
-  /// How this tab's list is sorted (`sortBy`, newest first): both tabs show
-  /// the latest updated bookings on top.
-  BookingSortBy get sortBy => BookingSortBy.updatedDate;
+  /// `sortBy`: both tabs sort by pickup time.
+  BookingSortBy get sortBy => BookingSortBy.scheduledDate;
+
+  /// `sortOrder`: Upcoming soonest pickup first, Past newest first.
+  SortOrder get sortOrder => switch (this) {
+    TripHistoryTab.upcoming => SortOrder.asc,
+    TripHistoryTab.past => SortOrder.desc,
+  };
 }
 
 /// UI text for [TripHistoryTab].

@@ -55,8 +55,9 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   }
 
   void _onStatus(BuildContext context, VerifyOtpState state) {
-    if (state.apiStatus.isError) {
-      alertService.showErrorMessage(state.errorMessage ?? '');
+    final error = state.errorMessage ?? '';
+    if (state.apiStatus.isError && error.isNotEmpty) {
+      alertService.showErrorMessage(error);
     }
     final resent = state.resendMessage ?? '';
     if (resent.isNotEmpty) alertService.showSuccessMessage(resent);

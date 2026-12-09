@@ -16,7 +16,7 @@ Customer app of Lux Enroute. The driver app (`../driver_lux_enroute`) shares the
 - **One task per session.** Every turn re-sends the whole conversation, so long sessions are the biggest cost. Start a fresh session (or clear it) after each committed task, and compact when a session gets long. Durable facts go in the KB, not the chat.
 - Keep tool output small: scripts print only a one-line result (`ok` / counts), never echo file contents. List reference-project folders with `ls`/`grep -l`, not full dumps. Cap noisy commands with `| tail -20`.
 - Prefer `Edit` for small changes; use a script only for many mechanical edits at once.
-- **Building a design: only what it shows.** When asked to build a screen from a design, build exactly what's in it, plus the state the project rules require. Don't add pickers, sheets, validation, enable/disable logic, extra strings or constants, or refactors of other screens. Leave interactions the design doesn't show as `// TODO(<feature>): …` and list them in the reply as open.
+- **Designs are a visual reference, not the full spec.** Match a design's look, but it never holds every field: a screen backed by an API includes **every field the API offers** (required and optional), even if the design doesn't show it, with required/optional exactly as the API doc says. Don't add unrelated extras (refactors of other screens, features the API doesn't have). Leave interactions neither the design nor the API defines as `// TODO(<feature>): …` and list them in the reply as open.
 - **UI-only work: docs stay minimal.** A plan of 2–3 bullets at most; add a rule only when the screen introduced something important and reusable.
 - **Docs: small and only what matters.** Write only the docs the rules require (plan, decisions, KB updates). A plan is a few short bullets (goal, routes/files, open questions), and a decision is 1–3 lines. No essays, no repeating what the code or another doc already says.
 
@@ -56,6 +56,8 @@ Then, in order:
 3. **Nothing fits:** create it in the right shared place (`core/` if more than one feature can use it), add it to the barrel, then use it.
 
 Never duplicate a helper, widget or value. Never fall back to a raw value (number, colour, string, URL) because looking was skipped. Mention in your reply what you reused or extended.
+
+**Designs may contain mistakes** (wrong button text, copied hints, fields the API doesn't match). The API doc and these rules win. Fix obvious slips, ask about real conflicts, and list both in the reply.
 
 ## Knowledge base (KB) — always maintain it
 - Read the relevant KB docs before changing structure, flavors, env, dependencies or conventions.
@@ -156,10 +158,14 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - **Component loading uses a skeleton shimmer, not a spinner.** While a card, list, tile, text, image or section loads its content, wrap the real widget in `.skeletonize(loading: …)` (`core/extensions/widget_extensions.dart`, Skeletonizer) and feed it placeholder data of the same shape, so the layout doesn't jump. Never put an `AppLoadingIndicator` in place of content.
 - Spinners (`AppLoadingIndicator`) are only for actions (button submitting, pull to refresh, a blocking `AppLoadingOverlay`) and for a whole screen with no layout to mimic.
 
+## Empty states
+- An empty list or screen shows `AppEmptyState`, **centred in the space left** below whatever sits above it (tabs, a summary card). In a `CustomScrollView` use `SliverEmptyFill(bottom: context.bottomInset, child: AppEmptyState(...))` with no spacer sliver after it; in a `Column` put it in `Expanded`. Never in a `SliverToBoxAdapter` (it sticks to the top).
+
 ## Images
 - Every image (PNG or SVG; asset, network, file or memory) is shown with `UniversalImage` (`core/widgets/universal_image.dart`). For assets, pass the generated path: `UniversalImage(path: Assets.images.x.path)`.
 - Don't call `Image.asset` / `Image.network` / `Image.file` / `Image.memory`, `SvgPicture.*` or the generated `.image()` / `.svg()` directly, and don't build another image widget. If `UniversalImage` lacks something, extend it.
 - Without a `semanticLabel` the image is decorative and hidden from screen readers. Pass one when the image carries meaning.
+- **Network images are cached on disk.** `UniversalImage` shows raster URLs with `cached_network_image`, so a photo (profile, vehicle, documents) shows on the next launch and offline without downloading again. Never bypass it with `Image.network` / `NetworkImage`. Network SVGs are not disk-cached yet.
 
 ## Tappable items
 - Every custom tappable item (card, tile, list row, image, container, icon) is wrapped in `PressableContainer(onTap: …)`. It gives the press-scale effect, platform tap feedback, button semantics and `onLongPress`.
@@ -175,6 +181,7 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 ## State management
 - Never use `setState`. Screen and feature state lives in a Cubit/Bloc. Purely visual, widget-local state (password visibility, a tab index nothing else reads) uses `ValueNotifier` + `ValueListenableBuilder`.
 - `StatefulWidget` is still allowed for owning and disposing controllers, focus nodes and animations.
+- **Rebuild only what changes.** Never wrap a whole screen or form in one `BlocBuilder`. Keep the layout static and wrap each widget that reads state in its own `BlocBuilder` with a `buildWhen` on just the fields it reads (or a `BlocSelector`). Controller-driven fields need no builder.
 - `test/architecture/no_set_state_test.dart` fails the build if `setState` appears in `lib/`.
 
 ## Storage
@@ -187,6 +194,7 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - `toJson` stores **data only** (never `apiStatus` or error messages). `fromJson` returns the data with `ApiStatus.initial`. Return `null` on bad data; the bloc then starts fresh and doesn't crash.
 - Blocs for a single item (booking details …) override `id` (e.g. the booking id), so each item caches separately.
 - Keep cached state small: the first page of a list, not every page loaded.
+- **Always paginate.** A list whose API supports paging (`offset`/`limit`, `page`/`limit`) loads further pages on scroll (`InfiniteScrollMixin`), in the same task; never ship first-page-only. Next page from `offset = items.length`, a skeleton card while it loads, a failure keeps the list and toasts; pull to refresh resets to page one.
 - UI: show the cached data whenever it exists. A full-screen loader appears only when there is no data. If a refresh fails while data is shown, keep the data and show an alert (offline / error).
 - Forms, login/OTP, payment and anything sensitive are **not** cached: plain `Bloc`/`Cubit` with `// cache: off — <reason>` directly above the class.
 - **Silent refresh:** when data is already on screen, refreshing (pull to refresh, returning to a screen, retry after reconnect) never clears it and never shows a full-screen loader. The data stays; it's replaced when the new response arrives; a failure shows an alert. A loader shows only when there is no data at all.

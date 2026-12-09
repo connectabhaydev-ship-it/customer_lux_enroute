@@ -55,7 +55,7 @@ class BookingConfirmationScreen extends StatelessWidget {
           if (!didPop) goHome();
         },
         child: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.light,
+          value: AppSystemUi.light,
           child: Scaffold(
             key: BookingWidgetKeys.confirmationPage,
             body: Column(
