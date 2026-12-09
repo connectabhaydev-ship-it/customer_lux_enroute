@@ -7,8 +7,10 @@ import '../../../../core/constants/constants.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/network/network.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
+import '../../../booking/domain/entities/booking_live_event.dart';
 import '../../../booking/domain/use_cases/booking_updates_use_case.dart';
 import '../../../booking/domain/use_cases/booking_use_case.dart';
+import '../../../booking/domain/use_cases/ride_tracking_use_case.dart';
 import '../../data/models/trip_model.dart';
 import '../../domain/entities/trip_entity.dart';
 import 'trip_history_state.dart';
@@ -18,19 +20,30 @@ import 'trip_history_state.dart';
 /// `presentAndFuture`, past = `past`; first page each). Pull to refresh
 /// reloads only the tab it's on. A booking that
 /// changes (push) is replaced in place from [BookingUpdatesUseCase], never by
-/// reloading the lists.
+/// reloading the lists. Each upcoming trip follows its booking topic
+/// ([RideTrackingUseCase.bookingEvents]), so its card moves at once with
+/// no call; a new driver or the end of the ride fetches it once.
 class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
   TripHistoryCubit({
     required BookingUseCase bookingUseCase,
     required BookingUpdatesUseCase bookingUpdates,
+    required RideTrackingUseCase rideTracking,
     TripHistoryState? initialState,
   }) : _bookings = bookingUseCase,
+       _updates = bookingUpdates,
+       _tracking = rideTracking,
        super(initialState ?? const TripHistoryState()) {
     _updatesSub = bookingUpdates.updates.listen(_onBookingUpdated);
+    _syncLive(state.upcoming);
   }
 
   final BookingUseCase _bookings;
+  final BookingUpdatesUseCase _updates;
+  final RideTrackingUseCase _tracking;
   late final StreamSubscription<BookingEntity> _updatesSub;
+
+  /// The booking topic per upcoming trip id.
+  final Map<String, StreamSubscription<BookingLiveEvent>> _live = {};
 
   /// Tabs whose list is being fetched, so a tab never loads twice at once.
   final Set<TripHistoryTab> _inFlight = {};
@@ -107,8 +120,64 @@ class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
   }
 
   @override
+  void onChange(Change<TripHistoryState> change) {
+    super.onChange(change);
+    if (!identical(change.currentState.upcoming, change.nextState.upcoming)) {
+      _syncLive(change.nextState.upcoming);
+    }
+  }
+
+  /// Follows exactly the upcoming trips' topics.
+  void _syncLive(List<TripEntity> upcoming) {
+    final ids = {for (final t in upcoming) t.id};
+    _live.removeWhere((id, sub) {
+      if (ids.contains(id)) return false;
+      unawaited(sub.cancel());
+      return true;
+    });
+    for (final id in ids) {
+      _live[id] ??= _tracking.bookingEvents(id).listen(_onLiveEvent);
+    }
+  }
+
+  /// Applied to the card in place; a finished ride moves to the top of
+  /// Past. The retained state that arrives on subscribe changes nothing when
+  /// the card is current.
+  void _onLiveEvent(BookingLiveEvent event) {
+    if (isClosed) return;
+    final trip = state.upcoming
+        .where((t) => t.id == event.bookingId)
+        .firstOrNull;
+    if (trip == null) return;
+    final next = TripModel.applyLive(trip, event);
+    if (next != trip) {
+      if (next.status.isUpcoming) {
+        emit(
+          state.copyWith(
+            upcoming: [
+              for (final t in state.upcoming) t.id == next.id ? next : t,
+            ],
+          ),
+        );
+      } else {
+        emit(
+          state.copyWith(
+            upcoming: [...state.upcoming]..removeWhere((t) => t.id == next.id),
+            past: [next, ...state.past.where((t) => t.id != next.id)],
+          ),
+        );
+      }
+    }
+    if (TripModel.needsFetch(trip, event)) {
+      unawaited(_updates.refresh(event.bookingId));
+    }
+  }
+
+  @override
   Future<void> close() async {
     await _updatesSub.cancel();
+    await [for (final sub in _live.values) sub.cancel()].wait;
+    _live.clear();
     return super.close();
   }
 

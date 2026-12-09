@@ -34,7 +34,7 @@ void injectBooking() {
     ..registerLazySingleton(() => BookingUseCase(getIt()))
     // One instance: every screen showing a booking shares its fetches.
     ..registerLazySingleton<BookingUpdatesRepository>(
-      () => BookingUpdatesRepositoryImpl(getIt(), getIt()),
+      () => BookingUpdatesRepositoryImpl(getIt(), getIt(), getIt()),
       dispose: (repo) => (repo as BookingUpdatesRepositoryImpl).dispose(),
     )
     ..registerLazySingleton(() => BookingUpdatesUseCase(getIt()))

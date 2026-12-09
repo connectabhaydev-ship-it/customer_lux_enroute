@@ -10,4 +10,8 @@ abstract class RideTrackingRepository {
 
   /// Positions of [driverId]; the last known one arrives first.
   Stream<DriverLocationFix> driverLocation(String driverId);
+
+  /// True while [bookingId] is followed on a connected broker: its changes
+  /// arrive live, so nothing needs fetching.
+  bool isLive(String bookingId);
 }

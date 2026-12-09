@@ -9,7 +9,11 @@ import 'presentation/bloc/trip_route_cubit.dart';
 void injectTripHistory() {
   getIt
     ..registerFactory(
-      () => TripHistoryCubit(bookingUseCase: getIt(), bookingUpdates: getIt()),
+      () => TripHistoryCubit(
+        bookingUseCase: getIt(),
+        bookingUpdates: getIt(),
+        rideTracking: getIt(),
+      ),
     )
     ..registerFactory(
       () => CancelTripCubit(bookingUseCase: getIt(), bookingUpdates: getIt()),

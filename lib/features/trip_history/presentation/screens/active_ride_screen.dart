@@ -18,6 +18,7 @@ import '../../../booking/domain/entities/driver_location_fix.dart';
 import '../../domain/entities/trip_driver.dart';
 import '../../domain/entities/trip_entity.dart';
 import '../bloc/driver_location_cubit.dart';
+import '../bloc/trip_details_cubit.dart';
 import '../bloc/trip_route_cubit.dart';
 import '../widgets/trip_route_map.dart';
 import 'cancel_trip_screen.dart';
@@ -51,6 +52,13 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
   /// The driver's live position, following the trip's current driver.
   late final DriverLocationCubit _driverLocation = getIt<DriverLocationCubit>()
     ..follow(_liveDriverId(widget.trip));
+
+  @override
+  void initState() {
+    super.initState();
+    // MQTT down: fetch the trip every few seconds while the driver comes.
+    context.read<TripDetailsCubit>().pollWhileOffline();
+  }
 
   @override
   void didUpdateWidget(ActiveRideScreen oldWidget) {

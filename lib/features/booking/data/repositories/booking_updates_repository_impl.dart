@@ -7,13 +7,17 @@ import '../../../../core/services/logger_service/logger_service.dart';
 import '../../../../core/services/notification_service/notification_service.dart';
 import '../../domain/entities/booking_entity.dart';
 import '../../domain/repositories/booking_updates_repository.dart';
+import '../data_sources/realtime/ride_tracking_realtime_data_source.dart';
 import '../data_sources/remote/booking_remote_data_source.dart';
 
 /// [BookingUpdatesRepository] fed by foreground pushes
 /// ([BaseNotificationService.pushes]). It listens to pushes only while a
 /// screen listens to [updates], so a push nobody shows costs no call.
+/// MQTT first: a push about a booking already followed live
+/// ([RideTrackingRealtimeDataSource.isLive]) is skipped, since its change
+/// arrives on the booking topic. With MQTT down, the push fetches it.
 class BookingUpdatesRepositoryImpl implements BookingUpdatesRepository {
-  BookingUpdatesRepositoryImpl(this._remote, this._notifications) {
+  BookingUpdatesRepositoryImpl(this._remote, this._notifications, this._live) {
     _updates = StreamController<BookingEntity>.broadcast(
       onListen: _listenToPushes,
       onCancel: _stopListening,
@@ -22,6 +26,7 @@ class BookingUpdatesRepositoryImpl implements BookingUpdatesRepository {
 
   final BookingRemoteDataSource _remote;
   final BaseNotificationService _notifications;
+  final RideTrackingRealtimeDataSource _live;
   late final StreamController<BookingEntity> _updates;
   StreamSubscription<PushNotificationModel>? _pushSub;
 
@@ -78,6 +83,10 @@ class BookingUpdatesRepositoryImpl implements BookingUpdatesRepository {
     final bookingId = push.bookingId;
     if (bookingId == null || !push.type.isBookingUpdate) return;
     if (!_updates.hasListener) return;
+    if (_live.isLive(bookingId)) {
+      AppLogger.debug('Push for $bookingId skipped: live on MQTT', tag: _tag);
+      return;
+    }
     // A fetch already running may predate this change: fetch once more after.
     if (_running.containsKey(bookingId)) {
       _stale.add(bookingId);

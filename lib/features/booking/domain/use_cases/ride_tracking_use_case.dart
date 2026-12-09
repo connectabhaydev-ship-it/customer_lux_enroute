@@ -14,4 +14,6 @@ class RideTrackingUseCase {
 
   Stream<DriverLocationFix> driverLocation(String driverId) =>
       _repository.driverLocation(driverId);
+
+  bool isLive(String bookingId) => _repository.isLive(bookingId);
 }

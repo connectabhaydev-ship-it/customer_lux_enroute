@@ -2,6 +2,7 @@ import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_dispatch.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_live_event.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
@@ -45,6 +46,67 @@ BookingEntity _booking(
 void main() {
   setUp(() => HydratedBloc.storage = InMemoryHydratedStorage());
 
+  group('TripHistoryCubit on booking topics (MQTT)', () {
+    late FakeBookingUpdatesRepository updates;
+    late FakeRideTrackingRepository tracking;
+    late TripHistoryCubit cubit;
+
+    BookingLiveEvent event(String id, BookingStatus status, {String? driver}) =>
+        BookingLiveEvent(
+          bookingId: id,
+          status: status,
+          driverStatus: driver == null ? null : DriverStatus.accept,
+          driverId: driver,
+        );
+
+    setUp(() {
+      updates = FakeBookingUpdatesRepository();
+      tracking = FakeRideTrackingRepository();
+      cubit = TripHistoryCubit(
+        rideTracking: fakeRideTracking(tracking),
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+        bookingUpdates: fakeBookingUpdates(updates),
+        initialState: TripHistoryState(
+          upcoming: [
+            _trip('u1', TripStatus.driverPending),
+            _trip('u2', TripStatus.driverPending),
+          ],
+          past: [_trip('p1', TripStatus.completed)],
+        ),
+      );
+    });
+
+    tearDown(() => cubit.close());
+
+    test('follows the upcoming trips only', () {
+      expect(tracking.followedBookings, unorderedEquals(['u1', 'u2']));
+    });
+
+    test('a status change updates the card in place, no call', () {
+      tracking.sendEvent(event('u2', BookingStatus.enRoute));
+      expect(cubit.state.upcoming.map((t) => (t.id, t.status)), [
+        ('u1', TripStatus.driverPending),
+        ('u2', TripStatus.driverEnRoute),
+      ]);
+      expect(updates.refreshed, isEmpty);
+    });
+
+    test('a new driver fetches the trip once', () {
+      tracking.sendEvent(event('u1', BookingStatus.scheduled, driver: 'd1'));
+      expect(cubit.state.upcoming.first.status, TripStatus.driverAssigned);
+      expect(updates.refreshed, ['u1']);
+    });
+
+    test('the end of the ride moves it to Past and stops following', () async {
+      tracking.sendEvent(event('u1', BookingStatus.completed));
+      await pumpEventQueue();
+      expect(cubit.state.upcoming.map((t) => t.id), ['u2']);
+      expect(cubit.state.past.map((t) => t.id), ['u1', 'p1']);
+      expect(updates.refreshed, ['u1']);
+      expect(tracking.followedBookings, ['u2']);
+    });
+  });
+
   group('TripHistoryCubit booking updates (no list reload)', () {
     late FakeBookingUpdatesRepository updates;
     late FakeBookingRepository bookings;
@@ -54,6 +116,7 @@ void main() {
       updates = FakeBookingUpdatesRepository();
       bookings = FakeBookingRepository();
       cubit = TripHistoryCubit(
+        rideTracking: fakeRideTracking(),
         bookingUseCase: BookingUseCase(bookings),
         bookingUpdates: fakeBookingUpdates(updates),
         initialState: TripHistoryState(
@@ -197,6 +260,7 @@ void main() {
           _booking('p9', BookingStatus.completed),
         ];
       cubit = TripHistoryCubit(
+        rideTracking: fakeRideTracking(),
         bookingUseCase: BookingUseCase(bookings),
         bookingUpdates: fakeBookingUpdates(FakeBookingUpdatesRepository()),
         initialState: TripHistoryState(upcoming: upcoming, past: past),

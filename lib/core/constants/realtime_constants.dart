@@ -35,4 +35,8 @@ abstract final class RealtimeConstants {
   /// A Wi-Fi ↔ mobile switch reconnects after this quiet period (the old
   /// socket may be dead but still read as connected).
   static const Duration networkChangeDebounce = Duration(seconds: 1);
+
+  /// Customer only: Active Ride fetches the trip this often while the
+  /// driver is on the way and the booking isn't live on MQTT.
+  static const Duration offlinePollInterval = Duration(seconds: 10);
 }

@@ -12,6 +12,10 @@ abstract class RideTrackingRealtimeDataSource {
 
   /// Positions of [driverId]; the retained last fix arrives first.
   Stream<DriverLocationFixModel> driverLocation(String driverId);
+
+  /// True while [bookingId]'s topic is followed and the broker is connected:
+  /// its changes arrive here, so a push about it needs no fetch.
+  bool isLive(String bookingId);
 }
 
 class RideTrackingRealtimeDataSourceImpl
@@ -20,12 +24,31 @@ class RideTrackingRealtimeDataSourceImpl
 
   final BaseRealtimeService _realtime;
 
+  /// Listeners per followed booking id.
+  final Map<String, int> _following = {};
+
   @override
-  Stream<BookingLiveEventModel> bookingEvents(String bookingId) => _follow(
-    _realtime.topics.booking(bookingId),
-    RealtimeQos.atLeastOnce,
-    BookingLiveEventModel.fromJson,
-  );
+  bool isLive(String bookingId) =>
+      _realtime.isConnected && _following.containsKey(bookingId);
+
+  @override
+  Stream<BookingLiveEventModel> bookingEvents(String bookingId) async* {
+    _following.update(bookingId, (n) => n + 1, ifAbsent: () => 1);
+    try {
+      yield* _follow(
+        _realtime.topics.booking(bookingId),
+        RealtimeQos.atLeastOnce,
+        BookingLiveEventModel.fromJson,
+      );
+    } finally {
+      final left = (_following[bookingId] ?? 1) - 1;
+      if (left > 0) {
+        _following[bookingId] = left;
+      } else {
+        _following.remove(bookingId);
+      }
+    }
+  }
 
   @override
   Stream<DriverLocationFixModel> driverLocation(String driverId) => _follow(

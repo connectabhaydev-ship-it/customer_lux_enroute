@@ -17,6 +17,12 @@ class FakeRideTrackingRepository implements RideTrackingRepository {
   final List<String> followedBookings = [];
   final List<String> followedDrivers = [];
 
+  /// Bookings that count as live on a connected broker.
+  final Set<String> liveBookings = {};
+
+  @override
+  bool isLive(String bookingId) => liveBookings.contains(bookingId);
+
   @override
   Stream<BookingLiveEvent> bookingEvents(String bookingId) => _tracked(
     _events.stream,

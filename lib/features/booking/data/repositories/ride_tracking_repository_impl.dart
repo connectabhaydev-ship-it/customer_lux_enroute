@@ -15,4 +15,7 @@ class RideTrackingRepositoryImpl implements RideTrackingRepository {
   @override
   Stream<DriverLocationFix> driverLocation(String driverId) =>
       _realtime.driverLocation(driverId);
+
+  @override
+  bool isLive(String bookingId) => _realtime.isLive(bookingId);
 }

@@ -28,6 +28,10 @@ enum TripStatus {
 
   /// A driver is assigned and the ride isn't over: Active Ride can open.
   bool get isLive => isUpcoming && this != driverPending;
+
+  /// The driver is on the way, waiting or driving: changes come fast.
+  bool get isUnderway =>
+      this == driverEnRoute || this == driverArrived || this == onTrip;
 }
 
 /// UI text and colours for [TripStatus].

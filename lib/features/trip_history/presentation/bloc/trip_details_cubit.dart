@@ -1,8 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
-import '../../../../core/enums/enums.dart';
+import '../../../../core/constants/constants.dart';
 import '../../../../core/network/network.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
 import '../../../booking/domain/entities/booking_live_event.dart';
@@ -18,12 +19,14 @@ import 'trip_details_state.dart';
 /// the status and destination at once, with no call. A new driver or the
 /// end of the ride fetches the trip once (driver details, final fare).
 /// Cached per trip, so a trip opened from a notification shows at once,
-/// then refreshes.
+/// then refreshes. Active Ride adds [pollWhileOffline]: a fetch every
+/// [pollInterval] only while the booking isn't live on MQTT.
 class TripDetailsCubit extends HydratedCubit<TripDetailsState> {
   TripDetailsCubit({
     required this.tripId,
     required BookingUpdatesUseCase bookingUpdates,
     required RideTrackingUseCase rideTracking,
+    this.pollInterval = RealtimeConstants.offlinePollInterval,
   }) : _updates = bookingUpdates,
        _tracking = rideTracking,
        super(const TripDetailsState()) {
@@ -33,12 +36,15 @@ class TripDetailsCubit extends HydratedCubit<TripDetailsState> {
   }
 
   final String tripId;
+  final Duration pollInterval;
   final BookingUpdatesUseCase _updates;
   final RideTrackingUseCase _tracking;
   late final StreamSubscription<BookingEntity> _updatesSub;
 
   /// The booking topic, followed while the trip is upcoming.
   StreamSubscription<BookingLiveEvent>? _liveSub;
+
+  Timer? _poll;
 
   @override
   String get id => tripId;
@@ -69,6 +75,31 @@ class TripDetailsCubit extends HydratedCubit<TripDetailsState> {
     );
   }
 
+  /// Active Ride: while the driver is on the way and the booking isn't live
+  /// on MQTT, fetches the trip every [pollInterval] (silent: the result
+  /// replaces the trip, a failure is only logged). Skipped in the
+  /// background; stops when the ride ends or the cubit closes.
+  void pollWhileOffline() {
+    _poll ??= Timer.periodic(pollInterval, (_) => _onPollTick());
+  }
+
+  void _onPollTick() {
+    if (isClosed) return;
+    final status = state.trip?.status;
+    if (status != null && !status.isUpcoming) {
+      _poll?.cancel();
+      return;
+    }
+    final app = WidgetsBinding.instance.lifecycleState;
+    final foreground = app == null || app == AppLifecycleState.resumed;
+    if (!(status?.isUnderway ?? false) ||
+        !foreground ||
+        _tracking.isLive(tripId)) {
+      return;
+    }
+    unawaited(_updates.refresh(tripId));
+  }
+
   void _onBookingUpdated(BookingEntity booking) {
     final trip = TripModel.fromBooking(booking);
     if (trip == null || isClosed) return;
@@ -97,20 +128,11 @@ class TripDetailsCubit extends HydratedCubit<TripDetailsState> {
   void _onLiveEvent(BookingLiveEvent event) {
     final trip = state.trip;
     if (trip == null || isClosed) return;
-    final driverId = event.driverId ?? '';
-    final next = trip.copyWith(
-      status: TripModel.statusOf(
-        event.status,
-        driverAccepted:
-            driverId.isNotEmpty && event.driverStatus == DriverStatus.accept,
-      ),
-      dropOffAddress: event.destName,
-      dropOffPoint: event.destLocation,
-    );
+    final next = TripModel.applyLive(trip, event);
     if (next != trip) {
       emit(state.copyWith(trip: next, apiStatus: ApiStatus.success));
     }
-    if (event.isFinal || driverId != (trip.driver?.id ?? '')) {
+    if (TripModel.needsFetch(trip, event)) {
       unawaited(_updates.refresh(tripId));
     }
     _syncLive();
@@ -118,6 +140,7 @@ class TripDetailsCubit extends HydratedCubit<TripDetailsState> {
 
   @override
   Future<void> close() async {
+    _poll?.cancel();
     await _updatesSub.cancel();
     await _liveSub?.cancel();
     return super.close();
