@@ -18,4 +18,5 @@ Date: 2026-12-09 · Branch: `fix/2026-12-09-customer-fixes` · Status: Integrate
   - Status changes come from the existing trip push updates, as on Trip Details.
 - **Reuse:** core `AppMap`, `AppDraggableSheet`, `MapFocusButton`, `AppCircleButton`, `RouteCard`, `AppDetailRow`, `UrlLauncherUtils`, plus the existing `TripRouteCubit`. Port the driver app's `AppSectionCard` and its rider header (as a driver header) into core, reviewed for bugs.
 - **Done:** widget keys, `TripHistoryWidgetKeys` test, key mapping regenerated, KB (`folder-structure.md`, `decisions.md`, README).
-- **Open / later:** chat (`TODO(chat)`, no customer chat yet); live driver location over MQTT; Rate driver after completion (`POST /api/rating/user`, its own plan).
+- **Live (MQTT, 2026-12-09):** the booking topic moves status / destination (`TripDetailsCubit`); the driver's location topic moves the driver marker (`DriverLocationCubit`). See `docs/api/mqtt_backend.md`.
+- **Open / later:** chat (`TODO(chat)`, no customer chat yet); car marker with heading + "Updated … ago" (`TODO`s); Rate driver after completion (`POST /api/rating/user`, its own plan).

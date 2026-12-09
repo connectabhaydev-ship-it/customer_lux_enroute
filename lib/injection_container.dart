@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:meta/meta.dart';
 
+import 'config/env/env.dart';
 import 'core/localization/app_l10n.dart';
 import 'core/network/network.dart';
 import 'core/services/navigation_service/router.dart';
@@ -99,6 +100,13 @@ class ServiceLocator {
       )
       ..registerLazySingleton<BaseMapsService>(
         () => GoogleMapsService(getIt(instanceName: _googleMapsApi)),
+      )
+      ..registerLazySingleton<BaseRealtimeService>(
+        () => MqttRealtimeService(_realtimeConfig(), getIt()),
+      )
+      ..registerLazySingleton<RealtimeConnectionManager>(
+        () => RealtimeConnectionManager(getIt(), getIt(), getIt()),
+        dispose: (manager) => manager.dispose(),
       );
     // BaseAuthService: registered by the authentication feature (inject_authentication.dart).
 
@@ -110,6 +118,20 @@ class ServiceLocator {
     injectTripHistory();
 
     await getIt.allReady();
+  }
+
+  /// Broker settings from the env (`MQTT_*`); an empty host turns realtime
+  /// off.
+  static RealtimeConfig _realtimeConfig() {
+    final env = EnvironmentConfig.instance;
+    return RealtimeConfig(
+      host: env.mqttHost,
+      port: env.mqttPort,
+      topicEnv: env.mqttTopicEnv,
+      useTls: env.mqttUseTls,
+      username: env.mqttUsername,
+      password: env.mqttPassword,
+    );
   }
 
   /// Logs one line per core service (tag `Startup`): ✓ ready (implementation ·
@@ -138,6 +160,15 @@ class ServiceLocator {
       _line<BaseCardTokenService>(_ServiceLabel.cardToken, lazy: true),
       _line<BaseNotificationService>(_ServiceLabel.notifications, lazy: true),
       _line<BaseAppBadgeService>(_ServiceLabel.badge, lazy: true),
+      _line<BaseRealtimeService>(
+        _ServiceLabel.realtime,
+        lazy: true,
+        detail: (s) => !s.isEnabled
+            ? 'off (no broker)'
+            : s.isConnected
+            ? 'connected'
+            : 'connecting',
+      ),
       _line<BaseAuthService>(
         _ServiceLabel.auth,
         detail: (s) => s.isAuthenticated ? 'signed in' : 'signed out',
@@ -269,6 +300,7 @@ abstract final class _ServiceLabel {
   static const String cardToken = 'Card tokens';
   static const String notifications = 'Notifications';
   static const String badge = 'App badge';
+  static const String realtime = 'Realtime (MQTT)';
   static const String auth = 'Auth';
   static const String preferences = 'Preferences cache';
 }

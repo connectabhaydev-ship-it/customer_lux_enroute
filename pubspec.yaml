@@ -62,6 +62,7 @@ dependencies:
   cupertino_ui: any
   material_ui: any
   cached_network_image: ^4.1.1
+  mqtt_client: ^10.14.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

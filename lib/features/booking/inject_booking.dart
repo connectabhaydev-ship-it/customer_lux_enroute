@@ -1,12 +1,16 @@
 import '../../injection_container.dart';
 import 'data/data_sources/local/booking_local_data_source.dart';
+import 'data/data_sources/realtime/ride_tracking_realtime_data_source.dart';
 import 'data/data_sources/remote/booking_remote_data_source.dart';
 import 'data/repositories/booking_repository_impl.dart';
 import 'data/repositories/booking_updates_repository_impl.dart';
+import 'data/repositories/ride_tracking_repository_impl.dart';
 import 'domain/repositories/booking_repository.dart';
 import 'domain/repositories/booking_updates_repository.dart';
+import 'domain/repositories/ride_tracking_repository.dart';
 import 'domain/use_cases/booking_updates_use_case.dart';
 import 'domain/use_cases/booking_use_case.dart';
+import 'domain/use_cases/ride_tracking_use_case.dart';
 import 'presentation/bloc/booking_request_cubit.dart';
 import 'presentation/bloc/choose_location_cubit.dart';
 import 'presentation/bloc/choose_on_map_cubit.dart';
@@ -34,6 +38,13 @@ void injectBooking() {
       dispose: (repo) => (repo as BookingUpdatesRepositoryImpl).dispose(),
     )
     ..registerLazySingleton(() => BookingUpdatesUseCase(getIt()))
+    ..registerLazySingleton<RideTrackingRealtimeDataSource>(
+      () => RideTrackingRealtimeDataSourceImpl(getIt()),
+    )
+    ..registerLazySingleton<RideTrackingRepository>(
+      () => RideTrackingRepositoryImpl(getIt()),
+    )
+    ..registerLazySingleton(() => RideTrackingUseCase(getIt()))
     ..registerFactory(
       () => BookingRequestCubit(locationService: getIt(), mapsService: getIt()),
     )

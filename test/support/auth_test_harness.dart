@@ -36,6 +36,7 @@ import 'package:customer_lux_enroute/features/profile/presentation/bloc/change_p
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/delete_account/delete_account_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/profile/profile_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/driver_location_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_route_cubit.dart';
@@ -48,6 +49,7 @@ import 'fake_booking_repository.dart';
 import 'fake_booking_updates_repository.dart';
 import 'fake_env_values.dart';
 import 'fake_map_services.dart';
+import 'fake_ride_tracking_repository.dart';
 import 'in_memory_hydrated_storage.dart';
 
 /// In-memory saved cards; records adds, defaults and deletes. Set [failure]
@@ -276,8 +278,14 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
       (id, _) => TripRouteCubit(tripId: id, mapsService: getIt()),
     )
     ..registerFactoryParam<TripDetailsCubit, String, void>(
-      (id, _) =>
-          TripDetailsCubit(tripId: id, bookingUpdates: fakeBookingUpdates()),
+      (id, _) => TripDetailsCubit(
+        tripId: id,
+        bookingUpdates: fakeBookingUpdates(),
+        rideTracking: fakeRideTracking(),
+      ),
+    )
+    ..registerFactory(
+      () => DriverLocationCubit(rideTracking: fakeRideTracking()),
     )
     ..registerFactory(
       () => BookingRequestCubit(locationService: getIt(), mapsService: getIt()),

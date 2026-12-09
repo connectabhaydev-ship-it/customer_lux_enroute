@@ -175,8 +175,20 @@ class TripModel extends TripEntity {
     );
   }
 
-  /// A rescheduled booking was replaced, so it shows as cancelled.
-  static TripStatus _status(BookingEntity b) => switch (b.status) {
+  static TripStatus _status(BookingEntity b) => statusOf(
+    b.status,
+    driverAccepted:
+        b.dispatch.isDriverAllocated ||
+        b.dispatch.driverStatus == DriverStatus.accept,
+  );
+
+  /// The trip status for a booking [status]; before the ride starts it
+  /// depends on whether a driver accepted. A rescheduled booking was
+  /// replaced, so it shows as cancelled.
+  static TripStatus statusOf(
+    BookingStatus? status, {
+    required bool driverAccepted,
+  }) => switch (status) {
     BookingStatus.completed => TripStatus.completed,
     BookingStatus.cancelled ||
     BookingStatus.rescheduled => TripStatus.cancelled,
@@ -184,10 +196,7 @@ class TripModel extends TripEntity {
     BookingStatus.arrived => TripStatus.driverArrived,
     BookingStatus.onTrip => TripStatus.onTrip,
     BookingStatus.scheduled || null =>
-      b.dispatch.isDriverAllocated ||
-              b.dispatch.driverStatus == DriverStatus.accept
-          ? TripStatus.driverAssigned
-          : TripStatus.driverPending,
+      driverAccepted ? TripStatus.driverAssigned : TripStatus.driverPending,
   };
 
   factory TripModel.fromEntity(TripEntity e) => TripModel(

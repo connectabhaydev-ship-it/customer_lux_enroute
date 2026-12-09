@@ -13,6 +13,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import '../../../../support/fake_booking_repository.dart';
 import '../../../../support/fake_booking_updates_repository.dart';
+import '../../../../support/fake_ride_tracking_repository.dart';
 import '../../../../support/in_memory_hydrated_storage.dart';
 
 final _at = DateTime(2026, 12, 10, 9);
@@ -132,12 +133,17 @@ void main() {
 
   group('TripDetailsCubit', () {
     late FakeBookingUpdatesRepository updates;
+    late FakeRideTrackingRepository tracking;
 
-    setUp(() => updates = FakeBookingUpdatesRepository());
+    setUp(() {
+      updates = FakeBookingUpdatesRepository();
+      tracking = FakeRideTrackingRepository();
+    });
 
     TripDetailsCubit details(String id) => TripDetailsCubit(
       tripId: id,
       bookingUpdates: fakeBookingUpdates(updates),
+      rideTracking: fakeRideTracking(tracking),
     );
 
     test('opened with the trip: shown as is, no call', () async {

@@ -14,18 +14,21 @@ import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
+import '../../../booking/domain/entities/driver_location_fix.dart';
 import '../../domain/entities/trip_driver.dart';
 import '../../domain/entities/trip_entity.dart';
+import '../bloc/driver_location_cubit.dart';
 import '../bloc/trip_route_cubit.dart';
 import '../widgets/trip_route_map.dart';
 import 'cancel_trip_screen.dart';
 import 'trip_history_screen.dart';
 
-/// Active Ride: full-bleed map (route, pins and the driver's last known
-/// position) with the trip in a sheet: status, driver (call), booking ID,
-/// booked on, pickup time, route and "Cancel" until the trip starts. Only
-/// the driver moves the ride on, so there is no step button. [trip] is kept
-/// live by the route's `TripScope` (trip push updates).
+/// Active Ride: full-bleed map (route, pins and the driver's live position)
+/// with the trip in a sheet: status, driver (call), booking ID, booked on,
+/// pickup time, route and "Cancel" until the trip starts. Only the driver
+/// moves the ride on, so there is no step button. [trip] is kept live by the
+/// route's `TripScope` (pushes and the booking topic); the driver's position
+/// comes from their location topic ([DriverLocationCubit]).
 class ActiveRideScreen extends StatefulWidget {
   const ActiveRideScreen({required this.trip, super.key});
 
@@ -45,74 +48,100 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
   /// The map, so the button above the sheet can move its camera.
   final _mapKey = GlobalKey<AppMapState>();
 
+  /// The driver's live position, following the trip's current driver.
+  late final DriverLocationCubit _driverLocation = getIt<DriverLocationCubit>()
+    ..follow(_liveDriverId(widget.trip));
+
+  @override
+  void didUpdateWidget(ActiveRideScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _driverLocation.follow(_liveDriverId(widget.trip));
+  }
+
   @override
   void dispose() {
     _sheetExtent.dispose();
+    unawaited(_driverLocation.close());
     super.dispose();
   }
+
+  /// The driver to follow: only while one is on the ride.
+  static String? _liveDriverId(TripEntity trip) =>
+      trip.status.isLive ? trip.driver?.id : null;
 
   /// Onto the driver when their position is known, else the route.
   void _focus() {
     final map = _mapKey.currentState;
-    final driverAt = widget.trip.driver?.currentLocation;
+    final driverAt = driverPosition(_driverLocation.state, widget.trip);
     unawaited(
       driverAt == null ? map?.recenter() : map?.focusOn(() async => driverAt),
     );
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    key: TripHistoryWidgetKeys.activePage,
-    body: Stack(
-      children: [
-        Positioned.fill(
-          child: _ActiveRideMap(trip: widget.trip, mapKey: _mapKey),
-        ),
-        SafeArea(
-          bottom: false,
-          child: LayoutBuilder(
-            builder: (context, constraints) => Stack(
-              children: [
-                // Back (left) and re-center (right) over the map, just above
-                // the sheet; they slide away when it opens fully.
-                ValueListenableBuilder<double>(
-                  valueListenable: _sheetExtent,
-                  builder: (context, extent, child) => Positioned(
-                    left: AppSpacing.screenHorizontal,
-                    right: AppSpacing.screenHorizontal,
-                    bottom: constraints.maxHeight * extent + AppSpacing.lg,
-                    child: child!,
+  Widget build(BuildContext context) => BlocProvider.value(
+    value: _driverLocation,
+    child: Scaffold(
+      key: TripHistoryWidgetKeys.activePage,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: _ActiveRideMap(trip: widget.trip, mapKey: _mapKey),
+          ),
+          SafeArea(
+            bottom: false,
+            child: LayoutBuilder(
+              builder: (context, constraints) => Stack(
+                children: [
+                  // Back (left) and re-center (right) over the map, just above
+                  // the sheet; they slide away when it opens fully.
+                  ValueListenableBuilder<double>(
+                    valueListenable: _sheetExtent,
+                    builder: (context, extent, child) => Positioned(
+                      left: AppSpacing.screenHorizontal,
+                      right: AppSpacing.screenHorizontal,
+                      bottom: constraints.maxHeight * extent + AppSpacing.lg,
+                      child: child!,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        AppCircleButton.back(
+                          key: TripHistoryWidgetKeys.activeBackButton,
+                          onTap: () => context.pop(),
+                        ),
+                        MapFocusButton.recenter(
+                          key: TripHistoryWidgetKeys.activeRecenterButton,
+                          onTap: _focus,
+                        ),
+                      ],
+                    ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      AppCircleButton.back(
-                        key: TripHistoryWidgetKeys.activeBackButton,
-                        onTap: () => context.pop(),
-                      ),
-                      MapFocusButton.recenter(
-                        key: TripHistoryWidgetKeys.activeRecenterButton,
-                        onTap: _focus,
-                      ),
-                    ],
+                  AppDraggableSheet(
+                    onExtentChanged: (extent) => _sheetExtent.value = extent,
+                    child: _TripSheet(trip: widget.trip),
                   ),
-                ),
-                AppDraggableSheet(
-                  onExtentChanged: (extent) => _sheetExtent.value = extent,
-                  child: _TripSheet(trip: widget.trip),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 }
 
-/// The route with its pins and the driver's last known position, kept clear
-/// of the resting sheet. The route is fetched once per trip and cached
+/// The driver's live position, else the last one the trip was loaded with.
+GeoPoint? driverPosition(DriverLocationFix? fix, TripEntity trip) =>
+    fix?.point ?? trip.driver?.currentLocation;
+
+/// The route with its pins and the driver's live position, kept clear of
+/// the resting sheet. The route is fetched once per trip and cached
 /// ([TripRouteCubit]).
+// TODO(icon): a car marker turned to the direction of travel and moved
+// smoothly between fixes (the backend guide); needs a car marker asset.
+// TODO(ride-tracking): "Updated 2 min ago" when the last fix (`sentAt`) is
+// over 30 s old; no design yet.
 class _ActiveRideMap extends StatelessWidget {
   const _ActiveRideMap({required this.trip, required this.mapKey});
 
@@ -132,25 +161,30 @@ class _ActiveRideMap extends StatelessWidget {
           bottom:
               (constraints.maxHeight - top) * AppSizes.draggableSheetInitial,
         );
-        final driverAt = trip.driver?.currentLocation;
         return BlocBuilder<TripRouteCubit, List<GeoPoint>>(
-          builder: (context, route) => KeyedSubtree(
-            key: TripHistoryWidgetKeys.activeMap,
-            child: AppMap(
-              key: mapKey,
-              initialTarget: driverAt ?? trip.pickupPoint,
-              markers: [
-                ...tripMarkers(context, trip),
-                if (driverAt != null)
-                  AppMapMarker(
-                    point: driverAt,
-                    type: AppMapMarkerType.location,
-                  ),
-              ],
-              route: route,
-              padding: padding,
-            ),
-          ),
+          builder: (context, route) =>
+              BlocBuilder<DriverLocationCubit, DriverLocationFix?>(
+                builder: (context, fix) {
+                  final driverAt = driverPosition(fix, trip);
+                  return KeyedSubtree(
+                    key: TripHistoryWidgetKeys.activeMap,
+                    child: AppMap(
+                      key: mapKey,
+                      initialTarget: driverAt ?? trip.pickupPoint,
+                      markers: [
+                        ...tripMarkers(context, trip),
+                        if (driverAt != null)
+                          AppMapMarker(
+                            point: driverAt,
+                            type: AppMapMarkerType.location,
+                          ),
+                      ],
+                      route: route,
+                      padding: padding,
+                    ),
+                  );
+                },
+              ),
         );
       },
     ),

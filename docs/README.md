@@ -20,6 +20,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | [project/widget-keys.md](project/widget-keys.md) | Appium widget keys: naming, file format, mapping generator |
 | [project/decisions.md](project/decisions.md) | Decision log (why things are the way they are) |
 | [api/lux_livery.postman_collection.json](api/lux_livery.postman_collection.json) | Backend API reference (Postman, with docs per request): import into Postman and set `baseUrl` |
+| [api/mqtt_backend.md](api/mqtt_backend.md) | Backend MQTT guide: broker, topics, chat events, driver location, customer ride tracking |
 | [api/push_notifications_backend.md](api/push_notifications_backend.md) | What the backend must send in a push (payload keys, channels, iOS, token and badge endpoints) |
 | [plans/](plans/) | Feature plans (`<feature>_plan.md`), written before implementation |
 | [templates/plan-template.md](templates/plan-template.md) | Template for a feature plan |
@@ -43,6 +44,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Profile screen | UI done (menu rows not wired to screens yet) |
 | Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |
 | Auth service implementation | Pending — comes with the authentication feature |
+| Realtime (MQTT) | Transport done (from the driver app); Active Ride follows the booking topic and the driver's live location. Chat pending (customer-fixes #25) |
 | Firebase / push notifications | FCM done (Android development config); iOS plist, staging/production configs and APNs pending |
 | Launcher icons / native splash | Done: logo on black (all flavors); Flutter splash matches |
 | Release signing (Android) | Pending — release still uses the debug key |

@@ -156,8 +156,13 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   num? get refundedPercentage =>
       cancellationBreakdown?.refundPercentage ?? refundPercentage;
 
-  /// A copy with a new [status] (e.g. after cancelling).
-  TripEntity copyWith({TripStatus? status}) => TripEntity(
+  /// A copy with a new [status] (e.g. after cancelling) or drop-off (the
+  /// destination changed during the ride).
+  TripEntity copyWith({
+    TripStatus? status,
+    String? dropOffAddress,
+    GeoPoint? dropOffPoint,
+  }) => TripEntity(
     id: id,
     vehicleType: vehicleType,
     vehicleImageUrl: vehicleImageUrl,
@@ -166,12 +171,12 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     fare: fare,
     currencyCode: currencyCode,
     pickupAddress: pickupAddress,
-    dropOffAddress: dropOffAddress,
+    dropOffAddress: dropOffAddress ?? this.dropOffAddress,
     scheduledAt: scheduledAt,
     status: status ?? this.status,
     amountPaid: amountPaid,
     pickupPoint: pickupPoint,
-    dropOffPoint: dropOffPoint,
+    dropOffPoint: dropOffPoint ?? this.dropOffPoint,
     ticketId: ticketId,
     bookedHours: bookedHours,
     airportPickup: airportPickup,

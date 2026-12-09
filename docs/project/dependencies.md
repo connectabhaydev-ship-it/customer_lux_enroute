@@ -10,6 +10,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | DI | `get_it` | 9.3.0 |
 | Networking | `dio` | 5.11.1 |
 | Functional errors | `dartz` | 0.10.1 |
+| Realtime (MQTT) | `mqtt_client` | 10.14.0 |
 | Routing | `go_router` | 18.1.5 |
 | Env | `envied` | 1.3.10 |
 | Localization | `flutter_localizations` (sdk), `intl` | —, 0.20.3 |
