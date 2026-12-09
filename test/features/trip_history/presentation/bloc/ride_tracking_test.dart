@@ -1,0 +1,157 @@
+import 'package:customer_lux_enroute/core/enums/enums.dart';
+import 'package:customer_lux_enroute/core/services/location_service/geo_point.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_live_event.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/driver_location_fix.dart';
+import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_driver.dart';
+import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/driver_location_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
+
+import '../../../../support/fake_booking_updates_repository.dart';
+import '../../../../support/fake_ride_tracking_repository.dart';
+import '../../../../support/in_memory_hydrated_storage.dart';
+
+final _at = DateTime(2026, 12, 9, 10);
+
+TripEntity _trip(TripStatus status, {String? driverId}) => TripEntity(
+  id: 'b1',
+  vehicleType: 'Sedan',
+  durationMinutes: 10,
+  distanceKm: 5,
+  fare: 20,
+  currencyCode: 'USD',
+  pickupAddress: 'A',
+  dropOffAddress: 'B',
+  scheduledAt: _at,
+  status: status,
+  driver: driverId == null ? null : TripDriver(id: driverId),
+);
+
+BookingLiveEvent _event(
+  BookingStatus status, {
+  String driverId = 'd1',
+  BookingLiveEventType type = BookingLiveEventType.statusChanged,
+  String? destName,
+  GeoPoint? destLocation,
+}) => BookingLiveEvent(
+  bookingId: 'b1',
+  type: type,
+  status: status,
+  driverStatus: DriverStatus.accept,
+  driverId: driverId,
+  destName: destName,
+  destLocation: destLocation,
+);
+
+void main() {
+  setUp(() => HydratedBloc.storage = InMemoryHydratedStorage());
+
+  group('TripDetailsCubit on the booking topic', () {
+    late FakeBookingUpdatesRepository updates;
+    late FakeRideTrackingRepository tracking;
+    late TripDetailsCubit cubit;
+
+    setUp(() {
+      updates = FakeBookingUpdatesRepository();
+      tracking = FakeRideTrackingRepository();
+      cubit = TripDetailsCubit(
+        tripId: 'b1',
+        bookingUpdates: fakeBookingUpdates(updates),
+        rideTracking: fakeRideTracking(tracking),
+      );
+    });
+
+    tearDown(() => cubit.close());
+
+    test(
+      'follows an upcoming trip; a status change is applied, no call',
+      () async {
+        await cubit.open(_trip(TripStatus.driverAssigned, driverId: 'd1'));
+        expect(tracking.followedBookings, ['b1']);
+
+        tracking.sendEvent(_event(BookingStatus.enRoute));
+        expect(cubit.state.trip?.status, TripStatus.driverEnRoute);
+        expect(updates.refreshed, isEmpty);
+      },
+    );
+
+    test('the retained state matching the trip changes nothing', () async {
+      final trip = _trip(TripStatus.driverAssigned, driverId: 'd1');
+      await cubit.open(trip);
+      tracking.sendEvent(_event(BookingStatus.scheduled));
+      expect(cubit.state.trip, trip);
+      expect(updates.refreshed, isEmpty);
+    });
+
+    test('a new destination is applied', () async {
+      await cubit.open(_trip(TripStatus.onTrip, driverId: 'd1'));
+      tracking.sendEvent(
+        _event(
+          BookingStatus.onTrip,
+          type: BookingLiveEventType.destinationUpdated,
+          destName: 'Airport',
+          destLocation: const GeoPoint(1, 2),
+        ),
+      );
+      expect(cubit.state.trip?.dropOffAddress, 'Airport');
+      expect(cubit.state.trip?.dropOffPoint, const GeoPoint(1, 2));
+    });
+
+    test('a new driver fetches the trip once (driver details)', () async {
+      await cubit.open(_trip(TripStatus.driverPending));
+      tracking.sendEvent(_event(BookingStatus.scheduled, driverId: 'd2'));
+      expect(cubit.state.trip?.status, TripStatus.driverAssigned);
+      expect(updates.refreshed, ['b1']);
+    });
+
+    test('the end of the ride fetches it and stops following', () async {
+      await cubit.open(_trip(TripStatus.onTrip, driverId: 'd1'));
+      tracking.sendEvent(_event(BookingStatus.completed));
+      await pumpEventQueue();
+      expect(cubit.state.trip?.status, TripStatus.completed);
+      expect(updates.refreshed, ['b1']);
+      expect(tracking.followedBookings, isEmpty);
+    });
+
+    test('a past trip is not followed', () async {
+      await cubit.open(_trip(TripStatus.completed, driverId: 'd1'));
+      expect(tracking.followedBookings, isEmpty);
+    });
+  });
+
+  group('DriverLocationCubit', () {
+    late FakeRideTrackingRepository tracking;
+    late DriverLocationCubit cubit;
+
+    setUp(() {
+      tracking = FakeRideTrackingRepository();
+      cubit = DriverLocationCubit(rideTracking: fakeRideTracking(tracking));
+    });
+
+    tearDown(() => cubit.close());
+
+    test('shows the followed driver only; switching clears it', () async {
+      cubit.follow('d1');
+      await pumpEventQueue();
+      tracking
+        ..sendFix(
+          const DriverLocationFix(driverId: 'd1', point: GeoPoint(1, 1)),
+        )
+        ..sendFix(
+          const DriverLocationFix(driverId: 'd2', point: GeoPoint(2, 2)),
+        );
+      expect(cubit.state?.point, const GeoPoint(1, 1));
+
+      cubit.follow('d2');
+      await pumpEventQueue();
+      expect(cubit.state, isNull);
+      expect(tracking.followedDrivers, ['d2']);
+
+      cubit.follow(null);
+      await pumpEventQueue();
+      expect(tracking.followedDrivers, isEmpty);
+    });
+  });
+}

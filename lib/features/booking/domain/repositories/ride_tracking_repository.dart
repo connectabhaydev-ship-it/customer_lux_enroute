@@ -1,0 +1,13 @@
+import '../entities/booking_live_event.dart';
+import '../entities/driver_location_fix.dart';
+
+/// A ride followed live (MQTT): no polling, no REST. Each stream is
+/// subscribed while listened to.
+abstract class RideTrackingRepository {
+  /// Changes to [bookingId] (status, driver, destination); the current state
+  /// arrives first.
+  Stream<BookingLiveEvent> bookingEvents(String bookingId);
+
+  /// Positions of [driverId]; the last known one arrives first.
+  Stream<DriverLocationFix> driverLocation(String driverId);
+}

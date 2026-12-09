@@ -16,6 +16,7 @@ import 'package:customer_lux_enroute/features/trip_history/data/models/trip_mode
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_driver.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/driver_location_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_state.dart';
@@ -38,6 +39,7 @@ import '../../../support/auth_test_harness.dart';
 import '../../../support/fake_booking_repository.dart';
 import '../../../support/fake_booking_updates_repository.dart';
 import '../../../support/fake_map_services.dart';
+import '../../../support/fake_ride_tracking_repository.dart';
 import '../../../support/in_memory_hydrated_storage.dart';
 
 TripEntity trip(String id, TripStatus status, {num? amountPaid}) => TripEntity(
@@ -77,6 +79,9 @@ Future<void> pumpScreen(WidgetTester tester, TripHistoryState state) async {
     ..registerLazySingleton<BaseMapsService>(FakeMapsService.new)
     ..registerFactoryParam<TripRouteCubit, String, void>(
       (id, _) => TripRouteCubit(tripId: id, mapsService: getIt()),
+    )
+    ..registerFactory(
+      () => DriverLocationCubit(rideTracking: fakeRideTracking()),
     );
   await tester.pumpWidget(authApp(const TripHistoryScreen()));
   await tester.pumpAndSettle();
@@ -702,6 +707,7 @@ void main() {
       (id, _) => TripDetailsCubit(
         tripId: id,
         bookingUpdates: BookingUpdatesUseCase(_PendingUpdates()),
+        rideTracking: fakeRideTracking(),
       ),
     );
     await tester.pumpWidget(
