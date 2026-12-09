@@ -2196,6 +2196,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Automatically (no driver available)'**
   String get kCancelledBySystem;
+
+  /// Trip Details: opens Active Ride once a driver is assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Ride'**
+  String get kGoToRide;
+
+  /// Active Ride: label of the date the ride was booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked On'**
+  String get kBookedOn;
+
+  /// Active Ride: label of the scheduled pickup time.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup time'**
+  String get kPickupTime;
+
+  /// Active Ride: call button tooltip and screen-reader label.
+  ///
+  /// In en, this message translates to:
+  /// **'Call driver'**
+  String get kCallDriver;
+
+  /// Active Ride: toast when the phone app could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start the call'**
+  String get kCouldNotCall;
 }
 
 class _AppLocalizationsDelegate

@@ -555,5 +555,25 @@
   "kCancelledByYou": "You",
   "kCancelledByDriver": "Driver",
   "kCancelledBySupport": "Lux Enroute support",
-  "kCancelledBySystem": "Automatically (no driver available)"
+  "kCancelledBySystem": "Automatically (no driver available)",
+  "kGoToRide": "Go to Ride",
+  "@kGoToRide": {
+    "description": "Trip Details: opens Active Ride once a driver is assigned."
+  },
+  "kBookedOn": "Booked On",
+  "@kBookedOn": {
+    "description": "Active Ride: label of the date the ride was booked."
+  },
+  "kPickupTime": "Pickup time",
+  "@kPickupTime": {
+    "description": "Active Ride: label of the scheduled pickup time."
+  },
+  "kCallDriver": "Call driver",
+  "@kCallDriver": {
+    "description": "Active Ride: call button tooltip and screen-reader label."
+  },
+  "kCouldNotCall": "Couldn't start the call",
+  "@kCouldNotCall": {
+    "description": "Active Ride: toast when the phone app could not be opened."
+  }
 }

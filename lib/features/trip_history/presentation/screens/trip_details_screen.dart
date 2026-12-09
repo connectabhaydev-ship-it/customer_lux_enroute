@@ -15,8 +15,8 @@ import '../widgets/trip_extra_details.dart';
 import '../widgets/trip_payment_details.dart';
 import '../widgets/trip_ride_summary.dart';
 import '../widgets/trip_route_map.dart';
-import '../widgets/trip_section.dart';
 import '../widgets/trip_status_label.dart';
+import 'active_ride_screen.dart';
 import 'cancel_trip_screen.dart';
 import 'ride_support_screen.dart';
 import 'trip_history_screen.dart';
@@ -25,8 +25,9 @@ import 'trip_receipt_screen.dart';
 /// Trip details: route map, pickup time and status, vehicle, route, the
 /// booking choices, notes, fare breakdown (cancelled: the booked fare,
 /// then the fee in its own section), payment card and payment /
-/// refund statuses (who cancelled, under the status), and the actions for the trip's [TripStatus] (pending → notice banner, upcoming →
-/// "Cancel Ride", completed → amount paid, receipt and "Book this route again").
+/// refund statuses (who cancelled, under the status), and the actions for
+/// the trip's [TripStatus] (pending → notice banner, driver assigned → on
+/// trip → "Go to Ride" (Active Ride), upcoming → "Cancel Ride", completed → amount paid, receipt and "Book this route again").
 class TripDetailsScreen extends StatelessWidget {
   const TripDetailsScreen({required this.trip, super.key});
 
@@ -75,7 +76,7 @@ class TripDetailsScreen extends StatelessWidget {
           AppSpacing.vGapSm,
           TripRouteMap(key: TripHistoryWidgetKeys.detailsMap, trip: trip),
           AppSpacing.vGapMd,
-          TripSection(
+          AppSectionCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -128,7 +129,7 @@ class TripDetailsScreen extends StatelessWidget {
           ),
           if (_hasDetails) ...[
             AppSpacing.vGapMd,
-            TripSection(
+            AppSectionCard(
               child: TripExtraDetails(
                 trip: trip,
                 bookingIdKey: TripHistoryWidgetKeys.detailsBookingIdRow,
@@ -146,7 +147,7 @@ class TripDetailsScreen extends StatelessWidget {
             AppSpacing.vGapLg,
             Text(l10n.kNotesTitle, style: text.titleMedium),
             AppSpacing.vGapMd,
-            TripSection(
+            AppSectionCard(
               child: Text(
                 note,
                 key: TripHistoryWidgetKeys.detailsNotesText,
@@ -177,8 +178,18 @@ class TripDetailsScreen extends StatelessWidget {
               message: l10n.kDriverAssignmentPendingMessage,
             ),
           ],
-          if (trip.status.canCancel) ...[
+          if (trip.status.isLive) ...[
             AppSpacing.vGapLg,
+            AppButton.primary(
+              key: TripHistoryWidgetKeys.detailsGoToRideButton,
+              label: l10n.kGoToRide,
+              onPressed: () =>
+                  context.push(ActiveRideScreen.routeName, extra: trip),
+            ),
+          ],
+          if (trip.status.canCancel) ...[
+            // Stacked buttons sit closer than sections.
+            if (trip.status.isLive) AppSpacing.vGapMd else AppSpacing.vGapLg,
             AppButton.destructive(
               key: TripHistoryWidgetKeys.detailsCancelRideButton,
               label: l10n.kCancelRide,
@@ -202,13 +213,10 @@ class TripDetailsScreen extends StatelessWidget {
                 ],
               ),
             ],
-            AppSpacing.vGapLg,
-            AppButton.primary(
-              key: TripHistoryWidgetKeys.detailsBookAgainButton,
-              label: l10n.kBookRouteAgain,
-              // TODO(trips): start a booking with this route.
-              onPressed: () {},
-            ),
+            // TODO(trips): "Book this route again" button is hidden until
+            // rebooking is supported. Restore it with
+            // TripHistoryWidgetKeys.detailsBookAgainButton and
+            // l10n.kBookRouteAgain.
           ],
           AppSpacing.vGapLg,
         ],

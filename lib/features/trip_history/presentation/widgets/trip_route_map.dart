@@ -28,7 +28,7 @@ class TripRouteMap extends StatelessWidget {
         borderRadius: AppRadius.tripCard,
         child: !trip.status.isUpcoming
             ? AppMap(
-                markers: _markers(context),
+                markers: tripMarkers(context, trip),
                 route: pickup != null && dropOff != null
                     ? [pickup, dropOff]
                     : const [],
@@ -39,37 +39,40 @@ class TripRouteMap extends StatelessWidget {
                       ..load(pickup, dropOff),
                 child: BlocBuilder<TripRouteCubit, List<GeoPoint>>(
                   builder: (context, route) =>
-                      AppMap(markers: _markers(context), route: route),
+                      AppMap(markers: tripMarkers(context, trip), route: route),
                 ),
               ),
       ),
     );
   }
+}
 
-  List<AppMapMarker> _markers(BuildContext context) {
-    final l10n = context.l10n;
-    final (pickup, dropOff) = (trip.pickupPoint, trip.dropOffPoint);
-    if (pickup == null || dropOff == null) {
-      return [
-        if (pickup ?? dropOff case final point?)
-          AppMapMarker(
-            point: point,
-            type: AppMapMarkerType.location,
-            label: pickup != null ? l10n.kPickupCaption : l10n.kDropOffCaption,
-          ),
-      ];
-    }
+/// The trip's pins: pickup ring and drop-off dot, or the location pin when
+/// only one end is known, each with its label chip (trip details, cancel
+/// ride and Active Ride).
+List<AppMapMarker> tripMarkers(BuildContext context, TripEntity trip) {
+  final l10n = context.l10n;
+  final (pickup, dropOff) = (trip.pickupPoint, trip.dropOffPoint);
+  if (pickup == null || dropOff == null) {
     return [
-      AppMapMarker(
-        point: pickup,
-        type: AppMapMarkerType.pickup,
-        label: l10n.kPickupCaption,
-      ),
-      AppMapMarker(
-        point: dropOff,
-        type: AppMapMarkerType.dropOff,
-        label: l10n.kDropOffCaption,
-      ),
+      if (pickup ?? dropOff case final point?)
+        AppMapMarker(
+          point: point,
+          type: AppMapMarkerType.location,
+          label: pickup != null ? l10n.kPickupCaption : l10n.kDropOffCaption,
+        ),
     ];
   }
+  return [
+    AppMapMarker(
+      point: pickup,
+      type: AppMapMarkerType.pickup,
+      label: l10n.kPickupCaption,
+    ),
+    AppMapMarker(
+      point: dropOff,
+      type: AppMapMarkerType.dropOff,
+      label: l10n.kDropOffCaption,
+    ),
+  ];
 }

@@ -7,7 +7,6 @@ import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/trip_entity.dart';
 import '../widgets/trip_date_time.dart';
-import '../widgets/trip_section.dart';
 import 'trip_details_screen.dart';
 
 /// Receipt of a completed trip: date, pickup, drop-off, ride fare and total
@@ -38,7 +37,7 @@ class TripReceiptScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           AppSpacing.vGapSm,
-          TripSection(
+          AppSectionCard(
             color: colors.surface,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

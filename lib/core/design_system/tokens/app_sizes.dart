@@ -13,6 +13,8 @@ abstract final class AppSizes {
   static const Size minTouchTargetSize = Size.square(minTouchTarget);
 
   // ── Icons ──
+  /// Glyph inside a small badge (design: rating star, 12).
+  static const double iconXxs = 12;
   static const double iconXs = 16;
 
   /// Chevron glyph height inside an [iconXs] frame ("View trip details ›").

@@ -22,3 +22,4 @@ Date: 2026-12-02 · Branch: `feature/2026-12-01-profile` · Status: **UI done; l
 - `GET /api/booking` via `BookingUseCase.getBookings` (time, offset, limit): Upcoming = `presentAndFuture`, Past = `past`, first page (`AppConstants.defaultPageSize`) each, loaded in parallel. Each booking → `TripModel.fromBooking`.
 - `TripHistoryCubit` refreshes silently over the cache on first open of the tab; skeleton cards only while nothing is stored; failure → error toast, trips kept.
 - Open: pull to refresh, further pages, updating the lists after a cancel without a refetch, details screens from `bookingId`, the `driverDetails` / rating shapes (empty in the samples).
+

@@ -7,6 +7,7 @@ import '../../../booking/domain/entities/cancellation_breakdown.dart';
 import '../../../booking/domain/entities/fare_breakdown_item.dart';
 import '../../../booking/domain/entities/fare_breakdown_mixin.dart';
 import '../../../booking/domain/entities/fare_details.dart';
+import 'trip_driver.dart';
 
 /// A booked trip as shown in Trip History.
 @immutable
@@ -50,6 +51,8 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     this.refundPercentage,
     this.cancellationBreakdown,
     this.holdReleased = false,
+    this.createdAt,
+    this.driver,
   });
 
   final String id;
@@ -136,6 +139,12 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   /// Whether the fare hold on the card was released instead of captured.
   final bool holdReleased;
 
+  /// When the trip was booked (`creationDate`, "Booked On").
+  final DateTime? createdAt;
+
+  /// The assigned driver (`driverDetails`); null until one is assigned.
+  final TripDriver? driver;
+
   /// Whether any booking choice (hours, airport, extras) applies.
   bool get hasExtras => bookedHours != null || airportPickup || boosterSeat;
 
@@ -187,6 +196,8 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     refundPercentage: refundPercentage,
     cancellationBreakdown: cancellationBreakdown,
     holdReleased: holdReleased,
+    createdAt: createdAt,
+    driver: driver,
   );
 
   @override
@@ -229,5 +240,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     refundPercentage,
     cancellationBreakdown,
     holdReleased,
+    createdAt,
+    driver,
   ];
 }

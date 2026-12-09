@@ -108,6 +108,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/calendar.svg
   SvgGenImage get calendar => const SvgGenImage('assets/svgs/calendar.svg');
 
+  /// File path: assets/svgs/call.svg
+  SvgGenImage get call => const SvgGenImage('assets/svgs/call.svg');
+
   /// File path: assets/svgs/card.svg
   SvgGenImage get card => const SvgGenImage('assets/svgs/card.svg');
 
@@ -177,6 +180,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/profile_image_edit.svg
   SvgGenImage get profileImageEdit => const SvgGenImage('assets/svgs/profile_image_edit.svg');
 
+  /// File path: assets/svgs/star.svg
+  SvgGenImage get star => const SvgGenImage('assets/svgs/star.svg');
+
   /// File path: assets/svgs/welcome_intro.svg
   SvgGenImage get welcomeIntro => const SvgGenImage('assets/svgs/welcome_intro.svg');
 
@@ -191,6 +197,7 @@ class $AssetsSvgsGen {
     bell,
     bin,
     calendar,
+    call,
     card,
     clock,
     cross,
@@ -214,6 +221,7 @@ class $AssetsSvgsGen {
     profile,
     profile1,
     profileImageEdit,
+    star,
     welcomeIntro,
   ];
 }
