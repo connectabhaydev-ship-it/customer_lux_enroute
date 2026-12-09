@@ -32,6 +32,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppMoreMenu` + `AppMenuItem` | ⋮ button opening a small menu (`MenuAnchor`);  hovered/focused row is a black pill. Default key `common_moreMenu_moreButton` |
 | `AppInfoBanner` | Tinted notice box with title + message ("Driver assignment pending") |
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
+| `AvatarEditBadge` | The edit-photo button over `AppAvatar` (`profile_image_edit` icon, tooltip) |
 | `AppTile` (pill = places, 14/500 title + 14/400 gray subtitle / card; `leadingSize:` for a bigger leading box; `minHeight:` → `listTileHeightLg` 72 on Home; `onLongPress:`; `titleBadge:` small badge after the title ("Default" card); `footer:` widget under the subtitle) | Places, menu rows, payment methods, help options |
 | `AppDetailRow` (`label` grey start · `value` end, wraps; `note` under label; `valueTone` → value as `AppToneBadge`) | Read-only "label · value" lines (Ride Summary trip details) |
 | `AppIconBox` | White rounded box (border + card shadow) around an icon or logo: profile menu icons, card logos; `height:` for a wide box, `elevated: false` for no shadow (trip card car image), `circle: true` for a round box (Pickup date icon) |
@@ -57,5 +58,6 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit"); `centerTitle` for tab screens |
 | `AppScreenHeader` | Screen title + gray subtitle ("Welcome back" / "Sign in to …"). The only place title/subtitle styles live: never restyle them per screen. `textAlign: center`, `gap`, `titleKey` / `subtitleKey` for success screens |
 | `AppEmptyState` | Illustration + title + message + optional action ("No upcoming rides") |
+| `SliverEmptyFill` | Puts an `AppEmptyState` in a `CustomScrollView`, centred in the space left |
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
 | `UniversalImage`, `CommonDivider` | Images from any source; divider |

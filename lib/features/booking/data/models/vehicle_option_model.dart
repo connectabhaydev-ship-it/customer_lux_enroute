@@ -40,12 +40,15 @@ class VehicleOptionModel extends VehicleOption {
   factory VehicleOptionModel.fromJson(Map<String, dynamic> json) {
     final mode = json['mode'];
     return VehicleOptionModel(
-      id: '${json['vehicleId'] ?? json['_id'] ?? ''}',
-      name: '${json['vehicleName'] ?? ''}',
-      tagline: '${json['tag'] ?? ''}',
+      id:
+          JsonUtils.toText(json['vehicleId']) ??
+          JsonUtils.toText(json['_id']) ??
+          '',
+      name: JsonUtils.toText(json['vehicleName']) ?? '',
+      tagline: JsonUtils.toText(json['tag']) ?? '',
       currencyCode: AppConstants.currencyCode,
       imageUrl: JsonUtils.toText(json['vehicleImage']),
-      type: VehicleType.fromApi(json['vehicleType'] as String?),
+      type: VehicleType.fromApi(JsonUtils.toText(json['vehicleType'])),
       modes: [
         if (mode is List)
           for (final type in BookingType.values)

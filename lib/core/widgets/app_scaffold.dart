@@ -36,7 +36,8 @@ class AppScaffold extends StatelessWidget {
   /// Wraps [body] in a scroll view (forms, long content).
   final bool scrollable;
 
-  /// Applies the horizontal screen padding to [body].
+  /// Applies the screen padding to [body]: horizontal, plus a top gap below
+  /// the app bar and a bottom gap ([AppSpacing.screenWithVertical]).
   final bool padded;
 
   /// Keeps [body] below the status bar. Off for a shell whose pages handle
@@ -46,7 +47,7 @@ class AppScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget content = padded
-        ? Padding(padding: AppSpacing.screen, child: body)
+        ? Padding(padding: AppSpacing.screenWithVertical, child: body)
         : body;
     if (scrollable) {
       content = SingleChildScrollView(

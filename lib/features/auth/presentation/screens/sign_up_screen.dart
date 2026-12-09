@@ -107,6 +107,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           key: _formKey,
           child: AuthFormLayout(
             pageKey: AuthWidgetKeys.signUpPage,
+            showBack: false,
             title: l10n.kCreateYourAccount,
             subtitle: l10n.kCreateAccountSubtitle,
             children: [

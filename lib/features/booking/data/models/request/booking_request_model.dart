@@ -1,6 +1,5 @@
 import 'package:meta/meta.dart';
 
-import '../../../../../core/services/location_service/geo_point.dart';
 import '../../../../../core/utils/json_utils.dart';
 import '../../../domain/entities/booking_draft.dart';
 import '../../../domain/entities/create_booking_params.dart';
@@ -20,9 +19,9 @@ abstract final class BookingRequestModel {
       if (draft.type.isHourly) 'bookedHours': draft.bookedHours,
       'isAirportBooking': airport,
       'isMeetAndGreetService': airport && draft.meetAndGreet,
-      'sourceLocation': _location(draft.pickup.point),
+      'sourceLocation': draft.pickup.point.toLatLng(),
       if (!draft.type.isHourly && draft.dropOff != null)
-        'destLocation': _location(draft.dropOff!.point),
+        'destLocation': draft.dropOff!.point.toLatLng(),
       'scheduledEpoch': JsonUtils.toEpochSeconds(draft.scheduledAt),
       'useReferralCode': false,
     };
@@ -54,9 +53,4 @@ abstract final class BookingRequestModel {
       if (note.isNotEmpty) 'note': note,
     };
   }
-
-  static Map<String, double> _location(GeoPoint point) => {
-    'lat': point.latitude,
-    'lng': point.longitude,
-  };
 }

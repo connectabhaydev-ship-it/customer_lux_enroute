@@ -84,7 +84,10 @@ class ServiceLocator {
         LocalNotificationService.new,
       )
       ..registerLazySingleton<NotificationNavigator>(
-        () => NotificationNavigator(router, getIt()),
+        () => NotificationNavigator(
+          router,
+          () => _authServiceOrNull?.isAuthenticated ?? false,
+        ),
       )
       ..registerLazySingleton<BaseAppBadgeService>(AppBadgePlusService.new)
       ..registerLazySingleton<BaseNotificationService>(

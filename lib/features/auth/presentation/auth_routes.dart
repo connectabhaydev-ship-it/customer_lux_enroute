@@ -45,11 +45,13 @@ abstract final class AuthRoutes {
     ),
     appRoute(
       path: VerifyOtpScreen.routeName,
+      redirect: requireExtra<VerifyOtpArgs>(WelcomeScreen.routeName),
       builder: (_, state) =>
           VerifyOtpScreen(args: state.extra! as VerifyOtpArgs),
     ),
     appRoute(
       path: ResetPasswordScreen.routeName,
+      redirect: requireExtra<ResetPasswordArgs>(WelcomeScreen.routeName),
       builder: (_, state) =>
           ResetPasswordScreen(args: state.extra! as ResetPasswordArgs),
     ),

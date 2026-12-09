@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../config/env/env.dart';
 import '../core/constants/constants.dart';
+import '../core/design_system/design_system.dart';
 import '../core/global/global.dart';
 import '../core/services/logger_service/logger_service.dart';
 import '../core/services/notification_service/notification_service.dart';
@@ -26,6 +27,9 @@ Future<void> bootstrap(AppEnvironment environment, EnvValues values) async {
   EnvironmentConfig.initialize(environment: environment, values: values);
   _registerGlobalErrorHandlers();
   AppLogger.info('App flavor: ${environment.name}', tag: 'Bootstrap');
+
+  // Edge to edge: transparent status and navigation bars app-wide.
+  unawaited(AppSystemUi.apply());
 
   Bloc.observer = AppBlocObserver();
 

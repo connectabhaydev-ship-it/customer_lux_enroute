@@ -94,7 +94,7 @@ class _ProfileView extends StatelessWidget {
             AppLoadingOverlayListener<DeleteAccountCubit, DeleteAccountState>(
               isLoading: (state) => state.apiStatus.isLoading,
               child: AnnotatedRegion<SystemUiOverlayStyle>(
-                value: SystemUiOverlayStyle.light,
+                value: AppSystemUi.light,
                 child: Scaffold(
                   key: ProfileWidgetKeys.page,
                   body:

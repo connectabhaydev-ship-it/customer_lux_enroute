@@ -2,7 +2,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../features/splash/presentation/screens/splash_screen.dart';
 import '../../../enums/notification_navigation_readiness.dart';
-import '../../auth_service/base_auth_service.dart';
 import '../../logger_service/logger_service.dart';
 import '../model/push_notification_model.dart';
 import 'notification_route.dart';
@@ -14,12 +13,14 @@ import 'notification_route.dart';
 /// location changes. Only the latest tap is kept; a tap while signed out is
 /// dropped ([notificationReadiness]).
 class NotificationNavigator {
-  NotificationNavigator(this._router, this._authService) {
+  NotificationNavigator(this._router, this._isSignedIn) {
     _router.routerDelegate.addListener(_openPending);
   }
 
   final GoRouter _router;
-  final BaseAuthService _authService;
+
+  /// Whether a session is active (false until the auth feature registers).
+  final bool Function() _isSignedIn;
   NotificationRoute? _pending;
 
   static const String _tag = 'Notifications';
@@ -39,7 +40,7 @@ class NotificationNavigator {
     switch (notificationReadiness(
       currentLocation: _currentLocation,
       splashLocation: SplashScreen.routeName,
-      signedIn: _authService.isAuthenticated,
+      signedIn: _isSignedIn(),
     )) {
       case NotificationNavigationReadiness.wait:
         return;

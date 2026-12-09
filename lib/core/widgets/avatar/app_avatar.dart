@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../generated/assets.gen.dart';
 import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
-import '../../widget_keys/widget_keys.dart';
 import '../pressable_container.dart';
 import '../universal_image.dart';
+import 'avatar_edit_badge.dart';
 
 /// Circular profile photo (design: profile header, personal details) with a
 /// person icon when there's no photo, and an optional [badge] at the
@@ -44,11 +44,9 @@ class AppAvatar extends StatelessWidget {
                 child: Center(
                   child: SizedBox.square(
                     dimension: size / 2,
-                    child: Assets.svgs.person.svg(
-                      colorFilter: ColorFilter.mode(
-                        colors.onSurfaceVariant,
-                        BlendMode.srcIn,
-                      ),
+                    child: UniversalImage(
+                      path: Assets.svgs.person.path,
+                      color: colors.onSurfaceVariant,
                     ),
                   ),
                 ),
@@ -56,19 +54,9 @@ class AppAvatar extends StatelessWidget {
             : UniversalImage.network(url, width: size, height: size),
       ),
     );
+    final onEdit = this.onEdit;
     final effectiveBadge =
-        badge ??
-        (onEdit == null
-            ? null
-            : PressableContainer(
-                key: CommonWidgetKeys.avatarEditButton,
-                onTap: onEdit,
-                tooltip: context.l10n.kEditPhoto,
-                child: SizedBox.square(
-                  dimension: AppSizes.avatarBadge,
-                  child: Assets.svgs.profileImageEdit.svg(),
-                ),
-              ));
+        badge ?? (onEdit == null ? null : AvatarEditBadge(onTap: onEdit));
     final avatar = effectiveBadge == null
         ? photo
         : Stack(
