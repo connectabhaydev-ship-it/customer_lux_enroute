@@ -8,6 +8,7 @@ import '../../../booking/data/models/cancellation_breakdown_model.dart';
 import '../../../booking/data/models/fare_breakdown_item_model.dart';
 import '../../../booking/data/models/fare_details_model.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
+import '../../../booking/domain/entities/booking_live_event.dart';
 import '../../domain/entities/trip_entity.dart';
 import 'trip_driver_model.dart';
 
@@ -181,6 +182,24 @@ class TripModel extends TripEntity {
         b.dispatch.isDriverAllocated ||
         b.dispatch.driverStatus == DriverStatus.accept,
   );
+
+  /// [trip] with a booking topic change applied: status and destination.
+  static TripEntity applyLive(TripEntity trip, BookingLiveEvent event) =>
+      trip.copyWith(
+        status: statusOf(
+          event.status,
+          driverAccepted:
+              (event.driverId ?? '').isNotEmpty &&
+              event.driverStatus == DriverStatus.accept,
+        ),
+        dropOffAddress: event.destName,
+        dropOffPoint: event.destLocation,
+      );
+
+  /// The topic doesn't carry it all: a new driver (their details) or the end
+  /// of the ride (final fare) needs the booking fetched once.
+  static bool needsFetch(TripEntity trip, BookingLiveEvent event) =>
+      event.isFinal || (event.driverId ?? '') != (trip.driver?.id ?? '');
 
   /// The trip status for a booking [status]; before the ride starts it
   /// depends on whether a driver accepted. A rescheduled booking was

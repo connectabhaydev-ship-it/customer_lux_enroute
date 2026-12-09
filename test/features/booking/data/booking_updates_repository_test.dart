@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/services/notification_service/notification_service.dart';
+import 'package:customer_lux_enroute/features/booking/data/data_sources/realtime/ride_tracking_realtime_data_source.dart';
 import 'package:customer_lux_enroute/features/booking/data/data_sources/remote/booking_remote_data_source.dart';
 import 'package:customer_lux_enroute/features/booking/data/models/booking_model.dart';
 import 'package:customer_lux_enroute/features/booking/data/repositories/booking_updates_repository_impl.dart';
@@ -23,18 +24,28 @@ class _Remote extends Fake implements BookingRemoteDataSource {
   }
 }
 
+/// Bookings in [live] count as followed on a connected broker.
+class _Live extends Fake implements RideTrackingRealtimeDataSource {
+  final Set<String> live = {};
+
+  @override
+  bool isLive(String bookingId) => live.contains(bookingId);
+}
+
 PushNotificationModel _push(PushNotificationType type, [String id = 'b-1']) =>
     PushNotificationModel(id: '${type.name}$id', type: type, bookingId: id);
 
 void main() {
   late _Remote remote;
   late FakeNotificationService notifications;
+  late _Live live;
   late BookingUpdatesRepositoryImpl repo;
 
   setUp(() {
     remote = _Remote();
     notifications = FakeNotificationService();
-    repo = BookingUpdatesRepositoryImpl(remote, notifications);
+    live = _Live();
+    repo = BookingUpdatesRepositoryImpl(remote, notifications, live);
   });
 
   tearDown(() => repo.dispose());
@@ -45,6 +56,18 @@ void main() {
     notifications.pushController.add(_push(PushNotificationType.rideStarted));
     await flush();
     expect(remote.calls, isEmpty);
+  });
+
+  test('MQTT live for the booking: the push costs no call', () async {
+    final sub = repo.updates.listen((_) {});
+    live.live.add('b-1');
+    notifications.pushController
+      ..add(_push(PushNotificationType.driverArrived))
+      ..add(_push(PushNotificationType.rideStarted, 'b-2'));
+    await flush();
+    await flush();
+    expect(remote.calls, ['b-2']);
+    await sub.cancel();
   });
 
   test('a booking push fetches that booking once and sends it', () async {

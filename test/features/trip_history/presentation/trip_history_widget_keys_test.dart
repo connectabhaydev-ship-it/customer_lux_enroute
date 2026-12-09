@@ -30,8 +30,8 @@ import 'package:customer_lux_enroute/features/trip_history/presentation/screens/
 import 'package:customer_lux_enroute/features/trip_history/presentation/widgets/trip_scope.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:dartz/dartz.dart' show Either;
-import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart' show SizedBox;
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
@@ -58,6 +58,7 @@ TripEntity trip(String id, TripStatus status, {num? amountPaid}) => TripEntity(
 
 /// A cubit showing [state]; its refresh is cancelled, so [state] stays.
 TripHistoryCubit cubitWith(TripHistoryState state) => TripHistoryCubit(
+  rideTracking: fakeRideTracking(),
   bookingUseCase: BookingUseCase(
     FakeBookingRepository()..failure = const RequestCancelledException(),
   ),
@@ -185,6 +186,7 @@ void main() {
         ),
       ];
       final cubit = TripHistoryCubit(
+        rideTracking: fakeRideTracking(),
         bookingUseCase: BookingUseCase(repo),
         bookingUpdates: fakeBookingUpdates(),
       );
@@ -209,6 +211,7 @@ void main() {
         upcoming: [trip('u1', TripStatus.driverAssigned)],
       );
       final cubit = TripHistoryCubit(
+        rideTracking: fakeRideTracking(),
         bookingUseCase: BookingUseCase(
           FakeBookingRepository()..failure = Exception('offline'),
         ),
@@ -547,7 +550,7 @@ void main() {
         avgRating: 4.8,
       ),
     );
-    await tester.pumpWidget(authApp(ActiveRideScreen(trip: live)));
+    await tester.pumpWidget(authApp(_activeRide(live)));
     await tester.pumpAndSettle();
     for (final key in [
       TripHistoryWidgetKeys.activePage,
@@ -572,7 +575,7 @@ void main() {
 
   testWidgets('active ride hides Cancel once the trip starts', (tester) async {
     await tester.pumpWidget(
-      authApp(ActiveRideScreen(trip: trip('t1', TripStatus.onTrip))),
+      authApp(_activeRide(trip('t1', TripStatus.onTrip))),
     );
     await tester.pumpAndSettle();
     expect(find.byKey(TripHistoryWidgetKeys.activeCancelLink), findsNothing);
@@ -718,6 +721,19 @@ void main() {
     await tester.pump();
     expect(find.byKey(TripHistoryWidgetKeys.tripLoadingPage), findsOneWidget);
   });
+}
+
+/// Active Ride under its trip's [TripDetailsCubit], as `TripScope` gives it.
+Widget _activeRide(TripEntity trip) {
+  HydratedBloc.storage = InMemoryHydratedStorage();
+  return BlocProvider(
+    create: (_) => TripDetailsCubit(
+      tripId: trip.id,
+      bookingUpdates: BookingUpdatesUseCase(FakeBookingUpdatesRepository()),
+      rideTracking: fakeRideTracking(),
+    ),
+    child: ActiveRideScreen(trip: trip),
+  );
 }
 
 /// A fetch that never answers: the trip stays loading.

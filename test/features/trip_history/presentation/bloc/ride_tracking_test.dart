@@ -46,6 +46,7 @@ BookingLiveEvent _event(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => HydratedBloc.storage = InMemoryHydratedStorage());
 
   group('TripDetailsCubit on the booking topic', () {
@@ -118,6 +119,57 @@ void main() {
     test('a past trip is not followed', () async {
       await cubit.open(_trip(TripStatus.completed, driverId: 'd1'));
       expect(tracking.followedBookings, isEmpty);
+    });
+  });
+
+  group('TripDetailsCubit polling on Active Ride', () {
+    const tick = Duration(milliseconds: 5);
+    late FakeBookingUpdatesRepository updates;
+    late FakeRideTrackingRepository tracking;
+    late TripDetailsCubit cubit;
+
+    setUp(() {
+      updates = FakeBookingUpdatesRepository();
+      tracking = FakeRideTrackingRepository();
+      cubit = TripDetailsCubit(
+        tripId: 'b1',
+        bookingUpdates: fakeBookingUpdates(updates),
+        rideTracking: fakeRideTracking(tracking),
+        pollInterval: tick,
+      );
+    });
+
+    tearDown(() => cubit.close());
+
+    Future<void> ticks(int n) => Future<void>.delayed(tick * n + tick ~/ 2);
+
+    test('MQTT down, driver en route: fetches each tick', () async {
+      await cubit.open(_trip(TripStatus.driverEnRoute, driverId: 'd1'));
+      cubit.pollWhileOffline();
+      await ticks(3);
+      expect(updates.refreshed.length, greaterThanOrEqualTo(2));
+    });
+
+    test('MQTT live for the booking: no calls', () async {
+      tracking.liveBookings.add('b1');
+      await cubit.open(_trip(TripStatus.onTrip, driverId: 'd1'));
+      cubit.pollWhileOffline();
+      await ticks(3);
+      expect(updates.refreshed, isEmpty);
+    });
+
+    test('driver not on the way yet: no calls', () async {
+      await cubit.open(_trip(TripStatus.driverAssigned, driverId: 'd1'));
+      cubit.pollWhileOffline();
+      await ticks(3);
+      expect(updates.refreshed, isEmpty);
+    });
+
+    test('a finished ride stops polling', () async {
+      await cubit.open(_trip(TripStatus.completed, driverId: 'd1'));
+      cubit.pollWhileOffline();
+      await ticks(3);
+      expect(updates.refreshed, isEmpty);
     });
   });
 

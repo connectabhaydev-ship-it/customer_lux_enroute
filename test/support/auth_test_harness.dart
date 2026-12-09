@@ -268,6 +268,7 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     )
     ..registerFactory(
       () => TripHistoryCubit(
+        rideTracking: fakeRideTracking(),
         bookingUseCase: BookingUseCase(FakeBookingRepository()),
         bookingUpdates: fakeBookingUpdates(),
       ),
