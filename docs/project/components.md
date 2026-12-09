@@ -32,8 +32,10 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppMoreMenu` + `AppMenuItem` | ⋮ button opening a small menu (`MenuAnchor`);  hovered/focused row is a black pill. Default key `common_moreMenu_moreButton` |
 | `AppInfoBanner` | Tinted notice box with title + message ("Driver assignment pending") |
 | `AppAvatar` | Circular profile photo, person-icon fallback, `onEdit` → edit badge (or custom `badge`) |
+| `AppPersonHeader` (`core/widgets/avatar`) | A person on a ride: `AppAvatar` (`avatarLg`), name, optional `details` line (vehicle · plate), black rating pill with star (`AppTone.inverse`, hidden at 0), `actions` (call / chat `AppCircleButton`s) at the end. Active Ride driver |
 | `AvatarEditBadge` | The edit-photo button over `AppAvatar` (`profile_image_edit` icon, tooltip) |
 | `AppTile` (pill = places, 14/500 title + 14/400 gray subtitle / card; `leadingSize:` for a bigger leading box; `minHeight:` → `listTileHeightLg` 72 on Home; `onLongPress:`; `titleBadge:` small badge after the title ("Default" card); `footer:` widget under the subtitle) | Places, menu rows, payment methods, help options |
+| `AppSectionCard` | Light-gray rounded box with a hairline border that groups content (trip card, trip details boxes, Active Ride booking details); `color:` overrides the fill (white receipt card) |
 | `AppDetailRow` (`label` grey start · `value` end, wraps; `note` under label; `valueTone` → value as `AppToneBadge`) | Read-only "label · value" lines (Ride Summary trip details) |
 | `AppIconBox` | White rounded box (border + card shadow) around an icon or logo: profile menu icons, card logos; `height:` for a wide box, `elevated: false` for no shadow (trip card car image), `circle: true` for a round box (Pickup date icon) |
 | `AppDialog` / `BaseDialogService.confirm` | Confirmation dialogs; `AppDialog.choose` for two options (returns `AppDialogResult?`; `ringedIcon:` for a single-circle badge); tones `destructive` (red), `neutral` (gray), `accent` (yellow badge, black button); `onConfirm:` runs the action with a spinner on the main button, then closes; `AppDialogFrame` is the same shell (✕, badge, title, message) around custom content such as a form, with `AppDialogBadge` for its icon; the cancel link is yellow with the `accent` tone |
@@ -47,7 +49,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `TypewriterText` (`core/motion`) | Text typed in once, character by character, no layout jump (Home greeting) |
 | `CountUpText` (`core/motion`) | Number counts up to its value, then animates between values (Choose Vehicle fares) |
 | `VerticalTextCycler` (`core/motion`) | Texts that slide up one after another on a loop (rotating hints); pauses offstage, static with reduce motion |
-| `AppToneBadge` | Small fully rounded tone-tinted label (light tone fill + border, `labelSmall` text in `tone.textColor`, dark on yellow; `filled: true` → solid tone fill, text in `tone.onColor`): "Default" on the default payment card (filled) |
+| `AppToneBadge` | Small fully rounded tone-tinted label (light tone fill + border, `labelSmall` text in `tone.textColor`, dark on yellow; `filled: true` → solid tone fill, text in `tone.onColor`); `leading:` small glyph before the label (rating star): "Default" on the default payment card (filled), driver rating (inverse) |
 | `AppDraggableSheet` (`core/widgets/bottom_sheets`) | Sheet over a map: large handle (`AppSheetHandle`, 134 × 4), snaps to `AppSizes.draggableSheetInitial`, opens only to its content, `onExtentChanged` to float buttons above it. Pass the content below the handle |
 | `AppSheetHandle` (`core/widgets/bottom_sheets`) | The large handle of `AppDraggableSheet` only. Modal sheets use the theme's small handle (32 × 4) |
 | `AppRadio` (`core/widgets/radio_buttons`) | Display-only radio circle (black dot when selected) for a selectable row's trailing; the row handles the tap |

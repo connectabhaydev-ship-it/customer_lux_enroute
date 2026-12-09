@@ -8,7 +8,6 @@ import '../../../../generated/assets.gen.dart';
 import '../../domain/entities/trip_entity.dart';
 import 'trip_date_time.dart';
 import 'trip_route_box.dart';
-import 'trip_section.dart';
 import 'trip_status_label.dart';
 import 'trip_vehicle_row.dart';
 
@@ -24,7 +23,7 @@ class TripCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = context.text;
-    return TripSection(
+    return AppSectionCard(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

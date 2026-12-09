@@ -4,7 +4,6 @@ import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/widgets/widgets.dart';
-import '../../../trip_history/presentation/widgets/trip_section.dart';
 import '../../domain/entities/fare_breakdown_mixin.dart';
 import '../../domain/entities/fare_details.dart';
 
@@ -40,7 +39,7 @@ class FareBreakdownCard extends StatelessWidget {
       note: line.note,
       value: money(discount ? -line.amount.abs() : line.amount),
     );
-    return TripSection(
+    return AppSectionCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

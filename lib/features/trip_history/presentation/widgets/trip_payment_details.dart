@@ -8,7 +8,6 @@ import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/trip_entity.dart';
-import 'trip_section.dart';
 
 /// Trip Details' "Payment" section: the card, then only the statuses that
 /// apply to the trip's stage. Upcoming → the card hold. Completed → the
@@ -51,7 +50,7 @@ class TripPaymentDetails extends StatelessWidget {
         ],
         if (rows.isNotEmpty) ...[
           AppSpacing.vGapMd,
-          TripSection(
+          AppSectionCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/services/navigation_service/router.dart';
 import '../../../injection_container.dart';
 import '../domain/entities/trip_entity.dart';
+import 'screens/active_ride_screen.dart';
 import 'screens/cancel_trip_screen.dart';
 import 'screens/ride_support_screen.dart';
 import 'screens/trip_details_screen.dart';
@@ -20,6 +21,13 @@ abstract final class TripHistoryRoutes {
   const TripHistoryRoutes._();
 
   static final List<RouteBase> routes = [
+    appRoute(
+      path: ActiveRideScreen.path,
+      parentNavigatorKey: navigationService.navigatorStateKey,
+      redirect: _requireTripOrId,
+      builder: (_, state) =>
+          _scope(state, (trip) => ActiveRideScreen(trip: trip)),
+    ),
     appRoute(
       path: CancelTripScreen.cancelledPath,
       parentNavigatorKey: navigationService.navigatorStateKey,

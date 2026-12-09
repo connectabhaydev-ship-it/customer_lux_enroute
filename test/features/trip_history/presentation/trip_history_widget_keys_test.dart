@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
+import 'package:customer_lux_enroute/core/services/location_service/geo_point.dart';
 import 'package:customer_lux_enroute/core/services/maps_service/maps_service.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_dispatch.dart';
@@ -12,12 +13,14 @@ import 'package:customer_lux_enroute/features/booking/domain/entities/fare_break
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/trip_history/data/models/trip_model.dart';
+import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_driver.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_history_state.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_route_cubit.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/screens/active_ride_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/cancel_trip_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/ride_support_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_details_screen.dart';
@@ -233,6 +236,7 @@ void main() {
         TripHistoryWidgetKeys.detailsStatusLabel,
         TripHistoryWidgetKeys.detailsVehicleRow,
         TripHistoryWidgetKeys.detailsRouteBox,
+        TripHistoryWidgetKeys.detailsGoToRideButton,
         TripHistoryWidgetKeys.detailsCancelRideButton,
       ]) {
         expect(find.byKey(key), findsOneWidget, reason: '$key');
@@ -447,7 +451,7 @@ void main() {
       expect(find.text(r'$70.99'), findsOneWidget);
       expect(
         find.byKey(TripHistoryWidgetKeys.detailsBookAgainButton),
-        findsOneWidget,
+        findsNothing,
       );
 
       await tester.tap(find.byKey(TripHistoryWidgetKeys.detailsMoreButton));
@@ -510,6 +514,90 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(CommonWidgetKeys.dialog), findsOneWidget);
     expect(find.text('Yes, Cancel'), findsOneWidget);
+  });
+
+  testWidgets('TripHistoryWidgetKeys are wired (active ride)', (tester) async {
+    final live = TripEntity(
+      id: 't1',
+      vehicleType: 'Sedan',
+      durationMinutes: 12,
+      distanceKm: 4.6,
+      fare: 80,
+      currencyCode: 'USD',
+      pickupAddress: 'Pickup address',
+      dropOffAddress: 'Drop-off address',
+      scheduledAt: DateTime(2026, 10, 13, 9),
+      status: TripStatus.driverEnRoute,
+      ticketId: '61K6XKAZ',
+      createdAt: DateTime(2026, 10, 1, 8),
+      pickupPoint: const GeoPoint(30.70, 76.71),
+      dropOffPoint: const GeoPoint(30.73, 76.78),
+      driver: const TripDriver(
+        id: 'd1',
+        fullName: 'Jane Driver',
+        mobile: '+15551234567',
+        vehiclePlateNumber: 'AB12 CDE',
+        vehicleMakerType: 'Mercedes S-Class',
+        currentLocation: GeoPoint(30.71, 76.72),
+        avgRating: 4.8,
+      ),
+    );
+    await tester.pumpWidget(authApp(ActiveRideScreen(trip: live)));
+    await tester.pumpAndSettle();
+    for (final key in [
+      TripHistoryWidgetKeys.activePage,
+      TripHistoryWidgetKeys.activeMap,
+      TripHistoryWidgetKeys.activeBackButton,
+      TripHistoryWidgetKeys.activeRecenterButton,
+      TripHistoryWidgetKeys.activeTitleText,
+      TripHistoryWidgetKeys.activeDriverHeader,
+      TripHistoryWidgetKeys.activeCallButton,
+      TripHistoryWidgetKeys.activeBookingIdText,
+      TripHistoryWidgetKeys.activeBookedOnText,
+      TripHistoryWidgetKeys.activePickupTimeRow,
+      TripHistoryWidgetKeys.activeRouteBox,
+      TripHistoryWidgetKeys.activeCancelLink,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+    expect(find.text('Driver on the way'), findsOneWidget);
+    expect(find.text('Jane Driver'), findsOneWidget);
+    expect(find.text('Mercedes S-Class · AB12 CDE'), findsOneWidget);
+  });
+
+  testWidgets('active ride hides Cancel once the trip starts', (tester) async {
+    await tester.pumpWidget(
+      authApp(ActiveRideScreen(trip: trip('t1', TripStatus.onTrip))),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(TripHistoryWidgetKeys.activeCancelLink), findsNothing);
+    expect(find.byKey(TripHistoryWidgetKeys.activeDriverHeader), findsNothing);
+  });
+
+  test('TripModel caches the driver and booked-on date', () {
+    final at = DateTime(2026, 12, 1, 8);
+    final model = TripModel.fromBooking(
+      BookingEntity(
+        id: 'b1',
+        status: BookingStatus.enRoute,
+        scheduledAt: at,
+        createdAt: at,
+        driverDetails: const {
+          'driverId': 'd1',
+          'fullName': 'Jane Driver',
+          'mobile': '+15551234567',
+          'vehiclePlateNumber': 'AB12 CDE',
+          'vehicleMakerType': 'Mercedes S-Class',
+          'currentLocation': {'lat': 30.7, 'lng': 76.7},
+          'currentLocationUpdatedAt': 1764576000,
+          'avgRating': 4.8,
+        },
+      ),
+    )!;
+    expect(model.createdAt, at);
+    expect(model.driver?.fullName, 'Jane Driver');
+    expect(model.driver?.currentLocation?.latitude, 30.7);
+    expect(TripModel.fromJson(model.toJson()), model);
   });
 
   testWidgets('TripHistoryWidgetKeys are wired (ride support)', (tester) async {

@@ -25,6 +25,9 @@ enum TripStatus {
 
   /// The rider can still cancel: until the ride starts.
   bool get canCancel => isUpcoming && this != onTrip;
+
+  /// A driver is assigned and the ride isn't over: Active Ride can open.
+  bool get isLive => isUpcoming && this != driverPending;
 }
 
 /// UI text and colours for [TripStatus].

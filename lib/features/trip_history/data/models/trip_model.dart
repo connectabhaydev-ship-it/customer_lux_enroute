@@ -9,6 +9,7 @@ import '../../../booking/data/models/fare_breakdown_item_model.dart';
 import '../../../booking/data/models/fare_details_model.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
 import '../../domain/entities/trip_entity.dart';
+import 'trip_driver_model.dart';
 
 /// JSON mapping for [TripEntity] (API and HydratedBloc cache).
 @immutable
@@ -52,6 +53,8 @@ class TripModel extends TripEntity {
     super.refundPercentage,
     super.cancellationBreakdown,
     super.holdReleased,
+    super.createdAt,
+    super.driver,
   });
 
   /// Throws [FormatException] on a missing date or unknown status.
@@ -102,6 +105,8 @@ class TripModel extends TripEntity {
       json['cancellationBreakdown'],
     ),
     holdReleased: JsonUtils.toBool(json['holdReleased']),
+    createdAt: JsonUtils.toDate(json['createdAt']),
+    driver: TripDriverModel.fromJson(json['driver']),
   );
 
   static GeoPoint? _point(Object? json) =>
@@ -165,6 +170,8 @@ class TripModel extends TripEntity {
       refundPercentage: b.cancellation.refundPercentage,
       cancellationBreakdown: b.cancellation.breakdown,
       holdReleased: b.cancellation.voidOriginalHold,
+      createdAt: b.createdAt ?? b.insertedAt,
+      driver: TripDriverModel.fromJson(b.driverDetails),
     );
   }
 
@@ -222,6 +229,8 @@ class TripModel extends TripEntity {
     refundPercentage: e.refundPercentage,
     cancellationBreakdown: e.cancellationBreakdown,
     holdReleased: e.holdReleased,
+    createdAt: e.createdAt,
+    driver: e.driver,
   );
 
   Map<String, dynamic> toJson() => {
@@ -272,5 +281,10 @@ class TripModel extends TripEntity {
       null => null,
     },
     'holdReleased': holdReleased,
+    'createdAt': createdAt?.toUtc().toIso8601String(),
+    'driver': switch (driver) {
+      final d? => TripDriverModel.fromEntity(d).toJson(),
+      null => null,
+    },
   };
 }

@@ -1142,4 +1142,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kCancelledBySystem => 'Automatically (no driver available)';
+
+  @override
+  String get kGoToRide => 'Go to Ride';
+
+  @override
+  String get kBookedOn => 'Booked On';
+
+  @override
+  String get kPickupTime => 'Pickup time';
+
+  @override
+  String get kCallDriver => 'Call driver';
+
+  @override
+  String get kCouldNotCall => 'Couldn\'t start the call';
 }

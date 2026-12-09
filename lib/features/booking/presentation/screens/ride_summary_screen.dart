@@ -19,7 +19,6 @@ import '../../../profile/presentation/widgets/payment_card_text.dart';
 import '../../../trip_history/presentation/widgets/trip_date_time.dart';
 import '../../../trip_history/presentation/widgets/trip_extra_details.dart';
 import '../../../trip_history/presentation/widgets/trip_route_box.dart';
-import '../../../trip_history/presentation/widgets/trip_section.dart';
 import '../../../trip_history/presentation/widgets/trip_vehicle_row.dart';
 import '../args/booking_confirmation_args.dart';
 import '../args/booking_trip.dart';
@@ -168,7 +167,7 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               AppSpacing.vGapSm,
-              TripSection(
+              AppSectionCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

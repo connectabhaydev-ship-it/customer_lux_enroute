@@ -7,7 +7,6 @@ import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/trip_entity.dart';
-import 'trip_section.dart';
 
 /// Trip Details' "Cancellation Charges" section (cancelled trips), kept
 /// apart from the ride's Fare Breakdown: `cancellationBreakdown.amount`
@@ -30,7 +29,7 @@ class TripCancellationCharges extends StatelessWidget {
         AppSpacing.vGapLg,
         Text(l10n.kCancellationChargesTitle, style: text.titleMedium),
         AppSpacing.vGapMd,
-        TripSection(
+        AppSectionCard(
           child: charged
               ? AppDetailRow(
                   key: TripHistoryWidgetKeys.detailsCancellationChargesRow,

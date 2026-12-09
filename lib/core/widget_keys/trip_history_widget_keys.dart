@@ -224,6 +224,11 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_cancelRideButton',
   );
 
+  /// "Go to Ride" (driver assigned → on trip) | AppButton | tap | added 2026-12-09
+  static const detailsGoToRideButton = ValueKey<String>(
+    'tripHistory_tripDetails_goToRideButton',
+  );
+
   // ── Screen: Trip Receipt | lib/features/trip_history/presentation/screens/trip_receipt_screen.dart
   /// Page root | Scaffold | wait | added 2026-12-02
   static const receiptPage = ValueKey<String>('tripHistory_tripReceipt_page');
@@ -298,6 +303,63 @@ abstract final class TripHistoryWidgetKeys {
   /// "Back to past rides" (cancelled view; Trip History, Past tab) | AppButton | tap | added 2026-12-02
   static const cancelBackToPastButton = ValueKey<String>(
     'tripHistory_cancelRide_backToPastButton',
+  );
+
+  // ── Screen: Active Ride | lib/features/trip_history/presentation/screens/active_ride_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-09
+  static const activePage = ValueKey<String>('tripHistory_activeRide_page');
+
+  /// Route map with the driver's position | AppMap | read | added 2026-12-09
+  static const activeMap = ValueKey<String>('tripHistory_activeRide_map');
+
+  /// Back over the map | AppCircleButton | tap | added 2026-12-09
+  static const activeBackButton = ValueKey<String>(
+    'tripHistory_activeRide_backButton',
+  );
+
+  /// Re-center on the route, pins and driver | MapFocusButton | tap | added 2026-12-09
+  static const activeRecenterButton = ValueKey<String>(
+    'tripHistory_activeRide_recenterButton',
+  );
+
+  /// Trip status title ("Driver on the way") | Text | read | added 2026-12-09
+  static const activeTitleText = ValueKey<String>(
+    'tripHistory_activeRide_titleText',
+  );
+
+  /// Driver photo, name, vehicle and rating | AppPersonHeader | read | added 2026-12-09
+  static const activeDriverHeader = ValueKey<String>(
+    'tripHistory_activeRide_driverHeader',
+  );
+
+  /// Call the driver | AppCircleButton | tap | added 2026-12-09
+  static const activeCallButton = ValueKey<String>(
+    'tripHistory_activeRide_callButton',
+  );
+
+  /// Booking code | Text | read | added 2026-12-09
+  static const activeBookingIdText = ValueKey<String>(
+    'tripHistory_activeRide_bookingIdText',
+  );
+
+  /// Booked-on date | Text | read | added 2026-12-09
+  static const activeBookedOnText = ValueKey<String>(
+    'tripHistory_activeRide_bookedOnText',
+  );
+
+  /// Pickup time line | AppDetailRow | read | added 2026-12-09
+  static const activePickupTimeRow = ValueKey<String>(
+    'tripHistory_activeRide_pickupTimeRow',
+  );
+
+  /// Pickup / drop-off | RouteCard | read | added 2026-12-09
+  static const activeRouteBox = ValueKey<String>(
+    'tripHistory_activeRide_routeBox',
+  );
+
+  /// "Cancel" (until the trip starts) | AppTextLink | tap | added 2026-12-09
+  static const activeCancelLink = ValueKey<String>(
+    'tripHistory_activeRide_cancelLink',
   );
 
   // ── Screen: Trip Loading | lib/features/trip_history/presentation/widgets/trip_scope.dart

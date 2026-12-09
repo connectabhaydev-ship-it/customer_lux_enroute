@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-04 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-09 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**278 keys** · 22 of them are key builders that end with an id (shown as `<id>`).
+**291 keys** · 22 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,19 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-09 | added | `tripHistory_tripDetails_goToRideButton` | Trip History | Trip Details | "Go to Ride" (driver assigned → on trip) | `AppButton` | tap | `TripHistoryWidgetKeys.detailsGoToRideButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_page` | Trip History | Active Ride | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.activePage` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_map` | Trip History | Active Ride | Route map with the driver's position | `AppMap` | read | `TripHistoryWidgetKeys.activeMap` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_backButton` | Trip History | Active Ride | Back over the map | `AppCircleButton` | tap | `TripHistoryWidgetKeys.activeBackButton` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_recenterButton` | Trip History | Active Ride | Re-center on the route, pins and driver | `MapFocusButton` | tap | `TripHistoryWidgetKeys.activeRecenterButton` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_titleText` | Trip History | Active Ride | Trip status title ("Driver on the way") | `Text` | read | `TripHistoryWidgetKeys.activeTitleText` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_driverHeader` | Trip History | Active Ride | Driver photo, name, vehicle and rating | `AppPersonHeader` | read | `TripHistoryWidgetKeys.activeDriverHeader` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_callButton` | Trip History | Active Ride | Call the driver | `AppCircleButton` | tap | `TripHistoryWidgetKeys.activeCallButton` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_bookingIdText` | Trip History | Active Ride | Booking code | `Text` | read | `TripHistoryWidgetKeys.activeBookingIdText` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_bookedOnText` | Trip History | Active Ride | Booked-on date | `Text` | read | `TripHistoryWidgetKeys.activeBookedOnText` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_pickupTimeRow` | Trip History | Active Ride | Pickup time line | `AppDetailRow` | read | `TripHistoryWidgetKeys.activePickupTimeRow` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_routeBox` | Trip History | Active Ride | Pickup / drop-off | `RouteCard` | read | `TripHistoryWidgetKeys.activeRouteBox` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_cancelLink` | Trip History | Active Ride | "Cancel" (until the trip starts) | `AppTextLink` | tap | `TripHistoryWidgetKeys.activeCancelLink` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-04 | added | `common_map_recenterButton` | Common | Map focus button | Re-centre the map on its route / pins (default) | `MapFocusButton.recenter` | tap | `CommonWidgetKeys.mapRecenterButton` | `lib/core/widgets/maps/map_focus_button.dart` |
 | 2026-12-04 | added | `booking_rideSummary_fareRow_<fareType>` | Booking | Ride Summary | Fare breakdown line, by its charge key | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareRow(String fareType)` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-04 | added | `booking_rideSummary_fareSubtotalRow` | Booking | Ride Summary | Subtotal (only when there are discounts) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareSubtotalRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
@@ -832,6 +845,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "$70.99" amount paid (completed trips) | `Text` | read | `tripHistory_tripDetails_amountPaidText` | `TripHistoryWidgetKeys.detailsAmountPaidText` |
 | "Book this route again" (completed trips) | `AppButton` | tap | `tripHistory_tripDetails_bookAgainButton` | `TripHistoryWidgetKeys.detailsBookAgainButton` |
 | "Cancel Ride" | `AppButton` | tap | `tripHistory_tripDetails_cancelRideButton` | `TripHistoryWidgetKeys.detailsCancelRideButton` |
+| "Go to Ride" (driver assigned → on trip) | `AppButton` | tap | `tripHistory_tripDetails_goToRideButton` | `TripHistoryWidgetKeys.detailsGoToRideButton` |
 
 ### Trip Receipt
 
@@ -862,6 +876,25 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Confirm Cancellation" (opens the confirm dialog) | `AppButton` | tap | `tripHistory_cancelRide_confirmButton` | `TripHistoryWidgetKeys.cancelConfirmButton` |
 | "View trip details" (cancelled view; payment / refund) | `AppButton` | tap | `tripHistory_cancelRide_viewDetailsButton` | `TripHistoryWidgetKeys.cancelViewDetailsButton` |
 | "Back to past rides" (cancelled view; Trip History, Past tab) | `AppButton` | tap | `tripHistory_cancelRide_backToPastButton` | `TripHistoryWidgetKeys.cancelBackToPastButton` |
+
+### Active Ride
+
+`lib/features/trip_history/presentation/screens/active_ride_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `tripHistory_activeRide_page` | `TripHistoryWidgetKeys.activePage` |
+| Route map with the driver's position | `AppMap` | read | `tripHistory_activeRide_map` | `TripHistoryWidgetKeys.activeMap` |
+| Back over the map | `AppCircleButton` | tap | `tripHistory_activeRide_backButton` | `TripHistoryWidgetKeys.activeBackButton` |
+| Re-center on the route, pins and driver | `MapFocusButton` | tap | `tripHistory_activeRide_recenterButton` | `TripHistoryWidgetKeys.activeRecenterButton` |
+| Trip status title ("Driver on the way") | `Text` | read | `tripHistory_activeRide_titleText` | `TripHistoryWidgetKeys.activeTitleText` |
+| Driver photo, name, vehicle and rating | `AppPersonHeader` | read | `tripHistory_activeRide_driverHeader` | `TripHistoryWidgetKeys.activeDriverHeader` |
+| Call the driver | `AppCircleButton` | tap | `tripHistory_activeRide_callButton` | `TripHistoryWidgetKeys.activeCallButton` |
+| Booking code | `Text` | read | `tripHistory_activeRide_bookingIdText` | `TripHistoryWidgetKeys.activeBookingIdText` |
+| Booked-on date | `Text` | read | `tripHistory_activeRide_bookedOnText` | `TripHistoryWidgetKeys.activeBookedOnText` |
+| Pickup time line | `AppDetailRow` | read | `tripHistory_activeRide_pickupTimeRow` | `TripHistoryWidgetKeys.activePickupTimeRow` |
+| Pickup / drop-off | `RouteCard` | read | `tripHistory_activeRide_routeBox` | `TripHistoryWidgetKeys.activeRouteBox` |
+| "Cancel" (until the trip starts) | `AppTextLink` | tap | `tripHistory_activeRide_cancelLink` | `TripHistoryWidgetKeys.activeCancelLink` |
 
 ### Trip Loading
 
