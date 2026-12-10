@@ -32,6 +32,7 @@ class BookingEntity extends Equatable {
     this.destName,
     this.destLocation,
     this.sourceDestHistory = const [],
+    this.driverReleaseHistory = const [],
     this.isBookingRouteModify = false,
     this.isUpdated = false,
     this.isAirportBooking = false,
@@ -61,6 +62,7 @@ class BookingEntity extends Equatable {
     this.ratingByDriver = const {},
     this.ratingByUser = const {},
     this.conversationId,
+    this.unreadChatCount = 0,
     this.createdAt,
     this.insertedAt,
     this.updatedAt,
@@ -92,6 +94,9 @@ class BookingEntity extends Equatable {
 
   /// Route changes (shape not documented).
   final List<Map<String, dynamic>> sourceDestHistory;
+
+  /// Drivers who released this booking (shape not documented).
+  final List<Map<String, dynamic>> driverReleaseHistory;
   final bool isBookingRouteModify;
   final bool isUpdated;
 
@@ -139,6 +144,9 @@ class BookingEntity extends Equatable {
   /// Chat between rider and driver.
   final String? conversationId;
 
+  /// Chat messages the rider hasn't read yet.
+  final int unreadChatCount;
+
   /// `creationDate` and `insertDate`.
   final DateTime? createdAt;
   final DateTime? insertedAt;
@@ -164,6 +172,7 @@ class BookingEntity extends Equatable {
     destName,
     destLocation,
     sourceDestHistory,
+    driverReleaseHistory,
     isBookingRouteModify,
     isUpdated,
     isAirportBooking,
@@ -193,6 +202,7 @@ class BookingEntity extends Equatable {
     ratingByDriver,
     ratingByUser,
     conversationId,
+    unreadChatCount,
     createdAt,
     insertedAt,
     updatedAt,

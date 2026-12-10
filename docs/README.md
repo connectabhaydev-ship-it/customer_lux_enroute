@@ -14,6 +14,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | [project/folder-structure.md](project/folder-structure.md) | Root, `lib/`, `core/` and feature layout |
 | [project/environments.md](project/environments.md) | Flavors, bundle IDs, env files, Android/iOS wiring, adding a key |
 | [architecture/clean-architecture.md](architecture/clean-architecture.md) | Layers, data flow, code patterns, naming, new-feature checklist |
+| [architecture/webview-reference.md](architecture/webview-reference.md) | WebView pattern from the Zippiee driver app (checkout, documents) and fixes needed before reuse |
 | [project/dependencies.md](project/dependencies.md) | Packages and versions, toolchain versions |
 | [project/shared-structure.md](project/shared-structure.md) | How the driver app mirrors this project |
 | [project/components.md](project/components.md) | Catalog of shared UI components (check before building UI) |

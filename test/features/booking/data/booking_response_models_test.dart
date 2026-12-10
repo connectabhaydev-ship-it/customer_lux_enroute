@@ -354,6 +354,10 @@ void main() {
       'ratingByDriver': <String, dynamic>{},
       'ratingByUser': <String, dynamic>{},
       'conversationId': '.u1',
+      'unreadChatCount': 3,
+      'driverReleaseHistory': [
+        {'driverId': 'd1'},
+      ],
     });
     expect(b.fare.estimatedTimeTakenSecs, 591);
     final line = b.fare.estimatedBreakdown.single;
@@ -368,6 +372,8 @@ void main() {
     expect(b.rider?.profilePicUrl, 'https://example.com/p.jpg');
     expect(b.driverDetails, isEmpty);
     expect(b.conversationId, '.u1');
+    expect(b.unreadChatCount, 3);
+    expect(b.driverReleaseHistory.single['driverId'], 'd1');
   });
 
   test('booking status enums: API spellings, missing and unknown', () {
