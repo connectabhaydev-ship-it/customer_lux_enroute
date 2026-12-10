@@ -50,6 +50,9 @@ class _FakeAppInfo implements BaseAppInfoService {
 
   @override
   String get packageName => 'com.example.app';
+
+  @override
+  String? get androidCertSha1 => null;
 }
 
 class _FakeRemote implements AuthRemoteDataSource {

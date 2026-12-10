@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../booking/presentation/widgets/fare_breakdown_card.dart';
@@ -28,7 +27,7 @@ import 'trip_receipt_screen.dart';
 /// then the fee in its own section), payment card and payment /
 /// refund statuses (who cancelled, under the status), and the actions for
 /// the trip's [TripStatus] (pending → notice banner, driver assigned → on
-/// trip → "Go to Ride" (Active Ride), upcoming → "Cancel Ride", completed → amount paid, receipt and "Rate your driver" until rated or skipped).
+/// trip → "Go to Ride" (Active Ride), upcoming → "Cancel Ride", completed → receipt and "Rate your driver" until rated or skipped).
 class TripDetailsScreen extends StatelessWidget {
   const TripDetailsScreen({required this.trip, super.key});
 
@@ -36,6 +35,10 @@ class TripDetailsScreen extends StatelessWidget {
 
   static const String path = 'details';
   static const String routeName = '${TripHistoryScreen.routeName}/$path';
+
+  // TODO(trip-details-menu): the more menu (receipt, get help) is hidden
+  // for now; set to true to show it again.
+  static const bool _showMoreMenu = false;
 
   /// Booking code or any booking choice to list.
   bool get _hasDetails =>
@@ -50,24 +53,25 @@ class TripDetailsScreen extends StatelessWidget {
       appBar: AppAppBar(
         title: l10n.kTripDetails,
         actions: [
-          AppMoreMenu(
-            buttonKey: TripHistoryWidgetKeys.detailsMoreButton,
-            items: [
-              if (trip.status == TripStatus.completed)
+          if (_showMoreMenu)
+            AppMoreMenu(
+              buttonKey: TripHistoryWidgetKeys.detailsMoreButton,
+              items: [
+                if (trip.status == TripStatus.completed)
+                  AppMenuItem(
+                    key: TripHistoryWidgetKeys.detailsViewReceiptMenuItem,
+                    label: l10n.kViewReceipt,
+                    onTap: () =>
+                        context.push(TripReceiptScreen.routeName, extra: trip),
+                  ),
                 AppMenuItem(
-                  key: TripHistoryWidgetKeys.detailsViewReceiptMenuItem,
-                  label: l10n.kViewReceipt,
+                  key: TripHistoryWidgetKeys.detailsGetHelpMenuItem,
+                  label: l10n.kGetHelpWithRide,
                   onTap: () =>
-                      context.push(TripReceiptScreen.routeName, extra: trip),
+                      context.push(RideSupportScreen.routeName, extra: trip),
                 ),
-              AppMenuItem(
-                key: TripHistoryWidgetKeys.detailsGetHelpMenuItem,
-                label: l10n.kGetHelpWithRide,
-                onTap: () =>
-                    context.push(RideSupportScreen.routeName, extra: trip),
-              ),
-            ],
-          ),
+              ],
+            ),
         ],
       ),
       scrollable: true,
@@ -199,21 +203,9 @@ class TripDetailsScreen extends StatelessWidget {
             ),
           ],
           if (trip.status == TripStatus.completed) ...[
-            if (trip.amountPaid case final paid?) ...[
-              AppSpacing.vGapLg,
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(l10n.kAmountPaid, style: text.titleMedium),
-                  ),
-                  Text(
-                    CurrencyUtils.format(paid, currencyCode: trip.currencyCode),
-                    key: TripHistoryWidgetKeys.detailsAmountPaidText,
-                    style: text.headlineSmall,
-                  ),
-                ],
-              ),
-            ],
+            // TODO(trips): the "Amount paid" line is hidden for now. Restore
+            // it with TripHistoryWidgetKeys.detailsAmountPaidText and
+            // l10n.kAmountPaid.
             if (trip.canRateDriver) ...[
               AppSpacing.vGapLg,
               AppButton.primary(
