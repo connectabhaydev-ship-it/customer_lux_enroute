@@ -8,6 +8,7 @@ import 'core/localization/app_l10n.dart';
 import 'core/network/network.dart';
 import 'core/services/navigation_service/router.dart';
 import 'core/services/services.dart';
+import 'features/app_update/inject_app_update.dart';
 import 'features/auth/inject_auth.dart';
 import 'features/booking/inject_booking.dart';
 import 'features/chat/inject_chat.dart';
@@ -113,6 +114,7 @@ class ServiceLocator {
     // BaseAuthService: registered by the authentication feature (inject_authentication.dart).
 
     // ── Features ──
+    injectAppUpdate();
     injectAuth();
     injectBooking();
     injectChat();

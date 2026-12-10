@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-10 — App update check (shared with the driver app)
+`features/app_update` calls `GET /api/version/check` on every launch (not cached: a stale "force" would block an updated app; a failure means no prompt, so the app never blocks offline). `appType` comes from `AppConstants.appRole` (`AppRole.customer` here, `driver` in the driver app → `androidD` / `iosD`); the rest of the feature is identical in both apps. `AppUpdateGate` wraps the router content and waits until the app leaves the splash. Forced: `UpdateAvailableDialog(force: true)` (new `AppDialog.dismissible: false`) and it comes back after each store visit. The server's `message` replaces the design text when sent. Store links: Play from the package name, App Store from the new `APP_STORE_ID` env key (empty → error toast). The doc has no response example: flags are read from `data`, or from the body if unwrapped.
+
 ## 2026-12-10 — Live tracking: smooth car, shrinking route, one route call per leg
 Active Ride shows one leg at a time (`TripStatus.routeLeg`): driver → pickup while assigned / en route, then pickup → drop-off from `driverArrived` (hourly: no route after the pickup). Each leg is fetched once and cached per trip (`TripRouteCubit`). Each MQTT fix cuts off the travelled part locally (`RouteProgress`). Matching only goes forward, first within 300 m ahead, so a loop or GPS noise never removes the route ahead. The route API is called again only after 3 off-route fixes (> 50 m), at most once per 60 s and 5 times per leg. Only route changes are written to the cache, not progress. Fixes: invalid / `0,0` dropped (repository), moves under 5 m are jitter, heading falls back to the bearing between fixes, and a stopped car keeps its heading. `AppMap` glides at ~10 FPS, snaps jumps over 500 m, and no longer moves the camera when only the car moves. Thresholds: `TrackingConstants` (shared with the driver app). Follow-up: mirror to the driver app (its car comes from its own GPS, never the customer's location).
 
@@ -539,3 +542,6 @@ The Routes (`computeRoutes`) and Places autocomplete bodies are built from typed
 
 ## 2026-12-10 — App headers on Google REST calls
 The Maps keys are restricted to the app, and Google checks app headers on REST calls (Routes/Places/Geocoding); without them Routes returned 403 `PERMISSION_DENIED` on Android. `GoogleMapsService` now sends `X-Android-Package` + `X-Android-Cert` on Android and `X-Ios-Bundle-Identifier` on iOS, from `BaseAppInfoService` (supersedes the Android note in "iOS bundle header on Google REST calls"). `package_info_plus` gives only a SHA-256 signature, so the SHA-1 comes from `MainActivity` over the `com.luxenroute.customer/app_info` method channel. The SHA-1 of each signing key (debug, upload, Play app signing) must be on the key's Android restriction list. Matches the driver app.
+
+## 2026-12-10 — Profile Messages tile hidden until next phase
+Chat ships in the next phase. `_showMessages = false` in `profile_screen.dart` hides the Messages tile and skips `UnreadChatsCubit` (no unread-count API call). Keys stay (no removal); the keys test skips them. Flip the flag to bring it back.
