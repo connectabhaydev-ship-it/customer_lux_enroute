@@ -381,7 +381,7 @@
   "kRemoveAddressTitle": "Remove Address?",
   "kRemoveAddressMessage": "Are you sure you want to remove this address from your recent destinations?",
   "kAddressRemoved": "Address removed",
-  "kMap": "Map",
+  "kSelectOnMap": "Select on map",
   "kSelectYourLocation": "Select your location",
   "kChange": "Change",
   "kNewEmailAddress": "New email address",
@@ -476,10 +476,6 @@
   "kFlightNumberRequired": "Flight number is required",
   "@kFlightNumberRequired": {
     "description": "Where to?: airport pickup without flight number."
-  },
-  "kInvalidFlightNumber": "Enter a valid flight number, e.g. AA123",
-  "@kInvalidFlightNumber": {
-    "description": "Where to?: flight number format."
   },
   "kNoVehiclesTitle": "No rides available",
   "@kNoVehiclesTitle": {

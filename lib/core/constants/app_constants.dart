@@ -88,6 +88,10 @@ abstract final class AppConstants {
   /// Hours offered for an hourly ride.
   static const List<int> bookingHourOptions = [2, 3, 4];
 
+  /// Default character limit of a text field that sets no `maxLength`
+  /// of its own (no counter shown).
+  static const int fieldMaxLength = 200;
+
   /// Longest booking note (`note`, API limit).
   static const int bookingNoteMaxLength = 500;
 

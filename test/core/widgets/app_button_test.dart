@@ -50,7 +50,7 @@ void main() {
   testWidgets('is a 56 dp pill, full width by default', (tester) async {
     await _pump(tester, AppButton.primary(label: 'Login', onPressed: () {}));
     final size = tester.getSize(find.byType(AppButton));
-    expect(size.height, AppSizes.buttonHeightLg);
+    expect(size.height, AppSizes.buttonHeight);
     expect(size.width, tester.getSize(find.byType(Scaffold)).width);
     expect(_decoration(tester).borderRadius, AppRadius.button);
   });
@@ -118,26 +118,17 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets(
-    'height defaults to buttonHeightLg; social buttons pass socialButtonHeight',
-    (tester) async {
-      await _pump(tester, AppButton.primary(label: 'Login', onPressed: () {}));
+  testWidgets('every variant uses the one buttonHeight', (tester) async {
+    for (final button in [
+      AppButton.primary(label: 'Login', onPressed: () {}),
+      AppButton.secondary(label: 'Google', onPressed: () {}),
+      AppButton.destructive(label: 'Delete', onPressed: () {}),
+    ]) {
+      await _pump(tester, button);
       expect(
         tester.getSize(find.byType(AppButton)).height,
-        AppSizes.buttonHeightLg,
+        AppSizes.buttonHeight,
       );
-      await _pump(
-        tester,
-        AppButton.secondary(
-          label: 'Google',
-          onPressed: () {},
-          height: AppSizes.socialButtonHeight,
-        ),
-      );
-      expect(
-        tester.getSize(find.byType(AppButton)).height,
-        AppSizes.socialButtonHeight,
-      );
-    },
-  );
+    }
+  });
 }

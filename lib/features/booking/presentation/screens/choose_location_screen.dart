@@ -22,7 +22,8 @@ import '../widgets/recent_destinations.dart';
 import 'booking_request_screen.dart';
 import 'choose_on_map_screen.dart';
 
-/// Choose Locations: pickup → drop-off fields, a Map button (pin picker),
+/// Choose Locations: pickup → drop-off fields (each with a map icon that
+/// opens the pin picker),
 /// then search suggestions while typing, recent destinations otherwise.
 /// Pops with [ChosenLocations] as soon as every needed place is chosen.
 class ChooseLocationScreen extends StatelessWidget {
@@ -135,9 +136,20 @@ class _ChooseLocationViewState extends State<_ChooseLocationView> {
     _choose(place);
   }
 
-  Future<void> _chooseOnMap() async {
+  FieldIcon _mapIcon(LocationField field) => FieldIcon.trailing(
+    Assets.images.selectLocation.path,
+    key: field.isPickup
+        ? BookingWidgetKeys.chooseLocationPickupMapIcon
+        : BookingWidgetKeys.chooseLocationDropOffMapIcon,
+    semanticLabel: context.l10n.kSelectOnMap,
+    tint: false,
+    onTap: () => _chooseOnMap(field),
+  );
+
+  /// Opens the pin picker for [field]; the pick goes into that field.
+  Future<void> _chooseOnMap(LocationField field) async {
     final state = context.read<ChooseLocationCubit>().state;
-    final field = _active.value;
+    _active.value = field;
     context.unfocus();
     final place = await context.push<PlaceAddress>(
       ChooseOnMapScreen.routeName,
@@ -175,6 +187,7 @@ class _ChooseLocationViewState extends State<_ChooseLocationView> {
                   ? TextInputAction.next
                   : TextInputAction.search,
               onChanged: (text) => _onChanged(LocationField.pickup, text),
+              suffixIcon: _mapIcon(LocationField.pickup),
             ),
           ),
           if (_withDropOff) ...[
@@ -189,26 +202,10 @@ class _ChooseLocationViewState extends State<_ChooseLocationView> {
                 hintText: LocationField.dropOff.hint(l10n),
                 textInputAction: TextInputAction.search,
                 onChanged: (text) => _onChanged(LocationField.dropOff, text),
+                suffixIcon: _mapIcon(LocationField.dropOff),
               ),
             ),
           ],
-          AppSpacing.vGapMd,
-          Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: AppSizes.iconMd + AppSpacing.sm,
-            ),
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: AppButton.secondary(
-                key: BookingWidgetKeys.chooseLocationMapButton,
-                label: l10n.kMap,
-                icon: UniversalImage(path: Assets.svgs.locationPin.path),
-                height: AppSizes.buttonHeight,
-                expand: false,
-                onPressed: _chooseOnMap,
-              ),
-            ),
-          ),
           AppSpacing.vGapLg,
           BlocBuilder<ChooseLocationCubit, ChooseLocationState>(
             // Different widget types, so the switcher cross-fades them.

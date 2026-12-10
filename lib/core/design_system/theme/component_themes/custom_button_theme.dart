@@ -13,7 +13,7 @@ abstract final class CustomButtonTheme {
 
   static const Size _minimumSize = Size(
     AppSizes.minTouchTarget,
-    AppSizes.minTouchTarget,
+    AppSizes.buttonHeight,
   );
   static const EdgeInsets _padding = EdgeInsets.symmetric(
     horizontal: AppSpacing.lg,

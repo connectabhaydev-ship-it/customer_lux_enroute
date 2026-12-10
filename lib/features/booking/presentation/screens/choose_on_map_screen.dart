@@ -129,7 +129,6 @@ class _PlacePanel extends StatelessWidget {
                     AppButton.secondary(
                       key: BookingWidgetKeys.chooseOnMapChangeButton,
                       label: l10n.kChange,
-                      height: AppSizes.buttonHeight,
                       expand: false,
                       onPressed: () => context.pop(),
                     ),

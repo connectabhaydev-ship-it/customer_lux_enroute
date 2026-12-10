@@ -49,13 +49,11 @@ abstract final class AppSizes {
   static const double menuChevronBox = 28;
 
   // ── Components (M3 defaults) ──
-  static const double buttonHeight = 40;
+  /// The one button height used app-wide (`AppButton` + Material buttons).
+  static const double buttonHeight = 52;
 
-  /// Default `AppButton` height (design).
-  static const double buttonHeightLg = 72;
-
-  /// Social sign-in buttons (Continue with email / Apple / Google).
-  static const double socialButtonHeight = 52;
+  /// Round action slot in the chat composer (attach / send).
+  static const double composerAction = 40;
   static const double inputHeight = 52; // design: text fields
 
   /// One line of field text (`AppTextStyles.input`: 14 px, line height 100%).

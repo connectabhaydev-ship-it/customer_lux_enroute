@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../constants/constants.dart';
 import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 import 'field_icon.dart';
@@ -59,7 +60,7 @@ class CustomFormField extends StatelessWidget {
   /// drawn in the theme's hint style and hidden once there's text.
   final Widget? hint;
 
-  /// Overrides the theme padding (e.g. [AppSpacing.inputLg] for a tall field).
+  /// Overrides the theme padding (e.g. the chat composer's tighter side padding); keep the theme default so every field is the same height.
   final EdgeInsetsGeometry? contentPadding;
 
   /// Leading icon asset path (drawn by [FieldIcon]).
@@ -100,6 +101,9 @@ class CustomFormField extends StatelessWidget {
   /// Overrides the theme's light-gray fill (e.g. the white chat composer).
   final Color? fillColor;
   final int? maxLines;
+
+  /// Character limit with a visible counter. Null applies the common
+  /// [AppConstants.fieldMaxLength] limit without a counter.
   final int? maxLength;
 
   /// False drops every border and the fill, for a field drawn inside a
@@ -110,6 +114,13 @@ class CustomFormField extends StatelessWidget {
   /// Corners of the border; null keeps the theme's pill
   /// ([AppRadius.input]). E.g. [AppRadius.inputMultiline] for a feedback box.
   final BorderRadius? borderRadius;
+
+  static Widget? _noCounter(
+    BuildContext context, {
+    required int currentLength,
+    required bool isFocused,
+    required int? maxLength,
+  }) => null;
 
   void _submitted(String value) {
     nextFocusNode?.requestFocus();
@@ -148,7 +159,8 @@ class CustomFormField extends StatelessWidget {
       enabled: enabled,
       minLines: obscureText ? null : minLines,
       maxLines: obscureText ? 1 : maxLines,
-      maxLength: maxLength,
+      maxLength: maxLength ?? AppConstants.fieldMaxLength,
+      buildCounter: maxLength == null ? _noCounter : null,
       style: AppTextStyles.input.copyWith(color: theme.colorScheme.onSurface),
       decoration: InputDecoration(
         hintText: hintText,

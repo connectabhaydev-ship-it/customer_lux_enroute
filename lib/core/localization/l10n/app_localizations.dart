@@ -1807,11 +1807,11 @@ abstract class AppLocalizations {
   /// **'Address removed'**
   String get kAddressRemoved;
 
-  /// No description provided for @kMap.
+  /// No description provided for @kSelectOnMap.
   ///
   /// In en, this message translates to:
-  /// **'Map'**
-  String get kMap;
+  /// **'Select on map'**
+  String get kSelectOnMap;
 
   /// No description provided for @kSelectYourLocation.
   ///
@@ -1998,12 +1998,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flight number is required'**
   String get kFlightNumberRequired;
-
-  /// Where to?: flight number format.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid flight number, e.g. AA123'**
-  String get kInvalidFlightNumber;
 
   /// Choose your Ride: no vehicle for the trip.
   ///

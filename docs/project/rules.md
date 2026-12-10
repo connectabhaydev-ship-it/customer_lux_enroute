@@ -74,6 +74,7 @@ Never duplicate a helper, widget or value. Never fall back to a raw value (numbe
 ## Shared structure with the driver app
 - Customer and driver use the same `lib/` layout, flavors, toolchain and rules (`docs/project/shared-structure.md`).
 - A change to shared structure or conventions here is mirrored in the driver app (and its KB), or listed as a follow-up in `docs/project/decisions.md`.
+- **Design changes go in `docs/project/driver-fixes.md`.** Every change to a shared design token, core widget, theme or shared UI pattern (sizes, spacing, heights, colours, widget looks) adds a row in the same change: what, where in the driver app (files, screens that depend on it), the fix with the customer file as reference, status `open`. The matching `decisions.md` entry points to the row (`Driver app: driver-fixes.md #N`). The customer project never edits driver code.
 
 ## Structure
 - Follow `docs/project/folder-structure.md` exactly. Feature code lives in `lib/features/<feature>/{data,domain,presentation}` plus `inject_<feature>.dart`.

@@ -9,6 +9,7 @@ import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
 import '../../../../core/motion/motion.dart';
+import '../../../../core/utils/utils.dart';
 import '../../../../core/validators/app_validators.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -332,7 +333,6 @@ class _FormSheet extends StatelessWidget {
               hintText: state.locatingPickup
                   ? l10n.kFetchingLocation
                   : l10n.kEnterPickupLocation,
-              contentPadding: AppSpacing.inputLg,
               readOnly: true,
               greyOutWhenLocked: false,
               validator: AppValidators.pickupLocation,
@@ -345,7 +345,6 @@ class _FormSheet extends StatelessWidget {
                       key: BookingWidgetKeys.hoursField,
                       hintText: l10n.kSelectHours,
                       value: _hoursLabel(context, state.bookedHours),
-                      contentPadding: AppSpacing.inputLg,
                       validator: AppValidators.bookingHours,
                       autovalidateMode: _autovalidate(state),
                       onTap: () => _pickHours(context),
@@ -354,7 +353,6 @@ class _FormSheet extends StatelessWidget {
                       key: BookingWidgetKeys.dropOffField,
                       controller: dropOffController,
                       hintText: l10n.kEnterDropOffLocation,
-                      contentPadding: AppSpacing.inputLg,
                       readOnly: true,
                       greyOutWhenLocked: false,
                       validator: AppValidators.dropOffLocation,
@@ -369,7 +367,6 @@ class _FormSheet extends StatelessWidget {
               value: state.scheduledAt == null
                   ? null
                   : context.pickupDateTime(state.scheduledAt!),
-              contentPadding: AppSpacing.inputLg,
               validator: AppValidators.pickupTime,
               autovalidateMode: _autovalidate(state),
               onTap: () => _pickDateTime(context),
@@ -397,15 +394,14 @@ class _FormSheet extends StatelessWidget {
                     )
                   : const SizedBox.shrink(),
             ),
-            // Checkbox rows carry their own touch-target slack, so a
-            // small gap on both sides keeps the spacing even.
-            AppSpacing.vGapSm,
+            AppSpacing.vGapMd,
             AppCheckbox(
               key: BookingWidgetKeys.boosterSeatCheckbox,
               value: state.boosterSeat,
               onChanged: cubit.setBoosterSeat,
               label: l10n.kIncludingKidsBoosterSeat,
             ),
+            AppSpacing.vGapMd,
             AppCheckbox(
               key: BookingWidgetKeys.airportPickupCheckbox,
               value: state.airportPickup,
@@ -420,13 +416,14 @@ class _FormSheet extends StatelessWidget {
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        AppSpacing.vGapSm,
+                        AppSpacing.vGapMd,
                         CustomFormField(
                           key: BookingWidgetKeys.airportTerminalField,
                           controller: terminalController,
                           nextFocusNode: flightFocus,
                           hintText: l10n.kEnterTerminalNumber,
-                          contentPadding: AppSpacing.inputLg,
+                          textCapitalization: TextCapitalization.characters,
+                          inputFormatters: const [UpperCaseFormatter()],
                           textInputAction: TextInputAction.next,
                           validator: AppValidators.airportTerminal,
                           onChanged: cubit.setAirportTerminal,
@@ -437,13 +434,13 @@ class _FormSheet extends StatelessWidget {
                           controller: flightController,
                           focusNode: flightFocus,
                           hintText: l10n.kEnterFlightNumber,
-                          contentPadding: AppSpacing.inputLg,
                           textCapitalization: TextCapitalization.characters,
+                          inputFormatters: const [UpperCaseFormatter()],
                           textInputAction: TextInputAction.done,
                           validator: AppValidators.flightNumber,
                           onChanged: cubit.setFlightNumber,
                         ),
-                        AppSpacing.vGapSm,
+                        AppSpacing.vGapMd,
                         AppCheckbox(
                           key: BookingWidgetKeys.meetAndGreetCheckbox,
                           value: state.meetAndGreet,
@@ -454,7 +451,7 @@ class _FormSheet extends StatelessWidget {
                     )
                   : const SizedBox.shrink(),
             ),
-            AppSpacing.vGapSm,
+            AppSpacing.vGapLg,
             AppButton.primary(
               key: BookingWidgetKeys.continueButton,
               label: l10n.kContinue,

@@ -2,7 +2,7 @@
 
 Generated 2026-12-10 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**335 keys** · 31 of them are key builders that end with an id (shown as `<id>`).
+**336 keys** · 31 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -25,6 +25,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-10 | added | `common_imageViewer_page` | Common | Image viewer | Image viewer root | `Scaffold` | wait | `CommonWidgetKeys.imageViewerPage` | `lib/core/widgets/image_viewer/image_viewer_screen.dart` |
 | 2026-12-10 | added | `common_imageViewer_image` | Common | Image viewer | The zoomable image | `InteractiveViewer` | pinch | `CommonWidgetKeys.imageViewerImage` | `lib/core/widgets/image_viewer/image_viewer_screen.dart` |
 | 2026-12-10 | added | `common_imageViewer_closeButton` | Common | Image viewer | Close (✕) button | `AppCircleButton.close` | tap | `CommonWidgetKeys.imageViewerCloseButton` | `lib/core/widgets/image_viewer/image_viewer_screen.dart` |
+| 2026-12-10 | added | `booking_chooseLocation_pickupMapIcon` | Booking | Choose Locations | Pickup field map icon (open the pin picker) | `FieldIcon` | tap | `BookingWidgetKeys.chooseLocationPickupMapIcon` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-10 | added | `booking_chooseLocation_dropOffMapIcon` | Booking | Choose Locations | Drop-off field map icon (open the pin picker) | `FieldIcon` | tap | `BookingWidgetKeys.chooseLocationDropOffMapIcon` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-10 | added | `chat_chat_imageMessage_<id>` | Chat | Chat | Photo in an image message by message id; opens the viewer | `UniversalImage` | tap | `ChatWidgetKeys.imageMessage(String id)` | `lib/features/chat/presentation/screens/chat_screen.dart` |
 | 2026-12-10 | added | `profile_profile_messagesTile` | Profile | Profile | "Messages" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.messagesTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-10 | added | `profile_profile_messagesUnreadBadge` | Profile | Profile | Unread chats count on "Messages" | `ChatUnreadBadge` | read | `ProfileWidgetKeys.messagesUnreadBadge` | `lib/features/profile/presentation/screens/profile_screen.dart` |
@@ -43,6 +45,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-10 | added | `tripHistory_tripDetails_rateButton` | Trip History | Trip Details | "Rate your driver" (completed, not rated or skipped) | `AppButton` | tap | `TripHistoryWidgetKeys.detailsRateButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-10 | added | `tripHistory_activeRide_rateButton` | Trip History | Active Ride | "Rate your driver" (completed, not rated yet) | `AppButton` | tap | `TripHistoryWidgetKeys.activeRateButton` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-10 | added | `tripHistory_activeRide_chatButton` | Trip History | Active Ride | Chat with the driver | `AppCircleButton` | tap | `TripHistoryWidgetKeys.activeChatButton` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-10 | removed (replaced by the map icon in each field) | `booking_chooseLocation_mapButton` | Booking | Choose Locations |  |  |  |  | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-09 | added | `chat_chat_page` | Chat | Chat | Page root | `Scaffold` | wait | `ChatWidgetKeys.page` | `lib/features/chat/presentation/screens/chat_screen.dart` |
 | 2026-12-09 | added | `chat_chat_appBar` | Chat | Chat | App bar: other person's name and subtitle | `AppAppBar` | read | `ChatWidgetKeys.appBar` | `lib/features/chat/presentation/screens/chat_screen.dart` |
 | 2026-12-09 | added | `chat_chat_messageList` | Chat | Chat | Message list | `ListView` | scroll | `ChatWidgetKeys.messageList` | `lib/features/chat/presentation/screens/chat_screen.dart` |
@@ -174,7 +177,6 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `booking_chooseLocation_page` | Booking | Choose Locations | Page root | `Scaffold` | wait | `BookingWidgetKeys.chooseLocationPage` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-02 | added | `booking_chooseLocation_pickupField` | Booking | Choose Locations | "Current Location" pickup field | `CustomFormField` | type | `BookingWidgetKeys.chooseLocationPickupField` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-02 | added | `booking_chooseLocation_dropOffField` | Booking | Choose Locations | "Where are you going?" drop-off field | `CustomFormField` | type | `BookingWidgetKeys.chooseLocationDropOffField` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
-| 2026-12-02 | added | `booking_chooseLocation_mapButton` | Booking | Choose Locations | "Map" (open the pin picker) | `AppButton` | tap | `BookingWidgetKeys.chooseLocationMapButton` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-02 | added | `booking_chooseLocation_placeSuggestionTile_<placeId>` | Booking | Choose Locations | Search suggestion by place id | `AppTile` | tap | `BookingWidgetKeys.placeSuggestionTile(String placeId)` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-02 | added | `booking_chooseLocation_recentDestinationsText` | Booking | Choose Locations | "Recent Destinations" title | `Text` | read | `BookingWidgetKeys.recentDestinationsText` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-02 | added | `booking_chooseLocation_recentDestinationTile_<id>` | Booking | Choose Locations | Recent destination by place id (long-press: remove) | `AppTile` | tap | `BookingWidgetKeys.recentDestinationTile(String id)` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
@@ -634,7 +636,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Page root | `Scaffold` | wait | `booking_chooseLocation_page` | `BookingWidgetKeys.chooseLocationPage` |
 | "Current Location" pickup field | `CustomFormField` | type | `booking_chooseLocation_pickupField` | `BookingWidgetKeys.chooseLocationPickupField` |
 | "Where are you going?" drop-off field | `CustomFormField` | type | `booking_chooseLocation_dropOffField` | `BookingWidgetKeys.chooseLocationDropOffField` |
-| "Map" (open the pin picker) | `AppButton` | tap | `booking_chooseLocation_mapButton` | `BookingWidgetKeys.chooseLocationMapButton` |
+| Pickup field map icon (open the pin picker) | `FieldIcon` | tap | `booking_chooseLocation_pickupMapIcon` | `BookingWidgetKeys.chooseLocationPickupMapIcon` |
+| Drop-off field map icon (open the pin picker) | `FieldIcon` | tap | `booking_chooseLocation_dropOffMapIcon` | `BookingWidgetKeys.chooseLocationDropOffMapIcon` |
 | Search suggestion by place id | `AppTile` | tap | `booking_chooseLocation_placeSuggestionTile_<placeId>` | `BookingWidgetKeys.placeSuggestionTile(String placeId)` |
 | "Recent Destinations" title | `Text` | read | `booking_chooseLocation_recentDestinationsText` | `BookingWidgetKeys.recentDestinationsText` |
 | Recent destination by place id (long-press: remove) | `AppTile` | tap | `booking_chooseLocation_recentDestinationTile_<id>` | `BookingWidgetKeys.recentDestinationTile(String id)` |

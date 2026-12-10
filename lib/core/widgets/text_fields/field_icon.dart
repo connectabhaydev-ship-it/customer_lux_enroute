@@ -6,14 +6,16 @@ import '../universal_image.dart';
 
 /// Leading or trailing icon of a text field (design: 20px icon, 24 from the
 /// field edge, 8 gap to the text). Takes an SVG asset [path] and draws it in
-/// the field-icon grey, so every field icon has the same size and colour. With [onTap] the whole padded area
-/// is tappable (e.g. the password visibility toggle).
+/// the field-icon grey, so every field icon has the same size and colour
+/// (pass `tint: false` for a full-colour asset). With [onTap] the whole padded
+/// area is tappable (e.g. the password visibility toggle).
 class FieldIcon extends StatelessWidget {
   const FieldIcon.leading(
     this.path, {
     super.key,
     this.onTap,
     this.semanticLabel,
+    this.tint = true,
   }) : _leading = true;
 
   const FieldIcon.trailing(
@@ -21,6 +23,7 @@ class FieldIcon extends StatelessWidget {
     super.key,
     this.onTap,
     this.semanticLabel,
+    this.tint = true,
   }) : _leading = false;
 
   /// Asset path, e.g. `Assets.svgs.lock.path`.
@@ -29,6 +32,9 @@ class FieldIcon extends StatelessWidget {
 
   /// Screen-reader label and tooltip; pass one with [onTap].
   final String? semanticLabel;
+
+  /// Draw the asset in the field-icon grey; false keeps its own colours.
+  final bool tint;
   final bool _leading;
 
   @override
@@ -65,7 +71,9 @@ class FieldIcon extends StatelessWidget {
         child: UniversalImage(
           path: path,
           fit: BoxFit.scaleDown,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
+          color: tint
+              ? Theme.of(context).colorScheme.onSurfaceVariant
+              : null,
         ),
       ),
     ),

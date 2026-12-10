@@ -8,7 +8,8 @@ import '../universal_image.dart';
 
 /// The app's checkbox (design): a rounded square — light-gray outline when
 /// off; filled black with a white check mark when on. Optional [label]
-/// to the right; the whole row is tappable (at least 48 dp tall).
+/// to the right; the whole row is tappable. No touch-target slack around
+/// the row: it is as tall as its content, so screens set the gaps.
 ///
 /// ```dart
 /// AppCheckbox(value: state.rememberMe, onChanged: (v) => cubit.setRememberMe(v), label: l10n.kRememberMe)
@@ -65,28 +66,22 @@ class AppCheckbox extends StatelessWidget {
             onTap: _enabled ? () => onChanged!(!value) : null,
             // No press-scale on the checkbox row (design).
             pressedScale: PressableContainer.noScale,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minWidth: AppSizes.minTouchTarget,
-                minHeight: AppSizes.minTouchTarget,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  box,
-                  if (label != null) ...[
-                    AppSpacing.hGapSm,
-                    Flexible(
-                      child: Text(
-                        label!,
-                        style: AppTextStyles.captionRelaxed.copyWith(
-                          color: colors.onSurface,
-                        ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                box,
+                if (label != null) ...[
+                  AppSpacing.hGapSm,
+                  Flexible(
+                    child: Text(
+                      label!,
+                      style: AppTextStyles.captionRelaxed.copyWith(
+                        color: colors.onSurface,
                       ),
                     ),
-                  ],
+                  ),
                 ],
-              ),
+              ],
             ),
           ),
         ),

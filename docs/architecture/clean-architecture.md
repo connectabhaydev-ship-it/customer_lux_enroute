@@ -286,7 +286,7 @@ The screen owns and disposes the `controller` / `focusNode` and passes them in. 
 
 ## Checkbox — `AppCheckbox`
 
-`AppCheckbox(value:, onChanged:, label:)`: a 24 dp rounded square. Off: light outline. On: filled black with a white check mark (`assets/svgs/check.svg`). The whole row is tappable with a 48 dp minimum; `onChanged: null` disables it. The value lives in a bloc/cubit. Screen readers get the checked state and label.
+`AppCheckbox(value:, onChanged:, label:)`: a 24 dp rounded square. Off: light outline. On: filled black with a white check mark (`assets/svgs/check.svg`). The whole row is tappable and only as tall as its content (no 48 dp slack, so screens set the gaps); `onChanged: null` disables it. The value lives in a bloc/cubit. Screen readers get the checked state and label.
 
 ## Round buttons and dialogs
 
@@ -295,7 +295,7 @@ The screen owns and disposes the `controller` / `focusNode` and passes them in. 
 
 ## Buttons — `AppButton`
 
-All app buttons use `AppButton` (`core/widgets/buttons/app_button.dart`): a pill-shaped button, 72 dp tall by default (social sign-in buttons use `AppSizes.socialButtonHeight`, 42), full width by default, labelled in Large Text (18/500), with press feedback from `PressableContainer`.
+All app buttons use `AppButton` (`core/widgets/buttons/app_button.dart`): a pill-shaped button, 52 dp tall everywhere (`AppSizes.buttonHeight`, no per-button override; Material button themes use the same height), full width by default, labelled in Large Text (18/500), with press feedback from `PressableContainer`.
 
 | Variant | Look | Use |
 |---|---|---|

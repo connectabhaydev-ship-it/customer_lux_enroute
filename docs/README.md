@@ -20,6 +20,8 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | [project/components.md](project/components.md) | Catalog of shared UI components (check before building UI) |
 | [project/widget-keys.md](project/widget-keys.md) | Appium widget keys: naming, file format, mapping generator |
 | [project/decisions.md](project/decisions.md) | Decision log (why things are the way they are) |
+| [project/customer-fixes.md](project/customer-fixes.md) | Fixes found in the driver app for this app (from the driver team) |
+| [project/driver-fixes.md](project/driver-fixes.md) | Fixes made here that the driver app still needs (handed to the driver team) |
 | [api/lux_livery.postman_collection.json](api/lux_livery.postman_collection.json) | Backend API reference (Postman, with docs per request): import into Postman and set `baseUrl` |
 | [api/mqtt_backend.md](api/mqtt_backend.md) | Backend MQTT guide: broker, topics, chat events, driver location, customer ride tracking |
 | [api/push_notifications_backend.md](api/push_notifications_backend.md) | What the backend must send in a push (payload keys, channels, iOS, token and badge endpoints) |
