@@ -24,11 +24,17 @@ abstract final class AppOpacity {
   /// Secondary / hint text emphasis.
   static const double mediumEmphasis = 0.60;
 
+  /// Text at half emphasis (e.g. a chat bubble's time on the primary fill).
+  static const double halfEmphasis = 0.50;
+
   /// Faint tint of the text colour over a surface (circle button gradient start).
   static const double faintTint = 0.06;
 
   /// Tone-tinted container fill (toast background over the surface).
   static const double toneContainer = 0.08;
+
+  /// Soft tint behind a badge icon (e.g. the chat empty-state circle).
+  static const double badgeTint = 0.16;
 
   /// Soft tone border around a tone-tinted container.
   static const double toneBorder = 0.24;

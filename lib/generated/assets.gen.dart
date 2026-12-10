@@ -33,6 +33,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/auth_form_logo.png
   AssetGenImage get authFormLogo => const AssetGenImage('assets/images/auth_form_logo.png');
 
+  /// File path: assets/images/driver_marker.png
+  AssetGenImage get driverMarker => const AssetGenImage('assets/images/driver_marker.png');
+
   /// File path: assets/images/drop_off_marker.png
   AssetGenImage get dropOffMarker => const AssetGenImage('assets/images/drop_off_marker.png');
 
@@ -58,6 +61,7 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [
     appLogo,
     authFormLogo,
+    driverMarker,
     dropOffMarker,
     locationMarker,
     masterCard,
@@ -126,6 +130,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/email_change.svg
   SvgGenImage get emailChange => const SvgGenImage('assets/svgs/email_change.svg');
 
+  /// File path: assets/svgs/empty_chat.svg
+  SvgGenImage get emptyChat => const SvgGenImage('assets/svgs/empty_chat.svg');
+
   /// File path: assets/svgs/eye.svg
   SvgGenImage get eye => const SvgGenImage('assets/svgs/eye.svg');
 
@@ -156,6 +163,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/logout.svg
   SvgGenImage get logout => const SvgGenImage('assets/svgs/logout.svg');
 
+  /// File path: assets/svgs/message.svg
+  SvgGenImage get message => const SvgGenImage('assets/svgs/message.svg');
+
   /// File path: assets/svgs/moneys.svg
   SvgGenImage get moneys => const SvgGenImage('assets/svgs/moneys.svg');
 
@@ -180,6 +190,12 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/profile_image_edit.svg
   SvgGenImage get profileImageEdit => const SvgGenImage('assets/svgs/profile_image_edit.svg');
 
+  /// File path: assets/svgs/rating_star.svg
+  SvgGenImage get ratingStar => const SvgGenImage('assets/svgs/rating_star.svg');
+
+  /// File path: assets/svgs/send.svg
+  SvgGenImage get send => const SvgGenImage('assets/svgs/send.svg');
+
   /// File path: assets/svgs/star.svg
   SvgGenImage get star => const SvgGenImage('assets/svgs/star.svg');
 
@@ -203,6 +219,7 @@ class $AssetsSvgsGen {
     cross,
     email,
     emailChange,
+    emptyChat,
     eye,
     eyeSlash,
     gallery,
@@ -213,6 +230,7 @@ class $AssetsSvgsGen {
     lock,
     lock1,
     logout,
+    message,
     moneys,
     more,
     person,
@@ -221,6 +239,8 @@ class $AssetsSvgsGen {
     profile,
     profile1,
     profileImageEdit,
+    ratingStar,
+    send,
     star,
     welcomeIntro,
   ];

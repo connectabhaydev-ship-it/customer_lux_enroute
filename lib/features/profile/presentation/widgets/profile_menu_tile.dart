@@ -14,6 +14,7 @@ class ProfileMenuTile extends StatelessWidget {
     required this.onTap,
     this.showChevron = true,
     this.destructive = false,
+    this.trailing,
     super.key,
   });
 
@@ -23,6 +24,9 @@ class ProfileMenuTile extends StatelessWidget {
   final VoidCallback? onTap;
   final bool showChevron;
   final bool destructive;
+
+  /// Shown before the chevron (e.g. the Messages unread count).
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +50,7 @@ class ProfileMenuTile extends StatelessWidget {
                 ),
               ),
             ),
+            if (trailing case final widget?) ...[widget, AppSpacing.hGapSm],
             if (showChevron)
               Container(
                 width: AppSizes.menuChevronBox,

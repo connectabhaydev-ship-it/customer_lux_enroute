@@ -9,7 +9,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppLoadingIndicator` (`.page`) | Every spinner: `small` / `medium` / `large` / `extraLarge` (overlay ring); optional `trackColor` |
 | `MeasureSize` | Reading a child's laid-out size (`onChange`), e.g. to cap a `DraggableScrollableSheet` at its content height |
 | `PressableContainer` | Making any custom item tappable (press effect; `pressedScale: PressableContainer.noScale` to turn the shrink off; `tooltip:` for icon-only items) |
-| `CustomFormField` | Base text field (no built-in title); `hint:` takes a widget instead of `hintText`; `suffix:` takes a widget (e.g. a "Change" link) — use `readOnly` (not `enabled: false`) so it stays tappable; `EmailField` / `PhoneField` pass `readOnly` / `suffix` through |
+| `CustomFormField` | Base text field (no built-in title); `hint:` takes a widget instead of `hintText`; `suffix:` takes a widget (e.g. a "Change" link) — use `readOnly` (not `enabled: false`) so it stays tappable; `EmailField` / `PhoneField` pass `readOnly` / `suffix` through; `bordered: false` drops the borders and fill when a container draws them (chat composer) |
 | `AnimatedHintField` | Search-style field whose placeholder rotates (slide up + fade); cycles only while empty and unfocused; `contentPadding: AppSpacing.inputLg` for a 72 dp field; `readOnly` + `onTap` for a tap-to-open field (Home drop-off) |
 | `FieldTitle` | Title above a field, with the gap below (fields never carry titles) |
 | `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 24 from the edge, 8 to the text; `onTap` for a tappable icon |
@@ -24,7 +24,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppChip` | Selectable small option (time slots); selected = yellow |
 | `AppCheckbox` | Checkbox with optional label (`captionRelaxed` 12/400/18; no press-scale) |
 | `AppTextLink`, `AppRichTextLink` | Text links ("Forgot password?"); text + link ("Don't have an account? Sign Up"); `trailing:` for an arrow ("View trip details ›") |
-| `AppMap` + `AppMapMarker` (`core/widgets/maps`) | Every map (Google Maps): pickup/drop-off pins (yellow/black marker images), black route line, fits them in view; `padding:` for overlays; `onCameraIdle` for a centre-pin picker; `onFocus:` adds `MapFocusButton` (bottom-right, centres on the customer). Takes `GeoPoint`s, never package types |
+| `AppMap` + `AppMapMarker` (`core/widgets/maps`) | Every map (Google Maps): pickup/drop-off pins (yellow/black marker images), black route line, fits them in view; `padding:` for overlays; `onCameraIdle` for a centre-pin picker; `onFocus:` adds `MapFocusButton` (bottom-right, centres on the customer). A marker's `rotation:` (degrees, flat; null keeps the last) and `motion:` (`snap` / `settle` / `follow`: glides over the gap between points; reduce-motion snaps). Takes `GeoPoint`s, never package types |
 | `RouteDot`, `RouteDashedLine` | Pickup (yellow) / drop-off (black) dot and the dashed yellow connector (used by `RouteStops` and the Choose Locations fields) |
 | `RouteStops` | Pickup → drop-off timeline (yellow → black dots, dashed yellow connector), `onDark` for dark screens; `accentCaptions` + `divided` for trip cards |
 | `RouteCard` | Bordered card around `RouteStops` with PICKUP / DROP-OFF (pickup only when no drop-off); `onCard: true` = white inside another card, else light gray. Used by `TripRouteBox` and Choose Ride |
@@ -59,7 +59,9 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppBottomNavBar` | Bottom tabs (Home / Trip History / Profile), yellow active + indicator |
 | `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit"); `centerTitle` for tab screens |
 | `AppScreenHeader` | Screen title + gray subtitle ("Welcome back" / "Sign in to …"). The only place title/subtitle styles live: never restyle them per screen. `textAlign: center`, `gap`, `titleKey` / `subtitleKey` for success screens |
-| `AppEmptyState` | Illustration + title + message + optional action ("No upcoming rides") |
+| `AppRatingBar` | Row of 5 stars (`star.svg` tinted); tappable with `onChanged` (Rate Driver) |
+| `AppSoftCircle` | Soft yellow circle (accent at badge tint) behind an icon: chat empty state |
+| `AppEmptyState` | Illustration + title + message + optional action ("No upcoming rides"); `imageSize` / `imageGap` |
 | `SliverEmptyFill` | Puts an `AppEmptyState` in a `CustomScrollView`, centred in the space left |
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
 | `UniversalImage`, `CommonDivider` | Images from any source; divider |

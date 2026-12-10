@@ -82,9 +82,12 @@ Upload with `POST /api/s3upload/image-upload-sync` (multipart `image`, response 
 ## Driver location
 Publish to `lux/{env}/driverLocation/{driverId}`, QoS 0, retain:
 ```json
-{ "driverId": "6612…9c", "currentLocation": { "lat": 30.7046, "lng": 76.7179 }, "sentAt": 1796712000 }
+{ "driverId": "6612…9c", "currentLocation": { "lat": 30.7046, "lng": 76.7179 }, "heading": 87.5, "speed": 12.4, "accuracy": 8,
+  "recordedAt": 1796885000123, "bookingId": "…", "isMock": false, "appState": "foreground" }
 ```
-- `driverId` and `currentLocation.lat/lng` required (only those two keys: stored as given and returned to riders). `sentAt` (device epoch s) lets the customer app tell a fresh fix from an old retained one.
+- `driverId` and `currentLocation.lat/lng` required. `heading` (degrees), `speed` (m/s), `accuracy` (m) are left out when the device doesn't report them. `recordedAt` (device epoch **ms**) replaces `sentAt` (epoch s; still read from old retained frames). `bookingId` is `""` without an active booking; `isMock` (Android fake location) is for the backend; `appState` `foreground` | `background`. `PUT /api/driver` carries the same fields minus `driverId`.
+- Pace: on a ride every 4 s and every 20 m; idle every 20 s (a still driver still sends).
+- Customer app drops fixes not newer than the last shown, with `accuracy` over 50 m, or for another `bookingId`.
 - Server saves `currentLocation`, a geo point and `currentLocationUpdatedAt`. Retained and empty messages are ignored by the server (not deployed yet).
 - Off duty: publish an empty retained message to clear it. `PUT /api/driver` with `currentLocation` does the same over REST.
 - Intervals: waiting 60 s (dispatch ignores locations older than 15 min), to pickup / on trip 5 s, off duty stop. No off-duty flag: a driver gets offers until the last location is 15 min old. Must keep publishing in the background (Android foreground service, iOS background location).
@@ -106,7 +109,7 @@ Requires the backend from `feature/flutter-app-backend` (not deployed yet). Both
 | `driverId` set and status `scheduled` (accepted), `enRoute`, `arrived`, `onTrip` | Subscribe to that driver's location topic |
 | Location message | Move the car marker, animated, turned to the direction of travel |
 | Booking event | Update status and route; switch driver topics if `driverId` changed |
-| `sentAt` over 30 s old | Show "Updated 2 min ago" |
+| `recordedAt` over 30 s old | Show "Updated 2 min ago" |
 | Broker reconnects | Re-subscribe both; retained messages bring the app up to date |
 | completed / cancelled, or the ride screen closes | Unsubscribe from both |
 

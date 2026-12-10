@@ -1,6 +1,6 @@
 # Lux Enroute Customer App — Knowledge Base
 
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 The KB for `customer_lux_enroute`, the customer app for Lux Enroute. The driver app (`driver_lux_enroute`) uses **the same structure, flavors and KB layout**; see [project/shared-structure.md](project/shared-structure.md).
 
@@ -41,7 +41,9 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Auth (screens, session, refresh, routing) | UI + logic done against **placeholder endpoints** (no backend yet); Apple/Google sign-in pending packages |
 | Interceptor chain + `AppLogger` logging service | Done — raw logging is blocked by an architecture test |
 | Dashboard (bottom nav shell: Home / Trip History / Profile) | Shell done; Home UI done (live map, no API yet); Trip History done (bookings API, live via pushes) + Active Ride (map, driver, cancel); Booking "Where to?" + Choose Locations + Choose on map + Pickup date done (Google Maps/Places/Routes; needs API key); booking API wired (window, vehicles, create, cancel; parsing to confirm with response samples) |
+| Rate Driver (after a completed ride: stars, questions, tip, remarks, skip) | Done — response shapes to confirm |
 | Profile screen | UI done (menu rows not wired to screens yet) |
+| Chat (MQTT) | Done — same feature as the driver app: chat from Active Ride, Messages inbox from Profile, unread badge, images, `newMessage` push taps; needs broker values per flavor |
 | Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |
 | Auth service implementation | Pending — comes with the authentication feature |
 | Realtime (MQTT) | Transport done (from the driver app); Active Ride follows the booking topic and the driver's live location. Chat pending (customer-fixes #25) |

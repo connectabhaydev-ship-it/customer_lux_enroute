@@ -11,6 +11,9 @@ abstract final class AppConstants {
   static const int defaultPage = 1;
   static const int defaultPageSize = 20;
 
+  /// Chat history page (`limit`; the API's default is 100).
+  static const int chatPageSize = 50;
+
   /// Distance from the bottom (px) at which the next page is requested.
   static const double scrollOffset = 100;
 
@@ -85,6 +88,15 @@ abstract final class AppConstants {
 
   /// Most lines the booking note field shows.
   static const int bookingNoteMaxLines = 1;
+
+  /// Most lines the chat composer grows to before it scrolls.
+  static const int chatComposerMaxLines = 3;
+
+  /// Stars on a rating bar (the API takes 0–5).
+  static const int ratingMaxStars = 5;
+
+  /// Lines of the rating remarks field.
+  static const int ratingRemarksLines = 4;
 
   /// Currency of every fare (the API sends amounts without one).
   static const String currencyCode = 'USD';

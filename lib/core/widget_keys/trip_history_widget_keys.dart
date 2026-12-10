@@ -224,6 +224,11 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_cancelRideButton',
   );
 
+  /// "Rate your driver" (completed, not rated or skipped) | AppButton | tap | added 2026-12-10
+  static const detailsRateButton = ValueKey<String>(
+    'tripHistory_tripDetails_rateButton',
+  );
+
   /// "Go to Ride" (driver assigned → on trip) | AppButton | tap | added 2026-12-09
   static const detailsGoToRideButton = ValueKey<String>(
     'tripHistory_tripDetails_goToRideButton',
@@ -327,9 +332,19 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_activeRide_titleText',
   );
 
+  /// "Rate your driver" (completed, not rated yet) | AppButton | tap | added 2026-12-10
+  static const activeRateButton = ValueKey<String>(
+    'tripHistory_activeRide_rateButton',
+  );
+
   /// Driver photo, name, vehicle and rating | AppPersonHeader | read | added 2026-12-09
   static const activeDriverHeader = ValueKey<String>(
     'tripHistory_activeRide_driverHeader',
+  );
+
+  /// Chat with the driver | AppCircleButton | tap | added 2026-12-10
+  static const activeChatButton = ValueKey<String>(
+    'tripHistory_activeRide_chatButton',
   );
 
   /// Call the driver | AppCircleButton | tap | added 2026-12-09

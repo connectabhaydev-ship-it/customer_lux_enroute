@@ -53,6 +53,8 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     this.holdReleased = false,
     this.createdAt,
     this.driver,
+    this.userRatingId,
+    this.isRatingSkippedByUser = false,
   });
 
   final String id;
@@ -145,6 +147,18 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   /// The assigned driver (`driverDetails`); null until one is assigned.
   final TripDriver? driver;
 
+  /// The rider's rating of the driver (`userRatingId`); null until rated.
+  final String? userRatingId;
+
+  /// The rider skipped rating the driver.
+  final bool isRatingSkippedByUser;
+
+  /// Completed and neither rated nor skipped: Rate Driver can open.
+  bool get canRateDriver =>
+      status == TripStatus.completed &&
+      (userRatingId ?? '').isEmpty &&
+      !isRatingSkippedByUser;
+
   /// Whether any booking choice (hours, airport, extras) applies.
   bool get hasExtras => bookedHours != null || airportPickup || boosterSeat;
 
@@ -203,6 +217,8 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     holdReleased: holdReleased,
     createdAt: createdAt,
     driver: driver,
+    userRatingId: userRatingId,
+    isRatingSkippedByUser: isRatingSkippedByUser,
   );
 
   @override
@@ -247,5 +263,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     holdReleased,
     createdAt,
     driver,
+    userRatingId,
+    isRatingSkippedByUser,
   ];
 }

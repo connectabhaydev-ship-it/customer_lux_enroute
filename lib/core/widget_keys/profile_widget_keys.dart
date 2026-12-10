@@ -29,6 +29,14 @@ abstract final class ProfileWidgetKeys {
   /// User's email | Text | read | added 2026-12-01
   static const emailText = ValueKey<String>('profile_profile_emailText');
 
+  /// "Messages" row | ProfileMenuTile | tap | added 2026-12-10
+  static const messagesTile = ValueKey<String>('profile_profile_messagesTile');
+
+  /// Unread chats count on "Messages" | ChatUnreadBadge | read | added 2026-12-10
+  static const messagesUnreadBadge = ValueKey<String>(
+    'profile_profile_messagesUnreadBadge',
+  );
+
   /// "Personal Details" row | ProfileMenuTile | tap | added 2026-12-01
   static const personalDetailsTile = ValueKey<String>(
     'profile_profile_personalDetailsTile',

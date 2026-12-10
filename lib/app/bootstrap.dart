@@ -48,7 +48,7 @@ Future<void> bootstrap(AppEnvironment environment, EnvValues values) async {
   // the app. Permission is asked on the dashboard, not here. Never throws.
   unawaited(getIt<BaseNotificationService>().init());
 
-  // Realtime (ride tracking): connects while signed in, follows the app
+  // Realtime (ride tracking, chat): connects while signed in, follows the app
   // lifecycle.
   getIt<RealtimeConnectionManager>().start();
 }

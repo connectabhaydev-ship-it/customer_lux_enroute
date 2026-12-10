@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +15,9 @@ import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../../../auth/domain/entities/user_entity.dart';
 import '../../../auth/presentation/bloc/logout/logout_cubit.dart';
+import '../../../chat/presentation/bloc/unread_chats/unread_chats_cubit.dart';
+import '../../../chat/presentation/screens/conversations_screen.dart';
+import '../../../chat/presentation/widgets/chat_unread_badge.dart';
 import '../bloc/delete_account/delete_account_cubit.dart';
 import '../bloc/profile/profile_cubit.dart';
 import '../widgets/profile_header.dart';
@@ -34,6 +39,13 @@ class ProfileScreen extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => getIt<LogoutCubit>()),
         BlocProvider(create: (_) => getIt<DeleteAccountCubit>()),
+        BlocProvider(
+          create: (_) {
+            final cubit = getIt<UnreadChatsCubit>();
+            unawaited(cubit.load());
+            return cubit;
+          },
+        ),
       ],
       child: const _ProfileView(),
     );
@@ -116,6 +128,8 @@ class _ProfileView extends StatelessWidget {
                                   AppSpacing.vGapLg,
                                   _UserInfo(user: user),
                                   AppSpacing.vGapMd,
+                                  const _MessagesTile(),
+                                  const CommonDivider(),
                                   for (final (key, icon, title, onTap)
                                       in items) ...[
                                     ProfileMenuTile(
@@ -237,4 +251,30 @@ class _UserInfo extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Messages, with the count of chats holding unread messages. The count is
+/// refreshed after the inbox is left.
+class _MessagesTile extends StatelessWidget {
+  const _MessagesTile();
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocSelector<UnreadChatsCubit, int, int>(
+        selector: (count) => count,
+        builder: (context, count) => ProfileMenuTile(
+          key: ProfileWidgetKeys.messagesTile,
+          iconPath: Assets.svgs.message.path,
+          title: context.l10n.kMessages,
+          trailing: ChatUnreadBadge(
+            key: ProfileWidgetKeys.messagesUnreadBadge,
+            count: count,
+          ),
+          onTap: () async {
+            final unread = context.read<UnreadChatsCubit>();
+            await context.push(ConversationsScreen.routeName);
+            await unread.refresh();
+          },
+        ),
+      );
 }

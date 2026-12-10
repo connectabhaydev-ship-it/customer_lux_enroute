@@ -20,6 +20,8 @@ import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_o
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/pickup_date_time_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_summary_cubit.dart';
+import 'package:customer_lux_enroute/features/chat/domain/use_cases/chat_use_case.dart';
+import 'package:customer_lux_enroute/features/chat/presentation/bloc/unread_chats/unread_chats_cubit.dart';
 import 'package:customer_lux_enroute/features/home/presentation/bloc/home_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/add_card_param.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/add_card_result.dart';
@@ -47,6 +49,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fake_booking_repository.dart';
 import 'fake_booking_updates_repository.dart';
+import 'fake_chat_repository.dart';
 import 'fake_env_values.dart';
 import 'fake_map_services.dart';
 import 'fake_ride_tracking_repository.dart';
@@ -256,6 +259,11 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     )
     ..registerFactory(() => ChangePasswordCubit(authUseCase: useCase))
     ..registerFactory(() => DeleteAccountCubit(authUseCase: useCase))
+    ..registerFactory(
+      () => UnreadChatsCubit(
+        chatUseCase: ChatUseCase(FakeChatRepository()..unreadCount = 2),
+      ),
+    )
     ..registerFactory(
       () => AddCardCubit(cardUseCase: CardUseCase(FakeCardRepository())),
     )

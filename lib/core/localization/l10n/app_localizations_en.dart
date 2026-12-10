@@ -1157,4 +1157,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kCouldNotCall => 'Couldn\'t start the call';
+
+  @override
+  String get kChatPhoto => 'Photo';
+
+  @override
+  String get kConversationDeleted => 'Chat deleted';
+
+  @override
+  String get kDeleteConversationMessage =>
+      'This chat will be removed from your list.';
+
+  @override
+  String get kDeleteConversationTitle => 'Delete chat?';
+
+  @override
+  String get kMessageNotSent => 'Not sent. Tap to retry';
+
+  @override
+  String get kMessages => 'Messages';
+
+  @override
+  String get kNoConversationsYet => 'No Conversations Yet!';
+
+  @override
+  String get kNow => 'Now';
+
+  @override
+  String get kOnline => 'Online';
+
+  @override
+  String get kSearchByName => 'Search by name';
+
+  @override
+  String get kSendMessage => 'Send message';
+
+  @override
+  String get kSendPhoto => 'Send a photo';
+
+  @override
+  String get kSending => 'Sending…';
+
+  @override
+  String get kToday => 'Today';
+
+  @override
+  String get kTypeMessage => 'Type a message…';
+
+  @override
+  String kUnreadCount(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get kYesDelete => 'Yes, Delete';
+
+  @override
+  String get kYesterday => 'Yesterday';
+
+  @override
+  String get kChatWithDriver => 'Chat with driver';
+
+  @override
+  String get kRideComplete => 'Your ride is complete!';
+
+  @override
+  String get kRateDriverMessage =>
+      'Provide the ratings and reviews as per the experience in journey to Driver';
+
+  @override
+  String kRateStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kTipForDriver => 'Tip for Driver';
+
+  @override
+  String get kOther => 'Other';
+
+  @override
+  String get kTipAmount => 'Tip amount';
+
+  @override
+  String get kTipAmountInvalid => 'Enter a tip amount above 0';
+
+  @override
+  String get kFeedbackTitle => 'Give Feedback and Suggestion';
+
+  @override
+  String get kSkip => 'Skip';
+
+  @override
+  String get kSubmit => 'Submit';
+
+  @override
+  String get kRatingSubmitted => 'Thanks for your feedback';
+
+  @override
+  String get kRateDriver => 'Rate your driver';
+
+  @override
+  String kBookedOnDate(String date) {
+    return 'Booked on: $date';
+  }
 }

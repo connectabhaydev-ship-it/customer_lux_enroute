@@ -241,6 +241,7 @@ class _FakeUpload implements BaseFileUploadService {
     String filePath, {
     ProgressCallback? onSendProgress,
     CancelToken? cancelToken,
+    bool waitForStorage = false,
   }) async {
     if (fail) throw const DataFormatException('upload failed');
     return url;

@@ -41,6 +41,9 @@ abstract final class AppRadius {
   // ── Semantic (M3 component defaults) ──
   static const BorderRadius button = rFull;
   static const BorderRadius input = rFull; // design: pill fields
+  // Chat composer: a pill on one line (clamped to half its height), a rounded
+  // box once it grows to more lines.
+  static const BorderRadius composer = rXl;
   static const BorderRadius chip = rSm;
   static const BorderRadius card = rMd;
   static const BorderRadius fab = rLg;
@@ -66,4 +69,23 @@ abstract final class AppRadius {
   static const BorderRadius navigationBar = BorderRadius.vertical(
     top: radiusLg,
   );
+
+  /// The other person's chat bubble: round, with a near-square "tail"
+  /// corner at the bottom start, beside their photo (design: Chat).
+  static const BorderRadiusDirectional chatBubble =
+      BorderRadiusDirectional.only(
+        topStart: radiusLg,
+        topEnd: radiusLg,
+        bottomStart: radiusXs,
+        bottomEnd: radiusLg,
+      );
+
+  /// Our own chat bubble: the mirror, tail at the bottom end (design: Chat).
+  static const BorderRadiusDirectional chatBubbleOwn =
+      BorderRadiusDirectional.only(
+        topStart: radiusLg,
+        topEnd: radiusLg,
+        bottomStart: radiusLg,
+        bottomEnd: radiusXs,
+      );
 }

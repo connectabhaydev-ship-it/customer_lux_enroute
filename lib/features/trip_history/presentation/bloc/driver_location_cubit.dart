@@ -18,9 +18,9 @@ class DriverLocationCubit extends Cubit<DriverLocationFix?> {
   StreamSubscription<DriverLocationFix>? _fixes;
   String? _driverId;
 
-  /// Follows [driverId] (null: nobody, e.g. the driver dropped the ride).
-  /// A new driver clears the old one's position.
-  void follow(String? driverId) {
+  /// Follows [driverId] on [bookingId]'s ride (null: nobody, e.g. the
+  /// driver dropped the ride). A new driver clears the old one's position.
+  void follow(String? driverId, {required String bookingId}) {
     final id = (driverId?.isEmpty ?? true) ? null : driverId;
     if (id == _driverId) return;
     _driverId = id;
@@ -28,7 +28,7 @@ class DriverLocationCubit extends Cubit<DriverLocationFix?> {
     _fixes = null;
     if (state != null) emit(null);
     if (id == null) return;
-    _fixes = _tracking.driverLocation(id).listen((fix) {
+    _fixes = _tracking.driverLocation(id, bookingId: bookingId).listen((fix) {
       if (!isClosed) emit(fix);
     });
   }

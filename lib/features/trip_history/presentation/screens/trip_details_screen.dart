@@ -8,6 +8,7 @@ import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../booking/presentation/widgets/fare_breakdown_card.dart';
+import '../../../rating/presentation/screens/rate_driver_screen.dart';
 import '../../domain/entities/trip_entity.dart';
 import '../widgets/trip_cancellation_charges.dart';
 import '../widgets/trip_date_time.dart';
@@ -27,7 +28,7 @@ import 'trip_receipt_screen.dart';
 /// then the fee in its own section), payment card and payment /
 /// refund statuses (who cancelled, under the status), and the actions for
 /// the trip's [TripStatus] (pending → notice banner, driver assigned → on
-/// trip → "Go to Ride" (Active Ride), upcoming → "Cancel Ride", completed → amount paid, receipt and "Book this route again").
+/// trip → "Go to Ride" (Active Ride), upcoming → "Cancel Ride", completed → amount paid, receipt and "Rate your driver" until rated or skipped).
 class TripDetailsScreen extends StatelessWidget {
   const TripDetailsScreen({required this.trip, super.key});
 
@@ -211,6 +212,15 @@ class TripDetailsScreen extends StatelessWidget {
                     style: text.headlineSmall,
                   ),
                 ],
+              ),
+            ],
+            if (trip.canRateDriver) ...[
+              AppSpacing.vGapLg,
+              AppButton.primary(
+                key: TripHistoryWidgetKeys.detailsRateButton,
+                label: l10n.kRateDriver,
+                onPressed: () =>
+                    context.push(RateDriverScreen.routeName, extra: trip),
               ),
             ],
             // TODO(trips): "Book this route again" button is hidden until

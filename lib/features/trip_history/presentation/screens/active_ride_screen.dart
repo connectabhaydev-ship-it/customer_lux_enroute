@@ -15,6 +15,9 @@ import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../../../booking/domain/entities/driver_location_fix.dart';
+import '../../../chat/presentation/args/chat_args.dart';
+import '../../../chat/presentation/screens/chat_screen.dart';
+import '../../../rating/presentation/screens/rate_driver_screen.dart';
 import '../../domain/entities/trip_driver.dart';
 import '../../domain/entities/trip_entity.dart';
 import '../bloc/driver_location_cubit.dart';
@@ -26,8 +29,9 @@ import 'trip_history_screen.dart';
 
 /// Active Ride: full-bleed map (route, pins and the driver's live position)
 /// with the trip in a sheet: status, driver (call), booking ID, booked on,
-/// pickup time, route and "Cancel" until the trip starts. Only the driver
-/// moves the ride on, so there is no step button. [trip] is kept live by the
+/// pickup time, route and "Cancel" until the trip starts; once completed,
+/// "Rate your driver" (until rated or skipped). Only the driver moves the
+/// ride on, so there is no step button. [trip] is kept live by the
 /// route's `TripScope` (pushes and the booking topic); the driver's position
 /// comes from their location topic ([DriverLocationCubit]).
 class ActiveRideScreen extends StatefulWidget {
@@ -51,7 +55,7 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
 
   /// The driver's live position, following the trip's current driver.
   late final DriverLocationCubit _driverLocation = getIt<DriverLocationCubit>()
-    ..follow(_liveDriverId(widget.trip));
+    ..follow(_liveDriverId(widget.trip), bookingId: widget.trip.id);
 
   @override
   void initState() {
@@ -63,7 +67,10 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
   @override
   void didUpdateWidget(ActiveRideScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _driverLocation.follow(_liveDriverId(widget.trip));
+    _driverLocation.follow(
+      _liveDriverId(widget.trip),
+      bookingId: widget.trip.id,
+    );
   }
 
   @override
@@ -146,10 +153,8 @@ GeoPoint? driverPosition(DriverLocationFix? fix, TripEntity trip) =>
 /// The route with its pins and the driver's live position, kept clear of
 /// the resting sheet. The route is fetched once per trip and cached
 /// ([TripRouteCubit]).
-// TODO(icon): a car marker turned to the direction of travel and moved
-// smoothly between fixes (the backend guide); needs a car marker asset.
-// TODO(ride-tracking): "Updated 2 min ago" when the last fix (`sentAt`) is
-// over 30 s old; no design yet.
+// TODO(ride-tracking): "Updated 2 min ago" when the last fix's `recordedAt`
+// is over 30 s old (`appState` background explains the gap); no design yet.
 class _ActiveRideMap extends StatelessWidget {
   const _ActiveRideMap({required this.trip, required this.mapKey});
 
@@ -184,7 +189,12 @@ class _ActiveRideMap extends StatelessWidget {
                         if (driverAt != null)
                           AppMapMarker(
                             point: driverAt,
-                            type: AppMapMarkerType.location,
+                            type: AppMapMarkerType.driver,
+                            // Null keeps the last heading shown.
+                            rotation: fix?.heading,
+                            motion: fix == null || fix.isStopped
+                                ? AppMapMarkerMotion.settle
+                                : AppMapMarkerMotion.follow,
                           ),
                       ],
                       route: route,
@@ -220,6 +230,15 @@ class _TripSheet extends StatelessWidget {
             key: TripHistoryWidgetKeys.activeTitleText,
             style: context.text.headlineLarge,
           ),
+          if (trip.canRateDriver) ...[
+            AppSpacing.vGapMd,
+            AppButton.primary(
+              key: TripHistoryWidgetKeys.activeRateButton,
+              label: l10n.kRateDriver,
+              onPressed: () =>
+                  context.push(RateDriverScreen.routeName, extra: trip),
+            ),
+          ],
           if (trip.driver case final driver?) ...[
             AppSpacing.vGapMd,
             _DriverHeader(driver: driver),
@@ -250,7 +269,8 @@ class _TripSheet extends StatelessWidget {
   }
 }
 
-/// The driver: photo, name, vehicle and plate, rating, and a call button.
+/// The driver: photo, name, vehicle and plate, rating, and chat and call
+/// buttons.
 class _DriverHeader extends StatelessWidget {
   const _DriverHeader({required this.driver});
 
@@ -276,7 +296,21 @@ class _DriverHeader extends StatelessWidget {
       rating: driver.avgRating,
       details: vehicle,
       actions: [
-        // TODO(chat): chat with the driver once the customer app has chat.
+        if (driver.id case final driverId?)
+          AppCircleButton(
+            key: TripHistoryWidgetKeys.activeChatButton,
+            icon: UniversalImage(path: Assets.svgs.message.path),
+            semanticLabel: context.l10n.kChatWithDriver,
+            onTap: () => context.push(
+              ChatScreen.routeName,
+              extra: ChatArgs(
+                peerId: driverId,
+                name: driver.fullName,
+                subtitle: vehicle.isEmpty ? null : vehicle,
+                imageUrl: driver.profilePicUrl,
+              ),
+            ),
+          ),
         if (driver.mobile case final mobile? when mobile.isNotEmpty)
           AppCircleButton(
             key: TripHistoryWidgetKeys.activeCallButton,

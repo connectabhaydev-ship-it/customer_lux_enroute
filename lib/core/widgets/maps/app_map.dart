@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,12 +25,37 @@ enum AppMapMarkerType {
 
   /// Yellow pin (the user's position); its tip sits on the point.
   location,
+
+  /// Top-down car (the driver's live position), centred on the point.
+  driver,
+}
+
+/// How an [AppMapMarker] gets to a new point. With "reduce motion" on,
+/// every marker snaps.
+enum AppMapMarkerMotion {
+  /// Jumps there.
+  snap,
+
+  /// A short move ([AppMotion.mapMarkerSettle]), e.g. a stopped car's
+  /// last fix.
+  settle,
+
+  /// Glides at a steady pace over the time since its previous point
+  /// (capped at [AppMotion.mapMarkerFollowMax]), so a moving car arrives as
+  /// the next fix comes in.
+  follow,
 }
 
 /// A marker on [AppMap].
 @immutable
 class AppMapMarker {
-  const AppMapMarker({required this.point, required this.type, this.label});
+  const AppMapMarker({
+    required this.point,
+    required this.type,
+    this.label,
+    this.rotation,
+    this.motion = AppMapMarkerMotion.snap,
+  });
 
   final GeoPoint point;
   final AppMapMarkerType type;
@@ -37,15 +63,87 @@ class AppMapMarker {
   /// Small chip shown above the marker, always open; none when null.
   final String? label;
 
+  /// Degrees clockwise from north (e.g. a car's heading); the marker lies
+  /// flat on the map and turns with it. Null keeps the last rotation shown
+  /// (none at first), so a stopped car doesn't snap to north.
+  final double? rotation;
+
+  final AppMapMarkerMotion motion;
+
   @override
   bool operator ==(Object other) =>
       other is AppMapMarker &&
       other.point == point &&
       other.type == type &&
-      other.label == label;
+      other.label == label &&
+      other.rotation == rotation &&
+      other.motion == motion;
 
   @override
-  int get hashCode => Object.hash(point, type, label);
+  int get hashCode => Object.hash(point, type, label, rotation, motion);
+}
+
+/// Where a marker is drawn and how it is turned.
+@immutable
+class _MarkerPose {
+  const _MarkerPose(this.point, this.rotation);
+
+  final GeoPoint point;
+  final double? rotation;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _MarkerPose &&
+      other.point == point &&
+      other.rotation == rotation;
+
+  @override
+  int get hashCode => Object.hash(point, rotation);
+}
+
+/// A marker moving [from] → [to], started at [start] on the map's clock.
+@immutable
+class _MarkerGlide {
+  const _MarkerGlide({
+    required this.from,
+    required this.to,
+    required this.start,
+    required this.duration,
+    required this.curve,
+  });
+
+  final _MarkerPose from;
+  final _MarkerPose to;
+  final Duration start;
+  final Duration duration;
+  final Curve curve;
+
+  static const double _fullTurn = 360;
+  static const double _halfTurn = 180;
+
+  /// Progress (0–1) at [now].
+  double progress(Duration now) =>
+      ((now - start).inMicroseconds / duration.inMicroseconds).clamp(0, 1);
+
+  /// The pose at progress [t]; rotation turns the short way round.
+  _MarkerPose at(double t) {
+    final k = curve.transform(t);
+    final a = from.point;
+    final b = to.point;
+    return _MarkerPose(
+      GeoPoint(
+        a.latitude + (b.latitude - a.latitude) * k,
+        a.longitude + (b.longitude - a.longitude) * k,
+      ),
+      _turn(from.rotation, to.rotation, k),
+    );
+  }
+
+  static double? _turn(double? a, double? b, double k) {
+    if (a == null || b == null) return b ?? a;
+    final delta = (b - a + _fullTurn + _halfTurn) % _fullTurn - _halfTurn;
+    return (a + delta * k) % _fullTurn;
+  }
 }
 
 /// The app's map (Google Maps). Shows [markers] and a [route] line and keeps
@@ -93,7 +191,7 @@ class AppMap extends StatefulWidget {
 
 /// Public so a screen that places its own [MapFocusButton] (e.g. above a
 /// moving sheet) can call [focusOn] through a `GlobalKey<AppMapState>`.
-class AppMapState extends State<AppMap> {
+class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   GoogleMapController? _controller;
   late LatLng _center = _latLng(
     widget.initialTarget ??
@@ -115,11 +213,35 @@ class AppMapState extends State<AppMap> {
       Assets.images.locationMarker.path,
       height: AppSizes.mapMarker,
     ),
+    AppMapMarkerType.driver: AssetMapBitmap(
+      Assets.images.driverMarker.path,
+      height: AppSizes.mapDriverMarker,
+    ),
   };
 
   /// Dots are centred on their point; the pin's tip sits on it.
   static const _centreAnchor = Offset(0.5, 0.5);
   static const _bottomAnchor = Offset(0.5, 1);
+
+  /// Drives marker glides; runs only while one is under way.
+  late final Ticker _ticker = createTicker(_onTick);
+
+  /// The map's clock for glides and the gap between a marker's points.
+  final _clock = Stopwatch()..start();
+
+  /// Glides under way, by marker id.
+  final Map<String, _MarkerGlide> _glides = {};
+
+  /// When each marker last got a new point (on [_clock]).
+  final Map<String, Duration> _movedAt = {};
+
+  /// Where each marker is drawn right now (mid-glide too), by marker id.
+  late final _poses = ValueNotifier<Map<String, _MarkerPose>>({
+    for (final m in widget.markers)
+      _markerId(m): _MarkerPose(m.point, m.rotation),
+  });
+
+  static String _markerId(AppMapMarker m) => m.type.name;
 
   /// Label chips drawn so far, by [_labelKey]; redrawn on a theme change.
   final _labels = ValueNotifier<Map<String, BitmapDescriptor>>(const {});
@@ -127,10 +249,12 @@ class AppMapState extends State<AppMap> {
   static String _labelKey(AppMapMarker m) => '${m.type.name}|${m.label}';
 
   /// How far above its point a marker's image reaches.
-  static double _markerTop(AppMapMarkerType type) =>
-      type == AppMapMarkerType.location
-      ? AppSizes.mapMarker
-      : AppSizes.mapMarker / 2;
+  static double _markerTop(AppMapMarkerType type) => switch (type) {
+    AppMapMarkerType.location => AppSizes.mapMarker,
+    AppMapMarkerType.driver => AppSizes.mapDriverMarker / 2,
+    AppMapMarkerType.pickup ||
+    AppMapMarkerType.dropOff => AppSizes.mapMarker / 2,
+  };
 
   /// Extra map padding so a fitted camera keeps the label chips (which
   /// reach above and beside their markers) inside the map.
@@ -205,10 +329,80 @@ class AppMapState extends State<AppMap> {
         !_sameList(oldWidget.markers, widget.markers) ||
         !_sameList(oldWidget.route, widget.route);
     if (!_sameList(oldWidget.markers, widget.markers)) {
+      _movePoses();
       _labelRoom = _measureLabelRoom();
       unawaited(_drawLabels());
     }
     if (moved) unawaited(_fitContent());
+  }
+
+  /// Moves each marker to its new point: snaps, or starts a glide from
+  /// where it is drawn now.
+  void _movePoses() {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final now = _clock.elapsed;
+    final shown = _poses.value;
+    final next = <String, _MarkerPose>{};
+    for (final m in widget.markers) {
+      final id = _markerId(m);
+      final from = shown[id];
+      final target = _glides[id]?.to ?? from;
+      final to = _MarkerPose(m.point, m.rotation ?? target?.rotation);
+      if (from == null || to == target) {
+        next[id] = from ?? to;
+        continue;
+      }
+      final gap = now - (_movedAt[id] ?? now);
+      _movedAt[id] = now;
+      final duration = reduceMotion
+          ? Duration.zero
+          : switch (m.motion) {
+              AppMapMarkerMotion.snap => Duration.zero,
+              AppMapMarkerMotion.settle => AppMotion.mapMarkerSettle,
+              AppMapMarkerMotion.follow =>
+                gap < AppMotion.mapMarkerSettle
+                    ? AppMotion.mapMarkerSettle
+                    : gap > AppMotion.mapMarkerFollowMax
+                    ? AppMotion.mapMarkerFollowMax
+                    : gap,
+            };
+      if (duration == Duration.zero) {
+        _glides.remove(id);
+        next[id] = to;
+        continue;
+      }
+      _glides[id] = _MarkerGlide(
+        from: from,
+        to: to,
+        start: now,
+        duration: duration,
+        // A moving car keeps a steady pace; a settle eases in.
+        curve: m.motion == AppMapMarkerMotion.follow
+            ? Curves.linear
+            : AppMotion.standard,
+      );
+      next[id] = from;
+    }
+    _glides.removeWhere((id, _) => !next.containsKey(id));
+    _movedAt.removeWhere((id, _) => !next.containsKey(id));
+    _poses.value = next;
+    if (_glides.isEmpty) {
+      _ticker.stop();
+    } else if (!_ticker.isActive) {
+      unawaited(_ticker.start());
+    }
+  }
+
+  void _onTick(Duration _) {
+    final now = _clock.elapsed;
+    final poses = {..._poses.value};
+    _glides.removeWhere((id, glide) {
+      final t = glide.progress(now);
+      poses[id] = glide.at(t);
+      return t >= 1;
+    });
+    _poses.value = poses;
+    if (_glides.isEmpty) _ticker.stop();
   }
 
   static bool _sameList<T>(List<T> a, List<T> b) =>
@@ -219,6 +413,8 @@ class AppMapState extends State<AppMap> {
   void dispose() {
     _controller?.dispose();
     _labels.dispose();
+    _ticker.dispose();
+    _poses.dispose();
     super.dispose();
   }
 
@@ -321,14 +517,20 @@ class AppMapState extends State<AppMap> {
   Widget _map(BuildContext context) {
     return ValueListenableBuilder(
       valueListenable: _labels,
-      builder: (context, labels, _) => _googleMap(context, labels),
+      builder: (context, labels, _) => ValueListenableBuilder(
+        valueListenable: _poses,
+        builder: (context, poses, _) => _googleMap(context, labels, poses),
+      ),
     );
   }
 
   Widget _googleMap(
     BuildContext context,
     Map<String, BitmapDescriptor> labels,
+    Map<String, _MarkerPose> poses,
   ) {
+    _MarkerPose pose(AppMapMarker m) =>
+        poses[_markerId(m)] ?? _MarkerPose(m.point, m.rotation);
     return GoogleMap(
       initialCameraPosition: CameraPosition(
         target: _center,
@@ -344,8 +546,10 @@ class AppMapState extends State<AppMap> {
       markers: {
         for (final m in widget.markers)
           Marker(
-            markerId: MarkerId(m.type.name),
-            position: _latLng(m.point),
+            markerId: MarkerId(_markerId(m)),
+            position: _latLng(pose(m).point),
+            rotation: pose(m).rotation ?? 0,
+            flat: pose(m).rotation != null,
             icon: _icons[m.type]!,
             anchor: m.type == AppMapMarkerType.location
                 ? _bottomAnchor
@@ -355,8 +559,8 @@ class AppMapState extends State<AppMap> {
         for (final m in widget.markers)
           if (labels[_labelKey(m)] case final icon?)
             Marker(
-              markerId: MarkerId('${m.type.name}_label'),
-              position: _latLng(m.point),
+              markerId: MarkerId('${_markerId(m)}_label'),
+              position: _latLng(pose(m).point),
               icon: icon,
               anchor: _bottomAnchor,
               consumeTapEvents: true,

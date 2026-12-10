@@ -58,8 +58,35 @@ abstract final class ApiEndpoints {
   /// `GET` previews the cancellation charges, `POST` cancels.
   static const String cancelBooking = '/api/booking/cancel';
 
+  // ── Ratings ──
+  /// `POST` (user): rates the driver of a completed ride (+ tip), or skips.
+  static const String rateDriver = '/api/rating/user';
+
+  /// `GET`: feedback questions shown as chips on Rate Driver.
+  static const String ratingQuestions = '/api/rating/questions';
+
+  // ── Chat (history; live messages go over MQTT) ──
+  /// `GET ?userId=|driverId=<other person>&offset=&limit=` → `data.{
+  /// chatList, currentUser, totalCount }`. Marks received messages read.
+  static const String chatIndividual = '/api/chat/individual';
+
+  /// `GET ?offset=&limit=&text=` → `data.chatSummaryList[]`: one row per
+  /// conversation (last message, `unReadCount`, `chatUserDetails`).
+  static const String chatSummary = '/api/chat/summary';
+
+  /// `GET` → `data.unreadChats`: conversations with unread messages.
+  static const String chatUnreadCount = '/api/chat/unreadCount';
+
+  /// `DELETE`: hides the conversation for the caller only.
+  static String chatConversation(String conversationId) =>
+      '/api/chat/$conversationId';
+
   // ── File upload (public) ──
   static const String imageUpload = '/api/s3upload/image-upload';
+
+  /// Answers once the file is on S3, so the URL works at once (chat images
+  /// the other phone loads right away).
+  static const String imageUploadSync = '/api/s3upload/image-upload-sync';
 
   /// Endpoints called without a session. A `401` from one of them is a
   /// real answer (e.g. wrong password), so its server message is shown;
@@ -72,6 +99,7 @@ abstract final class ApiEndpoints {
     register,
     checkUserAvailability,
     imageUpload,
+    imageUploadSync,
     bookingTimeRange,
   };
 
