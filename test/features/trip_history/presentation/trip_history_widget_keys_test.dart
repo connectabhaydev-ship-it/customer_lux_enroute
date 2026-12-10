@@ -559,6 +559,7 @@ void main() {
       TripHistoryWidgetKeys.activeRecenterButton,
       TripHistoryWidgetKeys.activeTitleText,
       TripHistoryWidgetKeys.activeDriverHeader,
+      TripHistoryWidgetKeys.activeChatButton,
       TripHistoryWidgetKeys.activeCallButton,
       TripHistoryWidgetKeys.activeBookingIdText,
       TripHistoryWidgetKeys.activeBookedOnText,
@@ -580,6 +581,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(TripHistoryWidgetKeys.activeCancelLink), findsNothing);
     expect(find.byKey(TripHistoryWidgetKeys.activeDriverHeader), findsNothing);
+  });
+
+  testWidgets('active ride offers Rate your driver once completed', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      authApp(_activeRide(trip('t1', TripStatus.completed))),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(TripHistoryWidgetKeys.activeRateButton), findsOneWidget);
+  });
+
+  testWidgets('trip details offers Rate your driver until rated', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      authApp(TripDetailsScreen(trip: trip('t1', TripStatus.completed))),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(TripHistoryWidgetKeys.detailsRateButton), findsOneWidget);
+
+    await tester.pumpWidget(
+      authApp(
+        TripDetailsScreen(
+          trip: TripModel.fromJson({
+            ...TripModel.fromEntity(trip('t2', TripStatus.completed)).toJson(),
+            'isRatingSkippedByUser': true,
+          }),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(TripHistoryWidgetKeys.detailsRateButton), findsNothing);
+  });
+
+  test('TripEntity.canRateDriver: completed, not rated or skipped', () {
+    final done = trip('t1', TripStatus.completed);
+    TripEntity rated({String? id, bool skipped = false}) => TripModel.fromJson({
+      ...TripModel.fromEntity(done).toJson(),
+      'userRatingId': id,
+      'isRatingSkippedByUser': skipped,
+    });
+    expect(done.canRateDriver, isTrue);
+    expect(rated(id: 'r1').canRateDriver, isFalse);
+    expect(rated(skipped: true).canRateDriver, isFalse);
+    expect(trip('t1', TripStatus.onTrip).canRateDriver, isFalse);
   });
 
   test('TripModel caches the driver and booked-on date', () {

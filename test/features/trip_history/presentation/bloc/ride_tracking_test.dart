@@ -185,7 +185,7 @@ void main() {
     tearDown(() => cubit.close());
 
     test('shows the followed driver only; switching clears it', () async {
-      cubit.follow('d1');
+      cubit.follow('d1', bookingId: 'b1');
       await pumpEventQueue();
       tracking
         ..sendFix(
@@ -196,12 +196,12 @@ void main() {
         );
       expect(cubit.state?.point, const GeoPoint(1, 1));
 
-      cubit.follow('d2');
+      cubit.follow('d2', bookingId: 'b1');
       await pumpEventQueue();
       expect(cubit.state, isNull);
       expect(tracking.followedDrivers, ['d2']);
 
-      cubit.follow(null);
+      cubit.follow(null, bookingId: 'b1');
       await pumpEventQueue();
       expect(tracking.followedDrivers, isEmpty);
     });

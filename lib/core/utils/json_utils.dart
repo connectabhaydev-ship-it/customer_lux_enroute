@@ -36,9 +36,21 @@ abstract final class JsonUtils {
     );
   }
 
+  /// Epoch milliseconds → local time; null for `0`, negatives or
+  /// non-numbers.
+  static DateTime? fromEpochMillis(Object? value) {
+    final millis = toInt(value);
+    if (millis == null || millis <= 0) return null;
+    return DateTime.fromMillisecondsSinceEpoch(millis);
+  }
+
   /// Local time → epoch seconds (the API's time format).
   static int toEpochSeconds(DateTime at) =>
       at.millisecondsSinceEpoch ~/ Duration.millisecondsPerSecond;
+
+  /// [toEpochSeconds], or null without a time.
+  static int? toEpochSecondsOrNull(DateTime? at) =>
+      at == null ? null : toEpochSeconds(at);
 
   /// An ISO-8601 string → local time; null otherwise.
   static DateTime? toDate(Object? value) =>

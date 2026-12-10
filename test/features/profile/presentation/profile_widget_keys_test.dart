@@ -37,6 +37,8 @@ void main() {
       ProfileWidgetKeys.avatarImage,
       ProfileWidgetKeys.nameText,
       ProfileWidgetKeys.emailText,
+      ProfileWidgetKeys.messagesTile,
+      ProfileWidgetKeys.messagesUnreadBadge,
       ProfileWidgetKeys.personalDetailsTile,
       ProfileWidgetKeys.changePasswordTile,
       ProfileWidgetKeys.paymentTile,

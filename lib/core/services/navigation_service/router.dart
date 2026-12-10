@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../features/auth/presentation/auth_routes.dart';
 import '../../../features/auth/presentation/screens/welcome_screen.dart';
 import '../../../features/booking/presentation/booking_routes.dart';
+import '../../../features/chat/presentation/chat_routes.dart';
 import '../../../features/dashboard/presentation/dashboard_routes.dart';
 import '../../../features/home/presentation/screens/home_screen.dart';
 import '../../../features/splash/presentation/screens/splash_screen.dart';
@@ -33,19 +34,23 @@ final GoRouter router = RouteLogger.attach(
       ...AuthRoutes.routes,
       DashboardRoutes.shell,
       ...BookingRoutes.routes,
+      ...ChatRoutes.routes,
     ],
   ),
 );
+
+/// Where a signed-in user lands (and where a bad deep link falls back to).
+const String signedInHome = HomeScreen.routeName;
 
 /// Where to go for [location]; null = stay. The native splash covers start-up,
 /// so `/splash` forwards at once (the session is restored before `runApp`).
 String? authRedirect({required String location, required bool signedIn}) {
   if (location == SplashScreen.routeName) {
-    return signedIn ? HomeScreen.routeName : WelcomeScreen.routeName;
+    return signedIn ? signedInHome : WelcomeScreen.routeName;
   }
   final isPublic = AuthRoutes.public.contains(location);
   if (!signedIn && !isPublic) return WelcomeScreen.routeName;
-  if (signedIn && isPublic) return HomeScreen.routeName;
+  if (signedIn && isPublic) return signedInHome;
   return null;
 }
 

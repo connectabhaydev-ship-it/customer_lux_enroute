@@ -56,6 +56,8 @@ class TripModel extends TripEntity {
     super.holdReleased,
     super.createdAt,
     super.driver,
+    super.userRatingId,
+    super.isRatingSkippedByUser,
   });
 
   /// Throws [FormatException] on a missing date or unknown status.
@@ -108,6 +110,8 @@ class TripModel extends TripEntity {
     holdReleased: JsonUtils.toBool(json['holdReleased']),
     createdAt: JsonUtils.toDate(json['createdAt']),
     driver: TripDriverModel.fromJson(json['driver']),
+    userRatingId: JsonUtils.toText(json['userRatingId']),
+    isRatingSkippedByUser: JsonUtils.toBool(json['isRatingSkippedByUser']),
   );
 
   static GeoPoint? _point(Object? json) =>
@@ -173,6 +177,8 @@ class TripModel extends TripEntity {
       holdReleased: b.cancellation.voidOriginalHold,
       createdAt: b.createdAt ?? b.insertedAt,
       driver: TripDriverModel.fromJson(b.driverDetails),
+      userRatingId: b.userRatingId,
+      isRatingSkippedByUser: b.isRatingSkippedByUser,
     );
   }
 
@@ -259,6 +265,8 @@ class TripModel extends TripEntity {
     holdReleased: e.holdReleased,
     createdAt: e.createdAt,
     driver: e.driver,
+    userRatingId: e.userRatingId,
+    isRatingSkippedByUser: e.isRatingSkippedByUser,
   );
 
   Map<String, dynamic> toJson() => {
@@ -314,5 +322,7 @@ class TripModel extends TripEntity {
       final d? => TripDriverModel.fromEntity(d).toJson(),
       null => null,
     },
+    'userRatingId': userRatingId,
+    'isRatingSkippedByUser': isRatingSkippedByUser,
   };
 }

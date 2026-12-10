@@ -30,6 +30,9 @@ abstract final class AppSizes {
   static const double avatarLg = 56;
   static const double avatarXl = 96;
 
+  /// A star on the rating bar (Rate Driver).
+  static const double ratingStar = 36;
+
   /// Edit-photo badge on an avatar.
   static const double avatarBadge = 28;
 
@@ -92,6 +95,9 @@ abstract final class AppSizes {
   /// pin's height (its width follows the image's aspect ratio).
   static const double mapMarker = iconLg;
 
+  /// Driver's car on the map (its length; the image is about half as wide).
+  static const double mapDriverMarker = iconXl;
+
   /// Widest a map label chip gets before its text is cut off.
   static const double mapLabelMaxWidth = 160;
 
@@ -113,6 +119,19 @@ abstract final class AppSizes {
 
   /// Empty-state illustration box.
   static const double emptyStateImage = 240;
+
+  /// Soft yellow circle behind badge artwork (chat empty state).
+  static const double softCircle = 116;
+
+  /// Chat empty-state icon inside [softCircle].
+  static const double emptyChatIcon = 55;
+
+  /// A chat bubble is at most this share of the screen width.
+  static const double chatBubbleWidthFactor = 0.75;
+
+  /// A chat image's width; its height follows the image (portrait default).
+  static const double chatImageWidth = 220;
+  static const double chatImageDefaultAspectRatio = 3 / 4;
   static const double vehicleThumbWidth = 120; // design: trip card car image
   static const double vehicleThumbHeight = 80;
 

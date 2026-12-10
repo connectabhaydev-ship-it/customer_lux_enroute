@@ -10,8 +10,10 @@ import 'core/services/navigation_service/router.dart';
 import 'core/services/services.dart';
 import 'features/auth/inject_auth.dart';
 import 'features/booking/inject_booking.dart';
+import 'features/chat/inject_chat.dart';
 import 'features/home/inject_home.dart';
 import 'features/profile/inject_profile.dart';
+import 'features/rating/inject_rating.dart';
 import 'features/trip_history/inject_trip_history.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -113,8 +115,10 @@ class ServiceLocator {
     // ── Features ──
     injectAuth();
     injectBooking();
+    injectChat();
     injectHome();
     injectProfile();
+    injectRating();
     injectTripHistory();
 
     await getIt.allReady();

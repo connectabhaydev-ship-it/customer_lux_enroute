@@ -5,6 +5,7 @@ import '../../../../features/trip_history/presentation/screens/cancel_trip_scree
 import '../../../../features/trip_history/presentation/screens/trip_details_screen.dart';
 import '../../../../features/trip_history/presentation/screens/trip_receipt_screen.dart';
 import '../../../../features/trip_history/presentation/trip_history_routes.dart';
+import '../../../constants/route_paths.dart';
 import '../../../enums/notification_navigation_readiness.dart';
 import '../../../enums/push_notification_type.dart';
 import '../model/push_notification_model.dart';
@@ -18,6 +19,24 @@ sealed class NotificationRoute {
 
   /// The app location this route opens.
   String get location;
+
+  /// Pushed over the current screen (back returns there) instead of
+  /// replacing the stack.
+  bool get push => false;
+}
+
+/// A chat message: the conversation with its sender.
+final class ChatNotificationRoute extends NotificationRoute {
+  const ChatNotificationRoute({required this.peerId, this.name});
+
+  final String peerId;
+  final String? name;
+
+  @override
+  String get location => RoutePaths.chatLink(peerId, name: name);
+
+  @override
+  bool get push => true;
 }
 
 /// No screen of its own (yet), or not about a booking: Home.
@@ -44,10 +63,17 @@ final class TripRoute extends NotificationRoute {
 /// 🧭 Decide Where A Push Goes
 /// =============================================================
 /// From the push's `type` and `bookingId`, never guessed: a ride push
-/// without a `bookingId` opens Home.
+/// without a `bookingId` opens Home; a chat push opens the chat with its
+/// sender.
 NotificationRoute resolveNotificationRoute(PushNotificationModel push) {
   final bookingId = push.bookingId;
   final type = push.type;
+  if (type == PushNotificationType.newMessage) {
+    final senderId = push.senderId;
+    return senderId == null
+        ? const HomeRoute()
+        : ChatNotificationRoute(peerId: senderId, name: push.senderName);
+  }
   if (bookingId == null) return const HomeRoute();
   // TODO(tracking): live ride tracking once it exists; Trip details for now.
   if (type.isRideProgress) {
@@ -64,7 +90,6 @@ NotificationRoute resolveNotificationRoute(PushNotificationModel push) {
     ),
     // TODO(payment): open payment retry for [bookingId] once it exists.
     // TODO(referrals): open Referrals once it exists (referral pushes).
-    // TODO(chat): open the chat (`conversationId`) once it exists.
     _ => const HomeRoute(),
   };
 }

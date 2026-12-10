@@ -31,7 +31,10 @@ class FakeRideTrackingRepository implements RideTrackingRepository {
   ).where((e) => e.bookingId == bookingId);
 
   @override
-  Stream<DriverLocationFix> driverLocation(String driverId) => _tracked(
+  Stream<DriverLocationFix> driverLocation(
+    String driverId, {
+    required String bookingId,
+  }) => _tracked(
     _fixes.stream,
     driverId,
     followedDrivers,

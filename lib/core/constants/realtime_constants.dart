@@ -39,4 +39,12 @@ abstract final class RealtimeConstants {
   /// Customer only: Active Ride fetches the trip this often while the
   /// driver is on the way and the booking isn't live on MQTT.
   static const Duration offlinePollInterval = Duration(seconds: 10);
+
+  /// Customer only: a driver fix less accurate than this (metres) is not
+  /// shown.
+  static const double maxFixAccuracyMeters = 50;
+
+  /// Customer only: a driver reporting a speed at or below this (m/s) is
+  /// standing still; their car settles instead of gliding.
+  static const double stoppedSpeedMetersPerSecond = 0.5;
 }

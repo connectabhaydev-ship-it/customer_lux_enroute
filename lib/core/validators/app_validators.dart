@@ -38,6 +38,12 @@ abstract final class AppValidators {
   static String? required(String? value) =>
       _isBlank(value) ? appL10n.kFieldRequired : null;
 
+  /// A money amount above 0 (custom driver tip).
+  static String? tipAmount(String? value) {
+    final amount = num.tryParse(value?.trim() ?? '');
+    return amount == null || amount <= 0 ? appL10n.kTipAmountInvalid : null;
+  }
+
   // ── Booking (Where to?) ──
   static String? pickupLocation(String? value) =>
       _isBlank(value) ? appL10n.kPickupLocationRequired : null;

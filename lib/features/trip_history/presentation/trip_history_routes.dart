@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/services/navigation_service/router.dart';
 import '../../../injection_container.dart';
+import '../../rating/presentation/screens/rate_driver_screen.dart';
 import '../domain/entities/trip_entity.dart';
 import 'screens/active_ride_screen.dart';
 import 'screens/cancel_trip_screen.dart';
@@ -27,6 +28,12 @@ abstract final class TripHistoryRoutes {
       redirect: _requireTripOrId,
       builder: (_, state) =>
           _scope(state, (trip) => ActiveRideScreen(trip: trip)),
+    ),
+    appRoute(
+      path: RateDriverScreen.path,
+      parentNavigatorKey: navigationService.navigatorStateKey,
+      redirect: _requireTrip,
+      builder: (_, state) => RateDriverScreen(trip: _trip(state)),
     ),
     appRoute(
       path: CancelTripScreen.cancelledPath,

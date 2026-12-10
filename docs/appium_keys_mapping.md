@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-09 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-10 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**291 keys** · 22 of them are key builders that end with an id (shown as `<id>`).
+**326 keys** · 30 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,41 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-10 | added | `common_ratingBar_starButton_<star>` | Common | Rating bar | Star by its number (1–5) | `PressableContainer` | tap | `CommonWidgetKeys.ratingStar(int star)` | `lib/core/widgets/rating/app_rating_bar.dart` |
+| 2026-12-10 | added | `profile_profile_messagesTile` | Profile | Profile | "Messages" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.messagesTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-10 | added | `profile_profile_messagesUnreadBadge` | Profile | Profile | Unread chats count on "Messages" | `ChatUnreadBadge` | read | `ProfileWidgetKeys.messagesUnreadBadge` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_page` | Rating | Rate Driver | Page root | `Scaffold` | wait | `RatingWidgetKeys.page` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_skipLink` | Rating | Rate Driver | "Skip" | `AppTextLink` | tap | `RatingWidgetKeys.skipLink` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_titleText` | Rating | Rate Driver | "Your ride is complete!" | `Text` | read | `RatingWidgetKeys.titleText` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_bookedOnText` | Rating | Rate Driver | "Booked on: …" | `Text` | read | `RatingWidgetKeys.bookedOnText` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_ratingBar` | Rating | Rate Driver | Stars | `AppRatingBar` | tap | `RatingWidgetKeys.ratingBar` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_driverHeader` | Rating | Rate Driver | Driver photo, name and rating | `AppPersonHeader` | read | `RatingWidgetKeys.driverHeader` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_questionChip_<questionId>` | Rating | Rate Driver | Feedback question by question id | `AppChip` | tap | `RatingWidgetKeys.questionChip(String questionId)` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_tipChip_<option>` | Rating | Rate Driver | Tip chip by option name (five, ten, fifteen, other) | `AppChip` | tap | `RatingWidgetKeys.tipChip(String option)` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_tipAmountField` | Rating | Rate Driver | Custom tip amount (after "Other") | `CustomFormField` | type | `RatingWidgetKeys.tipAmountField` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_remarksField` | Rating | Rate Driver | Feedback and suggestion | `CustomFormField` | type | `RatingWidgetKeys.remarksField` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_submitButton` | Rating | Rate Driver | "Submit" | `AppButton` | tap | `RatingWidgetKeys.submitButton` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `tripHistory_tripDetails_rateButton` | Trip History | Trip Details | "Rate your driver" (completed, not rated or skipped) | `AppButton` | tap | `TripHistoryWidgetKeys.detailsRateButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-10 | added | `tripHistory_activeRide_rateButton` | Trip History | Active Ride | "Rate your driver" (completed, not rated yet) | `AppButton` | tap | `TripHistoryWidgetKeys.activeRateButton` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-10 | added | `tripHistory_activeRide_chatButton` | Trip History | Active Ride | Chat with the driver | `AppCircleButton` | tap | `TripHistoryWidgetKeys.activeChatButton` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `chat_chat_page` | Chat | Chat | Page root | `Scaffold` | wait | `ChatWidgetKeys.page` | `lib/features/chat/presentation/screens/chat_screen.dart` |
+| 2026-12-09 | added | `chat_chat_appBar` | Chat | Chat | App bar: other person's name and subtitle | `AppAppBar` | read | `ChatWidgetKeys.appBar` | `lib/features/chat/presentation/screens/chat_screen.dart` |
+| 2026-12-09 | added | `chat_chat_messageList` | Chat | Chat | Message list | `ListView` | scroll | `ChatWidgetKeys.messageList` | `lib/features/chat/presentation/screens/chat_screen.dart` |
+| 2026-12-09 | added | `chat_chat_emptyState` | Chat | Chat | No conversations yet | `AppEmptyState` | read | `ChatWidgetKeys.emptyState` | `lib/features/chat/presentation/screens/chat_screen.dart` |
+| 2026-12-09 | added | `chat_chat_messageBubble_<id>` | Chat | Chat | Message bubble by message id | `ChatBubble` | read | `ChatWidgetKeys.messageBubble(String id)` | `lib/features/chat/presentation/screens/chat_screen.dart` |
+| 2026-12-09 | added | `chat_chat_retryLink_<id>` | Chat | Chat | Retry a failed message by message id | `PressableContainer` | tap | `ChatWidgetKeys.retryLink(String id)` | `lib/features/chat/presentation/screens/chat_screen.dart` |
+| 2026-12-09 | added | `chat_chat_messageField` | Chat | Chat | Message input | `CustomFormField` | type | `ChatWidgetKeys.messageField` | `lib/features/chat/presentation/screens/chat_screen.dart` |
+| 2026-12-09 | added | `chat_chat_attachButton` | Chat | Chat | Send a photo (camera or gallery) | `PressableContainer` | tap | `ChatWidgetKeys.attachButton` | `lib/features/chat/presentation/screens/chat_screen.dart` |
+| 2026-12-09 | added | `chat_chat_sendButton` | Chat | Chat | Send message | `PressableContainer` | tap | `ChatWidgetKeys.sendButton` | `lib/features/chat/presentation/screens/chat_screen.dart` |
+| 2026-12-09 | added | `chat_conversations_page` | Chat | Messages | Page root | `Scaffold` | wait | `ChatWidgetKeys.conversationsPage` | `lib/features/chat/presentation/screens/conversations_screen.dart` |
+| 2026-12-09 | added | `chat_conversations_searchField` | Chat | Messages | Search by name | `CustomFormField` | type | `ChatWidgetKeys.conversationsSearchField` | `lib/features/chat/presentation/screens/conversations_screen.dart` |
+| 2026-12-09 | added | `chat_conversations_list` | Chat | Messages | Conversation list | `CustomScrollView` | scroll | `ChatWidgetKeys.conversationsList` | `lib/features/chat/presentation/screens/conversations_screen.dart` |
+| 2026-12-09 | added | `chat_conversations_emptyState` | Chat | Messages | No conversations | `AppEmptyState` | read | `ChatWidgetKeys.conversationsEmptyState` | `lib/features/chat/presentation/screens/conversations_screen.dart` |
+| 2026-12-09 | added | `chat_conversations_tile_<id>` | Chat | Messages | Conversation row by conversation id | `ConversationTile` | tap, long-press | `ChatWidgetKeys.conversationTile(String id)` | `lib/features/chat/presentation/screens/conversations_screen.dart` |
+| 2026-12-09 | added | `chat_conversations_nameText_<id>` | Chat | Messages | Other person's name by conversation id | `Text` | read | `ChatWidgetKeys.conversationNameText(String id)` | `lib/features/chat/presentation/screens/conversations_screen.dart` |
+| 2026-12-09 | added | `chat_conversations_unreadBadge_<id>` | Chat | Messages | Unread count by conversation id | `ChatUnreadBadge` | read | `ChatWidgetKeys.conversationUnreadBadge(String id)` | `lib/features/chat/presentation/screens/conversations_screen.dart` |
+| 2026-12-09 | added | `chat_conversations_deleteDialog` | Chat | Messages | Delete chat confirmation | `AppDialog` | wait | `ChatWidgetKeys.deleteDialog` | `lib/features/chat/presentation/screens/conversations_screen.dart` |
+| 2026-12-09 | added | `chat_conversations_deleteConfirmButton` | Chat | Messages | Confirm delete | `AppButton` | tap | `ChatWidgetKeys.deleteConfirmButton` | `lib/features/chat/presentation/screens/conversations_screen.dart` |
 | 2026-12-09 | added | `tripHistory_tripDetails_goToRideButton` | Trip History | Trip Details | "Go to Ride" (driver assigned → on trip) | `AppButton` | tap | `TripHistoryWidgetKeys.detailsGoToRideButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-09 | added | `tripHistory_activeRide_page` | Trip History | Active Ride | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.activePage` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-09 | added | `tripHistory_activeRide_map` | Trip History | Active Ride | Route map with the driver's position | `AppMap` | read | `TripHistoryWidgetKeys.activeMap` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
@@ -447,6 +482,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Update Now" button | `AppButton` | tap | `common_updateAvailable_updateNowButton` | `CommonWidgetKeys.updateAvailableUpdateNowButton` |
 | "Update Later" link | `PressableContainer` | tap | `common_updateAvailable_updateLaterButton` | `CommonWidgetKeys.updateAvailableUpdateLaterButton` |
 
+### Rating bar
+
+`lib/core/widgets/rating/app_rating_bar.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Star by its number (1–5) | `PressableContainer` | tap | `common_ratingBar_starButton_<star>` | `CommonWidgetKeys.ratingStar(int star)` |
+
 ## Auth
 
 ### Welcome
@@ -648,6 +691,40 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Back to Home" | `AppButton` | tap | `booking_confirmation_homeButton` | `BookingWidgetKeys.confirmationHomeButton` |
 | "Cancel Ride" | `AppButton` | tap | `booking_confirmation_cancelButton` | `BookingWidgetKeys.confirmationCancelButton` |
 
+## Chat
+
+### Chat
+
+`lib/features/chat/presentation/screens/chat_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `chat_chat_page` | `ChatWidgetKeys.page` |
+| App bar: other person's name and subtitle | `AppAppBar` | read | `chat_chat_appBar` | `ChatWidgetKeys.appBar` |
+| Message list | `ListView` | scroll | `chat_chat_messageList` | `ChatWidgetKeys.messageList` |
+| No conversations yet | `AppEmptyState` | read | `chat_chat_emptyState` | `ChatWidgetKeys.emptyState` |
+| Message bubble by message id | `ChatBubble` | read | `chat_chat_messageBubble_<id>` | `ChatWidgetKeys.messageBubble(String id)` |
+| Retry a failed message by message id | `PressableContainer` | tap | `chat_chat_retryLink_<id>` | `ChatWidgetKeys.retryLink(String id)` |
+| Message input | `CustomFormField` | type | `chat_chat_messageField` | `ChatWidgetKeys.messageField` |
+| Send a photo (camera or gallery) | `PressableContainer` | tap | `chat_chat_attachButton` | `ChatWidgetKeys.attachButton` |
+| Send message | `PressableContainer` | tap | `chat_chat_sendButton` | `ChatWidgetKeys.sendButton` |
+
+### Messages
+
+`lib/features/chat/presentation/screens/conversations_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `chat_conversations_page` | `ChatWidgetKeys.conversationsPage` |
+| Search by name | `CustomFormField` | type | `chat_conversations_searchField` | `ChatWidgetKeys.conversationsSearchField` |
+| Conversation list | `CustomScrollView` | scroll | `chat_conversations_list` | `ChatWidgetKeys.conversationsList` |
+| No conversations | `AppEmptyState` | read | `chat_conversations_emptyState` | `ChatWidgetKeys.conversationsEmptyState` |
+| Conversation row by conversation id | `ConversationTile` | tap, long-press | `chat_conversations_tile_<id>` | `ChatWidgetKeys.conversationTile(String id)` |
+| Other person's name by conversation id | `Text` | read | `chat_conversations_nameText_<id>` | `ChatWidgetKeys.conversationNameText(String id)` |
+| Unread count by conversation id | `ChatUnreadBadge` | read | `chat_conversations_unreadBadge_<id>` | `ChatWidgetKeys.conversationUnreadBadge(String id)` |
+| Delete chat confirmation | `AppDialog` | wait | `chat_conversations_deleteDialog` | `ChatWidgetKeys.deleteDialog` |
+| Confirm delete | `AppButton` | tap | `chat_conversations_deleteConfirmButton` | `ChatWidgetKeys.deleteConfirmButton` |
+
 ## Dashboard
 
 ### Dashboard shell
@@ -689,6 +766,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Profile photo | `AppAvatar` | read | `profile_profile_avatarImage` | `ProfileWidgetKeys.avatarImage` |
 | User's full name | `Text` | read | `profile_profile_nameText` | `ProfileWidgetKeys.nameText` |
 | User's email | `Text` | read | `profile_profile_emailText` | `ProfileWidgetKeys.emailText` |
+| "Messages" row | `ProfileMenuTile` | tap | `profile_profile_messagesTile` | `ProfileWidgetKeys.messagesTile` |
+| Unread chats count on "Messages" | `ChatUnreadBadge` | read | `profile_profile_messagesUnreadBadge` | `ProfileWidgetKeys.messagesUnreadBadge` |
 | "Personal Details" row | `ProfileMenuTile` | tap | `profile_profile_personalDetailsTile` | `ProfileWidgetKeys.personalDetailsTile` |
 | "Change Password" row | `ProfileMenuTile` | tap | `profile_profile_changePasswordTile` | `ProfileWidgetKeys.changePasswordTile` |
 | "Payment" row | `ProfileMenuTile` | tap | `profile_profile_paymentTile` | `ProfileWidgetKeys.paymentTile` |
@@ -775,6 +854,26 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Add Account" (add mode) | `AppButton` | tap | `profile_addCard_submitButton` | `ProfileWidgetKeys.addCardSubmitButton` |
 | "Save Changes" (edit mode) | `AppButton` | tap | `profile_editCard_saveButton` | `ProfileWidgetKeys.editCardSaveButton` |
 
+## Rating
+
+### Rate Driver
+
+`lib/features/rating/presentation/screens/rate_driver_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `rating_rateDriver_page` | `RatingWidgetKeys.page` |
+| "Skip" | `AppTextLink` | tap | `rating_rateDriver_skipLink` | `RatingWidgetKeys.skipLink` |
+| "Your ride is complete!" | `Text` | read | `rating_rateDriver_titleText` | `RatingWidgetKeys.titleText` |
+| "Booked on: …" | `Text` | read | `rating_rateDriver_bookedOnText` | `RatingWidgetKeys.bookedOnText` |
+| Stars | `AppRatingBar` | tap | `rating_rateDriver_ratingBar` | `RatingWidgetKeys.ratingBar` |
+| Driver photo, name and rating | `AppPersonHeader` | read | `rating_rateDriver_driverHeader` | `RatingWidgetKeys.driverHeader` |
+| Feedback question by question id | `AppChip` | tap | `rating_rateDriver_questionChip_<questionId>` | `RatingWidgetKeys.questionChip(String questionId)` |
+| Tip chip by option name (five, ten, fifteen, other) | `AppChip` | tap | `rating_rateDriver_tipChip_<option>` | `RatingWidgetKeys.tipChip(String option)` |
+| Custom tip amount (after "Other") | `CustomFormField` | type | `rating_rateDriver_tipAmountField` | `RatingWidgetKeys.tipAmountField` |
+| Feedback and suggestion | `CustomFormField` | type | `rating_rateDriver_remarksField` | `RatingWidgetKeys.remarksField` |
+| "Submit" | `AppButton` | tap | `rating_rateDriver_submitButton` | `RatingWidgetKeys.submitButton` |
+
 ## Splash
 
 ### Splash
@@ -845,6 +944,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "$70.99" amount paid (completed trips) | `Text` | read | `tripHistory_tripDetails_amountPaidText` | `TripHistoryWidgetKeys.detailsAmountPaidText` |
 | "Book this route again" (completed trips) | `AppButton` | tap | `tripHistory_tripDetails_bookAgainButton` | `TripHistoryWidgetKeys.detailsBookAgainButton` |
 | "Cancel Ride" | `AppButton` | tap | `tripHistory_tripDetails_cancelRideButton` | `TripHistoryWidgetKeys.detailsCancelRideButton` |
+| "Rate your driver" (completed, not rated or skipped) | `AppButton` | tap | `tripHistory_tripDetails_rateButton` | `TripHistoryWidgetKeys.detailsRateButton` |
 | "Go to Ride" (driver assigned → on trip) | `AppButton` | tap | `tripHistory_tripDetails_goToRideButton` | `TripHistoryWidgetKeys.detailsGoToRideButton` |
 
 ### Trip Receipt
@@ -888,7 +988,9 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Back over the map | `AppCircleButton` | tap | `tripHistory_activeRide_backButton` | `TripHistoryWidgetKeys.activeBackButton` |
 | Re-center on the route, pins and driver | `MapFocusButton` | tap | `tripHistory_activeRide_recenterButton` | `TripHistoryWidgetKeys.activeRecenterButton` |
 | Trip status title ("Driver on the way") | `Text` | read | `tripHistory_activeRide_titleText` | `TripHistoryWidgetKeys.activeTitleText` |
+| "Rate your driver" (completed, not rated yet) | `AppButton` | tap | `tripHistory_activeRide_rateButton` | `TripHistoryWidgetKeys.activeRateButton` |
 | Driver photo, name, vehicle and rating | `AppPersonHeader` | read | `tripHistory_activeRide_driverHeader` | `TripHistoryWidgetKeys.activeDriverHeader` |
+| Chat with the driver | `AppCircleButton` | tap | `tripHistory_activeRide_chatButton` | `TripHistoryWidgetKeys.activeChatButton` |
 | Call the driver | `AppCircleButton` | tap | `tripHistory_activeRide_callButton` | `TripHistoryWidgetKeys.activeCallButton` |
 | Booking code | `Text` | read | `tripHistory_activeRide_bookingIdText` | `TripHistoryWidgetKeys.activeBookingIdText` |
 | Booked-on date | `Text` | read | `tripHistory_activeRide_bookedOnText` | `TripHistoryWidgetKeys.activeBookedOnText` |

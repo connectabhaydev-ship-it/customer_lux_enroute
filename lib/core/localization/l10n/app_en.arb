@@ -539,7 +539,10 @@
   "kPercentOfFare": "{percent}% of fare",
   "@kPercentOfFare": {
     "placeholders": {
-      "percent": {"type": "num", "format": "decimalPattern"}
+      "percent": {
+        "type": "num",
+        "format": "decimalPattern"
+      }
     }
   },
   "kHoldReleased": "Card hold released",
@@ -547,7 +550,9 @@
   "kCancellationFeeChargedAmount": "A cancellation fee of {amount} was charged.",
   "@kCancellationFeeChargedAmount": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "kCancellationFeeUnpaid": "Cancellation fee unpaid",
@@ -575,5 +580,148 @@
   "kCouldNotCall": "Couldn't start the call",
   "@kCouldNotCall": {
     "description": "Active Ride: toast when the phone app could not be opened."
+  },
+  "kChatPhoto": "Photo",
+  "@kChatPhoto": {
+    "description": "Chat: screen-reader label of a photo message, and the inbox preview of one."
+  },
+  "kConversationDeleted": "Chat deleted",
+  "@kConversationDeleted": {
+    "description": "Conversations: toast after a delete when the server sends only Success."
+  },
+  "kDeleteConversationMessage": "This chat will be removed from your list.",
+  "@kDeleteConversationMessage": {
+    "description": "Conversations: delete confirmation message."
+  },
+  "kDeleteConversationTitle": "Delete chat?",
+  "@kDeleteConversationTitle": {
+    "description": "Conversations: delete confirmation title."
+  },
+  "kMessageNotSent": "Not sent. Tap to retry",
+  "@kMessageNotSent": {
+    "description": "Chat: under our message when it could not be sent."
+  },
+  "kMessages": "Messages",
+  "@kMessages": {
+    "description": "Settings row and Conversations screen title."
+  },
+  "kNoConversationsYet": "No Conversations Yet!",
+  "@kNoConversationsYet": {
+    "description": "Chat: empty state title when there are no messages."
+  },
+  "kNow": "Now",
+  "@kNow": {
+    "description": "Chat: time under a message sent less than a minute ago."
+  },
+  "kOnline": "Online",
+  "@kOnline": {
+    "description": "Chat: app bar subtitle while the other person has the chat open."
+  },
+  "kSearchByName": "Search by name",
+  "@kSearchByName": {
+    "description": "Conversations: search field hint."
+  },
+  "kSendMessage": "Send message",
+  "@kSendMessage": {
+    "description": "Chat: send button tooltip and screen-reader label."
+  },
+  "kSendPhoto": "Send a photo",
+  "@kSendPhoto": {
+    "description": "Chat: attach button tooltip and screen-reader label."
+  },
+  "kSending": "Sending…",
+  "@kSending": {
+    "description": "Chat: under our message until the broker confirms it."
+  },
+  "kToday": "Today",
+  "@kToday": {
+    "description": "Chat: day divider for today (shown in capitals)."
+  },
+  "kTypeMessage": "Type a message…",
+  "@kTypeMessage": {
+    "description": "Chat: composer hint."
+  },
+  "kUnreadCount": "{count} unread",
+  "@kUnreadCount": {
+    "description": "Screen-reader label of an unread badge.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kYesDelete": "Yes, Delete",
+  "@kYesDelete": {
+    "description": "Conversations: confirm delete button."
+  },
+  "kYesterday": "Yesterday",
+  "@kYesterday": {
+    "description": "Chat: day divider for yesterday (shown in capitals)."
+  },
+  "kChatWithDriver": "Chat with driver",
+  "@kChatWithDriver": {
+    "description": "Screen-reader label and tooltip of the chat button on Active Ride."
+  },
+  "kRideComplete": "Your ride is complete!",
+  "@kRideComplete": {
+    "description": "Rate Driver: card title."
+  },
+  "kRateDriverMessage": "Provide the ratings and reviews as per the experience in journey to Driver",
+  "@kRateDriverMessage": {
+    "description": "Rate Driver: card message."
+  },
+  "kRateStars": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@kRateStars": {
+    "description": "Rating bar: star tooltip and screen-reader label.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kTipForDriver": "Tip for Driver",
+  "@kTipForDriver": {
+    "description": "Rate Driver: tip section title."
+  },
+  "kOther": "Other",
+  "@kOther": {
+    "description": "Rate Driver: tip chip for a custom amount."
+  },
+  "kTipAmount": "Tip amount",
+  "@kTipAmount": {
+    "description": "Rate Driver: hint of the custom tip field."
+  },
+  "kTipAmountInvalid": "Enter a tip amount above 0",
+  "@kTipAmountInvalid": {
+    "description": "Rate Driver: custom tip validation error."
+  },
+  "kFeedbackTitle": "Give Feedback and Suggestion",
+  "@kFeedbackTitle": {
+    "description": "Rate Driver: remarks field title."
+  },
+  "kSkip": "Skip",
+  "@kSkip": {
+    "description": "Rate Driver: skips rating the driver."
+  },
+  "kSubmit": "Submit",
+  "@kSubmit": {
+    "description": "Rate Driver: sends the rating."
+  },
+  "kRatingSubmitted": "Thanks for your feedback",
+  "@kRatingSubmitted": {
+    "description": "Rate Driver: toast after the rating is sent, when the server sends only Success."
+  },
+  "kRateDriver": "Rate your driver",
+  "@kRateDriver": {
+    "description": "Active Ride: opens Rate Driver once the ride is completed."
+  },
+  "kBookedOnDate": "Booked on: {date}",
+  "@kBookedOnDate": {
+    "description": "Rate Driver: when the ride was booked.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }
