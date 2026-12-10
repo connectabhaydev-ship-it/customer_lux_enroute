@@ -105,6 +105,8 @@ class _RateDriverViewState extends State<_RateDriverView> {
       child: AppScaffold(
         key: RatingWidgetKeys.page,
         appBar: AppAppBar(
+          key: RatingWidgetKeys.appBar,
+          title: l10n.kRateDriver,
           actions: [
             BlocSelector<RateDriverCubit, RateDriverState, bool>(
               selector: (state) => state.apiStatus.isLoading,
@@ -159,6 +161,7 @@ class _RateDriverViewState extends State<_RateDriverView> {
                 controller: _remarksController,
                 focusNode: _remarksFocus,
                 maxLines: AppConstants.ratingRemarksLines,
+                borderRadius: AppRadius.inputMultiline,
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,
               ),

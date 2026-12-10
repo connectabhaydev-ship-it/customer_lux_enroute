@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/network/network.dart';
+import '../../../booking/domain/entities/booking_entity.dart';
 import '../../domain/entities/rate_driver_params.dart';
 import '../../domain/entities/rating_question.dart';
 import '../../domain/repositories/rating_repository.dart';
@@ -16,6 +17,7 @@ class RatingRepositoryImpl implements RatingRepository {
       guardCall(_remote.getQuestions);
 
   @override
-  Future<Either<Exception, String>> rateDriver(RateDriverParams params) =>
+  Future<Either<Exception, ({BookingEntity? booking, String message})>>
+  rateDriver(RateDriverParams params) =>
       guardCall(() => _remote.rateDriver(params));
 }

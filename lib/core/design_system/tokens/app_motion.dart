@@ -56,6 +56,10 @@ abstract final class AppMotion {
   /// driver's 4 s ride pace); longer gaps glide this long.
   static const Duration mapMarkerFollowMax = Duration(seconds: 5);
 
+  /// Time between glide frames: about 10 FPS, smooth for a car between
+  /// 4–5 s fixes at a fraction of the map redraws of every vsync.
+  static const Duration mapMarkerFrame = Duration(milliseconds: 100);
+
   // ── Entrance & stagger (core/motion/EntranceAnimation) ──
 
   /// Entrance slide: start this fraction of the child's height below, then rise into place.

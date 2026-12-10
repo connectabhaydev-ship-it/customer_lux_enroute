@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../design_system/design_system.dart';
 import '../localization/l10n/app_localizations.dart';
+import 'route_leg.dart';
 
 /// Where a trip stands. Pending, assigned and live trips are upcoming;
 /// completed / cancelled ones are past. UI text and colour: [TripStatusX].
@@ -32,6 +33,15 @@ enum TripStatus {
   /// The driver is on the way, waiting or driving: changes come fast.
   bool get isUnderway =>
       this == driverEnRoute || this == driverArrived || this == onTrip;
+
+  /// The live route to show: the driver's way to the pickup until they
+  /// arrive, then pickup → drop-off. Hourly rides have no route after the
+  /// pickup (the driver can go anywhere); finished rides have none.
+  RouteLeg? routeLeg({required bool hourly}) => switch (this) {
+    driverAssigned || driverEnRoute => RouteLeg.toPickup,
+    driverArrived || onTrip => hourly ? null : RouteLeg.toDropOff,
+    driverPending || completed || cancelled => null,
+  };
 }
 
 /// UI text and colours for [TripStatus].

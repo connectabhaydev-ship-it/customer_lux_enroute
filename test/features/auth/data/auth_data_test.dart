@@ -47,6 +47,9 @@ class _FakeAppInfo implements BaseAppInfoService {
 
   @override
   String get version => '1.2.3';
+
+  @override
+  String get packageName => 'com.example.app';
 }
 
 class _FakeRemote implements AuthRemoteDataSource {

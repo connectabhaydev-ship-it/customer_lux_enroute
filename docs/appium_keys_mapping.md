@@ -2,7 +2,7 @@
 
 Generated 2026-12-10 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**326 keys** · 30 of them are key builders that end with an id (shown as `<id>`).
+**327 keys** · 30 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -21,6 +21,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-10 | added | `profile_profile_messagesTile` | Profile | Profile | "Messages" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.messagesTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-10 | added | `profile_profile_messagesUnreadBadge` | Profile | Profile | Unread chats count on "Messages" | `ChatUnreadBadge` | read | `ProfileWidgetKeys.messagesUnreadBadge` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-10 | added | `rating_rateDriver_page` | Rating | Rate Driver | Page root | `Scaffold` | wait | `RatingWidgetKeys.page` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
+| 2026-12-10 | added | `rating_rateDriver_appBar` | Rating | Rate Driver | App bar: "Rate your driver" | `AppAppBar` | read | `RatingWidgetKeys.appBar` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
 | 2026-12-10 | added | `rating_rateDriver_skipLink` | Rating | Rate Driver | "Skip" | `AppTextLink` | tap | `RatingWidgetKeys.skipLink` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
 | 2026-12-10 | added | `rating_rateDriver_titleText` | Rating | Rate Driver | "Your ride is complete!" | `Text` | read | `RatingWidgetKeys.titleText` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
 | 2026-12-10 | added | `rating_rateDriver_bookedOnText` | Rating | Rate Driver | "Booked on: …" | `Text` | read | `RatingWidgetKeys.bookedOnText` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
@@ -863,6 +864,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `rating_rateDriver_page` | `RatingWidgetKeys.page` |
+| App bar: "Rate your driver" | `AppAppBar` | read | `rating_rateDriver_appBar` | `RatingWidgetKeys.appBar` |
 | "Skip" | `AppTextLink` | tap | `rating_rateDriver_skipLink` | `RatingWidgetKeys.skipLink` |
 | "Your ride is complete!" | `Text` | read | `rating_rateDriver_titleText` | `RatingWidgetKeys.titleText` |
 | "Booked on: …" | `Text` | read | `rating_rateDriver_bookedOnText` | `RatingWidgetKeys.bookedOnText` |
