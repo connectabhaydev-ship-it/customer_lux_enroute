@@ -4,6 +4,7 @@ import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/localization/l10n/app_localizations.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:customer_lux_enroute/features/rating/data/models/rating_question_model.dart';
 import 'package:customer_lux_enroute/features/rating/data/models/request/rate_driver_request_model.dart';
@@ -28,14 +29,18 @@ import '../../../support/fake_booking_updates_repository.dart';
 class _FakeRatingRepository implements RatingRepository {
   final List<RateDriverParams> sent = [];
 
+  /// What the server returns after rating; null = no booking in `data`.
+  BookingEntity? booking;
+
   @override
   Future<Either<Exception, List<RatingQuestion>>> getQuestions() async =>
       const Right([RatingQuestion(id: 'q1', text: 'Clean car')]);
 
   @override
-  Future<Either<Exception, String>> rateDriver(RateDriverParams params) async {
+  Future<Either<Exception, ({BookingEntity? booking, String message})>>
+  rateDriver(RateDriverParams params) async {
     sent.add(params);
-    return const Right('');
+    return Right((booking: booking, message: ''));
   }
 }
 
@@ -110,6 +115,7 @@ void main() {
     await open(tester);
     for (final key in [
       RatingWidgetKeys.page,
+      RatingWidgetKeys.appBar,
       RatingWidgetKeys.skipLink,
       RatingWidgetKeys.titleText,
       RatingWidgetKeys.bookedOnText,
@@ -150,8 +156,28 @@ void main() {
         tip: 7.5,
       ),
     );
-    // Sent: the booking is re-read and the screen closes.
+    // No booking in the response: it is re-read; the screen closes.
     expect(updates.refreshed, ['b1']);
+    expect(find.byKey(RatingWidgetKeys.page), findsNothing);
+  });
+
+  testWidgets('Skip publishes the returned booking without a fetch', (
+    tester,
+  ) async {
+    const rated = BookingEntity(
+      id: 'b1',
+      status: BookingStatus.completed,
+      isRatingSkippedByUser: true,
+    );
+    repo.booking = rated;
+    final published = <BookingEntity>[];
+    final sub = updates.updates.listen(published.add);
+    addTearDown(sub.cancel);
+    await open(tester);
+    await tapVisible(tester, RatingWidgetKeys.skipLink);
+    expect(repo.sent.single, const RateDriverParams.skip('b1'));
+    expect(published, [rated]);
+    expect(updates.refreshed, isEmpty);
     expect(find.byKey(RatingWidgetKeys.page), findsNothing);
   });
 
@@ -176,13 +202,33 @@ void main() {
     });
   });
 
-  test('questions parse questionId and text', () {
+  test('questions parse every field, in sortOrder, and round-trip', () {
+    final questions = RatingQuestionModel.listFromJson([
+      {
+        'type': 'user',
+        'question': 'Arrived on time',
+        'sortOrder': 4,
+        'insertDate': 1796884918,
+        'questionId': 'q4',
+      },
+      {
+        'type': 'user',
+        'question': 'Professional and courteous',
+        'sortOrder': 1,
+        'insertDate': 1796884918,
+        'questionId': 'q1',
+      },
+      {'questionId': 'q9'},
+    ]);
+    expect([for (final q in questions) q.id], ['q1', 'q4']);
+    final first = questions.first;
+    expect(first.text, 'Professional and courteous');
+    expect(first.type, 'user');
+    expect(first.sortOrder, 1);
     expect(
-      RatingQuestionModel.listFromJson([
-        {'questionId': 'q1', 'question': 'Clean car'},
-        {'questionId': 'q2'},
-      ]),
-      const [RatingQuestionModel(id: 'q1', text: 'Clean car')],
+      first.insertedAt,
+      DateTime.fromMillisecondsSinceEpoch(1796884918 * 1000),
     );
+    expect(RatingQuestionModel.listFromJson([first.toJson()]), [first]);
   });
 }

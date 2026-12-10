@@ -117,12 +117,13 @@ core/
 │   ├── notification_service/ ✅ BaseNotificationService + FcmNotificationService (FCM) + LocalNotificationService (channels, display, background handler) · model/PushNotificationModel · navigator/ (NotificationNavigator, notification_route.dart: tap → screen per `PushNotificationType`) · `pushes` stream (foreground pushes, read by `BookingUpdatesRepository`) + notification_service.dart barrel
 │   ├── storage_service/ ✅ BaseStorageService + HiveStorageService (Hive local, secure storage, screen-cache clearing) + storage_service.dart barrel
 │   ├── location_service/ ✅ BaseLocationService + DeviceLocationService (`location` pkg) + GeoPoint
-│   ├── maps_service/   ✅ BaseMapsService + GoogleMapsService (Geocoding, Places (New), Routes over its own ApiService) + PlaceAddress, PlaceSuggestion
+│   ├── maps_service/   ✅ BaseMapsService + GoogleMapsService (Geocoding, Places (New), Routes over its own ApiService) + PlaceAddress, PlaceSuggestion + RouteProgress (live route: forward-only matching cuts off the travelled part, off-route → reroute)
 │   ├── internet_service ✅ (online/offline + `onNetworkChanged` for Wi-Fi ↔ mobile), permission_service ✅
 │   ├── realtime_service/ ✅ BaseRealtimeService + MqttRealtimeService (the only `mqtt_client` import: backoff reconnect, re-subscribe) + RealtimeConfig, RealtimeTopics (`lux/{env}/…`), RealtimeMessage, RealtimeConnectionManager (session / lifecycle / network → connect, foreground status) + realtime_service.dart barrel (same files as the driver app, minus its location publisher and retained publishing; also carries chat)
 │   └── file_picker_service, download_service   stubs (need file_picker / file saver packages)
 ├── utils/              utils.dart barrel
 │   ├── date_time_utils, enum_utils, svg_utils, ui_utils   ✅
+│   ├── geo_utils, polyline_utils                          ✅ distance, bearing, short-way turn, nearest point on a segment; Google encoded polylines
 │   └── url_launcher_utils                                 ✅ UrlLauncherUtils.open (external links)
 ├── validators/         ✅ app_validators (localized) + validators.dart barrel
 ├── widget_keys/        ✅ ALL Appium widget keys, one file per feature (see widget-keys.md)

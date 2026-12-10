@@ -8,6 +8,7 @@ import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
 import '../../domain/entities/trip_entity.dart';
 import '../bloc/trip_route_cubit.dart';
+import '../bloc/trip_route_state.dart';
 
 /// Rounded route map at the top of trip details / cancel screens: the same
 /// pins as the booking map (pickup ring and drop-off dot with the route, or
@@ -37,10 +38,18 @@ class TripRouteMap extends StatelessWidget {
                 create: (_) =>
                     getIt<TripRouteCubit>(param1: trip.id)
                       ..load(pickup, dropOff),
-                child: BlocBuilder<TripRouteCubit, List<GeoPoint>>(
-                  builder: (context, route) =>
-                      AppMap(markers: tripMarkers(context, trip), route: route),
-                ),
+                child:
+                    BlocSelector<
+                      TripRouteCubit,
+                      TripRouteState,
+                      List<GeoPoint>
+                    >(
+                      selector: (state) => state.fullRoute,
+                      builder: (context, route) => AppMap(
+                        markers: tripMarkers(context, trip),
+                        route: route,
+                      ),
+                    ),
               ),
       ),
     );

@@ -12,6 +12,7 @@ import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 import '../../services/location_service/geo_point.dart';
 import '../../services/logger_service/logger_service.dart';
+import '../../utils/geo_utils.dart';
 import 'map_focus_button.dart';
 import 'map_label_bitmap.dart';
 
@@ -118,9 +119,6 @@ class _MarkerGlide {
   final Duration duration;
   final Curve curve;
 
-  static const double _fullTurn = 360;
-  static const double _halfTurn = 180;
-
   /// Progress (0–1) at [now].
   double progress(Duration now) =>
       ((now - start).inMicroseconds / duration.inMicroseconds).clamp(0, 1);
@@ -128,26 +126,19 @@ class _MarkerGlide {
   /// The pose at progress [t]; rotation turns the short way round.
   _MarkerPose at(double t) {
     final k = curve.transform(t);
-    final a = from.point;
-    final b = to.point;
     return _MarkerPose(
-      GeoPoint(
-        a.latitude + (b.latitude - a.latitude) * k,
-        a.longitude + (b.longitude - a.longitude) * k,
-      ),
-      _turn(from.rotation, to.rotation, k),
+      GeoUtils.lerp(from.point, to.point, k),
+      GeoUtils.turn(from.rotation, to.rotation, k),
     );
-  }
-
-  static double? _turn(double? a, double? b, double k) {
-    if (a == null || b == null) return b ?? a;
-    final delta = (b - a + _fullTurn + _halfTurn) % _fullTurn - _halfTurn;
-    return (a + delta * k) % _fullTurn;
   }
 }
 
 /// The app's map (Google Maps). Shows [markers] and a [route] line and keeps
-/// them in view; reports camera moves for a centre-pin picker. Takes and
+/// them in view; reports camera moves for a centre-pin picker. Moving
+/// markers (`settle` / `follow`, e.g. the driver's car) glide at about
+/// 10 FPS ([AppMotion.mapMarkerFrame]) without moving the camera; the camera
+/// fits again only when the fixed pins or the route's end change (a route
+/// shrinking behind the car doesn't). Takes and
 /// returns [GeoPoint]s, so features never touch the maps package.
 ///
 /// ```dart
@@ -225,6 +216,15 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
 
   /// Drives marker glides; runs only while one is under way.
   late final Ticker _ticker = createTicker(_onTick);
+
+  /// When the last glide frame was drawn (on [_clock]).
+  Duration _drawnAt = Duration.zero;
+
+  /// The route line, rebuilt only when the route or its colour changes
+  /// (not on every glide frame).
+  Set<Polyline> _routeLines = const {};
+  List<GeoPoint>? _linesRoute;
+  Color? _linesColor;
 
   /// The map's clock for glides and the gap between a marker's points.
   final _clock = Stopwatch()..start();
@@ -326,8 +326,8 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   void didUpdateWidget(AppMap oldWidget) {
     super.didUpdateWidget(oldWidget);
     final moved =
-        !_sameList(oldWidget.markers, widget.markers) ||
-        !_sameList(oldWidget.route, widget.route);
+        !_sameList(_fixed(oldWidget.markers), _fixed(widget.markers)) ||
+        _routeEnd(oldWidget.route) != _routeEnd(widget.route);
     if (!_sameList(oldWidget.markers, widget.markers)) {
       _movePoses();
       _labelRoom = _measureLabelRoom();
@@ -335,6 +335,17 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
     }
     if (moved) unawaited(_fitContent());
   }
+
+  /// Markers that stay put (pins); moving ones never move the camera.
+  static List<AppMapMarker> _fixed(List<AppMapMarker> markers) => [
+    for (final m in markers)
+      if (m.motion == AppMapMarkerMotion.snap) m,
+  ];
+
+  /// Where a route ends; a new end (a new leg or destination) refits the
+  /// camera, a route shrinking behind the car (a new start) doesn't.
+  static GeoPoint? _routeEnd(List<GeoPoint> route) =>
+      route.isEmpty ? null : route.last;
 
   /// Moves each marker to its new point: snaps, or starts a glide from
   /// where it is drawn now.
@@ -354,7 +365,8 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
       }
       final gap = now - (_movedAt[id] ?? now);
       _movedAt[id] = now;
-      final duration = reduceMotion
+      final jump = GeoUtils.distance(from.point, to.point);
+      final duration = reduceMotion || jump > TrackingConstants.snapMeters
           ? Duration.zero
           : switch (m.motion) {
               AppMapMarkerMotion.snap => Duration.zero,
@@ -395,6 +407,8 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
 
   void _onTick(Duration _) {
     final now = _clock.elapsed;
+    if (now - _drawnAt < AppMotion.mapMarkerFrame) return;
+    _drawnAt = now;
     final poses = {..._poses.value};
     _glides.removeWhere((id, glide) {
       final t = glide.progress(now);
@@ -524,6 +538,28 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
     );
   }
 
+  /// One route line under a stable id, reused until the route changes.
+  Set<Polyline> _lines(Color color) {
+    if (identical(_linesRoute, widget.route) && color == _linesColor) {
+      return _routeLines;
+    }
+    _linesRoute = widget.route;
+    _linesColor = color;
+    return _routeLines = {
+      if (widget.route.length > 1)
+        Polyline(
+          polylineId: const PolylineId('route'),
+          points: [for (final p in widget.route) _latLng(p)],
+          color: color,
+          width: AppSizes.mapRouteWidth,
+          // Mitered joints spike at sharp turns; round ones follow the road.
+          jointType: JointType.round,
+          startCap: Cap.roundCap,
+          endCap: Cap.roundCap,
+        ),
+    };
+  }
+
   Widget _googleMap(
     BuildContext context,
     Map<String, BitmapDescriptor> labels,
@@ -567,15 +603,7 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
               zIndexInt: 1,
             ),
       },
-      polylines: {
-        if (widget.route.length > 1)
-          Polyline(
-            polylineId: const PolylineId('route'),
-            points: [for (final p in widget.route) _latLng(p)],
-            color: context.colors.inverseSurface,
-            width: AppSizes.mapRouteWidth,
-          ),
-      },
+      polylines: _lines(context.colors.inverseSurface),
       onMapCreated: (controller) {
         _controller = controller;
         // First fit is instant: the map opens on its content, no fly-in.

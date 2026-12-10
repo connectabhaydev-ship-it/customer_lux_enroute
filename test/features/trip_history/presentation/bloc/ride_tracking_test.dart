@@ -205,5 +205,36 @@ void main() {
       await pumpEventQueue();
       expect(tracking.followedDrivers, isEmpty);
     });
+
+    test('drops GPS jitter; faces the way the car moved', () async {
+      cubit.follow('d1', bookingId: 'b1');
+      await pumpEventQueue();
+      tracking
+        ..sendFix(
+          const DriverLocationFix(driverId: 'd1', point: GeoPoint(30, 76)),
+        )
+        ..sendFix(
+          const DriverLocationFix(
+            driverId: 'd1',
+            point: GeoPoint(30.00001, 76),
+          ),
+        );
+      expect(cubit.state?.point, const GeoPoint(30, 76));
+
+      tracking.sendFix(
+        const DriverLocationFix(driverId: 'd1', point: GeoPoint(30, 76.001)),
+      );
+      expect(cubit.state?.heading, closeTo(90, 0.1));
+
+      tracking.sendFix(
+        const DriverLocationFix(
+          driverId: 'd1',
+          point: GeoPoint(30.001, 76.001),
+          heading: 10,
+          speed: 0,
+        ),
+      );
+      expect(cubit.state?.heading, isNull, reason: 'stopped: keep the last');
+    });
   });
 }

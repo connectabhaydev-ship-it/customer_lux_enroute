@@ -3,4 +3,8 @@
 abstract interface class BaseAppInfoService {
   /// App version from `pubspec.yaml` (e.g. `1.0.0`), sent to the API.
   String get version;
+
+  /// Bundle ID (iOS) / application ID (Android) of this flavor, e.g.
+  /// `com.luxenroute.customer.dev`.
+  String get packageName;
 }

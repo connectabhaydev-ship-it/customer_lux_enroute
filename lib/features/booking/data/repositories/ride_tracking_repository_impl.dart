@@ -1,4 +1,5 @@
 import '../../../../core/constants/realtime_constants.dart';
+import '../../../../core/utils/geo_utils.dart';
 import '../../domain/entities/booking_live_event.dart';
 import '../../domain/entities/driver_location_fix.dart';
 import '../../domain/repositories/ride_tracking_repository.dart';
@@ -13,7 +14,7 @@ class RideTrackingRepositoryImpl implements RideTrackingRepository {
   Stream<BookingLiveEvent> bookingEvents(String bookingId) =>
       _realtime.bookingEvents(bookingId);
 
-  /// Drops fixes not worth showing: late or out-of-order ones (not newer
+  /// Drops fixes not worth showing: invalid ones (`0,0`, out of range), late or out-of-order ones (not newer
   /// than the last shown, e.g. the retained fix again after a reconnect),
   /// inaccurate ones and ones for another booking (the driver moved on).
   /// Mock locations are kept: the backend acts on them.
@@ -30,7 +31,8 @@ class RideTrackingRepositoryImpl implements RideTrackingRepository {
       final at = fix.recordedAt;
       final last = lastShown;
       final stale = at != null && last != null && !at.isAfter(last);
-      if (otherBooking || inaccurate || stale) return false;
+      final invalid = !GeoUtils.isValid(fix.point);
+      if (invalid || otherBooking || inaccurate || stale) return false;
       if (at != null) lastShown = at;
       return true;
     });

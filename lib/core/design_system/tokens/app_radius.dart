@@ -45,6 +45,9 @@ abstract final class AppRadius {
   // box once it grows to more lines.
   static const BorderRadius composer = rXl;
   static const BorderRadius chip = rSm;
+
+  /// The Rate Driver feedback box: same corners as the [chip]s above it.
+  static const BorderRadius inputMultiline = chip;
   static const BorderRadius card = rMd;
   static const BorderRadius fab = rLg;
   static const BorderRadius dialog = rXl;

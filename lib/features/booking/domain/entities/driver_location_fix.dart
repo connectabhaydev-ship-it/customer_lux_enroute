@@ -46,6 +46,19 @@ class DriverLocationFix {
   /// Driver app open or in the background; null when unknown.
   final DriverAppState? appState;
 
+  /// This fix facing [heading] (null: keep the car's last heading).
+  DriverLocationFix withHeading(double? heading) => DriverLocationFix(
+    driverId: driverId,
+    point: point,
+    heading: heading,
+    speed: speed,
+    accuracy: accuracy,
+    recordedAt: recordedAt,
+    bookingId: bookingId,
+    isMock: isMock,
+    appState: appState,
+  );
+
   /// Standing still (speed reported and about zero). An unknown speed
   /// counts as moving.
   bool get isStopped =>

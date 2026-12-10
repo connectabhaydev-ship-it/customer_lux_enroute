@@ -159,6 +159,9 @@ class TripEntity extends Equatable with FareBreakdownMixin {
       (userRatingId ?? '').isEmpty &&
       !isRatingSkippedByUser;
 
+  /// Booked by the hour: the driver can go anywhere after the pickup.
+  bool get isHourly => bookedHours != null;
+
   /// Whether any booking choice (hours, airport, extras) applies.
   bool get hasExtras => bookedHours != null || airportPickup || boosterSeat;
 

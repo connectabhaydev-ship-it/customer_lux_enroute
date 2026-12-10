@@ -16,6 +16,9 @@ abstract final class RatingWidgetKeys {
   /// Page root | Scaffold | wait | added 2026-12-10
   static const page = ValueKey<String>('rating_rateDriver_page');
 
+  /// App bar: "Rate your driver" | AppAppBar | read | added 2026-12-10
+  static const appBar = ValueKey<String>('rating_rateDriver_appBar');
+
   /// "Skip" | AppTextLink | tap | added 2026-12-10
   static const skipLink = ValueKey<String>('rating_rateDriver_skipLink');
 

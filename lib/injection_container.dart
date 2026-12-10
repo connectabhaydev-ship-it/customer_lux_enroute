@@ -101,7 +101,7 @@ class ServiceLocator {
         () => ImageFilePickerService(getIt(), getIt()),
       )
       ..registerLazySingleton<BaseMapsService>(
-        () => GoogleMapsService(getIt(instanceName: _googleMapsApi)),
+        () => GoogleMapsService(getIt(instanceName: _googleMapsApi), getIt()),
       )
       ..registerLazySingleton<BaseRealtimeService>(
         () => MqttRealtimeService(_realtimeConfig(), getIt()),

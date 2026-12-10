@@ -31,6 +31,7 @@ export 'push_notification_type.dart';
 export 'realtime_qos.dart';
 export 'refund_status.dart';
 export 'ride_support_topic.dart';
+export 'route_leg.dart';
 export 'sort_order.dart';
 export 'tip_option.dart';
 export 'tip_status.dart';
