@@ -27,6 +27,11 @@ abstract final class GoogleMapsEndpoints {
   /// Required by a key restricted to iOS apps on REST calls (the Maps SDK
   /// sends it itself; Dio doesn't).
   static const String iosBundleHeader = 'X-Ios-Bundle-Identifier';
+
+  /// Required by a key restricted to Android apps on REST calls: the
+  /// application ID and the signing certificate's SHA-1.
+  static const String androidPackageHeader = 'X-Android-Package';
+  static const String androidCertHeader = 'X-Android-Cert';
   static const String keyParam = 'key';
   static const String placeFields = 'displayName,formattedAddress,location';
   static const String routeFields = 'routes.polyline.encodedPolyline';

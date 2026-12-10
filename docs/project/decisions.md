@@ -27,8 +27,8 @@ Developer rule: models parse all fields, used or not (rule in `rules.md` → API
 ## 2026-12-03 — Java deprecation warnings shown in full
 `android/build.gradle.kts` adds `-Xlint:deprecation` to every `JavaCompile` task, so runs list each deprecated API use rather than javac's "Recompile with -Xlint" note. It's in Gradle because Flutter run configs can't pass javac flags. The warnings come from plugin code, are informational, and don't fail the build. Driver app: mirror as a follow-up.
 
-## 2026-12-02 — iOS permissions: Info.plist keys, Podfile macros as fallback
-iOS plugins build through Swift Package Manager, so `permission_handler` turns permissions on from the `NS*UsageDescription` keys in `Info.plist` (camera, photos, microphone, location). The Podfile `post_install` sets the same `PERMISSION_*` macros in case a build falls back to CocoaPods. Add any new permission in both places. After changing them, clear DerivedData.
+## 2026-12-02 — iOS permissions: Info.plist keys
+iOS plugins build through Swift Package Manager, so `permission_handler` turns permissions on from the `NS*UsageDescription` keys in `Info.plist` (camera, photos, microphone, location). Add any new permission there (the Podfile macros fallback was removed 2026-12-10). After changing them, clear DerivedData.
 
 ## 2026-12-02 — Profile photo saves on its own
 `ProfileRepository.updateProfilePhoto` uploads via `BaseFileUploadService`, then PUTs only `profilePic`. The cubit reports it on a separate `photoStatus`, so a photo change never pops the Edit Profile screen or clashes with Save Changes.
@@ -424,7 +424,7 @@ Requested by the developer: copy everything in `pcs/lib/core` that isn't project
 - **Structure only, stub files.** Design tokens, themes, services, network and widgets are empty stubs, filled in manually. Only the wiring needed to run (bootstrap, DI, router, navigation service, bloc observer, splash) is implemented.
 - **compileSdk / targetSdk 37** (highest installed). `permission_handler` 13.x requires compileSdk ≥ 37.
 - **AGP 9.3.1 + Gradle 9.8.1** (template had 9.1.0 / 9.3.1). AGP 9.1 doesn't officially support SDK 37; 9.2.1 needs Gradle ≥ 9.4.1.
-- **iOS uses Swift Package Manager** (Flutter 3.47 default), so there is no Podfile. The xcconfigs still `#include?` the Pods files so CocoaPods would work if it comes back.
+- **iOS uses Swift Package Manager** (Flutter 3.47 default), so there is no Podfile (CocoaPods fully removed 2026-12-10).
 - **iOS env pre-action is merged into the scheme's existing `<PreActions>`**. A second `<PreActions>` block is silently ignored by Xcode, so `DartDefines.xcconfig` was never written.
 - **`flutter_gen` output** is `lib/generated/assets.gen.dart` (current flutter_gen naming; the template said `assets.dart`).
 - **Firebase deferred** until a Firebase project exists per flavor. _(Superseded 2026-12-03: push notifications.)_
@@ -530,3 +530,12 @@ Requested by the developer: copy everything in `pcs/lib/core` that isn't project
 
 ## 2026-12-10 — iOS bundle header on Google REST calls
 The iOS Maps key is restricted to the app's bundle IDs, and Google checks `X-Ios-Bundle-Identifier` on REST calls (Routes/Places/Geocoding), so `GoogleMapsService` sends it on iOS (from `BaseAppInfoService.packageName`). Android's key has no app restriction; restricting it later needs `X-Android-Package` + `X-Android-Cert` (SHA-1, not available from `package_info_plus`).
+
+## 2026-12-10 — CocoaPods removed from iOS
+A stray Podfile (no pods, only `permission_handler` macros) made `flutter run` warn about the CocoaPods integration. Ran `pod deintegrate`, deleted `Podfile`, `Podfile.lock` and `Pods/`, dropped the Pods include from every `ios/Flutter/*.xcconfig` and the Pods ref from `Runner.xcworkspace`. Plugins stay on Swift Package Manager; permissions come from `Info.plist` only. Mirrored in the other app (customer/driver).
+
+## 2026-12-10 — Typed request models for Google REST bodies
+The Routes (`computeRoutes`) and Places autocomplete bodies are built from typed request models (`ComputeRouteRequestModel`, `PlaceAutocompleteRequestModel` in `maps_service/models/`) instead of inline maps, matching the driver app.
+
+## 2026-12-10 — App headers on Google REST calls
+The Maps keys are restricted to the app, and Google checks app headers on REST calls (Routes/Places/Geocoding); without them Routes returned 403 `PERMISSION_DENIED` on Android. `GoogleMapsService` now sends `X-Android-Package` + `X-Android-Cert` on Android and `X-Ios-Bundle-Identifier` on iOS, from `BaseAppInfoService` (supersedes the Android note in "iOS bundle header on Google REST calls"). `package_info_plus` gives only a SHA-256 signature, so the SHA-1 comes from `MainActivity` over the `com.luxenroute.customer/app_info` method channel. The SHA-1 of each signing key (debug, upload, Play app signing) must be on the key's Android restriction list. Matches the driver app.

@@ -7,6 +7,7 @@ import '../../utils/polyline_utils.dart';
 import '../app_info_service/base_app_info_service.dart';
 import '../location_service/geo_point.dart';
 import 'base_maps_service.dart';
+import 'models/models.dart';
 import 'place_address.dart';
 import 'place_suggestion.dart';
 
@@ -26,10 +27,20 @@ class GoogleMapsService implements BaseMapsService {
   Map<String, dynamic> _headers([String? fieldMask]) => {
     GoogleMapsEndpoints.apiKeyHeader: _key,
     GoogleMapsEndpoints.fieldMaskHeader: ?fieldMask,
-    // The iOS key is restricted to the app's bundle IDs; Google checks this
-    // header on REST calls. Android's key needs no app header.
-    if (defaultTargetPlatform == TargetPlatform.iOS)
+    ..._appHeaders,
+  };
+
+  /// The keys are restricted to the app (package + signing cert on Android,
+  /// bundle ID on iOS); Google checks these headers on REST calls.
+  Map<String, String> get _appHeaders => switch (defaultTargetPlatform) {
+    TargetPlatform.android => {
+      GoogleMapsEndpoints.androidPackageHeader: _appInfo.packageName,
+      GoogleMapsEndpoints.androidCertHeader: ?_appInfo.androidCertSha1,
+    },
+    TargetPlatform.iOS => {
       GoogleMapsEndpoints.iosBundleHeader: _appInfo.packageName,
+    },
+    _ => const {},
   };
 
   /// The last pin → address answer, so reopening a screen on the same spot
@@ -72,16 +83,7 @@ class GoogleMapsService implements BaseMapsService {
     final json = await _api.postApiService(
       url: GoogleMapsEndpoints.autocomplete,
       headers: _headers(),
-      body: {
-        'input': query,
-        if (near != null)
-          'locationBias': {
-            'circle': {
-              'center': near.toJson(),
-              'radius': GoogleMapsEndpoints.searchBiasRadius,
-            },
-          },
-      },
+      body: PlaceAutocompleteRequestModel(input: query, near: near).toJson(),
     );
     final suggestions =
         (json as Map<String, dynamic>)['suggestions'] as List? ?? [];
@@ -121,18 +123,10 @@ class GoogleMapsService implements BaseMapsService {
 
   @override
   Future<List<GeoPoint>> route(GeoPoint from, GeoPoint to) async {
-    Map<String, dynamic> waypoint(GeoPoint p) => {
-      'location': {'latLng': p.toJson()},
-    };
     final json = await _api.postApiService(
       url: GoogleMapsEndpoints.computeRoutes,
       headers: _headers(GoogleMapsEndpoints.routeFields),
-      body: {
-        'origin': waypoint(from),
-        'destination': waypoint(to),
-        'travelMode': GoogleMapsEndpoints.travelModeDrive,
-        'polylineQuality': GoogleMapsEndpoints.polylineQualityHigh,
-      },
+      body: ComputeRouteRequestModel(origin: from, destination: to).toJson(),
     );
     final routes = (json as Map<String, dynamic>)['routes'] as List? ?? [];
     if (routes.isEmpty) return const [];

@@ -238,7 +238,6 @@ void main() {
       await pumpDetails(tester, TripStatus.driverAssigned);
       for (final key in [
         TripHistoryWidgetKeys.detailsPage,
-        TripHistoryWidgetKeys.detailsMoreButton,
         TripHistoryWidgetKeys.detailsMap,
         TripHistoryWidgetKeys.detailsDateTimeText,
         TripHistoryWidgetKeys.detailsStatusLabel,
@@ -255,13 +254,8 @@ void main() {
         findsNothing,
       );
       expect(find.text('Tue, 13 Oct · 9:00 AM'), findsOneWidget);
-
-      await tester.tap(find.byKey(TripHistoryWidgetKeys.detailsMoreButton));
-      await tester.pumpAndSettle();
-      expect(
-        find.byKey(TripHistoryWidgetKeys.detailsGetHelpMenuItem),
-        findsOneWidget,
-      );
+      // The more menu is hidden for now.
+      expect(find.byKey(TripHistoryWidgetKeys.detailsMoreButton), findsNothing);
     });
 
     testWidgets('pending trips show the notice and Cancel Ride', (
@@ -437,42 +431,37 @@ void main() {
       );
     });
 
-    testWidgets('completed trips show amount paid, receipt and book again', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        authApp(
-          TripDetailsScreen(
-            trip: trip('t1', TripStatus.completed, amountPaid: 70.99),
+    testWidgets(
+      'completed trips hide amount paid, book again and the more menu',
+      (tester) async {
+        await tester.pumpWidget(
+          authApp(
+            TripDetailsScreen(
+              trip: trip('t1', TripStatus.completed, amountPaid: 70.99),
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(
-        find.byKey(TripHistoryWidgetKeys.detailsCancelRideButton),
-        findsNothing,
-      );
-      expect(
-        find.byKey(TripHistoryWidgetKeys.detailsPendingBanner),
-        findsNothing,
-      );
-      expect(find.text(r'$70.99'), findsOneWidget);
-      expect(
-        find.byKey(TripHistoryWidgetKeys.detailsBookAgainButton),
-        findsNothing,
-      );
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(TripHistoryWidgetKeys.detailsCancelRideButton),
+          findsNothing,
+        );
+        expect(
+          find.byKey(TripHistoryWidgetKeys.detailsPendingBanner),
+          findsNothing,
+        );
+        expect(find.text(r'$70.99'), findsNothing);
+        expect(
+          find.byKey(TripHistoryWidgetKeys.detailsBookAgainButton),
+          findsNothing,
+        );
 
-      await tester.tap(find.byKey(TripHistoryWidgetKeys.detailsMoreButton));
-      await tester.pumpAndSettle();
-      expect(
-        find.byKey(TripHistoryWidgetKeys.detailsViewReceiptMenuItem),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(TripHistoryWidgetKeys.detailsGetHelpMenuItem),
-        findsOneWidget,
-      );
-    });
+        expect(
+          find.byKey(TripHistoryWidgetKeys.detailsMoreButton),
+          findsNothing,
+        );
+      },
+    );
   });
 
   testWidgets('TripHistoryWidgetKeys are wired (receipt)', (tester) async {
