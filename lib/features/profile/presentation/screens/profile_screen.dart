@@ -39,18 +39,23 @@ class ProfileScreen extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => getIt<LogoutCubit>()),
         BlocProvider(create: (_) => getIt<DeleteAccountCubit>()),
-        BlocProvider(
-          create: (_) {
-            final cubit = getIt<UnreadChatsCubit>();
-            unawaited(cubit.load());
-            return cubit;
-          },
-        ),
+        if (_showMessages)
+          BlocProvider(
+            create: (_) {
+              final cubit = getIt<UnreadChatsCubit>();
+              unawaited(cubit.load());
+              return cubit;
+            },
+          ),
       ],
       child: const _ProfileView(),
     );
   }
 }
+
+// TODO(next-phase): chat ships in the next phase. Set to true to show the
+// Messages tile (and load its unread count) again.
+const _showMessages = false;
 
 class _ProfileView extends StatelessWidget {
   const _ProfileView();
@@ -128,8 +133,10 @@ class _ProfileView extends StatelessWidget {
                                   AppSpacing.vGapLg,
                                   _UserInfo(user: user),
                                   AppSpacing.vGapMd,
-                                  const _MessagesTile(),
-                                  const CommonDivider(),
+                                  if (_showMessages) ...[
+                                    const _MessagesTile(),
+                                    const CommonDivider(),
+                                  ],
                                   for (final (key, icon, title, onTap)
                                       in items) ...[
                                     ProfileMenuTile(

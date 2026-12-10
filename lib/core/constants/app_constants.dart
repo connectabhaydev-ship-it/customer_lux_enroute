@@ -1,11 +1,16 @@
 import 'package:flutter/widgets.dart';
 
+import '../enums/app_role.dart';
 import '../services/location_service/geo_point.dart';
 
 /// Fixed, non-design values. App name comes from env (`EnvironmentConfig`).
 @immutable
 abstract final class AppConstants {
   const AppConstants._();
+
+  /// This app (customer). The driver app sets [AppRole.driver]; shared code
+  /// branches on it instead of on the package name.
+  static const AppRole appRole = AppRole.customer;
 
   // Pagination
   static const int defaultPage = 1;

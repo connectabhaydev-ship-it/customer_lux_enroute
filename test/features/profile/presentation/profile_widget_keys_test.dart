@@ -37,8 +37,8 @@ void main() {
       ProfileWidgetKeys.avatarImage,
       ProfileWidgetKeys.nameText,
       ProfileWidgetKeys.emailText,
-      ProfileWidgetKeys.messagesTile,
-      ProfileWidgetKeys.messagesUnreadBadge,
+      // TODO(next-phase): add messagesTile and messagesUnreadBadge back
+      // when the Messages tile is shown again.
       ProfileWidgetKeys.personalDetailsTile,
       ProfileWidgetKeys.changePasswordTile,
       ProfileWidgetKeys.paymentTile,

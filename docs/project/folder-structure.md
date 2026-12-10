@@ -167,6 +167,7 @@ features/<feature>/
 ```
 
 Current features:
+- `app_update`: launch version check, identical in both apps; `AppUpdateCubit` (cache off) → `AppUpdateUseCase` (version from `BaseAppInfoService`, `appType` from `AppConstants.appRole` × platform via `core/enums/AppVersionPlatform`) → `GET /api/version/check`; `presentation/widgets/AppUpdateGate` (in `App`'s builder) shows `UpdateAvailableDialog` once the app leaves the splash, optional or forced (`AppUpdateType`), and opens the store (`StoreEndpoints`); `inject_app_update.dart`.
 - `splash`: launch screen; `/splash` forwards to Home or Welcome by session.
 - `auth`: Welcome, Login, Sign up, common Verify code, Forgot password, Reset password; `AuthService` (`data/services/`); `presentation/auth_routes.dart` (routes + public set); `args/`, `widgets/` (`AuthFormLayout`, `AuthLogo`, `SocialSignInButtons`, `LegalLinks`).
 - `dashboard`: signed-in shell (`DashboardShell` + `AppBottomNavBar`), `presentation/dashboard_routes.dart` (`StatefulShellRoute.indexedStack`, one branch per tab).
