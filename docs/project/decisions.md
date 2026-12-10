@@ -545,3 +545,6 @@ The Maps keys are restricted to the app, and Google checks app headers on REST c
 
 ## 2026-12-10 — Profile Messages tile hidden until next phase
 Chat ships in the next phase. `_showMessages = false` in `profile_screen.dart` hides the Messages tile and skips `UnreadChatsCubit` (no unread-count API call). Keys stay (no removal); the keys test skips them. Flip the flag to bring it back.
+
+## 2026-12-10 — New booking fields: unreadChatCount, driverReleaseHistory
+`GET /api/booking` now sends both; the Postman doc has neither. `unreadChatCount` → `BookingEntity.unreadChatCount` (int, default 0). `driverReleaseHistory` is always `[]` in samples, so it's kept as a raw map list until its entry shape is known. Not shown in UI yet.

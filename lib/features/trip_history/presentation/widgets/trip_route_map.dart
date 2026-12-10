@@ -67,7 +67,9 @@ List<AppMapMarker> tripMarkers(BuildContext context, TripEntity trip) {
       if (pickup ?? dropOff case final point?)
         AppMapMarker(
           point: point,
-          type: AppMapMarkerType.location,
+          type: pickup != null
+              ? AppMapMarkerType.pickup
+              : AppMapMarkerType.dropOff,
           label: pickup != null ? l10n.kPickupCaption : l10n.kDropOffCaption,
         ),
     ];

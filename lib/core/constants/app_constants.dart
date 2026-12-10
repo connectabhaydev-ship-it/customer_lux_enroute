@@ -91,17 +91,14 @@ abstract final class AppConstants {
   /// Longest booking note (`note`, API limit).
   static const int bookingNoteMaxLength = 500;
 
-  /// Most lines the booking note field shows.
-  static const int bookingNoteMaxLines = 1;
-
   /// Most lines the chat composer grows to before it scrolls.
   static const int chatComposerMaxLines = 3;
 
   /// Stars on a rating bar (the API takes 0–5).
   static const int ratingMaxStars = 5;
 
-  /// Lines of the rating remarks field.
-  static const int ratingRemarksLines = 4;
+  /// Lines of a multi-line text box (rating remarks, booking notes).
+  static const int multilineFieldLines = 4;
 
   /// Currency of every fare (the API sends amounts without one).
   static const String currencyCode = 'USD';

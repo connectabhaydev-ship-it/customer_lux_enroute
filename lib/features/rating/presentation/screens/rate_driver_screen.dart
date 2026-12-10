@@ -160,7 +160,7 @@ class _RateDriverViewState extends State<_RateDriverView> {
                 key: RatingWidgetKeys.remarksField,
                 controller: _remarksController,
                 focusNode: _remarksFocus,
-                maxLines: AppConstants.ratingRemarksLines,
+                maxLines: AppConstants.multilineFieldLines,
                 borderRadius: AppRadius.inputMultiline,
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,

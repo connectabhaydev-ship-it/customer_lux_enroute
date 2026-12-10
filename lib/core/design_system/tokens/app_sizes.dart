@@ -91,9 +91,11 @@ abstract final class AppSizes {
   /// Route timeline: stop dot diameter and connector width.
   static const double routeDot = 10;
 
-  /// Every map marker: the pickup / drop-off dots' width and the location
-  /// pin's height (its width follows the image's aspect ratio).
+  /// The location pin's height (its width follows the image's aspect ratio).
   static const double mapMarker = iconLg;
+
+  /// The pickup / drop-off dots on every map (16 × 16).
+  static const double mapStopMarker = iconXs;
 
   /// Driver's car on the map (its length; the image is about half as wide).
   static const double mapDriverMarker = iconXl;
