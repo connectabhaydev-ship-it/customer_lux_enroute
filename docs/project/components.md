@@ -4,20 +4,20 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 
 | Component | Use for |
 |---|---|
-| `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, 72 dp default (`height:` → 42 for social sign-in), label 16/500 (`AppTextStyles.button`), 20 dp icon, loading, disabled |
+| `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, one fixed height `AppSizes.buttonHeight` (52 dp, no override), label 16/500 (`AppTextStyles.button`), 20 dp icon, loading, disabled |
 | `AppCircleButton` (`.close` / `.back`) | Round icon buttons (44 dp, gradient + neumorphic shadow): dialog ✕, back; `semanticLabel` doubles as the tooltip |
 | `AppLoadingIndicator` (`.page`) | Every spinner: `small` / `medium` / `large` / `extraLarge` (overlay ring); optional `trackColor` |
 | `MeasureSize` | Reading a child's laid-out size (`onChange`), e.g. to cap a `DraggableScrollableSheet` at its content height |
 | `PressableContainer` | Making any custom item tappable (press effect; `pressedScale: PressableContainer.noScale` to turn the shrink off; `tooltip:` for icon-only items) |
-| `CustomFormField` | Base text field (no built-in title); `hint:` takes a widget instead of `hintText`; `suffix:` takes a widget (e.g. a "Change" link) — use `readOnly` (not `enabled: false`) so it stays tappable; `EmailField` / `PhoneField` pass `readOnly` / `suffix` through; `bordered: false` drops the borders and fill when a container draws them (chat composer); `borderRadius:` replaces the pill corners (Rate Driver feedback box: `AppRadius.inputMultiline`) |
-| `AnimatedHintField` | Search-style field whose placeholder rotates (slide up + fade); cycles only while empty and unfocused; `contentPadding: AppSpacing.inputLg` for a 72 dp field; `readOnly` + `onTap` for a tap-to-open field (Home drop-off) |
+| `CustomFormField` | Base text field (no built-in title); `hint:` takes a widget instead of `hintText`; `suffix:` takes a widget (e.g. a "Change" link) — use `readOnly` (not `enabled: false`) so it stays tappable; `EmailField` / `PhoneField` pass `readOnly` / `suffix` through; `bordered: false` drops the borders and fill when a container draws them (chat composer); `borderRadius:` replaces the pill corners (Rate Driver feedback box: `AppRadius.inputMultiline`); no `maxLength` → capped at `AppConstants.fieldMaxLength` (200) with no counter, an explicit `maxLength` shows a counter |
+| `AnimatedHintField` | Search-style field whose placeholder rotates (slide up + fade); cycles only while empty and unfocused; `readOnly` + `onTap` for a tap-to-open field (Home drop-off) |
 | `FieldTitle` | Title above a field, with the gap below (fields never carry titles) |
-| `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 24 from the edge, 8 to the text; `onTap` for a tappable icon |
+| `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 24 from the edge, 8 to the text; `onTap` for a tappable icon; `tint: false` keeps a full-colour asset's own colours |
 | `FieldSuffixLink` | Text action at the end of a field ("Change"), black by default (`color:` to override); pass as `suffix` |
 | `NameField`, `EmailField`, `PasswordField` (`.confirm`; `toggleKey:` per field when a screen has several), `PhoneField` (country prefix: screen owns `country` notifier, send `country.value.fullNumber(text)`) | Specialised fields |
 | `UrlLauncherUtils.open` (`core/utils`) | Open Terms / Privacy / any external link |
 | `CurrencyUtils.format` (`core/utils`) | Fares: `80, USD` → `$80` (decimals only when needed) |
-| `AppSelectField` | Tap-to-choose field (date/time, hours, lists); `contentPadding: AppSpacing.inputLg` for a 72 dp field; `autovalidateMode: always` after a submit so the error clears on pick |
+| `AppSelectField` | Tap-to-choose field (date/time, hours, lists); `autovalidateMode: always` after a submit so the error clears on pick |
 | `OtpField` | One-time code boxes |
 | `ResendCodeTimer` | "Resend code in 00:30" countdown → "Resend code" link |
 | `AppSegmentedControl<T>` | Equal-width options, one selected (Upcoming/Past, Pickup ↔ Hourly) |

@@ -922,7 +922,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kAddressRemoved => 'Address removed';
 
   @override
-  String get kMap => 'Map';
+  String get kSelectOnMap => 'Select on map';
 
   @override
   String get kSelectYourLocation => 'Select your location';
@@ -1031,9 +1031,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kFlightNumberRequired => 'Flight number is required';
-
-  @override
-  String get kInvalidFlightNumber => 'Enter a valid flight number, e.g. AA123';
 
   @override
   String get kNoVehiclesTitle => 'No rides available';

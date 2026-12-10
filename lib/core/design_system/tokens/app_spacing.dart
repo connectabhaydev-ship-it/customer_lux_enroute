@@ -93,12 +93,6 @@ abstract final class AppSpacing {
     vertical: (AppSizes.inputHeight - AppSizes.inputTextLine) / 2,
   );
 
-  /// Tall field padding: same height as a pill [AppTile] (Home drop-off field).
-  static const EdgeInsets inputLg = EdgeInsets.symmetric(
-    horizontal: lg,
-    vertical: (AppSizes.listTileHeightLg - AppSizes.inputTextLine) / 2,
-  );
-
   /// Chat text bubble: 16 start/end, 12 top/bottom (design: Chat).
   static const EdgeInsets chatBubble = EdgeInsets.symmetric(
     horizontal: md,

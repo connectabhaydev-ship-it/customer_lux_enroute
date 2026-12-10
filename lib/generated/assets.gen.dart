@@ -54,6 +54,9 @@ class $AssetsImagesGen {
   /// File path: assets/images/pickup_marker.png
   AssetGenImage get pickupMarker => const AssetGenImage('assets/images/pickup_marker.png');
 
+  /// File path: assets/images/select_location.png
+  AssetGenImage get selectLocation => const AssetGenImage('assets/images/select_location.png');
+
   /// File path: assets/images/visa_card.png
   AssetGenImage get visaCard => const AssetGenImage('assets/images/visa_card.png');
 
@@ -68,6 +71,7 @@ class $AssetsImagesGen {
     noHistory,
     noSavedCards,
     pickupMarker,
+    selectLocation,
     visaCard,
   ];
 }

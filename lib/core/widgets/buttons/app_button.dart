@@ -40,7 +40,6 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.expand = true,
-    this.height = AppSizes.buttonHeightLg,
     super.key,
   });
 
@@ -50,7 +49,6 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.expand = true,
-    this.height = AppSizes.buttonHeightLg,
     super.key,
   }) : variant = AppButtonVariant.primary;
 
@@ -60,7 +58,6 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.expand = true,
-    this.height = AppSizes.buttonHeightLg,
     super.key,
   }) : variant = AppButtonVariant.destructive;
 
@@ -70,7 +67,6 @@ class AppButton extends StatelessWidget {
     this.icon,
     this.isLoading = false,
     this.expand = true,
-    this.height = AppSizes.buttonHeightLg,
     super.key,
   }) : variant = AppButtonVariant.secondary;
 
@@ -85,10 +81,6 @@ class AppButton extends StatelessWidget {
   /// Full width when true; otherwise as wide as its content (wrap in
   /// `Expanded` to share a row).
   final bool expand;
-
-  /// Defaults to [AppSizes.buttonHeightLg]; social buttons pass
-  /// [AppSizes.socialButtonHeight].
-  final double height;
 
   bool get _enabled => onPressed != null;
 
@@ -141,7 +133,7 @@ class AppButton extends StatelessWidget {
     );
 
     final button = Container(
-      height: height,
+      height: AppSizes.buttonHeight,
       width: expand ? double.infinity : null,
       padding: AppSpacing.hLg,
       alignment: Alignment.center,

@@ -61,7 +61,6 @@ class HomeScreen extends StatelessWidget {
               AnimatedHintField(
                 key: HomeWidgetKeys.dropOffField,
                 readOnly: true,
-                contentPadding: AppSpacing.inputLg,
                 hints: [
                   l10n.kEnterDropOffLocation,
                   l10n.kDropOffHintAirport,

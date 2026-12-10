@@ -98,9 +98,16 @@ abstract final class BookingWidgetKeys {
     'booking_chooseLocation_dropOffField',
   );
 
-  /// "Map" (open the pin picker) | AppButton | tap | added 2026-12-02
-  static const chooseLocationMapButton = ValueKey<String>(
-    'booking_chooseLocation_mapButton',
+  // removed 2026-12-10: booking_chooseLocation_mapButton (replaced by the map icon in each field)
+
+  /// Pickup field map icon (open the pin picker) | FieldIcon | tap | added 2026-12-10
+  static const chooseLocationPickupMapIcon = ValueKey<String>(
+    'booking_chooseLocation_pickupMapIcon',
+  );
+
+  /// Drop-off field map icon (open the pin picker) | FieldIcon | tap | added 2026-12-10
+  static const chooseLocationDropOffMapIcon = ValueKey<String>(
+    'booking_chooseLocation_dropOffMapIcon',
   );
 
   /// Search suggestion by place id | AppTile | tap | added 2026-12-02

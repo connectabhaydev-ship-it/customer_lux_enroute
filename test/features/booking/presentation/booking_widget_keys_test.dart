@@ -167,7 +167,8 @@ void main() {
       BookingWidgetKeys.chooseLocationPage,
       BookingWidgetKeys.chooseLocationPickupField,
       BookingWidgetKeys.chooseLocationDropOffField,
-      BookingWidgetKeys.chooseLocationMapButton,
+      BookingWidgetKeys.chooseLocationPickupMapIcon,
+      BookingWidgetKeys.chooseLocationDropOffMapIcon,
       BookingWidgetKeys.recentDestinationsText,
       BookingWidgetKeys.recentDestinationTile('r1'),
     ]) {

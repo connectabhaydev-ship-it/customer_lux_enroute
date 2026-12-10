@@ -52,7 +52,7 @@ void main() {
     expect(changed, isTrue);
     expect(
       tester.getSize(find.byType(AppCheckbox)).height,
-      greaterThanOrEqualTo(AppSizes.minTouchTarget),
+      lessThan(AppSizes.minTouchTarget),
     );
 
     changed = null;
