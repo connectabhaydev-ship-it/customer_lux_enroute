@@ -118,6 +118,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/card.svg
   SvgGenImage get card => const SvgGenImage('assets/svgs/card.svg');
 
+  /// File path: assets/svgs/check.svg
+  SvgGenImage get check => const SvgGenImage('assets/svgs/check.svg');
+
   /// File path: assets/svgs/clock.svg
   SvgGenImage get clock => const SvgGenImage('assets/svgs/clock.svg');
 
@@ -218,6 +221,7 @@ class $AssetsSvgsGen {
     calendar,
     call,
     card,
+    check,
     clock,
     cross,
     email,

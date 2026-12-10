@@ -44,6 +44,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Dashboard (bottom nav shell: Home / Trip History / Profile) | Shell done; Home UI done (live map, no API yet); Trip History done (bookings API, live via pushes) + Active Ride (map, driver, cancel); live tracking (smooth car, route shrinks as it moves, one route call per leg); Booking "Where to?" + Choose Locations + Choose on map + Pickup date done (Google Maps/Places/Routes; needs API key); booking API wired (window, vehicles, create, cancel; parsing to confirm with response samples) |
 | App update check (launch, optional / forced prompt; shared with driver) | Done — needs `APP_STORE_ID` per flavor for iOS |
 | Rate Driver (after a completed ride: stars, questions, tip, remarks, skip) | Done — response shapes to confirm |
+| In-app web pages (static pages API) + full-screen image viewer | Done — only Terms/Privacy have an entry point so far |
 | Profile screen | UI done (menu rows not wired to screens yet) |
 | Chat (MQTT) | Done — same feature as the driver app: chat from Active Ride, Messages inbox from Profile, unread badge, images, `newMessage` push taps; needs broker values per flavor |
 | Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |

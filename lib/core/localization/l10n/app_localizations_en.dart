@@ -282,6 +282,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kPrivacyPolicy => 'Privacy Policy';
 
   @override
+  String get kCopyright => 'Copyright';
+
+  @override
+  String get kHelp => 'Help';
+
+  @override
+  String get kRefundPolicy => 'Refund Policy';
+
+  @override
+  String get kDisclaimer => 'Disclaimer';
+
+  @override
+  String get kPageLoadFailed => 'Couldn\'t load this page';
+
+  @override
   String get kCreateYourAccount => 'Create your account';
 
   @override

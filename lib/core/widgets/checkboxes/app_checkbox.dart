@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../generated/assets.gen.dart';
 import '../../design_system/design_system.dart';
 import '../../extensions/context_extensions.dart';
 import '../pressable_container.dart';
+import '../universal_image.dart';
 
 /// The app's checkbox (design): a rounded square — light-gray outline when
-/// off; black outline with a filled inner square when on. Optional [label]
+/// off; filled black with a white check mark when on. Optional [label]
 /// to the right; the whole row is tappable (at least 48 dp tall).
 ///
 /// ```dart
@@ -37,7 +39,7 @@ class AppCheckbox extends StatelessWidget {
       height: AppSizes.checkbox,
       padding: const EdgeInsets.all(AppSpacing.xxs),
       decoration: BoxDecoration(
-        color: colors.surface,
+        color: value ? colors.primary : colors.surface,
         borderRadius: AppRadius.checkbox,
         border: Border.all(
           color: value ? colors.primary : colors.outlineVariant,
@@ -47,11 +49,9 @@ class AppCheckbox extends StatelessWidget {
       child: AnimatedOpacity(
         duration: AppMotion.fast,
         opacity: value ? 1 : 0,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.primary,
-            borderRadius: AppRadius.checkboxFill,
-          ),
+        child: UniversalImage(
+          path: Assets.svgs.check.path,
+          color: colors.onPrimary,
         ),
       ),
     );

@@ -200,4 +200,33 @@ abstract final class CommonWidgetKeys {
   /// Star by its number (1–5) | PressableContainer | tap | added 2026-12-10
   static ValueKey<String> ratingStar(int star) =>
       ValueKey<String>('common_ratingBar_starButton_$star');
+
+  // ── Screen: Web page | lib/core/widgets/web_view/app_web_view_screen.dart
+  /// Web page root | AppScaffold | wait | added 2026-12-10
+  static const webPagePage = ValueKey<String>('common_webPage_page');
+
+  /// The page content | WebViewWidget | read | added 2026-12-10
+  static const webPageView = ValueKey<String>('common_webPage_webView');
+
+  /// Load error | AppEmptyState | read | added 2026-12-10
+  static const webPageErrorState = ValueKey<String>(
+    'common_webPage_errorState',
+  );
+
+  /// Retry after a load error | AppButton | tap | added 2026-12-10
+  static const webPageRetryButton = ValueKey<String>(
+    'common_webPage_retryButton',
+  );
+
+  // ── Screen: Image viewer | lib/core/widgets/image_viewer/image_viewer_screen.dart
+  /// Image viewer root | Scaffold | wait | added 2026-12-10
+  static const imageViewerPage = ValueKey<String>('common_imageViewer_page');
+
+  /// The zoomable image | InteractiveViewer | pinch | added 2026-12-10
+  static const imageViewerImage = ValueKey<String>('common_imageViewer_image');
+
+  /// Close (✕) button | AppCircleButton.close | tap | added 2026-12-10
+  static const imageViewerCloseButton = ValueKey<String>(
+    'common_imageViewer_closeButton',
+  );
 }

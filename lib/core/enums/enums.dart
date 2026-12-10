@@ -1,5 +1,6 @@
 // Barrel — app-wide enums (data and state). A widget's own variant enum
 // stays beside its widget; UI text / colours live in core/extensions.
+
 export 'app_role.dart';
 export 'app_update_type.dart';
 export 'app_version_platform.dart';
@@ -36,9 +37,11 @@ export 'refund_status.dart';
 export 'ride_support_topic.dart';
 export 'route_leg.dart';
 export 'sort_order.dart';
+export 'static_page.dart';
 export 'tip_option.dart';
 export 'tip_status.dart';
 export 'transaction_status.dart';
 export 'trip_history_tab.dart';
 export 'trip_status.dart';
 export 'vehicle_type.dart';
+export 'web_page_status.dart';

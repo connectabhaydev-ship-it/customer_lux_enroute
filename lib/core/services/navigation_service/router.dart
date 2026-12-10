@@ -10,6 +10,7 @@ import '../../../features/home/presentation/screens/home_screen.dart';
 import '../../../features/splash/presentation/screens/splash_screen.dart';
 import '../../../injection_container.dart';
 import '../auth_service/base_auth_service.dart';
+import 'common_routes.dart';
 import 'focus_reset_observer.dart';
 import 'route_logger.dart';
 
@@ -35,6 +36,7 @@ final GoRouter router = RouteLogger.attach(
       DashboardRoutes.shell,
       ...BookingRoutes.routes,
       ...ChatRoutes.routes,
+      ...CommonRoutes.routes,
     ],
   ),
 );
@@ -48,6 +50,8 @@ String? authRedirect({required String location, required bool signedIn}) {
   if (location == SplashScreen.routeName) {
     return signedIn ? signedInHome : WelcomeScreen.routeName;
   }
+  // Shared screens (web page, image viewer) open in either state.
+  if (CommonRoutes.open.contains(location)) return null;
   final isPublic = AuthRoutes.public.contains(location);
   if (!signedIn && !isPublic) return WelcomeScreen.routeName;
   if (signedIn && isPublic) return signedInHome;

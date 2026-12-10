@@ -14,4 +14,11 @@ void main() {
     expect(authRedirect(location: '/login', signedIn: true), '/home');
     expect(authRedirect(location: '/home', signedIn: true), isNull);
   });
+
+  test('shared screens open signed in or out', () {
+    for (final path in ['/web-page', '/image-viewer']) {
+      expect(authRedirect(location: path, signedIn: false), isNull);
+      expect(authRedirect(location: path, signedIn: true), isNull);
+    }
+  });
 }

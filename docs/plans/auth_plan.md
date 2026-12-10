@@ -92,4 +92,4 @@ lib/core/widget_keys/auth_widget_keys.dart   # AuthWidgetKeys (+ barrel, mapping
 2. **Token refresh:** yes. `refreshToken()` calls `POST /auth/refresh` with a bare `Dio`. `UnauthorizedInterceptor` retries on success and signs out on failure.
 3. **Apple / Google:** no answer, so the default applies: buttons shown, tapping shows "coming soon". No packages until approved.
 4. **Change link** under the code: an `OtpChannel` argument. Email shows "Change email" and phone shows "Change phone number"; both go back to edit the address.
-5. **Terms / Privacy:** URLs from env (`TERMS_URL`, `PRIVACY_URL`). Opening them needs `url_launcher`, which is pending approval; until then the links go through one `openExternalUrl` hook.
+5. **Terms / Privacy:** open in the app from the static pages API (see `webview_plan.md`); the env URLs were removed on 2026-12-10.

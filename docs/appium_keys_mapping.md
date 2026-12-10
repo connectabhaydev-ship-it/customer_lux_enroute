@@ -2,7 +2,7 @@
 
 Generated 2026-12-10 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**327 keys** · 30 of them are key builders that end with an id (shown as `<id>`).
+**335 keys** · 31 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -18,6 +18,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-10 | added | `common_ratingBar_starButton_<star>` | Common | Rating bar | Star by its number (1–5) | `PressableContainer` | tap | `CommonWidgetKeys.ratingStar(int star)` | `lib/core/widgets/rating/app_rating_bar.dart` |
+| 2026-12-10 | added | `common_webPage_page` | Common | Web page | Web page root | `AppScaffold` | wait | `CommonWidgetKeys.webPagePage` | `lib/core/widgets/web_view/app_web_view_screen.dart` |
+| 2026-12-10 | added | `common_webPage_webView` | Common | Web page | The page content | `WebViewWidget` | read | `CommonWidgetKeys.webPageView` | `lib/core/widgets/web_view/app_web_view_screen.dart` |
+| 2026-12-10 | added | `common_webPage_errorState` | Common | Web page | Load error | `AppEmptyState` | read | `CommonWidgetKeys.webPageErrorState` | `lib/core/widgets/web_view/app_web_view_screen.dart` |
+| 2026-12-10 | added | `common_webPage_retryButton` | Common | Web page | Retry after a load error | `AppButton` | tap | `CommonWidgetKeys.webPageRetryButton` | `lib/core/widgets/web_view/app_web_view_screen.dart` |
+| 2026-12-10 | added | `common_imageViewer_page` | Common | Image viewer | Image viewer root | `Scaffold` | wait | `CommonWidgetKeys.imageViewerPage` | `lib/core/widgets/image_viewer/image_viewer_screen.dart` |
+| 2026-12-10 | added | `common_imageViewer_image` | Common | Image viewer | The zoomable image | `InteractiveViewer` | pinch | `CommonWidgetKeys.imageViewerImage` | `lib/core/widgets/image_viewer/image_viewer_screen.dart` |
+| 2026-12-10 | added | `common_imageViewer_closeButton` | Common | Image viewer | Close (✕) button | `AppCircleButton.close` | tap | `CommonWidgetKeys.imageViewerCloseButton` | `lib/core/widgets/image_viewer/image_viewer_screen.dart` |
+| 2026-12-10 | added | `chat_chat_imageMessage_<id>` | Chat | Chat | Photo in an image message by message id; opens the viewer | `UniversalImage` | tap | `ChatWidgetKeys.imageMessage(String id)` | `lib/features/chat/presentation/screens/chat_screen.dart` |
 | 2026-12-10 | added | `profile_profile_messagesTile` | Profile | Profile | "Messages" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.messagesTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-10 | added | `profile_profile_messagesUnreadBadge` | Profile | Profile | Unread chats count on "Messages" | `ChatUnreadBadge` | read | `ProfileWidgetKeys.messagesUnreadBadge` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-10 | added | `rating_rateDriver_page` | Rating | Rate Driver | Page root | `Scaffold` | wait | `RatingWidgetKeys.page` | `lib/features/rating/presentation/screens/rate_driver_screen.dart` |
@@ -491,6 +499,27 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|
 | Star by its number (1–5) | `PressableContainer` | tap | `common_ratingBar_starButton_<star>` | `CommonWidgetKeys.ratingStar(int star)` |
 
+### Web page
+
+`lib/core/widgets/web_view/app_web_view_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Web page root | `AppScaffold` | wait | `common_webPage_page` | `CommonWidgetKeys.webPagePage` |
+| The page content | `WebViewWidget` | read | `common_webPage_webView` | `CommonWidgetKeys.webPageView` |
+| Load error | `AppEmptyState` | read | `common_webPage_errorState` | `CommonWidgetKeys.webPageErrorState` |
+| Retry after a load error | `AppButton` | tap | `common_webPage_retryButton` | `CommonWidgetKeys.webPageRetryButton` |
+
+### Image viewer
+
+`lib/core/widgets/image_viewer/image_viewer_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Image viewer root | `Scaffold` | wait | `common_imageViewer_page` | `CommonWidgetKeys.imageViewerPage` |
+| The zoomable image | `InteractiveViewer` | pinch | `common_imageViewer_image` | `CommonWidgetKeys.imageViewerImage` |
+| Close (✕) button | `AppCircleButton.close` | tap | `common_imageViewer_closeButton` | `CommonWidgetKeys.imageViewerCloseButton` |
+
 ## Auth
 
 ### Welcome
@@ -705,6 +734,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Message list | `ListView` | scroll | `chat_chat_messageList` | `ChatWidgetKeys.messageList` |
 | No conversations yet | `AppEmptyState` | read | `chat_chat_emptyState` | `ChatWidgetKeys.emptyState` |
 | Message bubble by message id | `ChatBubble` | read | `chat_chat_messageBubble_<id>` | `ChatWidgetKeys.messageBubble(String id)` |
+| Photo in an image message by message id; opens the viewer | `UniversalImage` | tap | `chat_chat_imageMessage_<id>` | `ChatWidgetKeys.imageMessage(String id)` |
 | Retry a failed message by message id | `PressableContainer` | tap | `chat_chat_retryLink_<id>` | `ChatWidgetKeys.retryLink(String id)` |
 | Message input | `CustomFormField` | type | `chat_chat_messageField` | `ChatWidgetKeys.messageField` |
 | Send a photo (camera or gallery) | `PressableContainer` | tap | `chat_chat_attachButton` | `ChatWidgetKeys.attachButton` |
