@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-10 — In-app web pages and image viewer
+Static pages (Terms, Privacy, Copyright, Help, Refund, Disclaimer) load `GET /api/webview/:status` straight into `AppWebViewScreen` (`webview_flutter`); the API redirects to the page, so there's no fetch. `TERMS_URL` / `PRIVACY_URL` env keys removed: the backend is the single source. Pattern from the Zippiee driver app (`docs/architecture/webview-reference.md`) without its cleartext/ATS exceptions, user-agent override, URL polling or `setState`. Photos open in `ImageViewerScreen` (`InteractiveViewer` + `UniversalImage`), not a WebView, to keep the disk cache. Both routes are open signed in or out (`CommonRoutes.open`). Only Terms/Privacy have an entry point (sign-up); the other pages wait for a design. Follow-up: mirror to the driver app.
+
 ## 2026-12-10 — App update check (shared with the driver app)
 `features/app_update` calls `GET /api/version/check` on every launch (not cached: a stale "force" would block an updated app; a failure means no prompt, so the app never blocks offline). `appType` comes from `AppConstants.appRole` (`AppRole.customer` here, `driver` in the driver app → `androidD` / `iosD`); the rest of the feature is identical in both apps. `AppUpdateGate` wraps the router content and waits until the app leaves the splash. Forced: `UpdateAvailableDialog(force: true)` (new `AppDialog.dismissible: false`) and it comes back after each store visit. The server's `message` replaces the design text when sent. Store links: Play from the package name, App Store from the new `APP_STORE_ID` env key (empty → error toast). The doc has no response example: flags are read from `data`, or from the body if unwrapped.
 
@@ -548,3 +551,5 @@ Chat ships in the next phase. `_showMessages = false` in `profile_screen.dart` h
 
 ## 2026-12-10 — New booking fields: unreadChatCount, driverReleaseHistory
 `GET /api/booking` now sends both; the Postman doc has neither. `unreadChatCount` → `BookingEntity.unreadChatCount` (int, default 0). `driverReleaseHistory` is always `[]` in samples, so it's kept as a raw map list until its entry shape is known. Not shown in UI yet.
+
+- **2026-12-10 — Checkbox check mark.** `AppCheckbox` on-state is a filled black box with a white tick (`assets/svgs/check.svg`), drawn to match the developer's reference at their request; replaces the inner filled square. `AppRadius.checkboxFill` removed (unused).

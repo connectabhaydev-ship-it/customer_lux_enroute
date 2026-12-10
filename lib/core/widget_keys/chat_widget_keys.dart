@@ -29,6 +29,10 @@ abstract final class ChatWidgetKeys {
   static ValueKey<String> messageBubble(String id) =>
       ValueKey<String>('chat_chat_messageBubble_$id');
 
+  /// Photo in an image message by message id; opens the viewer | UniversalImage | tap | added 2026-12-10
+  static ValueKey<String> imageMessage(String id) =>
+      ValueKey<String>('chat_chat_imageMessage_$id');
+
   /// Retry a failed message by message id | PressableContainer | tap | added 2026-12-09
   static ValueKey<String> retryLink(String id) =>
       ValueKey<String>('chat_chat_retryLink_$id');

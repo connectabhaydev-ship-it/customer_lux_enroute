@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-10
 
-How the Zippiee driver app (`~/AndroidStudioProjects/zippiee/zippiee_mobile_driver`) uses WebViews, and what to change before using the pattern here. This is a reference only. Nothing here is implemented in Lux Enroute yet.
+How the Zippiee driver app (`~/AndroidStudioProjects/zippiee/zippiee_mobile_driver`) uses WebViews, and what to change before using the pattern here. This is a reference only. Lux Enroute's own version is `AppWebViewScreen` (see `docs/plans/webview_plan.md`).
 
 ## Packages and native setup
 - `webview_flutter: ^4.14.1`, `webview_flutter_android: ^4.10.0` (for Android-only viewport settings), `url_launcher` (already in our app).

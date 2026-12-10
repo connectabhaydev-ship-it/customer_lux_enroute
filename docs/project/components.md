@@ -65,3 +65,5 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `SliverEmptyFill` | Puts an `AppEmptyState` in a `CustomScrollView`, centred in the space left |
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
 | `UniversalImage`, `CommonDivider` | Images from any source; divider |
+| `AppWebViewScreen` | In-app web page: `context.push(AppWebViewScreen.routeName, extra: WebPageArgs.staticPage(StaticPage.x, l10n))` (or any `WebPageArgs(title, url)`). Loader, error + retry, back steps through page history, non-web links open outside |
+| `ImageViewerScreen` | Full-screen photo, pinch zoom, ✕: `context.push(ImageViewerScreen.routeName, extra: ImageViewerArgs(path: url))`; keeps `UniversalImage`'s disk cache |

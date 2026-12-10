@@ -134,6 +134,9 @@ abstract final class AppSizes {
   /// A chat image's width; its height follows the image (portrait default).
   static const double chatImageWidth = 220;
   static const double chatImageDefaultAspectRatio = 3 / 4;
+
+  /// Largest pinch-zoom of the full-screen image viewer.
+  static const double imageViewerMaxScale = 4;
   static const double vehicleThumbWidth = 120; // design: trip card car image
   static const double vehicleThumbHeight = 80;
 
