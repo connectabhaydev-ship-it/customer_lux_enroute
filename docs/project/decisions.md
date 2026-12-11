@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-12 — Connectivity alerts wait for a settled status
+`InternetService` alerts only after the status holds for `AppConstants.connectivityAlertDelay` (2 s), and "back online" only after an offline alert, so the launch-time none → wifi flap shows no toast. "Back online" also needs a TCP connect to the API host (`apiBaseUrl`, `AppConstants.reachabilityTimeout`), because a network type doesn't guarantee internet access (connectivity_plus docs); no extra package. Driver app: same fix needed in its `internet_service.dart` (follow-up).
+
 ## 2026-12-12 — Dead and driver-only code removed
 Removed `AppRole` / `AppConstants.appRole` and the driver `appType`s (`androidD` / `iosD`) from `AppVersionPlatform`: this app only sends `android` / `ios`. Also removed unused `ApiResponse<T>`, `PaginationModel`, `SvgUtils` (SVGs go through `UniversalImage`), the empty `DownloadService` stub, `UiUtils.enterFullScreen` / `exitFullScreen` / `runAfterFrame`, `CardUtils.formatExpiry`, `context.screenSize` / `screenHeight`, `AppConstants.defaultScrollPhysics` and 7 unused ARB strings. Driver app: keeps its own copies; nothing to mirror.
 

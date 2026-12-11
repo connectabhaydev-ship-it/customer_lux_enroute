@@ -43,6 +43,13 @@ abstract final class AppConstants {
   static const Duration otpResendWait = Duration(seconds: 30);
   static const Duration countdownTick = Duration(seconds: 1);
 
+  /// How long connectivity must stay changed before the offline / online
+  /// alert shows, so launch-time flaps (none → wifi) stay silent.
+  static const Duration connectivityAlertDelay = Duration(seconds: 2);
+
+  /// Timeout of the TCP reachability check to the API host.
+  static const Duration reachabilityTimeout = Duration(seconds: 3);
+
   /// Wait before re-reading a booking whose tip charge is already running
   /// (409 from the rating endpoints).
   static const Duration tipChargeWait = Duration(seconds: 3);
