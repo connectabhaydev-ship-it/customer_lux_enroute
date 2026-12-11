@@ -42,6 +42,12 @@ void main() {
       ProfileWidgetKeys.personalDetailsTile,
       ProfileWidgetKeys.changePasswordTile,
       ProfileWidgetKeys.paymentTile,
+      ProfileWidgetKeys.disclaimerTile,
+      ProfileWidgetKeys.termsTile,
+      ProfileWidgetKeys.privacyPolicyTile,
+      ProfileWidgetKeys.refundPolicyTile,
+      ProfileWidgetKeys.copyrightTile,
+      ProfileWidgetKeys.helpTile,
       ProfileWidgetKeys.deleteAccountTile,
       ProfileWidgetKeys.logoutButton,
     ]) {

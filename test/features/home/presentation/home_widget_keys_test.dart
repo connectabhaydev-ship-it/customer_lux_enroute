@@ -22,6 +22,7 @@ void main() {
       () => HomeCubit(
         authUseCase: AuthUseCase(repo),
         locationService: getIt(),
+        mapsService: getIt(),
         bookingUseCase: BookingUseCase(
           FakeBookingRepository(
             recentDropOffs: const [

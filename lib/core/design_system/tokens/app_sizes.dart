@@ -43,6 +43,9 @@ abstract final class AppSizes {
   static const double profileAvatarOverlap = 76;
 
   /// White rounded box around a menu row's leading icon (design: profile menu).
+  /// Icon inside a [menuIconBox] (profile menu rows).
+  static const double menuIcon = 26;
+
   static const double menuIconBox = 48;
 
   /// Gray square around a menu row's trailing chevron.
@@ -103,7 +106,7 @@ abstract final class AppSizes {
   static const double mapDriverMarker = iconXl;
 
   /// Widest a map label chip gets before its text is cut off.
-  static const double mapLabelMaxWidth = 160;
+  static const double mapLabelMaxWidth = 150;
 
   /// Route line on maps, in logical pixels (the maps SDK takes an int).
   static const int mapRouteWidth = 4;

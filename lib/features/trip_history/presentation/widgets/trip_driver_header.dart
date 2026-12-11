@@ -11,9 +11,9 @@ import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
+import '../../../booking/domain/entities/booking_driver.dart';
 import '../../../chat/presentation/args/chat_args.dart';
 import '../../../chat/presentation/screens/chat_screen.dart';
-import '../../domain/entities/trip_driver.dart';
 
 /// The driver: photo, name, vehicle and plate, rating (Active Ride, Trip
 /// Details). With [showActions] also the chat and call buttons (Active Ride).
@@ -27,7 +27,7 @@ class TripDriverHeader extends StatelessWidget {
     super.key,
   });
 
-  final TripDriver driver;
+  final BookingDriver driver;
 
   /// Where the trip stands.
   final TripStatus status;

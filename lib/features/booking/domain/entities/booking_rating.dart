@@ -2,6 +2,8 @@ import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
+import '../../../rating/domain/entities/ride_rating.dart';
+import 'booking_driver.dart';
 
 /// What changes on a booking when the rider rates, skips or retries a tip
 /// (`data` of `POST /api/rating/user` and `/api/rating/user/tip`): not a whole
@@ -19,8 +21,8 @@ class BookingRating extends Equatable {
     this.tipStatus,
     this.tipFailureReason,
     this.canRetryTip = false,
-    this.driverDetails = const {},
-    this.ratingByUser = const {},
+    this.driver,
+    this.ratingByUser,
   });
 
   final String bookingId;
@@ -38,9 +40,11 @@ class BookingRating extends Equatable {
   final String? tipFailureReason;
   final bool canRetryTip;
 
-  /// Same shape as on the booking.
-  final Map<String, dynamic> driverDetails;
-  final Map<String, dynamic> ratingByUser;
+  /// `driverDetails`, as on the booking; null when not sent.
+  final BookingDriver? driver;
+
+  /// As on the booking; null when not sent.
+  final RideRating? ratingByUser;
 
   @override
   List<Object?> get props => [
@@ -54,7 +58,7 @@ class BookingRating extends Equatable {
     tipStatus,
     tipFailureReason,
     canRetryTip,
-    driverDetails,
+    driver,
     ratingByUser,
   ];
 }

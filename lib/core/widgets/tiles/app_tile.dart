@@ -36,6 +36,7 @@ class AppTile extends StatelessWidget {
     this.leadingSize = AppSizes.iconMd,
     this.minHeight = AppSizes.listTileHeight,
     this.pressedScale = PressableContainer.defaultScale,
+    this.padding = defaultPadding,
     super.key,
   });
 
@@ -68,6 +69,18 @@ class AppTile extends StatelessWidget {
 
   /// Press scale when tappable ([PressableContainer.noScale] = no shrink).
   final double pressedScale;
+
+  /// Inner padding; pass [compactPadding] for a slimmer tile.
+  final EdgeInsetsGeometry padding;
+
+  static const EdgeInsets defaultPadding = EdgeInsets.symmetric(
+    horizontal: AppSpacing.lg,
+    vertical: AppSpacing.md,
+  );
+  static const EdgeInsets compactPadding = EdgeInsets.symmetric(
+    horizontal: AppSpacing.md,
+    vertical: AppSpacing.sm,
+  );
   final AppTileShape shape;
 
   @override
@@ -76,10 +89,7 @@ class AppTile extends StatelessWidget {
     final isPill = shape == AppTileShape.pill;
     final tile = Container(
       constraints: BoxConstraints(minHeight: minHeight),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
-      ),
+      padding: padding,
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest,
         borderRadius: isPill ? AppRadius.rFull : AppRadius.card,

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
@@ -18,6 +19,7 @@ import '../../../auth/presentation/bloc/logout/logout_cubit.dart';
 import '../../../chat/presentation/bloc/unread_chats/unread_chats_cubit.dart';
 import '../../../chat/presentation/screens/conversations_screen.dart';
 import '../../../chat/presentation/widgets/chat_unread_badge.dart';
+import '../../../static_pages/presentation/screens/static_page_screen.dart';
 import '../bloc/delete_account/delete_account_cubit.dart';
 import '../bloc/profile/profile_cubit.dart';
 import '../widgets/profile_header.dart';
@@ -60,6 +62,9 @@ const _showMessages = false;
 class _ProfileView extends StatelessWidget {
   const _ProfileView();
 
+  void _openStaticPage(BuildContext context, StaticPage page) =>
+      unawaited(context.push(StaticPageScreen.routeName, extra: page));
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -89,6 +94,42 @@ class _ProfileView extends StatelessWidget {
         l10n.kPayment,
         () => context.push(PaymentScreen.routeName),
       ),
+      (
+        ProfileWidgetKeys.disclaimerTile,
+        Assets.svgs.warning.path,
+        l10n.kDisclaimer,
+        () => _openStaticPage(context, StaticPage.disclaimer),
+      ),
+      (
+        ProfileWidgetKeys.termsTile,
+        Assets.svgs.termsAndConditions.path,
+        l10n.kTermsAndConditions,
+        () => _openStaticPage(context, StaticPage.termsAndConditions),
+      ),
+      (
+        ProfileWidgetKeys.privacyPolicyTile,
+        Assets.svgs.privacyPolicy.path,
+        l10n.kPrivacyPolicy,
+        () => _openStaticPage(context, StaticPage.privacyPolicy),
+      ),
+      (
+        ProfileWidgetKeys.refundPolicyTile,
+        Assets.svgs.refundPolicy.path,
+        l10n.kRefundPolicy,
+        () => _openStaticPage(context, StaticPage.refundPolicy),
+      ),
+      (
+        ProfileWidgetKeys.copyrightTile,
+        Assets.svgs.copyright.path,
+        l10n.kCopyright,
+        () => _openStaticPage(context, StaticPage.copyright),
+      ),
+      (
+        ProfileWidgetKeys.helpTile,
+        Assets.svgs.help.path,
+        l10n.kHelp,
+        () => _openStaticPage(context, StaticPage.help),
+      ),
     ];
     return MultiBlocListener(
       listeners: [
@@ -114,66 +155,79 @@ class _ProfileView extends StatelessWidget {
                 value: AppSystemUi.light,
                 child: Scaffold(
                   key: ProfileWidgetKeys.page,
-                  body:
-                      SingleChildScrollView(
-                        key: ProfileWidgetKeys.scrollView,
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        // Clears the dashboard's floating ride card.
-                        padding: EdgeInsets.only(bottom: context.bottomInset),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            ProfileHeader(
-                              title: l10n.kProfile,
-                              imageUrl: user?.profilePic,
-                            ),
-                            Padding(
-                              padding: AppSpacing.screen,
+                  // Header stays pinned; only the menu below scrolls.
+                  body: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ProfileHeader(
+                        title: l10n.kProfile,
+                        imageUrl: user?.profilePic,
+                      ),
+                      Expanded(
+                        child:
+                            SingleChildScrollView(
+                              key: ProfileWidgetKeys.scrollView,
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              // Clears the dashboard's floating ride card.
+                              padding: EdgeInsets.only(
+                                bottom: context.bottomInset,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  AppSpacing.vGapLg,
-                                  _UserInfo(user: user),
-                                  AppSpacing.vGapMd,
-                                  if (_showMessages) ...[
-                                    const _MessagesTile(),
-                                    const CommonDivider(),
-                                  ],
-                                  for (final (key, icon, title, onTap)
-                                      in items) ...[
-                                    ProfileMenuTile(
-                                      key: key,
-                                      iconPath: icon,
-                                      title: title,
-                                      onTap: onTap,
+                                  Padding(
+                                    padding: AppSpacing.screen,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        AppSpacing.vGapLg,
+                                        _UserInfo(user: user),
+                                        AppSpacing.vGapMd,
+                                        if (_showMessages) ...[
+                                          const _MessagesTile(),
+                                          const CommonDivider(),
+                                        ],
+                                        for (final (key, icon, title, onTap)
+                                            in items) ...[
+                                          ProfileMenuTile(
+                                            key: key,
+                                            iconPath: icon,
+                                            title: title,
+                                            onTap: onTap,
+                                          ),
+                                          const CommonDivider(),
+                                        ],
+                                        ProfileMenuTile(
+                                          key: ProfileWidgetKeys
+                                              .deleteAccountTile,
+                                          iconPath: Assets.svgs.bin.path,
+                                          title: l10n.kDeleteAccount,
+                                          showChevron: false,
+                                          onTap: () =>
+                                              _confirmDeleteAccount(context),
+                                        ),
+                                        const CommonDivider(),
+                                        ProfileMenuTile(
+                                          key: ProfileWidgetKeys.logoutButton,
+                                          iconPath: Assets.svgs.logout.path,
+                                          title: l10n.kLogout,
+                                          showChevron: false,
+                                          destructive: true,
+                                          onTap: () => _confirmLogout(context),
+                                        ),
+                                        AppSpacing.vGapLg,
+                                      ],
                                     ),
-                                    const CommonDivider(),
-                                  ],
-                                  ProfileMenuTile(
-                                    key: ProfileWidgetKeys.deleteAccountTile,
-                                    iconPath: Assets.svgs.bin.path,
-                                    title: l10n.kDeleteAccount,
-                                    showChevron: false,
-                                    onTap: () => _confirmDeleteAccount(context),
                                   ),
-                                  const CommonDivider(),
-                                  ProfileMenuTile(
-                                    key: ProfileWidgetKeys.logoutButton,
-                                    iconPath: Assets.svgs.logout.path,
-                                    title: l10n.kLogout,
-                                    showChevron: false,
-                                    destructive: true,
-                                    onTap: () => _confirmLogout(context),
-                                  ),
-                                  AppSpacing.vGapLg,
                                 ],
                               ),
+                            ).withPullToRefresh(
+                              onRefresh: context.read<ProfileCubit>().refresh,
                             ),
-                          ],
-                        ),
-                      ).withPullToRefresh(
-                        onRefresh: context.read<ProfileCubit>().refresh,
                       ),
+                    ],
+                  ),
                   backgroundColor: colors.surface,
                 ),
               ),

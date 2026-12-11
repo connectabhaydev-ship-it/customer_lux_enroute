@@ -39,63 +39,92 @@ class HomeScreen extends StatelessWidget {
       },
       child: AppScaffold(
         key: HomeWidgetKeys.page,
-        scrollable: true,
+        padded: false,
         safeBottom: false,
-        body: BlocBuilder<HomeCubit, HomeState>(
-          builder: (context, state) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _Header(firstName: state.firstName),
-              AppSpacing.vGapLg,
-              HomeMap(
-                key: HomeWidgetKeys.map,
-                location: state.location,
-                onFocus: context.read<HomeCubit>().focus,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // The greeting stays pinned; only the content below it scrolls.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.screenHorizontal,
+                AppSpacing.md,
+                AppSpacing.screenHorizontal,
+                AppSpacing.none,
               ),
-              AppSpacing.vGapLg,
-              Text(
-                l10n.kWhereTo,
-                key: HomeWidgetKeys.whereToText,
-                style: context.text.headlineLarge,
+              child: BlocSelector<HomeCubit, HomeState, String>(
+                selector: (state) => state.firstName,
+                builder: (context, firstName) => _Header(firstName: firstName),
               ),
-              AppSpacing.vGapSm,
-              AnimatedHintField(
-                key: HomeWidgetKeys.dropOffField,
-                readOnly: true,
-                hints: [
-                  l10n.kEnterDropOffLocation,
-                  l10n.kDropOffHintAirport,
-                  l10n.kDropOffHintHotel,
-                  l10n.kDropOffHintMeeting,
-                  l10n.kDropOffHintDinner,
-                ],
-                onTap: () => context.push(BookingRequestScreen.routeName),
-              ),
-              for (final place in state.savedPlaces) ...[
-                AppSpacing.vGapSmd,
-                _SavedPlaceTile(place: place),
-              ],
-              if (state.recent.isNotEmpty) AppSpacing.vGapLg,
-              RecentDestinations(
-                places: state.recent,
-                titleKey: HomeWidgetKeys.recentDestinationsText,
-                tileKey: (place) => HomeWidgetKeys.recentDestinationTile(
-                  place.placeId ?? place.label,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.screenHorizontal,
+                  AppSpacing.lg,
+                  AppSpacing.screenHorizontal,
+                  AppSpacing.md + context.bottomInset,
                 ),
-                onTap: (place) => context.push(
-                  BookingRequestScreen.routeName,
-                  extra: BookingRequestArgs(dropOff: place),
+                child: BlocBuilder<HomeCubit, HomeState>(
+                  builder: (context, state) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      HomeMap(
+                        key: HomeWidgetKeys.map,
+                        location: state.location,
+                        address: state.address?.label,
+                        onFocus: context.read<HomeCubit>().focus,
+                      ),
+                      AppSpacing.vGapLg,
+                      Text(
+                        l10n.kWhereTo,
+                        key: HomeWidgetKeys.whereToText,
+                        style: context.text.headlineLarge,
+                      ),
+                      AppSpacing.vGapSm,
+                      AnimatedHintField(
+                        key: HomeWidgetKeys.dropOffField,
+                        readOnly: true,
+                        hints: [
+                          l10n.kEnterDropOffLocation,
+                          l10n.kDropOffHintAirport,
+                          l10n.kDropOffHintHotel,
+                          l10n.kDropOffHintMeeting,
+                          l10n.kDropOffHintDinner,
+                        ],
+                        onTap: () =>
+                            context.push(BookingRequestScreen.routeName),
+                      ),
+                      for (final place in state.savedPlaces) ...[
+                        AppSpacing.vGapSmd,
+                        _SavedPlaceTile(place: place),
+                      ],
+                      if (state.recent.isNotEmpty) AppSpacing.vGapLg,
+                      RecentDestinations(
+                        places: state.recent,
+                        titleKey: HomeWidgetKeys.recentDestinationsText,
+                        tileKey: (place) =>
+                            HomeWidgetKeys.recentDestinationTile(
+                              place.placeId ?? place.label,
+                            ),
+                        onTap: (place) => context.push(
+                          BookingRequestScreen.routeName,
+                          extra: BookingRequestArgs(dropOff: place),
+                        ),
+                        onLongPress: (place) {
+                          final cubit = context.read<HomeCubit>();
+                          confirmRemoveRecentDestination(
+                            context,
+                            onRemove: () => cubit.removeRecent(place),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
-                onLongPress: (place) {
-                  final cubit = context.read<HomeCubit>();
-                  confirmRemoveRecentDestination(
-                    context,
-                    onRemove: () => cubit.removeRecent(place),
-                  );
-                },
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

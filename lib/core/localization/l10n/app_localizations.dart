@@ -583,11 +583,11 @@ abstract class AppLocalizations {
   /// **'Login'**
   String get kLogin;
 
-  /// No description provided for @kTermsOfService.
+  /// No description provided for @kTermsAndConditions.
   ///
   /// In en, this message translates to:
-  /// **'Terms of Service'**
-  String get kTermsOfService;
+  /// **'Terms and Conditions'**
+  String get kTermsAndConditions;
 
   /// No description provided for @kPrivacyPolicy.
   ///
@@ -1480,7 +1480,7 @@ abstract class AppLocalizations {
   /// No description provided for @kEnterDropOffLocation.
   ///
   /// In en, this message translates to:
-  /// **'Enter DropOff Location'**
+  /// **'Enter Drop-off Location'**
   String get kEnterDropOffLocation;
 
   /// No description provided for @kDropOffHintAirport.
@@ -1510,7 +1510,7 @@ abstract class AppLocalizations {
   /// No description provided for @kPickupDropOff.
   ///
   /// In en, this message translates to:
-  /// **'Pickup / Drop Off'**
+  /// **'Pickup / Drop-off'**
   String get kPickupDropOff;
 
   /// No description provided for @kOptionForHourly.
@@ -2556,6 +2556,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The card used for this ride will be charged.'**
   String get kTipUsesRideCard;
+
+  /// Tooltip of the ⓘ on a Choose Ride card; opens the vehicle info dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle details'**
+  String get kVehicleInfo;
+
+  /// Vehicle info: passenger or luggage capacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Max {count}'**
+  String kMaxCount(int count);
+
+  /// Screen-reader label of the passenger capacity icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers'**
+  String get kMaxPassengers;
+
+  /// Screen-reader label of the luggage capacity icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Luggage'**
+  String get kMaxLuggage;
+
+  /// Vehicle info perk from the vehicle's free waiting minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute of free wait time} other{{count} minutes of free wait time}}'**
+  String kFreeWaitMinutes(num count);
+
+  /// Vehicle info perk from the vehicle's minimum hourly booking.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Book hourly from 1 hour} other{Book hourly from {count} hours}}'**
+  String kMinBookingHours(int count);
 }
 
 class _AppLocalizationsDelegate

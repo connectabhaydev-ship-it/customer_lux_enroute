@@ -196,6 +196,7 @@ void main() {
         'vehiclePlateNumber': '8ABC123',
         'avgRating': 3,
       },
+      'ratingByDriver': const {'_id': 'r2', 'rating': 4, 'rater': 'driver'},
       'ratingByUser': const {
         '_id': 'r1',
         'rating': 1,
@@ -226,6 +227,8 @@ void main() {
     });
     expect(booking.fare.amountDue, 0);
     expect(booking.payment.initialCaptureSuccess, isTrue);
+    expect(booking.ratingByDriver?.rating, 4);
+    expect(booking.ratingByUser?.rating, 1);
 
     final trip = TripModel.fromBooking(booking)!;
     expect(trip.amountPaid, 180);

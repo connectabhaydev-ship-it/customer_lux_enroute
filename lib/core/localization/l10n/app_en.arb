@@ -110,7 +110,7 @@
   "kSignInSubtitle": "Sign in to plan your next ride.",
   "kForgotPassword": "Forgot password?",
   "kLogin": "Login",
-  "kTermsOfService": "Terms of Service",
+  "kTermsAndConditions": "Terms and Conditions",
   "kPrivacyPolicy": "Privacy Policy",
   "kCopyright": "Copyright",
   "kHelp": "Help",
@@ -296,12 +296,12 @@
   "kGreetingWithName": "{greeting}, {name}",
   "kNotifications": "Notifications",
   "kWhereTo": "Where to?",
-  "kEnterDropOffLocation": "Enter DropOff Location",
+  "kEnterDropOffLocation": "Enter Drop-off Location",
   "kDropOffHintAirport": "Heading to the airport?",
   "kDropOffHintHotel": "Back to your hotel?",
   "kDropOffHintMeeting": "Off to a business meeting?",
   "kDropOffHintDinner": "Dinner reservation tonight?",
-  "kPickupDropOff": "Pickup / Drop Off",
+  "kPickupDropOff": "Pickup / Drop-off",
   "kOptionForHourly": "Option for Hourly",
   "kEnterPickupLocation": "Enter Pickup Location",
   "kSelectHours": "Select Hours",
@@ -798,5 +798,17 @@
   "kTipUsesRideCard": "The card used for this ride will be charged.",
   "@kTipUsesRideCard": {
     "description": "Retry Tip sheet: shown when no saved card can be listed."
-  }
+  },
+  "kVehicleInfo": "Vehicle details",
+  "@kVehicleInfo": {"description": "Tooltip of the ⓘ on a Choose Ride card; opens the vehicle info dialog."},
+  "kMaxCount": "Max {count}",
+  "@kMaxCount": {"description": "Vehicle info: passenger or luggage capacity.", "placeholders": {"count": {"type": "int"}}},
+  "kMaxPassengers": "Passengers",
+  "@kMaxPassengers": {"description": "Screen-reader label of the passenger capacity icon."},
+  "kMaxLuggage": "Luggage",
+  "@kMaxLuggage": {"description": "Screen-reader label of the luggage capacity icon."},
+  "kFreeWaitMinutes": "{count, plural, =1{1 minute of free wait time} other{{count} minutes of free wait time}}",
+  "@kFreeWaitMinutes": {"description": "Vehicle info perk from the vehicle's free waiting minutes.", "placeholders": {"count": {"type": "num"}}},
+  "kMinBookingHours": "{count, plural, =1{Book hourly from 1 hour} other{Book hourly from {count} hours}}",
+  "@kMinBookingHours": {"description": "Vehicle info perk from the vehicle's minimum hourly booking.", "placeholders": {"count": {"type": "int"}}}
 }

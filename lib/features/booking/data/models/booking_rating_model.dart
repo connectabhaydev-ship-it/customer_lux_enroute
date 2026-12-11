@@ -2,7 +2,9 @@ import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
 import '../../../../core/utils/json_utils.dart';
+import '../../../rating/data/models/ride_rating_model.dart';
 import '../../domain/entities/booking_rating.dart';
+import 'booking_driver_model.dart';
 
 /// JSON mapping for [BookingRating].
 @immutable
@@ -18,7 +20,7 @@ class BookingRatingModel extends BookingRating {
     super.tipStatus,
     super.tipFailureReason,
     super.canRetryTip,
-    super.driverDetails,
+    super.driver,
     super.ratingByUser,
   });
 
@@ -38,8 +40,8 @@ class BookingRatingModel extends BookingRating {
       tipStatus: TipStatus.fromApi(json['transactionStatusForTip'] as String?),
       tipFailureReason: JsonUtils.toText(json['tipFailureReason']),
       canRetryTip: JsonUtils.toBool(json['canRetryTip']),
-      driverDetails: JsonUtils.toMap(json['driverDetails']) ?? const {},
-      ratingByUser: JsonUtils.toMap(json['ratingByUser']) ?? const {},
+      driver: BookingDriverModel.fromJson(json['driverDetails']),
+      ratingByUser: RideRatingModel.fromJson(json['ratingByUser']),
     );
   }
 }

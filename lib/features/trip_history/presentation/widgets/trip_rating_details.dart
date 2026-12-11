@@ -5,14 +5,14 @@ import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
-import '../../domain/entities/trip_rating.dart';
+import '../../../rating/domain/entities/ride_rating.dart';
 
 /// Trip Details' "Your Rating" section: the stars the rider gave the driver,
 /// then the feedback they picked and their comments, if any.
 class TripRatingDetails extends StatelessWidget {
   const TripRatingDetails({required this.rating, super.key});
 
-  final TripRating rating;
+  final RideRating rating;
 
   @override
   Widget build(BuildContext context) {

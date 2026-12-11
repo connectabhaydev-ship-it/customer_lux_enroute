@@ -4,15 +4,15 @@ import '../../../../core/constants/constants.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/services/location_service/geo_point.dart';
 import '../../../../core/utils/json_utils.dart';
+import '../../../booking/data/models/booking_driver_model.dart';
 import '../../../booking/data/models/cancellation_breakdown_model.dart';
 import '../../../booking/data/models/fare_breakdown_item_model.dart';
 import '../../../booking/data/models/fare_details_model.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
 import '../../../booking/domain/entities/booking_live_event.dart';
 import '../../../booking/domain/entities/booking_rating.dart';
+import '../../../rating/data/models/ride_rating_model.dart';
 import '../../domain/entities/trip_entity.dart';
-import 'trip_driver_model.dart';
-import 'trip_rating_model.dart';
 
 /// JSON mapping for [TripEntity] (API and HydratedBloc cache).
 @immutable
@@ -122,7 +122,7 @@ class TripModel extends TripEntity {
     ),
     holdReleased: JsonUtils.toBool(json['holdReleased']),
     createdAt: JsonUtils.toDate(json['createdAt']),
-    driver: TripDriverModel.fromJson(json['driver']),
+    driver: BookingDriverModel.fromJson(json['driver']),
     userRatingId: JsonUtils.toText(json['userRatingId']),
     isRatingSkippedByUser: JsonUtils.toBool(json['isRatingSkippedByUser']),
     tipAmount: JsonUtils.toNum(json['tipAmount']),
@@ -131,7 +131,7 @@ class TripModel extends TripEntity {
     driverArrivedAt: JsonUtils.toDate(json['driverArrivedAt']),
     rideStartedAt: JsonUtils.toDate(json['rideStartedAt']),
     rideEndedAt: JsonUtils.toDate(json['rideEndedAt']),
-    userRating: TripRatingModel.fromJson(json['userRating']),
+    userRating: RideRatingModel.fromJson(json['userRating']),
   );
 
   static GeoPoint? _point(Object? json) =>
@@ -198,7 +198,7 @@ class TripModel extends TripEntity {
       cancellationBreakdown: b.cancellation.breakdown,
       holdReleased: b.cancellation.voidOriginalHold,
       createdAt: b.createdAt ?? b.insertedAt,
-      driver: TripDriverModel.fromJson(b.driverDetails),
+      driver: b.driver,
       userRatingId: b.userRatingId,
       isRatingSkippedByUser: b.isRatingSkippedByUser,
       tipAmount: b.fare.tipForDriver,
@@ -207,7 +207,7 @@ class TripModel extends TripEntity {
       driverArrivedAt: b.driverArrivedAt,
       rideStartedAt: b.rideStartAt,
       rideEndedAt: b.rideEndAt,
-      userRating: TripRatingModel.fromJson(b.ratingByUser),
+      userRating: b.ratingByUser,
     );
   }
 
@@ -245,8 +245,10 @@ class TripModel extends TripEntity {
       'tipStatus': rating.tipStatus?.name,
       'tipFailureReason': rating.tipFailureReason,
       'canRetryTip': rating.canRetryTip,
-      if (rating.driverDetails.isNotEmpty) 'driver': rating.driverDetails,
-      if (rating.ratingByUser.isNotEmpty) 'userRating': rating.ratingByUser,
+      if (rating.driver case final d?)
+        'driver': BookingDriverModel.fromEntity(d).toJson(),
+      if (rating.ratingByUser case final r?)
+        'userRating': RideRatingModel.fromEntity(r).toJson(),
     });
   }
 
@@ -378,7 +380,7 @@ class TripModel extends TripEntity {
     'holdReleased': holdReleased,
     'createdAt': createdAt?.toUtc().toIso8601String(),
     'driver': switch (driver) {
-      final d? => TripDriverModel.fromEntity(d).toJson(),
+      final d? => BookingDriverModel.fromEntity(d).toJson(),
       null => null,
     },
     'userRatingId': userRatingId,
@@ -390,7 +392,7 @@ class TripModel extends TripEntity {
     'rideStartedAt': rideStartedAt?.toUtc().toIso8601String(),
     'rideEndedAt': rideEndedAt?.toUtc().toIso8601String(),
     'userRating': switch (userRating) {
-      final r? => TripRatingModel.fromEntity(r).toJson(),
+      final r? => RideRatingModel.fromEntity(r).toJson(),
       null => null,
     },
   };

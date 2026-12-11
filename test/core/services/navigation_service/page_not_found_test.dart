@@ -68,4 +68,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('/home'), findsOneWidget);
   });
+
+  testWidgets('system back leaves a page with no previous screen', (
+    tester,
+  ) async {
+    final router = await pump(tester, signedIn: true);
+    router.go('/missing');
+    await tester.pumpAndSettle();
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('/home'), findsOneWidget);
+  });
+
+  testWidgets('system back pops a pushed unknown page', (tester) async {
+    final router = await pump(tester, signedIn: true);
+    unawaited(router.push('/missing'));
+    await tester.pumpAndSettle();
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byKey(CommonWidgetKeys.pageNotFoundPage), findsNothing);
+    expect(find.text('/home'), findsOneWidget);
+  });
 }

@@ -54,6 +54,7 @@ class AppMapMarker {
     required this.point,
     required this.type,
     this.label,
+    this.detail,
     this.rotation,
     this.motion = AppMapMarkerMotion.snap,
   });
@@ -63,6 +64,11 @@ class AppMapMarker {
 
   /// Small chip shown above the marker, always open; none when null.
   final String? label;
+
+  /// Second line of the [label] chip (e.g. the address), up to
+  /// [AppConstants.mapLabelAddressMaxLines] lines;
+  /// ignored without a [label].
+  final String? detail;
 
   /// Degrees clockwise from north (e.g. a car's heading); the marker lies
   /// flat on the map and turns with it. Null keeps the last rotation shown
@@ -77,11 +83,12 @@ class AppMapMarker {
       other.point == point &&
       other.type == type &&
       other.label == label &&
+      other.detail == detail &&
       other.rotation == rotation &&
       other.motion == motion;
 
   @override
-  int get hashCode => Object.hash(point, type, label, rotation, motion);
+  int get hashCode => Object.hash(point, type, label, detail, rotation, motion);
 }
 
 /// Where a marker is drawn and how it is turned.
@@ -262,7 +269,8 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   /// Label chips drawn so far, by [_labelKey]; redrawn on a theme change.
   final _labels = ValueNotifier<Map<String, BitmapDescriptor>>(const {});
 
-  static String _labelKey(AppMapMarker m) => '${m.type.name}|${m.label}';
+  static String _labelKey(AppMapMarker m) =>
+      '${m.type.name}|${m.label}|${m.detail}';
 
   /// How far above its point a marker's image reaches.
   static double _markerTop(AppMapMarkerType type) => switch (type) {
@@ -284,8 +292,24 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
     unawaited(_drawLabels());
   }
 
-  TextStyle? get _labelStyle =>
-      context.text.labelSmall?.copyWith(color: context.colors.onSurface);
+  /// Chip caption: semi-bold, in the text colour.
+  TextStyle? get _labelStyle => context.text.labelSmall?.copyWith(
+    color: context.colors.onSurface,
+    fontWeight: AppFonts.semiBold,
+  );
+
+  /// Chip address: softer than the caption.
+  TextStyle? get _detailStyle =>
+      context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant);
+
+  /// Chip border: black for the drop-off, the yellow accent otherwise.
+  static Color _labelBorder(AppMapMarkerType type, ColorScheme colors) =>
+      switch (type) {
+        AppMapMarkerType.dropOff => colors.primary,
+        AppMapMarkerType.pickup ||
+        AppMapMarkerType.location ||
+        AppMapMarkerType.driver => colors.tertiary,
+      };
 
   /// How far the widest / tallest chip pokes past the bounds padding.
   EdgeInsets _measureLabelRoom() {
@@ -299,6 +323,8 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
       final size = MapLabelBitmap.measure(
         text: label,
         style: style,
+        detail: m.detail,
+        detailStyle: _detailStyle,
         bottomInset: _markerTop(m.type) + AppSpacing.xs,
         textScaler: textScaler,
       );
@@ -325,7 +351,10 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
       final icon = await MapLabelBitmap.render(
         text: label,
         style: style,
+        detail: m.detail,
+        detailStyle: _detailStyle,
         background: colors.surface,
+        border: _labelBorder(m.type, colors),
         shadow: colors.shadow,
         bottomInset: _markerTop(m.type) + AppSpacing.xs,
         pixelRatio: pixelRatio,
@@ -487,35 +516,33 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
     }
   }
 
-  /// One place centres at street zoom (bounds of a single place would zoom
-  /// in all the way); more places fit their bounds.
+  /// One place, or places side by side (the car at the pickup), centres at
+  /// street zoom (such small bounds would zoom in all the way); places
+  /// further apart fit their bounds.
   Future<void> _moveToContent({required bool animate}) async {
     final controller = _controller;
     final points = AppMap.fitPoints(widget.markers, widget.route);
     if (controller == null || points.isEmpty) return;
     final move = animate ? controller.animateCamera : controller.moveCamera;
-    if (points.toSet().length == 1) {
+    final lats = points.map((p) => p.latitude);
+    final lngs = points.map((p) => p.longitude);
+    final southwest = GeoPoint(lats.reduce(math.min), lngs.reduce(math.min));
+    final northeast = GeoPoint(lats.reduce(math.max), lngs.reduce(math.max));
+    if (GeoUtils.distance(southwest, northeast) <
+        AppConstants.mapMinFitMeters) {
       await move(
         CameraUpdate.newLatLngZoom(
-          _latLng(points.first),
+          _latLng(GeoUtils.lerp(southwest, northeast, 0.5)),
           AppConstants.mapStreetZoom,
         ),
       );
       return;
     }
-    final lats = points.map((p) => p.latitude);
-    final lngs = points.map((p) => p.longitude);
     await move(
       CameraUpdate.newLatLngBounds(
         LatLngBounds(
-          southwest: LatLng(
-            lats.reduce((a, b) => a < b ? a : b),
-            lngs.reduce((a, b) => a < b ? a : b),
-          ),
-          northeast: LatLng(
-            lats.reduce((a, b) => a > b ? a : b),
-            lngs.reduce((a, b) => a > b ? a : b),
-          ),
+          southwest: _latLng(southwest),
+          northeast: _latLng(northeast),
         ),
         _fitPadding,
       ),

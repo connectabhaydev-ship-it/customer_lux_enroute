@@ -156,25 +156,17 @@ void main() {
       });
     }
 
-    for (final (hours, type) in [
-      (null, 'Pickup / Drop Off'),
-      (1, 'Hourly · 1 hour'),
-      (3, 'Hourly · 3 hours'),
+    for (final (hours, type, place) in [
+      (null, 'Sedan · Pickup / Drop Off', 'Drop-off a'),
+      (1, 'Sedan · Hourly · 1 hour', 'Pickup address'),
+      (3, 'Sedan · Hourly · 3 hours', 'Pickup address'),
     ]) {
-      testWidgets('booking type and its addresses: $type', (tester) async {
+      testWidgets('booking type and where it goes: $type', (tester) async {
         await pump(tester, [trip('a', TripStatus.onTrip, hours: hours)]);
-        Finder inside(Key key, String text) =>
-            find.descendant(of: find.byKey(key), matching: find.text(text));
-        final route = DashboardWidgetKeys.onTripRoute('a');
-        expect(
-          inside(DashboardWidgetKeys.onTripBookingType('a'), type),
-          findsOneWidget,
-        );
-        expect(inside(route, 'Pickup address'), findsOneWidget);
-        expect(
-          inside(route, 'Drop-off a'),
-          hours == null ? findsOneWidget : findsNothing,
-        );
+        String textOf(Key key) => tester.widget<Text>(find.byKey(key)).data!;
+        expect(textOf(DashboardWidgetKeys.onTripBookingType('a')), type);
+        // Drop-off, or pickup for hourly rides.
+        expect(textOf(DashboardWidgetKeys.onTripRoute('a')), place);
       });
     }
 

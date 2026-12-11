@@ -98,11 +98,13 @@ class AppDetailRow extends StatelessWidget {
     String value,
     TextStyle? style,
   ) {
+    var effective = DefaultTextStyle.of(context).style.merge(style);
+    // `Text` applies the system's bold text by itself; a painter doesn't.
+    if (MediaQuery.boldTextOf(context)) {
+      effective = effective.copyWith(fontWeight: FontWeight.bold);
+    }
     final painter = TextPainter(
-      text: TextSpan(
-        text: value,
-        style: DefaultTextStyle.of(context).style.merge(style),
-      ),
+      text: TextSpan(text: value, style: effective),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
       locale: Localizations.maybeLocaleOf(context),

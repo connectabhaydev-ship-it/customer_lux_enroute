@@ -10,11 +10,15 @@ Future<void> _pump(
   required String label,
   required String value,
   double textScale = 1,
+  bool boldText = false,
 }) => tester.pumpWidget(
   MaterialApp(
     theme: AppLightTheme.theme,
     home: MediaQuery(
-      data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+      data: MediaQueryData(
+        textScaler: TextScaler.linear(textScale),
+        boldText: boldText,
+      ),
       child: Scaffold(
         body: Center(
           child: SizedBox(
@@ -52,5 +56,35 @@ void main() {
       tester.getSize(find.text(value)).width,
       lessThanOrEqualTo(_rowWidth * AppSizes.detailRowValueMinFraction),
     );
+  });
+
+  testWidgets('a long value wraps and leaves the short label on one line', (
+    tester,
+  ) async {
+    for (final (scale, bold) in [(1.0, false), (1.5, false), (1.5, true)]) {
+      await _pump(
+        tester,
+        label: 'Pickup',
+        value: 'PM',
+        textScale: scale,
+        boldText: bold,
+      );
+      final oneLine = tester.getSize(find.text('Pickup')).height;
+
+      final value = 'Long value ' * 12;
+      await _pump(
+        tester,
+        label: 'Pickup',
+        value: value,
+        textScale: scale,
+        boldText: bold,
+      );
+      expect(tester.takeException(), isNull);
+      expect(tester.getSize(find.text('Pickup')).height, oneLine);
+      expect(
+        tester.getSize(find.text(value)).width,
+        greaterThan(_rowWidth * AppSizes.detailRowValueMinFraction),
+      );
+    }
   });
 }

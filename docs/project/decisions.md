@@ -2,6 +2,24 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-12 — Map marker chips show the address
+`AppMapMarker.detail` adds the address under the caption on every map (speech bubble with an arrow; border yellow, black for drop-off; lines from `AppConstants.mapLabelAddressMaxLines`); Home reverse-geocodes the current position via `BaseMapsService.addressAt`. `mapLabelMaxWidth` 160 → 150. Driver app: driver-fixes.md #24.
+
+## 2026-12-12 — `driverDetails` and the ratings are typed on the booking
+`TripDriver` / `TripDriverModel` moved to the booking feature as `BookingDriver` / `BookingDriverModel`. `BookingEntity.driver` and `BookingRating.driver` use it instead of a raw map (null until a driver is assigned), and `TripEntity.driver` takes it as is. Likewise `TripRating` / `TripRatingModel` moved to the rating feature as `RideRating` / `RideRatingModel`, used for `ratingByUser` and `ratingByDriver` (null until rated; the latter is still never shown to the rider). The cached JSON is unchanged.
+
+## 2026-12-11 — PDFs iOS refuses open in the web viewer
+iOS in Lockdown Mode refuses every PDF in a WebView (WebKit error 102), so Terms/Privacy showed Retry forever. `AppWebViewScreen` now reloads such a PDF in `DocumentViewerEndpoints`, as Android does; other iPhones still load it directly. Done in both apps.
+
+## 2026-12-11 — Static pages get their URL from the API
+`features/static_pages` calls `GET /api/webview?status=` and opens the returned `url` (developer request; replaces loading the `/:status` redirect). The URL is cached per page and checked on every open, since a new file means new terms. A `url` without a scheme gets `https://`; an empty `data` shows the error with Retry. The pages are PDFs, which Android's WebView can't show, so there they open in Google's web viewer (`DocumentViewerEndpoints`, public files only); iOS loads them directly. A PDF package would avoid the third party but needs approval. Follow-up: mirror to the driver app.
+
+## 2026-12-11 — Refreshed push tokens are sent; tapped pushes update screens
+`FcmNotificationService` sends a refreshed FCM token with `PUT /api/users {deviceToken}` while signed in (login sends it otherwise); before, pushes could stop until the next login. Tapped pushes are also published on `pushes`, once each. From `customer-fixes.md` #28.
+
+## 2026-12-11 — Buttons may grow with larger text
+`AppSizes.buttonHeight` (52) is now a minimum: from about 1.7× text the label was cut off. At normal text sizes nothing changes. From `customer-fixes.md` #40; the driver app already has it.
+
 ## 2026-12-11 — Chat messages are capped at 1000 characters, rating feedback at 500
 The composer had the common 200 limit, too short for a message (developer request; the API doc gives no limit, the developer confirmed the backend accepts both). It uses `AppConstants.chatMessageMaxLength`, with no counter so the pill keeps its height (`CustomFormField(showCounter: false)`). Rating feedback matches the booking note: 500 with a counter (`AppConstants.ratingFeedbackMaxLength`). Driver app: `driver-fixes.md` #22.
 
@@ -644,3 +662,9 @@ A tip is at most $500 (`AppConstants.maxTipAmount`), checked by `AppValidators.t
 
 ## 2026-12-11 — Saved cards are stored (secure storage)
 Replaces "cards are not cached" (2026-12-02, 2026-12-03). `CardRepository` keeps the list from `GET /api/card` in secure storage (`CardLocalDataSource`, key `payment_cards`, tied to the user id, cleared on logout): masked numbers only, never the full number or CVC. Payment, Ride Summary and Retry Tip read it; the API is called only when nothing is stored or on pull to refresh (new on Payment). Add, set default and delete update the stored list. A card changed on another device shows after a pull to refresh. The list is also held in memory (read at dashboard start with `CardUseCase.warmUp`, no API call; forgotten on logout), so these screens open without a skeleton; it shows only on the very first load.
+
+## 2026-12-12 — Profile legal/help rows
+Profile lists Disclaimer, Terms and Conditions, Privacy Policy, Refund Policy, Copyright and Help (same set as the driver Settings menu), each opening `StaticPageScreen`. Icons drawn for this app at the developer's request (20px, #292D32 two-tone, like the existing tile icons).
+
+## 2026-12-12 — Menu icon size
+Profile menu icons render at `AppSizes.menuIcon` (26) inside the 48 dp card, so they fill more of it. Driver app: driver-fixes.md #23.

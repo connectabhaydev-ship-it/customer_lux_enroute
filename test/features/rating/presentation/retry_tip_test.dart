@@ -4,6 +4,7 @@ import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
+import 'package:customer_lux_enroute/features/booking/data/models/booking_driver_model.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_fare.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_payment.dart';
@@ -12,6 +13,7 @@ import 'package:customer_lux_enroute/features/profile/domain/entities/payment_me
 import 'package:customer_lux_enroute/features/profile/domain/use_cases/card_use_case.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/payment_methods/payment_methods_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/widgets/payment_card_picker.dart';
+import 'package:customer_lux_enroute/features/rating/data/models/ride_rating_model.dart';
 import 'package:customer_lux_enroute/features/rating/domain/entities/rate_driver_params.dart';
 import 'package:customer_lux_enroute/features/rating/domain/entities/rating_question.dart';
 import 'package:customer_lux_enroute/features/rating/domain/entities/retry_tip_params.dart';
@@ -61,7 +63,7 @@ BookingEntity _booking(TipStatus tip, {bool canRetry = false, String? why}) =>
       id: 'b1',
       status: BookingStatus.completed,
       scheduledAt: DateTime(2026, 10, 13, 9),
-      driverDetails: const {'driverId': 'd1', 'fullName': 'Test Driver'},
+      driver: const BookingDriverModel(id: 'd1', fullName: 'Test Driver'),
       fare: const BookingFare(
         payableAmount: 180,
         totalPayableAmount: 180,
@@ -86,7 +88,7 @@ BookingRating _result(TipStatus tip, {String? why}) => BookingRating(
   tipStatus: tip,
   tipFailureReason: why,
   canRetryTip: tip == TipStatus.failure,
-  ratingByUser: const {'_id': 'r1', 'rating': 5},
+  ratingByUser: const RideRatingModel(id: 'r1', rating: 5),
 );
 
 void main() {

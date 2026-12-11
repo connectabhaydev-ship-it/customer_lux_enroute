@@ -4,6 +4,8 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import '../../../../core/services/location_service/base_location_service.dart';
 import '../../../../core/services/location_service/geo_point.dart';
+import '../../../../core/services/logger_service/logger_service.dart';
+import '../../../../core/services/maps_service/base_maps_service.dart';
 import '../../../../core/services/maps_service/place_address.dart';
 import '../../../auth/domain/use_cases/auth_use_case.dart';
 import '../../../booking/domain/use_cases/booking_use_case.dart';
@@ -18,9 +20,11 @@ class HomeCubit extends HydratedCubit<HomeState> {
     required AuthUseCase authUseCase,
     required BaseLocationService locationService,
     required BookingUseCase bookingUseCase,
+    required BaseMapsService mapsService,
     HomeState? initialState,
   }) : _location = locationService,
        _bookings = bookingUseCase,
+       _maps = mapsService,
        super(initialState ?? const HomeState()) {
     // The name comes from the session, never from the cache.
     emit(state.copyWith(firstName: _firstName(authUseCase)));
@@ -31,6 +35,7 @@ class HomeCubit extends HydratedCubit<HomeState> {
 
   final BaseLocationService _location;
   final BookingUseCase _bookings;
+  final BaseMapsService _maps;
   late final StreamSubscription<List<PlaceAddress>> _recentChanges;
 
   /// Reads the stored recent destinations (the tab's first open).
@@ -50,11 +55,30 @@ class HomeCubit extends HydratedCubit<HomeState> {
     if (state.location == null) await focus();
   }
 
-  /// The map's focus button: reads the position again and moves the pin.
+  /// The map's focus button: reads the position again and moves the pin,
+  /// then looks up its address for the pin's label (kept on failure).
   Future<GeoPoint?> focus() async {
     final point = await _location.currentLocation();
-    if (point != null && !isClosed) emit(state.copyWith(location: point));
+    if (point == null || isClosed) return point;
+    emit(state.copyWith(location: point));
+    unawaited(_lookUpAddress(point));
     return point;
+  }
+
+  Future<void> _lookUpAddress(GeoPoint point) async {
+    try {
+      final address = await _maps.addressAt(point);
+      if (address != null && !isClosed && state.location == point) {
+        emit(state.copyWith(address: address));
+      }
+    } on Object catch (e, s) {
+      AppLogger.warning(
+        'Address lookup failed',
+        tag: 'Home',
+        error: e,
+        stackTrace: s,
+      );
+    }
   }
 
   static String _firstName(AuthUseCase authUseCase) {

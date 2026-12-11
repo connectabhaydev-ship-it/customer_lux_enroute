@@ -10,8 +10,7 @@ Static web pages (Terms, Privacy …) open inside the app, and chat photos open 
 - Out: store link and `tel:` (they stay external), payment checkout (no hosted-checkout API), and entry points for pages no design shows yet.
 
 ## API
-- `GET /api/webview/:status` (public). It **redirects (302)** to the page, so the WebView loads `baseUrl + path` directly. There's no data layer and no fetch. `status`: `termsNConditions`, `privacyPolicy`, `copyRight`, `help`, `refundPolicy`, `disclaimer`. A new `ApiEndpoints.staticPage(status)`.
-- `GET /api/webview` (the list) isn't needed, because the redirect path already resolves each page.
+- Since 2026-12-11: `GET /api/webview?status=` (public) → `data[] { webviewId, status, url, docType }`; the app opens `url` (`features/static_pages`, see `decisions.md`). The `/:status` redirect is no longer used.
 
 ## Structure
 - `core/enums/static_page.dart`: `StaticPage` enum (`apiValue`, plus a `title(l10n)` extension).

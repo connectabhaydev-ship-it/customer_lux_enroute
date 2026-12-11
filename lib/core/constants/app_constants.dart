@@ -31,6 +31,9 @@ abstract final class AppConstants {
   /// details and other screens show it in full).
   static const int addressPreviewMaxLines = 2;
 
+  /// Lines the address under a map marker's label may take (1 or 2).
+  static const int mapLabelAddressMaxLines = 2;
+
   /// Sent as `deviceToken` (required at sign-up) when there is no FCM token:
   /// no Firebase config for the flavor, or the token couldn't be fetched.
   static const String placeholderDeviceToken = 'pending-fcm-token';
@@ -69,6 +72,10 @@ abstract final class AppConstants {
   // Maps
   /// Camera zoom for a single place (street level).
   static const double mapStreetZoom = 16;
+
+  /// Map content spanning less than this (metres) is shown at
+  /// [mapStreetZoom] instead of zooming in to fit it.
+  static const double mapMinFitMeters = 100;
 
   /// Where a map opens when the location is unknown (Manhattan).
   static const GeoPoint defaultMapCenter = GeoPoint(40.7580, -73.9855);

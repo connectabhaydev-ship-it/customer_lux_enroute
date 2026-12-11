@@ -370,7 +370,8 @@ void main() {
     expect(b.rider?.id, 'u1');
     expect(b.rider?.firstName, 'Test User');
     expect(b.rider?.profilePicUrl, 'https://example.com/p.jpg');
-    expect(b.driverDetails, isEmpty);
+    expect(b.driver, isNull);
+    expect((b.ratingByDriver, b.ratingByUser), (null, null));
     expect(b.conversationId, '.u1');
     expect(b.unreadChatCount, 3);
     expect(b.driverReleaseHistory.single['driverId'], 'd1');

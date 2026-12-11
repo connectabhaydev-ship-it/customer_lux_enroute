@@ -27,6 +27,7 @@ void main() {
       authUseCase: AuthUseCase(RecordingAuthRepository()),
       locationService: FakeLocationService(),
       bookingUseCase: bookings,
+      mapsService: FakeMapsService(),
     );
     await cubit.loadRecent();
     expect(cubit.state.recent, isEmpty);

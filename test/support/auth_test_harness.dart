@@ -284,6 +284,7 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
         authUseCase: useCase,
         locationService: getIt(),
         bookingUseCase: BookingUseCase(FakeBookingRepository()),
+        mapsService: getIt(),
       ),
     )
     ..registerFactory(

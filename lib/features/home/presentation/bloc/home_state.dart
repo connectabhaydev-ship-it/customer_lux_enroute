@@ -11,6 +11,7 @@ class HomeState extends Equatable {
     this.firstName = '',
     this.savedPlaces = const [],
     this.location,
+    this.address,
     this.recent = const [],
   });
 
@@ -21,6 +22,9 @@ class HomeState extends Equatable {
   /// The customer's position on the map; null until found. Not cached.
   final GeoPoint? location;
 
+  /// Address of [location] (reverse-geocoded); null until found. Not cached.
+  final PlaceAddress? address;
+
   /// Recent destinations, newest first. Stored by the booking feature, so
   /// not cached here.
   final List<PlaceAddress> recent;
@@ -29,14 +33,22 @@ class HomeState extends Equatable {
     String? firstName,
     List<SavedPlaceEntity>? savedPlaces,
     GeoPoint? location,
+    PlaceAddress? address,
     List<PlaceAddress>? recent,
   }) => HomeState(
     firstName: firstName ?? this.firstName,
     savedPlaces: savedPlaces ?? this.savedPlaces,
     location: location ?? this.location,
+    address: address ?? this.address,
     recent: recent ?? this.recent,
   );
 
   @override
-  List<Object?> get props => [firstName, savedPlaces, location, recent];
+  List<Object?> get props => [
+    firstName,
+    savedPlaces,
+    location,
+    address,
+    recent,
+  ];
 }

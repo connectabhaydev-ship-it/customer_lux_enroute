@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,35 +21,39 @@ class ImageViewerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: CommonWidgetKeys.imageViewerPage,
-      backgroundColor: context.colors.scrim,
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: InteractiveViewer(
-                key: CommonWidgetKeys.imageViewerImage,
-                maxScale: AppSizes.imageViewerMaxScale,
-                child: Center(
-                  child: UniversalImage(
-                    path: args.path,
-                    sourceType: args.sourceType,
-                    fit: BoxFit.contain,
-                    semanticLabel: args.semanticLabel,
+    // Light system bar icons over the dark background.
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppSystemUi.light,
+      child: Scaffold(
+        key: CommonWidgetKeys.imageViewerPage,
+        backgroundColor: context.colors.scrim,
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: InteractiveViewer(
+                  key: CommonWidgetKeys.imageViewerImage,
+                  maxScale: AppSizes.imageViewerMaxScale,
+                  child: Center(
+                    child: UniversalImage(
+                      path: args.path,
+                      sourceType: args.sourceType,
+                      fit: BoxFit.contain,
+                      semanticLabel: args.semanticLabel,
+                    ),
                   ),
                 ),
               ),
-            ),
-            PositionedDirectional(
-              top: AppSpacing.md,
-              end: AppSpacing.screenHorizontal,
-              child: AppCircleButton.close(
-                key: CommonWidgetKeys.imageViewerCloseButton,
-                onTap: () => context.pop(),
+              PositionedDirectional(
+                top: AppSpacing.md,
+                end: AppSpacing.screenHorizontal,
+                child: AppCircleButton.close(
+                  key: CommonWidgetKeys.imageViewerCloseButton,
+                  onTap: () => context.pop(),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
