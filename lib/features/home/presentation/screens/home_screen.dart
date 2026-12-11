@@ -185,7 +185,8 @@ class _SavedPlaceTile extends StatelessWidget {
       subtitle: place.address,
       minHeight: AppSizes.listTileHeightLg,
       pressedScale: PressableContainer.noScale,
-      // TODO(booking): start a booking to this place once Booking exists.
+      // TODO(places): push BookingRequestScreen with
+      // BookingRequestArgs(dropOff: …) once the places API gives coordinates.
       onTap: () {},
     );
   }

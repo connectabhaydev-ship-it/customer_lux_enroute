@@ -56,9 +56,7 @@ abstract final class ProfileWidgetKeys {
   );
 
   /// "Terms and Conditions" row | ProfileMenuTile | tap | added 2026-12-12
-  static const termsTile = ValueKey<String>(
-    'profile_profile_termsTile',
-  );
+  static const termsTile = ValueKey<String>('profile_profile_termsTile');
 
   /// "Privacy Policy" row | ProfileMenuTile | tap | added 2026-12-12
   static const privacyPolicyTile = ValueKey<String>(
@@ -76,9 +74,7 @@ abstract final class ProfileWidgetKeys {
   );
 
   /// "Help" row | ProfileMenuTile | tap | added 2026-12-12
-  static const helpTile = ValueKey<String>(
-    'profile_profile_helpTile',
-  );
+  static const helpTile = ValueKey<String>('profile_profile_helpTile');
 
   /// "Delete Account" row | ProfileMenuTile | tap | added 2026-12-01
   static const deleteAccountTile = ValueKey<String>(

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/utils/utils.dart';
@@ -184,19 +185,30 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             FieldTitle(l10n.kCardNumber),
-            CustomFormField(
-              key: ProfileWidgetKeys.cardDetailsNumberField,
-              controller: _number,
-              focusNode: _numberFocus,
-              nextFocusNode: _holderNameFocus,
-              hintText: l10n.kCardNumberHint,
-              keyboardType: TextInputType.number,
-              autofillHints: const [AutofillHints.creditCardNumber],
-              inputFormatters: const [_numberFormatter],
-              validator: _adding ? AppValidators.cardNumber : null,
-              enabled: _adding,
-              // TODO(icon): card network logos (visa, mastercard, amex …) as
-              // the suffix, picked by CardUtils.detect(_number.text).id.
+            // Network logo follows the typed number.
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: _number,
+              builder: (context, value, _) {
+                final network = CardUtils.detect(value.text);
+                final logo = network == null
+                    ? null
+                    : CardScheme.fromName(network.id).logoPath;
+                return CustomFormField(
+                  key: ProfileWidgetKeys.cardDetailsNumberField,
+                  controller: _number,
+                  focusNode: _numberFocus,
+                  nextFocusNode: _holderNameFocus,
+                  hintText: l10n.kCardNumberHint,
+                  keyboardType: TextInputType.number,
+                  autofillHints: const [AutofillHints.creditCardNumber],
+                  inputFormatters: const [_numberFormatter],
+                  validator: _adding ? AppValidators.cardNumber : null,
+                  enabled: _adding,
+                  suffixIcon: logo == null
+                      ? null
+                      : FieldIcon.trailing(logo, tint: false),
+                );
+              },
             ),
             AppSpacing.vGapMd,
             FieldTitle(l10n.kCardHolderName),

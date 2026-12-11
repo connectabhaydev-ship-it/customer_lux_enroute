@@ -210,20 +210,15 @@ class _VehicleCard extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            // TODO(icon): car image placeholder when the vehicle has none.
-            if (imageUrl != null)
-              Positioned.fill(
-                child: Align(
-                  alignment: AlignmentDirectional.bottomEnd,
-                  child: FractionallySizedBox(
-                    widthFactor: AppSizes.vehicleCardImageWidthFactor,
-                    child: UniversalImage.network(
-                      imageUrl,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
+            Positioned.fill(
+              child: Align(
+                alignment: AlignmentDirectional.bottomEnd,
+                child: FractionallySizedBox(
+                  widthFactor: AppSizes.vehicleCardImageWidthFactor,
+                  child: VehicleImage(imageUrl),
                 ),
               ),
+            ),
             Padding(
               padding: AppSpacing.card,
               child: Column(
@@ -276,8 +271,7 @@ class _VehicleCard extends StatelessWidget {
               child: PressableContainer(
                 key: BookingWidgetKeys.vehicleInfoButton(option.id),
                 tooltip: context.l10n.kVehicleInfo,
-                onTap: () =>
-                    unawaited(VehicleInfoDialog.show(context, option)),
+                onTap: () => unawaited(VehicleInfoDialog.show(context, option)),
                 child: UniversalImage(
                   path: Assets.svgs.info.path,
                   width: AppSizes.iconSm,

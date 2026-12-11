@@ -40,13 +40,12 @@ extension CardSchemeX on CardScheme {
     CardScheme.other => l10n.kCardSchemeOther,
   };
 
-  /// Network logo asset; the generic card image when there is no logo for
-  /// this network (amex, discover, other).
+  /// Network logo asset; the generic card image for [CardScheme.other].
   String get logoPath => switch (this) {
     CardScheme.visa => Assets.images.visaCard.path,
     CardScheme.mastercard => Assets.images.masterCard.path,
-    CardScheme.amex ||
-    CardScheme.discover ||
+    CardScheme.amex => Assets.svgs.amexCard.path,
+    CardScheme.discover => Assets.svgs.discoverCard.path,
     CardScheme.other => Assets.svgs.card.path,
   };
 }
