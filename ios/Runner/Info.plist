@@ -4,6 +4,19 @@
 <dict>
 	<key>GMSApiKey</key>
 	<string>$(GOOGLE_MAPS_API_KEY_IOS)</string>
+	<key>GIDClientID</key>
+	<string>$(GOOGLE_IOS_CLIENT_ID)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(GOOGLE_IOS_REVERSED_CLIENT_ID)</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera is used to take a photo, such as your profile picture.</string>
 	<key>NSMicrophoneUsageDescription</key>

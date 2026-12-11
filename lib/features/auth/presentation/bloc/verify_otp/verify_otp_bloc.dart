@@ -6,6 +6,7 @@ import '../../../../../core/enums/enums.dart';
 import '../../../../../core/network/network.dart';
 import '../../../domain/entities/resend_otp_param.dart';
 import '../../../domain/entities/sign_up_param.dart';
+import '../../../domain/entities/social_login_param.dart';
 import '../../../domain/entities/verify_otp_param.dart';
 import '../../../domain/use_cases/auth_use_case.dart';
 
@@ -47,6 +48,21 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpState> {
         return null;
       }, (t) => t);
       if (token == null) return;
+    }
+    final social = event.socialLogin;
+    if (event.purpose == OtpPurpose.signUp && social != null) {
+      // Social sign-up: log in again with the verified mobile.
+      emit(state.copyWith(otpToken: token));
+      final result = await _authUseCase.socialLogin(
+        social.withMobile(event.mobile, token),
+      );
+      result.fold(
+        (e) => _fail(e, emit),
+        (session) => session == null
+            ? _fail(const DataFormatException(), emit)
+            : emit(state.copyWith(apiStatus: ApiStatus.success)),
+      );
+      return;
     }
     final signUp = event.signUp;
     if (event.purpose != OtpPurpose.signUp || signUp == null) {

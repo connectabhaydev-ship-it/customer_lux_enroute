@@ -12,6 +12,8 @@ import 'package:customer_lux_enroute/features/auth/presentation/bloc/login/login
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/logout/logout_cubit.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/reset_password/reset_password_bloc.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/sign_up/sign_up_bloc.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/bloc/social_phone/social_phone_cubit.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/bloc/social_sign_in/social_sign_in_cubit.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/verify_otp/verify_otp_bloc.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/booking_request_cubit.dart';
@@ -255,6 +257,8 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     ..registerFactory(() => VerifyOtpBloc(authUseCase: useCase))
     ..registerFactory(() => ForgotPasswordBloc(authUseCase: useCase))
     ..registerFactory(() => ResetPasswordBloc(authUseCase: useCase))
+    ..registerFactory(() => SocialSignInCubit(authUseCase: useCase))
+    ..registerFactory(() => SocialPhoneCubit(authUseCase: useCase))
     ..registerFactory(() => LogoutCubit(authUseCase: useCase))
     ..registerFactory(
       () => ProfileCubit(

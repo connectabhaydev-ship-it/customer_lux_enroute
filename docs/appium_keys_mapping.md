@@ -2,7 +2,7 @@
 
 Generated 2026-12-12 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**371 keys** · 36 of them are key builders that end with an id (shown as `<id>`).
+**374 keys** · 36 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,9 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-12 | added | `auth_socialPhone_page` | Auth | Social phone | Page root | `Scaffold` | wait | `AuthWidgetKeys.socialPhonePage` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
+| 2026-12-12 | added | `auth_socialPhone_phoneField` | Auth | Social phone | Phone number | `PhoneField` | type | `AuthWidgetKeys.socialPhonePhoneField` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
+| 2026-12-12 | added | `auth_socialPhone_sendButton` | Auth | Social phone | "Send Verification Code" | `AppButton` | tap | `AuthWidgetKeys.socialPhoneSendButton` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
 | 2026-12-12 | added | `booking_chooseVehicle_vehicleInfoButton_<id>` | Booking | Choose vehicle | ⓘ on a vehicle card by vehicle id (opens the info dialog) | `PressableContainer` | tap | `BookingWidgetKeys.vehicleInfoButton(String id)` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
 | 2026-12-12 | added | `booking_vehicleInfo_dialog` | Booking | Vehicle info dialog | Dialog root | `VehicleInfoDialog` | wait | `BookingWidgetKeys.vehicleInfoDialog` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-12 | added | `booking_vehicleInfo_closeButton` | Booking | Vehicle info dialog | Close ✕ | `AppCircleButton (AppDialogFrame)` | tap | `BookingWidgetKeys.vehicleInfoCloseButton` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
@@ -645,6 +648,16 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Confirm password | `PasswordField.confirm` | type | `auth_resetPassword_confirmField` | `AuthWidgetKeys.resetPasswordConfirmField` |
 | Confirm password show / hide toggle | `PressableContainer` | tap | `auth_resetPassword_confirmToggle` | `AuthWidgetKeys.resetPasswordConfirmToggle` |
 | "Reset Password" | `AppButton` | tap | `auth_resetPassword_resetButton` | `AuthWidgetKeys.resetPasswordButton` |
+
+### Social phone
+
+`lib/features/auth/presentation/screens/social_phone_screen.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Page root | `Scaffold` | wait | `auth_socialPhone_page` | `AuthWidgetKeys.socialPhonePage` |
+| Phone number | `PhoneField` | type | `auth_socialPhone_phoneField` | `AuthWidgetKeys.socialPhonePhoneField` |
+| "Send Verification Code" | `AppButton` | tap | `auth_socialPhone_sendButton` | `AuthWidgetKeys.socialPhoneSendButton` |
 
 ## Booking
 

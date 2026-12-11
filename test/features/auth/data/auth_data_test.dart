@@ -55,6 +55,17 @@ class _FakeAppInfo implements BaseAppInfoService {
   String? get androidCertSha1 => null;
 }
 
+class _FakeSocialAuth implements BaseSocialAuthService {
+  @override
+  bool isConfigured(SocialProvider provider) => true;
+
+  @override
+  Future<SocialAccount?> signIn(SocialProvider provider) async => null;
+
+  @override
+  Future<void> signOut() async {}
+}
+
 class _FakeRemote implements AuthRemoteDataSource {
   Exception? error;
 
@@ -160,7 +171,11 @@ void main() {
   test('repository: login starts the session; errors become Left', () async {
     final auth = service(FakeHttpAdapter.fixed(200, {}));
     final remote = _FakeRemote();
-    final repo = AuthRepositoryImpl(remote: remote, authService: auth);
+    final repo = AuthRepositoryImpl(
+      remote: remote,
+      authService: auth,
+      socialAuth: _FakeSocialAuth(),
+    );
     const params = LoginParams(email: 'a@b.co', password: 'x');
 
     expect((await repo.login(params)).isRight(), isTrue);
@@ -450,7 +465,11 @@ void main() {
       final auth = service(FakeHttpAdapter.fixed(200, {}));
       final remote = _FakeRemote()
         ..error = const UnAuthorizedException('Token expired');
-      final repo = AuthRepositoryImpl(remote: remote, authService: auth);
+      final repo = AuthRepositoryImpl(
+        remote: remote,
+        authService: auth,
+        socialAuth: _FakeSocialAuth(),
+      );
       await auth.startSession(_session);
 
       expect((await repo.logout()).isRight(), isTrue);
@@ -461,7 +480,11 @@ void main() {
 
   test('repository: deleteAccount clears the session on success', () async {
     final auth = service(FakeHttpAdapter.fixed(200, {}));
-    final repo = AuthRepositoryImpl(remote: _FakeRemote(), authService: auth);
+    final repo = AuthRepositoryImpl(
+      remote: _FakeRemote(),
+      authService: auth,
+      socialAuth: _FakeSocialAuth(),
+    );
     await auth.startSession(_session);
 
     expect(
@@ -475,7 +498,11 @@ void main() {
   test('repository: a failed deleteAccount keeps the session', () async {
     final auth = service(FakeHttpAdapter.fixed(200, {}));
     final remote = _FakeRemote()..error = const UnAuthorizedException('No');
-    final repo = AuthRepositoryImpl(remote: remote, authService: auth);
+    final repo = AuthRepositoryImpl(
+      remote: remote,
+      authService: auth,
+      socialAuth: _FakeSocialAuth(),
+    );
     await auth.startSession(_session);
 
     expect((await repo.deleteAccount()).isLeft(), isTrue);

@@ -1,14 +1,20 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/network/network.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
+import '../bloc/social_sign_in/social_sign_in_cubit.dart';
+import '../screens/social_phone_screen.dart';
 
 /// Apple + Google sign-in buttons (design: Welcome = full width, stacked;
-/// Login = side by side). Sign-in packages are pending approval, so a tap
-/// shows "coming soon".
+/// Login = side by side). A returning rider is routed by the auth redirect;
+/// a new one adds a verified mobile first ([SocialPhoneScreen]).
 class SocialSignInButtons extends StatelessWidget {
   const SocialSignInButtons({
     required this.appleKey,
@@ -23,34 +29,59 @@ class SocialSignInButtons extends StatelessWidget {
   /// Side by side with short labels ("Apple" / "Google").
   final bool compact;
 
-  void _comingSoon(BuildContext context) =>
-      alertService.showAlert(context.l10n.kComingSoon);
+  void _onState(BuildContext context, SocialSignInState state) {
+    final error = state.errorMessage ?? '';
+    if (state.apiStatus.isError && error.isNotEmpty) {
+      alertService.showErrorMessage(error);
+    }
+    final newUser = state.newUser;
+    if (state.apiStatus.isSuccess && newUser != null) {
+      context.push(SocialPhoneScreen.routeName, extra: newUser);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final apple = AppButton.secondary(
-      key: appleKey,
-      label: compact ? l10n.kApple : l10n.kContinueWithApple,
-      icon: UniversalImage(path: Assets.svgs.apple.path),
-      expand: !compact,
-      onPressed: () => _comingSoon(context),
+    return BlocProvider(
+      create: (_) => getIt<SocialSignInCubit>(),
+      child: BlocListener<SocialSignInCubit, SocialSignInState>(
+        listener: _onState,
+        child: BlocBuilder<SocialSignInCubit, SocialSignInState>(
+          buildWhen: (a, b) =>
+              a.apiStatus != b.apiStatus || a.provider != b.provider,
+          builder: (context, state) {
+            final cubit = context.read<SocialSignInCubit>();
+            bool loading(SocialProvider p) =>
+                state.apiStatus.isLoading && state.provider == p;
+            final apple = AppButton.secondary(
+              key: appleKey,
+              label: compact ? l10n.kApple : l10n.kContinueWithApple,
+              icon: UniversalImage(path: Assets.svgs.apple.path),
+              expand: !compact,
+              isLoading: loading(SocialProvider.apple),
+              onPressed: () => cubit.signIn(SocialProvider.apple),
+            );
+            final google = AppButton.secondary(
+              key: googleKey,
+              label: compact ? l10n.kGoogle : l10n.kContinueWithGoogle,
+              icon: UniversalImage(path: Assets.svgs.google.path),
+              expand: !compact,
+              isLoading: loading(SocialProvider.google),
+              onPressed: () => cubit.signIn(SocialProvider.google),
+            );
+            return compact
+                ? Row(
+                    children: [
+                      Expanded(child: apple),
+                      AppSpacing.hGapMd,
+                      Expanded(child: google),
+                    ],
+                  )
+                : Column(children: [apple, AppSpacing.vGapMd, google]);
+          },
+        ),
+      ),
     );
-    final google = AppButton.secondary(
-      key: googleKey,
-      label: compact ? l10n.kGoogle : l10n.kContinueWithGoogle,
-      icon: UniversalImage(path: Assets.svgs.google.path),
-      expand: !compact,
-      onPressed: () => _comingSoon(context),
-    );
-    return compact
-        ? Row(
-            children: [
-              Expanded(child: apple),
-              AppSpacing.hGapMd,
-              Expanded(child: google),
-            ],
-          )
-        : Column(children: [apple, AppSpacing.vGapMd, google]);
   }
 }

@@ -261,6 +261,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kComingSoon => 'Coming soon';
 
   @override
+  String get kSocialSignInUnavailable =>
+      'This sign-in option isn\'t available yet.';
+
+  @override
+  String get kSocialSignInFailed => 'Couldn\'t sign in. Please try again.';
+
+  @override
+  String get kAddPhoneNumber => 'Add your phone number';
+
+  @override
+  String get kAddPhoneNumberSubtitle =>
+      'We\'ll send a verification code to finish creating your account.';
+
+  @override
   String get kCouldNotOpenLink => 'Couldn\'t open the link';
 
   @override

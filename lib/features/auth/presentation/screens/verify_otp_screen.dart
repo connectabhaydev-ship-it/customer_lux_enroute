@@ -50,6 +50,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
         otp: _otp.text,
         purpose: widget.args.purpose,
         signUp: widget.args.signUp,
+        socialLogin: widget.args.socialLogin,
       ),
     );
   }

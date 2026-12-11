@@ -41,6 +41,10 @@ env/.env.<flavor>
 | `MQTT_USERNAME`, `MQTT_PASSWORD` | The broker login shared by every client (from the backend team); never logged | — | — |
 | `MQTT_TOPIC_ENV` | The server's `environment` (`dev` …): topics are `lux/{env}/…`. Empty = realtime off | — | — |
 | `APP_STORE_ID` | `EnvironmentConfig.appStoreId` → `AppUpdateGate`: iOS "Update Now" opens `apps.apple.com/app/id<ID>` (Android uses the package name). Empty = no iOS link | — | — |
+| `GOOGLE_SERVER_CLIENT_ID` | `EnvironmentConfig.googleServerClientId` → `NativeSocialAuthService` (Google sign-in on Android; web OAuth client). Empty = Google off on Android | — | — |
+| `GOOGLE_IOS_CLIENT_ID` | `EnvironmentConfig.googleIosClientId` → `NativeSocialAuthService`. Empty = Google off on iOS | — | `NATIVE_KEYS` → `GIDClientID` in Info.plist |
+| `GOOGLE_IOS_REVERSED_CLIENT_ID` | — | — | `NATIVE_KEYS` → `CFBundleURLSchemes` in Info.plist (Google callback) |
+| `APPLE_SERVICE_ID` / `APPLE_REDIRECT_URI` | `EnvironmentConfig.appleServiceId` / `appleRedirectUri` → Apple sign-in web flow on Android. Empty = Apple off on Android (iOS needs neither) | `SignInWithAppleCallback` activity in the manifest | — |
 | `DEBUG_EMAIL`, `DEBUG_PASSWORD` | `EnvironmentConfig.debugEmail` / `debugPassword`: test login prefilled on Login; debug builds only, empty in production | — | — |
 
 ## Android

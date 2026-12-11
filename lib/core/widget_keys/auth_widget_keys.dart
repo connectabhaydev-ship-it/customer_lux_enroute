@@ -161,4 +161,18 @@ abstract final class AuthWidgetKeys {
   static const resetPasswordButton = ValueKey<String>(
     'auth_resetPassword_resetButton',
   );
+
+  // ── Screen: Social phone | lib/features/auth/presentation/screens/social_phone_screen.dart
+  /// Page root | Scaffold | wait | added 2026-12-12
+  static const socialPhonePage = ValueKey<String>('auth_socialPhone_page');
+
+  /// Phone number | PhoneField | type | added 2026-12-12
+  static const socialPhonePhoneField = ValueKey<String>(
+    'auth_socialPhone_phoneField',
+  );
+
+  /// "Send Verification Code" | AppButton | tap | added 2026-12-12
+  static const socialPhoneSendButton = ValueKey<String>(
+    'auth_socialPhone_sendButton',
+  );
 }

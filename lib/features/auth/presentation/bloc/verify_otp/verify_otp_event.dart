@@ -12,6 +12,7 @@ final class VerifyOtpSubmitted extends VerifyOtpEvent {
     required this.otp,
     required this.purpose,
     this.signUp,
+    this.socialLogin,
   });
 
   final String mobile;
@@ -21,8 +22,17 @@ final class VerifyOtpSubmitted extends VerifyOtpEvent {
   /// Registered after the code is verified ([OtpPurpose.signUp] only).
   final SignUpParams? signUp;
 
+  /// Logged in with the verified mobile ([OtpPurpose.signUp] only).
+  final SocialLoginParams? socialLogin;
+
   @override
-  List<Object?> get props => [mobile, otp, purpose, signUp?.email];
+  List<Object?> get props => [
+    mobile,
+    otp,
+    purpose,
+    signUp?.email,
+    socialLogin?.providerId,
+  ];
 }
 
 @immutable

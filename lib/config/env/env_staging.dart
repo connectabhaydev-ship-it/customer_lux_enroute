@@ -52,6 +52,18 @@ final class EnvStaging implements EnvValues {
   @EnviedField(varName: EnvKeys.appStoreId, defaultValue: '')
   static final String _appStoreId = _EnvStaging._appStoreId;
 
+  @EnviedField(varName: EnvKeys.googleServerClientId, defaultValue: '')
+  static final String _googleServerClientId = _EnvStaging._googleServerClientId;
+
+  @EnviedField(varName: EnvKeys.googleIosClientId, defaultValue: '')
+  static final String _googleIosClientId = _EnvStaging._googleIosClientId;
+
+  @EnviedField(varName: EnvKeys.appleServiceId, defaultValue: '')
+  static final String _appleServiceId = _EnvStaging._appleServiceId;
+
+  @EnviedField(varName: EnvKeys.appleRedirectUri, defaultValue: '')
+  static final String _appleRedirectUri = _EnvStaging._appleRedirectUri;
+
   @override
   String get appName => _appName;
 
@@ -93,4 +105,16 @@ final class EnvStaging implements EnvValues {
 
   @override
   String get appStoreId => _appStoreId;
+
+  @override
+  String get googleServerClientId => _googleServerClientId;
+
+  @override
+  String get googleIosClientId => _googleIosClientId;
+
+  @override
+  String get appleServiceId => _appleServiceId;
+
+  @override
+  String get appleRedirectUri => _appleRedirectUri;
 }

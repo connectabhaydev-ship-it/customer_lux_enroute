@@ -85,6 +85,9 @@ class ServiceLocator {
         () => S3FileUploadService(getIt()),
       )
       ..registerLazySingleton<BaseCardTokenService>(StripeCardTokenService.new)
+      ..registerLazySingleton<BaseSocialAuthService>(
+        NativeSocialAuthService.new,
+      )
       ..registerLazySingleton<LocalNotificationService>(
         LocalNotificationService.new,
       )
@@ -172,6 +175,7 @@ class ServiceLocator {
       _line<BaseFilePickerService>(_ServiceLabel.filePicker, lazy: true),
       _line<BaseFileUploadService>(_ServiceLabel.fileUpload, lazy: true),
       _line<BaseCardTokenService>(_ServiceLabel.cardToken, lazy: true),
+      _line<BaseSocialAuthService>(_ServiceLabel.socialAuth, lazy: true),
       _line<BaseNotificationService>(_ServiceLabel.notifications, lazy: true),
       _line<BaseAppBadgeService>(_ServiceLabel.badge, lazy: true),
       _line<BaseRealtimeService>(
@@ -312,6 +316,7 @@ abstract final class _ServiceLabel {
   static const String filePicker = 'File picker';
   static const String fileUpload = 'File upload';
   static const String cardToken = 'Card tokens';
+  static const String socialAuth = 'Social sign-in';
   static const String notifications = 'Notifications';
   static const String badge = 'App badge';
   static const String realtime = 'Realtime (MQTT)';

@@ -26,6 +26,7 @@ abstract final class ApiEndpoints {
   static const String staticPages = '/api/webview';
 
   static const String login = '/api/auth/login';
+  static const String socialLogin = '/api/auth/social/login';
   static const String logout = '/api/auth/logout';
   static const String resetPassword = '/api/auth/password/reset/mobile';
   static const String changePassword = '/api/auth/password/change';
@@ -104,6 +105,7 @@ abstract final class ApiEndpoints {
   /// a `401` from any other endpoint means the session is gone.
   static const Set<String> public = {
     login,
+    socialLogin,
     resetPassword,
     otpCreate,
     otpVerify,
