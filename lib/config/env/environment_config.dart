@@ -46,6 +46,21 @@ final class EnvironmentConfig {
   /// link on iOS; empty until the app is listed.
   String get appStoreId => values.appStoreId.trim();
 
+  /// Google OAuth *web* client ID (`GOOGLE_SERVER_CLIENT_ID`): required by
+  /// Google sign-in on Android (Credential Manager). Empty = sign-in off.
+  String get googleServerClientId => values.googleServerClientId.trim();
+
+  /// Google OAuth *iOS* client ID (`GOOGLE_IOS_CLIENT_ID`). Empty = iOS
+  /// Google sign-in off.
+  String get googleIosClientId => values.googleIosClientId.trim();
+
+  /// Apple Services ID (`APPLE_SERVICE_ID`): Sign in with Apple on Android
+  /// (web flow). iOS uses the native sheet and needs none.
+  String get appleServiceId => values.appleServiceId.trim();
+
+  /// Backend callback for Sign in with Apple on Android (`APPLE_REDIRECT_URI`).
+  String get appleRedirectUri => values.appleRedirectUri.trim();
+
   /// Google Maps Platform key for the running platform
   /// (`GOOGLE_MAPS_API_KEY_ANDROID` / `_IOS`): used by the web APIs in
   /// `GoogleMapsService`. The native map SDKs read their own key from

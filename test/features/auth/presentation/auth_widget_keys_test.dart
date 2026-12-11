@@ -1,11 +1,13 @@
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/social_login_param.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/args/reset_password_args.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/args/verify_otp_args.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/screens/login_screen.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/screens/sign_up_screen.dart';
+import 'package:customer_lux_enroute/features/auth/presentation/screens/social_phone_screen.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/screens/verify_otp_screen.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/screens/welcome_screen.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
@@ -98,6 +100,24 @@ void main() {
       AuthWidgetKeys.forgotPasswordPhoneField,
       AuthWidgetKeys.forgotPasswordSendButton,
     ]),
+  );
+
+  testWidgets(
+    'AuthWidgetKeys are wired: Social phone',
+    (tester) => expectKeys(
+      tester,
+      const SocialPhoneScreen(
+        account: SocialLoginParams(
+          provider: SocialProvider.google,
+          providerId: '1',
+        ),
+      ),
+      const [
+        AuthWidgetKeys.socialPhonePage,
+        AuthWidgetKeys.socialPhonePhoneField,
+        AuthWidgetKeys.socialPhoneSendButton,
+      ],
+    ),
   );
 
   testWidgets(

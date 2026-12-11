@@ -16,6 +16,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | Localization | `flutter_localizations` (sdk), `intl` | —, 0.20.3 |
 | Storage | `hive_ce` (local box; also used by `hydrated_bloc`), `flutter_secure_storage` (tokens), `path_provider` | 2.24.0, 11.2.0, 2.1.6 |
 | Connectivity | `connectivity_plus` | 7.3.2 |
+| Social sign-in | `google_sign_in`, `sign_in_with_apple` (native SDKs, no Firebase) | 7.2.0, 8.2.0 |
 | Permissions | `permission_handler` | 13.0.2 (needs compileSdk ≥ 37) |
 | App info | `package_info_plus` (app version sent to the API) | 10.2.2 |
 | Maps | `google_maps_flutter` | 2.20.0 (only in `AppMap`, `core/widgets/maps/`; keys: `GOOGLE_MAPS_API_KEY_ANDROID` / `_IOS`) |

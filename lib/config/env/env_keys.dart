@@ -19,4 +19,8 @@ abstract final class EnvKeys {
   static const mqttPassword = 'MQTT_PASSWORD';
   static const mqttTopicEnv = 'MQTT_TOPIC_ENV';
   static const appStoreId = 'APP_STORE_ID';
+  static const googleServerClientId = 'GOOGLE_SERVER_CLIENT_ID';
+  static const googleIosClientId = 'GOOGLE_IOS_CLIENT_ID';
+  static const appleServiceId = 'APPLE_SERVICE_ID';
+  static const appleRedirectUri = 'APPLE_REDIRECT_URI';
 }

@@ -109,6 +109,7 @@ core/
 │   │                      ConsoleLoggerService (package:logger, silent in release) + logger_service.dart barrel
 │   ├── auth_service/   ✅ BaseAuthService contract only — AuthService comes with the auth feature
 │   ├── card_token_service/ ✅ BaseCardTokenService.createCardToken → `tok_…` + StripeCardTokenService (card number/CVC never reach our API)
+│   ├── social_auth_service/ ✅ BaseSocialAuthService.signIn(provider) → SocialAccount + NativeSocialAuthService (google_sign_in, sign_in_with_apple)
 │   ├── file_upload_service/ ✅ BaseFileUploadService.uploadImage → URL + S3FileUploadService (`/api/s3upload/image-upload`)
 │   ├── dialog_service/ ✅ BaseDialogService.confirm + AppDialogService (shows AppDialog) + dialog_service.dart barrel
 │   ├── navigation_service/

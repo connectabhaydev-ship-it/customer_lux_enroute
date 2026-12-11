@@ -1,17 +1,30 @@
 import 'package:dartz/dartz.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../entities/change_password_param.dart';
 import '../entities/login_param.dart';
 import '../entities/resend_otp_param.dart';
 import '../entities/reset_password_param.dart';
 import '../entities/session_entity.dart';
 import '../entities/sign_up_param.dart';
+import '../entities/social_login_param.dart';
 import '../entities/user_entity.dart';
 import '../entities/verify_otp_param.dart';
 
 abstract class AuthRepository {
   /// Signs in and starts the session.
   Future<Either<Exception, SessionEntity>> login(LoginParams params);
+
+  /// Shows [provider]'s sign-in; null when the user cancels.
+  Future<Either<Exception, SocialLoginParams?>> socialAccount(
+    SocialProvider provider,
+  );
+
+  /// Social login; starts the session. Null = new rider: verify a mobile,
+  /// then call again with [SocialLoginParams.withMobile].
+  Future<Either<Exception, SessionEntity?>> socialLogin(
+    SocialLoginParams params,
+  );
 
   /// Sign-up step 1: fails if the email or mobile is taken, otherwise texts
   /// the sign-up code. Returns the server message.

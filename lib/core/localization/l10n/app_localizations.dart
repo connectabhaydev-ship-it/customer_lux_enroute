@@ -553,6 +553,30 @@ abstract class AppLocalizations {
   /// **'Coming soon'**
   String get kComingSoon;
 
+  /// No description provided for @kSocialSignInUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This sign-in option isn\'t available yet.'**
+  String get kSocialSignInUnavailable;
+
+  /// No description provided for @kSocialSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign in. Please try again.'**
+  String get kSocialSignInFailed;
+
+  /// No description provided for @kAddPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your phone number'**
+  String get kAddPhoneNumber;
+
+  /// No description provided for @kAddPhoneNumberSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a verification code to finish creating your account.'**
+  String get kAddPhoneNumberSubtitle;
+
   /// No description provided for @kCouldNotOpenLink.
   ///
   /// In en, this message translates to:

@@ -7,6 +7,7 @@ import '../../../domain/entities/login_param.dart';
 import '../../../domain/entities/resend_otp_param.dart';
 import '../../../domain/entities/reset_password_param.dart';
 import '../../../domain/entities/sign_up_param.dart';
+import '../../../domain/entities/social_login_param.dart';
 import '../../../domain/entities/user_availability_param.dart';
 import '../../../domain/entities/verify_otp_param.dart';
 import '../../models/request/change_password_request_model.dart';
@@ -14,6 +15,7 @@ import '../../models/request/login_request_model.dart';
 import '../../models/request/resend_otp_request_model.dart';
 import '../../models/request/reset_password_request_model.dart';
 import '../../models/request/sign_up_request_model.dart';
+import '../../models/request/social_login_request_model.dart';
 import '../../models/request/user_availability_request_model.dart';
 import '../../models/request/verify_otp_request_model.dart';
 import '../../models/session_model.dart';
@@ -21,6 +23,10 @@ import '../../models/user_model.dart';
 
 abstract class AuthRemoteDataSource {
   Future<SessionModel> login(LoginParams params);
+
+  /// Null when the API answers `isNewUser: true` (no token yet): the rider
+  /// must add a verified mobile and call again.
+  Future<SessionModel?> socialLogin(SocialLoginParams params);
   Future<String> checkUserAvailability(UserAvailabilityParams params);
   Future<SessionModel> register(SignUpParams params);
   Future<String> verifyOtp(VerifyOtpParams params);
@@ -55,6 +61,24 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       ).toJson(),
     ),
   );
+
+  @override
+  Future<SessionModel?> socialLogin(SocialLoginParams params) async {
+    final response = await _api.postWithHeadersApiService(
+      url: ApiEndpoints.socialLogin,
+      body: SocialLoginRequestModel.fromEntity(
+        params,
+        version: _appInfo.version,
+        deviceToken: await _notifications.deviceToken(),
+      ).toJson(),
+    );
+    // The doc has no response example: `isNewUser` is read from the body or
+    // its `data`.
+    final body = _map(response.data);
+    final isNewUser = body['isNewUser'] ?? _map(body['data'])['isNewUser'];
+    if (isNewUser == true) return null;
+    return _session(response);
+  }
 
   /// The session from a login-shaped response (login, register): `data` is
   /// the user, the token is the `Authorization` header. No token is an error.

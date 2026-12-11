@@ -64,6 +64,8 @@ dependencies:
   cached_network_image: ^4.1.1
   mqtt_client: ^10.14.0
   webview_flutter: ^4.14.1
+  google_sign_in: ^7.2.0
+  sign_in_with_apple: ^8.2.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

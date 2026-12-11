@@ -36,6 +36,7 @@ export 'realtime_qos.dart';
 export 'refund_status.dart';
 export 'ride_support_topic.dart';
 export 'route_leg.dart';
+export 'social_provider.dart';
 export 'sort_order.dart';
 export 'static_page.dart';
 export 'static_page_doc_type.dart';

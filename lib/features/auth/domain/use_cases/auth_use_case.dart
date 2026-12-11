@@ -1,11 +1,13 @@
 import 'package:dartz/dartz.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../entities/change_password_param.dart';
 import '../entities/login_param.dart';
 import '../entities/resend_otp_param.dart';
 import '../entities/reset_password_param.dart';
 import '../entities/session_entity.dart';
 import '../entities/sign_up_param.dart';
+import '../entities/social_login_param.dart';
 import '../entities/user_entity.dart';
 import '../entities/verify_otp_param.dart';
 import '../repositories/auth_repository.dart';
@@ -17,6 +19,14 @@ class AuthUseCase {
 
   Future<Either<Exception, SessionEntity>> login(LoginParams params) =>
       _repository.login(params);
+
+  Future<Either<Exception, SocialLoginParams?>> socialAccount(
+    SocialProvider provider,
+  ) => _repository.socialAccount(provider);
+
+  Future<Either<Exception, SessionEntity?>> socialLogin(
+    SocialLoginParams params,
+  ) => _repository.socialLogin(params);
 
   Future<Either<Exception, String>> requestSignUpOtp(SignUpParams params) =>
       _repository.requestSignUpOtp(params);

@@ -2,12 +2,14 @@ import 'package:go_router/go_router.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/services/navigation_service/router.dart';
+import '../domain/entities/social_login_param.dart';
 import 'args/reset_password_args.dart';
 import 'args/verify_otp_args.dart';
 import 'screens/forgot_password_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/reset_password_screen.dart';
 import 'screens/sign_up_screen.dart';
+import 'screens/social_phone_screen.dart';
 import 'screens/verify_otp_screen.dart';
 import 'screens/welcome_screen.dart';
 
@@ -24,6 +26,7 @@ abstract final class AuthRoutes {
     VerifyOtpScreen.routeName,
     ForgotPasswordScreen.routeName,
     ResetPasswordScreen.routeName,
+    SocialPhoneScreen.routeName,
   };
 
   static final List<RouteBase> routes = [
@@ -54,6 +57,12 @@ abstract final class AuthRoutes {
       redirect: requireExtra<ResetPasswordArgs>(WelcomeScreen.routeName),
       builder: (_, state) =>
           ResetPasswordScreen(args: state.extra! as ResetPasswordArgs),
+    ),
+    appRoute(
+      path: SocialPhoneScreen.routeName,
+      redirect: requireExtra<SocialLoginParams>(WelcomeScreen.routeName),
+      builder: (_, state) =>
+          SocialPhoneScreen(account: state.extra! as SocialLoginParams),
     ),
   ];
 }

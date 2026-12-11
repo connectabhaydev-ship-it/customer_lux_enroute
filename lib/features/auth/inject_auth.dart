@@ -11,6 +11,8 @@ import 'presentation/bloc/login/login_bloc.dart';
 import 'presentation/bloc/logout/logout_cubit.dart';
 import 'presentation/bloc/reset_password/reset_password_bloc.dart';
 import 'presentation/bloc/sign_up/sign_up_bloc.dart';
+import 'presentation/bloc/social_phone/social_phone_cubit.dart';
+import 'presentation/bloc/social_sign_in/social_sign_in_cubit.dart';
 import 'presentation/bloc/verify_otp/verify_otp_bloc.dart';
 
 /// Registers the auth feature. `AuthService` is also registered as
@@ -33,7 +35,11 @@ void injectAuth() {
       () => AuthRemoteDataSourceImpl(getIt(), getIt(), getIt()),
     )
     ..registerLazySingleton<AuthRepository>(
-      () => AuthRepositoryImpl(remote: getIt(), authService: getIt()),
+      () => AuthRepositoryImpl(
+        remote: getIt(),
+        authService: getIt(),
+        socialAuth: getIt(),
+      ),
     )
     ..registerLazySingleton(() => AuthUseCase(getIt()))
     // Blocs: a new instance per screen.
@@ -42,5 +48,7 @@ void injectAuth() {
     ..registerFactory(() => VerifyOtpBloc(authUseCase: getIt()))
     ..registerFactory(() => ForgotPasswordBloc(authUseCase: getIt()))
     ..registerFactory(() => ResetPasswordBloc(authUseCase: getIt()))
+    ..registerFactory(() => SocialSignInCubit(authUseCase: getIt()))
+    ..registerFactory(() => SocialPhoneCubit(authUseCase: getIt()))
     ..registerFactory(() => LogoutCubit(authUseCase: getIt()));
 }
