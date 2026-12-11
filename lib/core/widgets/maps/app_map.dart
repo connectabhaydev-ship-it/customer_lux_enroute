@@ -318,7 +318,7 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
     final textScaler = MediaQuery.textScalerOf(context);
     var (top, side) = (0.0, 0.0);
     for (final m in widget.markers) {
-      final label = m.label;
+      final label = AppConstants.showMapLabels ? m.label : null;
       if (label == null) continue;
       final size = MapLabelBitmap.measure(
         text: label,
@@ -345,7 +345,7 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
     final textScaler = MediaQuery.textScalerOf(context);
     if (style == null) return;
     for (final m in widget.markers) {
-      final label = m.label;
+      final label = AppConstants.showMapLabels ? m.label : null;
       final key = _labelKey(m);
       if (label == null || _labels.value.containsKey(key)) continue;
       final icon = await MapLabelBitmap.render(

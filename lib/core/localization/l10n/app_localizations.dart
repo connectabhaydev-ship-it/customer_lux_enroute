@@ -1939,6 +1939,12 @@ abstract class AppLocalizations {
   /// **'Re-center map'**
   String get kRecenterMap;
 
+  /// No description provided for @kOpenInGoogleMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Google Maps'**
+  String get kOpenInGoogleMaps;
+
   /// No description provided for @kLocationPermissionMessage.
   ///
   /// In en, this message translates to:
@@ -1990,7 +1996,7 @@ abstract class AppLocalizations {
   /// Where to? (hourly): warning message.
   ///
   /// In en, this message translates to:
-  /// **'Ending the ride early doesn\'t lower the price. Need more time? Extend the hours during the ride.'**
+  /// **'Ending the ride early doesn\'t lower the price.'**
   String get kHourlyChargeMessage;
 
   /// Where to?: pickup missing.

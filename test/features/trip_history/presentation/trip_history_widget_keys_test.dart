@@ -675,6 +675,7 @@ void main() {
       TripHistoryWidgetKeys.activeBookedOnText,
       TripHistoryWidgetKeys.activePickupTimeRow,
       TripHistoryWidgetKeys.activeRouteBox,
+      TripHistoryWidgetKeys.activeOpenInMapsButton,
       TripHistoryWidgetKeys.activeCancelLink,
     ]) {
       expect(find.byKey(key), findsOneWidget, reason: '$key');

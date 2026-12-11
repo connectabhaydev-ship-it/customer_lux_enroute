@@ -8,9 +8,12 @@ import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/localization/localization.dart';
 import '../../../../core/services/location_service/geo_point.dart';
+import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../../../booking/domain/entities/driver_location_fix.dart';
 import '../../../rating/presentation/screens/rate_driver_screen.dart';
@@ -133,15 +136,35 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           AppCircleButton.back(
                             key: TripHistoryWidgetKeys.activeBackButton,
                             onTap: () => context.pop(),
                           ),
-                          MapFocusButton.recenter(
-                            key: TripHistoryWidgetKeys.activeRecenterButton,
-                            onTap: () =>
-                                unawaited(_mapKey.currentState?.recenter()),
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (_canOpenMaps(widget.trip)) ...[
+                                AppCircleButton(
+                                  key: TripHistoryWidgetKeys
+                                      .activeOpenInMapsButton,
+                                  icon: UniversalImage(
+                                    path: Assets.svgs.directions.path,
+                                  ),
+                                  semanticLabel: context.l10n.kOpenInGoogleMaps,
+                                  onTap: () => unawaited(
+                                    _openInMaps(_mapsTarget(widget.trip)),
+                                  ),
+                                ),
+                                AppSpacing.vGapMd,
+                              ],
+                              MapFocusButton.recenter(
+                                key: TripHistoryWidgetKeys.activeRecenterButton,
+                                onTap: () =>
+                                    unawaited(_mapKey.currentState?.recenter()),
+                              ),
+                            ],
                           ),
                         ],
                       ),
@@ -238,6 +261,7 @@ class _TripSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final hasButton = trip.canRateDriver;
     return Padding(
       padding: AppSpacing.screen,
       child: Column(
@@ -266,7 +290,7 @@ class _TripSheet extends StatelessWidget {
             dropOff: trip.dropOffAddress.isEmpty ? null : trip.dropOffAddress,
           ),
           if (trip.canRateDriver) ...[
-            AppSpacing.vGapLg,
+            AppSpacing.vGapMd,
             AppButton.primary(
               key: TripHistoryWidgetKeys.activeRateButton,
               label: l10n.kRateDriver,
@@ -275,7 +299,8 @@ class _TripSheet extends StatelessWidget {
             ),
           ],
           if (trip.status.canCancel) ...[
-            AppSpacing.vGapLg,
+            // After a button no gap: the link's line height already spaces it.
+            if (!hasButton) AppSpacing.vGapMd,
             Center(
               child: AppTextLink(
                 key: TripHistoryWidgetKeys.activeCancelLink,
@@ -292,6 +317,28 @@ class _TripSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Where Google Maps should guide: the drop-off once riding (pickup on
+/// hourly rides), else the pickup.
+/// An hourly ride has no drop-off, so once riding there is no target.
+GeoPoint? _mapsTarget(TripEntity trip) =>
+    trip.status == TripStatus.onTrip ? trip.dropOffPoint : trip.pickupPoint;
+
+/// Riding an hourly ride opens the plain map; otherwise a target is needed.
+bool _canOpenMaps(TripEntity trip) =>
+    _mapsTarget(trip) != null ||
+    (trip.isHourly && trip.status == TripStatus.onTrip);
+
+/// Directions to [target], or the plain map when there is none.
+Future<void> _openInMaps(GeoPoint? target) async {
+  final opened = target == null
+      ? await UrlLauncherUtils.openMaps()
+      : await UrlLauncherUtils.openDirections(
+          target.latitude,
+          target.longitude,
+        );
+  if (!opened) alertService.showErrorMessage(appL10n.kCouldNotOpenLink);
 }
 
 /// Booking ID and booked-on side by side, then the pickup time.

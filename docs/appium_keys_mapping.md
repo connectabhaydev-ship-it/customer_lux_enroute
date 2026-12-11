@@ -2,7 +2,7 @@
 
 Generated 2026-12-12 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**370 keys** · 36 of them are key builders that end with an id (shown as `<id>`).
+**371 keys** · 36 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -29,6 +29,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-12 | added | `profile_profile_refundPolicyTile` | Profile | Profile | "Refund Policy" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.refundPolicyTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-12 | added | `profile_profile_copyrightTile` | Profile | Profile | "Copyright" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.copyrightTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-12 | added | `profile_profile_helpTile` | Profile | Profile | "Help" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.helpTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-12 | added | `tripHistory_activeRide_openInMapsButton` | Trip History | Active Ride | Open directions in Google Maps | `AppCircleButton` | tap | `TripHistoryWidgetKeys.activeOpenInMapsButton` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-11 | added | `common_pageNotFound_page` | Common | Page not found | Page not found root (unknown route) | `AppScaffold` | wait | `CommonWidgetKeys.pageNotFoundPage` | `lib/core/widgets/page_not_found_screen.dart` |
 | 2026-12-11 | added | `common_pageNotFound_backButton` | Common | Page not found | "Go Back" / "Back to Home" | `AppButton` | tap | `CommonWidgetKeys.pageNotFoundBackButton` | `lib/core/widgets/page_not_found_screen.dart` |
 | 2026-12-11 | added | `dashboard_onTrip_tripCard_<id>` | Dashboard | On-trip card | Floating ride card by trip id, opens Active Ride | `PressableContainer` | tap | `DashboardWidgetKeys.onTripCard(String id)` | `lib/features/dashboard/presentation/widgets/on_trip_cards.dart` |
@@ -1119,6 +1120,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Route map with the driver's position | `AppMap` | read | `tripHistory_activeRide_map` | `TripHistoryWidgetKeys.activeMap` |
 | Back over the map | `AppCircleButton` | tap | `tripHistory_activeRide_backButton` | `TripHistoryWidgetKeys.activeBackButton` |
 | Re-center on the route, pins and driver | `MapFocusButton` | tap | `tripHistory_activeRide_recenterButton` | `TripHistoryWidgetKeys.activeRecenterButton` |
+| Open directions in Google Maps | `AppCircleButton` | tap | `tripHistory_activeRide_openInMapsButton` | `TripHistoryWidgetKeys.activeOpenInMapsButton` |
 | Trip status title ("Driver on the way") | `Text` | read | `tripHistory_activeRide_titleText` | `TripHistoryWidgetKeys.activeTitleText` |
 | "Rate your driver" (completed, not rated yet) | `AppButton` | tap | `tripHistory_activeRide_rateButton` | `TripHistoryWidgetKeys.activeRateButton` |
 | Driver photo, name, vehicle and rating | `AppPersonHeader` | read | `tripHistory_activeRide_driverHeader` | `TripHistoryWidgetKeys.activeDriverHeader` |
