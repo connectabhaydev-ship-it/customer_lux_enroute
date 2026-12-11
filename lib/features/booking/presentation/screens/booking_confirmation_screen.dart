@@ -74,19 +74,14 @@ class BookingConfirmationScreen extends StatelessWidget {
                         // The car is a fixed layer under the content, pinned
                         // to the panel's bottom-end corner; only the content
                         // above it scrolls.
-                        // TODO(icon): car image placeholder when the vehicle has none.
-                        if (imageUrl != null)
-                          PositionedDirectional(
-                            end: 0,
-                            bottom: 0,
-                            width:
-                                MediaQuery.sizeOf(context).width *
-                                AppSizes.vehicleCardImageWidthFactor,
-                            child: UniversalImage.network(
-                              imageUrl,
-                              fit: BoxFit.contain,
-                            ),
-                          ),
+                        PositionedDirectional(
+                          end: 0,
+                          bottom: 0,
+                          width:
+                              MediaQuery.sizeOf(context).width *
+                              AppSizes.vehicleCardImageWidthFactor,
+                          child: VehicleImage(imageUrl),
+                        ),
                         SafeArea(
                           bottom: false,
                           child: SingleChildScrollView(

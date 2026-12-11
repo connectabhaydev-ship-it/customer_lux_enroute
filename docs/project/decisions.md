@@ -675,3 +675,12 @@ Profile menu icons render at `AppSizes.menuIcon` (26) inside the 48 dp card, so 
 
 ## 2026-12-12 — Route dot alignment
 Route stop dots are centred on the caption line by measuring it (`TextPainter`, text scale included) instead of a fixed gap, so they stay aligned at any font size. Driver app: driver-fixes.md #25.
+
+## 2026-12-12 — Edge-to-edge bottom inset
+`AppScaffold` matches the driver app: a scrollable body pads `context.bottomInset` inside its scroll view (scrolls behind the gesture handle instead of leaving a band), a `bottomAction` sits above the inset in its own `SafeArea`, and `extendBody` is available for a floating nav. Driver app already does this; no driver-fixes row.
+
+## 2026-12-12 — Downloaded stand-in icons
+At the developer's request, missing icons were downloaded instead of waiting for design assets: Material Symbols (Apache 2.0) for my-location, page-not-found, car placeholder (`VehicleImage`) and the Android notification icon (`ic_notification`); activemerchant/payment_icons (MIT) for the Amex and Discover logos. Replace them when the designer's assets arrive. Driver app: driver-fixes.md #26.
+
+## 2026-12-12 — Live-ride pushes open tracking
+Pushes for an accepted, departed, arrived, waiting, started, extended or re-routed ride open `ActiveRideScreen` (`PushNotificationType.isLiveTracking`). Driver assigned or cancelled still opens Trip details.

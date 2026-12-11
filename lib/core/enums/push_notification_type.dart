@@ -38,6 +38,18 @@ enum PushNotificationType {
   };
 
   /// While the ride is live: tapping it opens the ride (tracking).
+  /// Driver on the way or the ride underway: opens live ride tracking.
+  bool get isLiveTracking => switch (this) {
+    driverAccepted ||
+    driverDeparted ||
+    driverArrived ||
+    waitingStart ||
+    rideStarted ||
+    rideHoursExtended ||
+    rideDestUpdated => true,
+    _ => false,
+  };
+
   bool get isRideProgress => switch (this) {
     newDriverAssignedYourRide ||
     driverAccepted ||

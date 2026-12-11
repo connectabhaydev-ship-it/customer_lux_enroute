@@ -25,6 +25,7 @@ class AppScaffold extends StatelessWidget {
     this.padded = true,
     this.safeTop = true,
     this.safeBottom = true,
+    this.extendBody = false,
     super.key,
   });
 
@@ -51,47 +52,68 @@ class AppScaffold extends StatelessWidget {
   /// ends with that inset, any other pads its own list (`context.bottomInset`).
   final bool safeBottom;
 
+  /// Draws [body] behind [bottomNavigationBar] (floating nav).
+  final bool extendBody;
+
   @override
   Widget build(BuildContext context) {
     Widget content = padded
         ? Padding(padding: AppSpacing.screenWithVertical, child: body)
         : body;
     if (scrollable) {
-      content = SingleChildScrollView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        // Room for the last field to scroll clear of the keyboard; a
-        // [bottomAction] already keeps the body above it. Never null: that
-        // would rebuild the form and drop its focus.
-        padding: EdgeInsets.only(
-          bottom:
-              (bottomAction == null && context.isKeyboardOpen
-                  ? AppSpacing.keyboardGap
-                  : AppSpacing.none) +
-              (safeBottom ? AppSpacing.none : context.bottomInset),
-        ),
-        child: content,
+      final child = content;
+      // Room for the last field to scroll clear of the keyboard; a
+      // [bottomAction] already keeps the body above it. Never null: that would
+      // rebuild the form and drop its focus. Read here, not in the
+      // LayoutBuilder: the Scaffold hides the keyboard inset from its body.
+      final keyboardPadding = bottomAction == null && context.isKeyboardOpen
+          ? const EdgeInsets.only(bottom: AppSpacing.keyboardGap)
+          : EdgeInsets.zero;
+      content = LayoutBuilder(
+        builder: (context, constraints) {
+          // Read here: with [extendBody] it includes the bottom nav's height.
+          // The scroll view pads the inset itself, so content scrolls behind
+          // the home indicator instead of stopping above an empty band. A
+          // [bottomAction] already sits above the inset.
+          final inset = EdgeInsets.only(
+            bottom: safeBottom && bottomAction != null
+                ? AppSpacing.none
+                : context.bottomInset,
+          );
+          return SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: keyboardPadding + inset,
+            child: child,
+          );
+        },
       );
     }
     return Scaffold(
+      extendBody: extendBody,
       appBar: appBar,
       bottomNavigationBar: bottomNavigationBar,
       body: SafeArea(
         top: safeTop,
-        bottom: safeBottom,
+        // A scrollable body and a bottom action handle the inset themselves.
+        bottom: safeBottom && !scrollable && bottomAction == null,
         child: Column(
           // Full width: a scrollable body must not shrink-wrap and centre.
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(child: content),
             if (bottomAction != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.screenHorizontal,
-                  AppSpacing.md,
-                  AppSpacing.screenHorizontal,
-                  AppSpacing.md,
+              SafeArea(
+                top: false,
+                bottom: safeBottom,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.screenHorizontal,
+                    AppSpacing.md,
+                    AppSpacing.screenHorizontal,
+                    AppSpacing.md,
+                  ),
+                  child: bottomAction,
                 ),
-                child: bottomAction,
               ),
           ],
         ),

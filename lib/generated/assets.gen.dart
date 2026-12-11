@@ -92,6 +92,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/add.svg
   SvgGenImage get add => const SvgGenImage('assets/svgs/add.svg');
 
+  /// File path: assets/svgs/amex_card.svg
+  SvgGenImage get amexCard => const SvgGenImage('assets/svgs/amex_card.svg');
+
   /// File path: assets/svgs/apple.svg
   SvgGenImage get apple => const SvgGenImage('assets/svgs/apple.svg');
 
@@ -119,6 +122,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/call.svg
   SvgGenImage get call => const SvgGenImage('assets/svgs/call.svg');
 
+  /// File path: assets/svgs/car_placeholder.svg
+  SvgGenImage get carPlaceholder => const SvgGenImage('assets/svgs/car_placeholder.svg');
+
   /// File path: assets/svgs/card.svg
   SvgGenImage get card => const SvgGenImage('assets/svgs/card.svg');
 
@@ -136,6 +142,9 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/directions.svg
   SvgGenImage get directions => const SvgGenImage('assets/svgs/directions.svg');
+
+  /// File path: assets/svgs/discover_card.svg
+  SvgGenImage get discoverCard => const SvgGenImage('assets/svgs/discover_card.svg');
 
   /// File path: assets/svgs/email.svg
   SvgGenImage get email => const SvgGenImage('assets/svgs/email.svg');
@@ -197,6 +206,12 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/more.svg
   SvgGenImage get more => const SvgGenImage('assets/svgs/more.svg');
 
+  /// File path: assets/svgs/my_location.svg
+  SvgGenImage get myLocation => const SvgGenImage('assets/svgs/my_location.svg');
+
+  /// File path: assets/svgs/page_not_found.svg
+  SvgGenImage get pageNotFound => const SvgGenImage('assets/svgs/page_not_found.svg');
+
   /// File path: assets/svgs/passengers.svg
   SvgGenImage get passengers => const SvgGenImage('assets/svgs/passengers.svg');
 
@@ -245,6 +260,7 @@ class $AssetsSvgsGen {
   /// List of all assets
   List<SvgGenImage> get values => [
     add,
+    amexCard,
     apple,
     arrow1,
     arrowBack,
@@ -254,12 +270,14 @@ class $AssetsSvgsGen {
     bin,
     calendar,
     call,
+    carPlaceholder,
     card,
     check,
     clock,
     copyright,
     cross,
     directions,
+    discoverCard,
     email,
     emailChange,
     emptyChat,
@@ -280,6 +298,8 @@ class $AssetsSvgsGen {
     message,
     moneys,
     more,
+    myLocation,
+    pageNotFound,
     passengers,
     person,
     phone,

@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart';
 
 import '../../../../features/home/presentation/screens/home_screen.dart';
+import '../../../../features/trip_history/presentation/screens/active_ride_screen.dart';
 import '../../../../features/trip_history/presentation/screens/cancel_trip_screen.dart';
 import '../../../../features/trip_history/presentation/screens/trip_details_screen.dart';
 import '../../../../features/trip_history/presentation/screens/trip_receipt_screen.dart';
@@ -75,7 +76,11 @@ NotificationRoute resolveNotificationRoute(PushNotificationModel push) {
         : ChatNotificationRoute(peerId: senderId, name: push.senderName);
   }
   if (bookingId == null) return const HomeRoute();
-  // TODO(tracking): live ride tracking once it exists; Trip details for now.
+  // Driver on the way or ride underway → live tracking; other ride updates
+  // (assigned, driver cancelled …) → Trip details.
+  if (type.isLiveTracking) {
+    return TripRoute(bookingId, ActiveRideScreen.routeName);
+  }
   if (type.isRideProgress) {
     return TripRoute(bookingId, TripDetailsScreen.routeName);
   }

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/services/notification_service/notification_service.dart';
 import 'package:customer_lux_enroute/features/home/presentation/screens/home_screen.dart';
+import 'package:customer_lux_enroute/features/trip_history/presentation/screens/active_ride_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/cancel_trip_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_details_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_receipt_screen.dart';
@@ -144,7 +145,10 @@ void main() {
       for (final type in PushNotificationType.values.where(
         (t) => t.isRideProgress,
       )) {
-        expect(where(type), trip(TripDetailsScreen.routeName), reason: '$type');
+        final screen = type.isLiveTracking
+            ? ActiveRideScreen.routeName
+            : TripDetailsScreen.routeName;
+        expect(where(type), trip(screen), reason: '$type');
       }
       expect(
         where(PushNotificationType.rideCompletedPaymentSuccess),

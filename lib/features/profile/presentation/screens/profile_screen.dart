@@ -70,7 +70,6 @@ class _ProfileView extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final user = context.watch<ProfileCubit>().state.user;
-    // TODO(profile): open each screen once it's built.
     final items = <(Key, String, String, VoidCallback?)>[
       (
         ProfileWidgetKeys.personalDetailsTile,
