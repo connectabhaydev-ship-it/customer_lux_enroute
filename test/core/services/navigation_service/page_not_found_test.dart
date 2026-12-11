@@ -15,7 +15,7 @@ void main() {
       GoRouter(
         initialLocation: '/splash',
         redirect: (_, state) => sessionRedirect(state, signedIn: signedIn),
-        errorBuilder: pageNotFoundBuilder,
+        errorBuilder: (_, _) => pageNotFound(signedIn: signedIn),
         routes: [
           for (final path in ['/splash', '/home', '/welcome'])
             GoRoute(path: path, builder: (_, _) => Text(path)),
@@ -35,7 +35,10 @@ void main() {
     return router;
   }
 
-  for (final (signedIn, home) in [(true, '/home'), (false, '/welcome')]) {
+  for (final (signedIn, home, label) in [
+    (true, '/home', 'Back to Home'),
+    (false, '/welcome', 'Back to Welcome'),
+  ]) {
     testWidgets('CommonWidgetKeys are wired: Page not found, back to $home', (
       tester,
     ) async {
@@ -43,7 +46,7 @@ void main() {
       router.go('/missing?id=1');
       await tester.pumpAndSettle();
       expect(find.byKey(CommonWidgetKeys.pageNotFoundPage), findsOneWidget);
-      expect(find.text('Back to Home'), findsOneWidget);
+      expect(find.text(label), findsOneWidget);
 
       await tester.tap(find.byKey(CommonWidgetKeys.pageNotFoundBackButton));
       await tester.pumpAndSettle();

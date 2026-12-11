@@ -154,11 +154,13 @@ Outlines and dividers have no stylesheet colour. They are black with `AppOpacity
 
 | Stylesheet | Size / weight | Use (`context.text.…`) |
 |---|---|---|
-| Heading 1 | 32 / 500 | `headlineLarge` |
-| Heading 2 | 24 / 600 | `headlineSmall` (also dialog titles) |
-| Large Text | 18 / 500 | `titleLarge`, `titleMedium` (app bar titles) |
+| Heading 1 | 28 / 500 | `headlineLarge` |
+| Heading 2 | 20 / 600 | `headlineSmall` (also dialog titles) |
+| Large Text | 16 / 500 | `titleLarge`, `titleMedium` (app bar titles) |
 | Body | 14 / 400 | `bodyMedium`, `bodyLarge` (text fields) |
 | Small Text | 14 / 500 | `labelLarge` (buttons, tabs, field labels) |
+
+Sizes above Body are one step below the stylesheet (see `decisions.md`, 2026-12-11). Button labels: `AppTextStyles.button`, 14 / 500.
 
 Roles the stylesheet doesn't define (`display*`, `bodySmall`, `labelSmall` …) keep Material sizes in Poppins. Letter spacing is 0.
 

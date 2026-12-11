@@ -56,8 +56,8 @@ abstract final class AppSizes {
   static const double composerAction = 40;
   static const double inputHeight = 52; // design: text fields
 
-  /// One line of field text (`AppTextStyles.input`: 14 px, line height 100%).
-  static const double inputTextLine = 14;
+  /// One line of field text (`AppTextStyles.input`: 14 px text on a 20 px line).
+  static const double inputTextLine = 20;
 
   /// Leading / trailing icon inside a text field.
   static const double fieldIcon = iconSm;
@@ -66,6 +66,10 @@ abstract final class AppSizes {
   /// Height of the typing cursor drawn in the active OTP box.
   static const double otpCursorHeight = 24;
   static const double appBarHeight = 64;
+
+  /// App bar of a dashboard tab: title only, no back button, so just one
+  /// title line (24) plus 12 above and below.
+  static const double tabAppBarHeight = 48;
 
   /// Bottom nav total height incl. the system bottom inset (design 90 → 4px
   /// grid). Grows when the inset leaves less than [navigationBarContentHeight].

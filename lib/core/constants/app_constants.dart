@@ -102,6 +102,12 @@ abstract final class AppConstants {
   /// Longest booking note (`note`, API limit).
   static const int bookingNoteMaxLength = 500;
 
+  /// Longest rating feedback, same as the booking note.
+  static const int ratingFeedbackMaxLength = 500;
+
+  /// Longest chat message.
+  static const int chatMessageMaxLength = 1000;
+
   /// Most lines the chat composer grows to before it scrolls.
   static const int chatComposerMaxLines = 3;
 

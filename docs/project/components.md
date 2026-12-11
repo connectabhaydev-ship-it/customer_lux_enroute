@@ -4,12 +4,12 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 
 | Component | Use for |
 |---|---|
-| `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, one fixed height `AppSizes.buttonHeight` (52 dp, no override), label 16/500 (`AppTextStyles.button`), 20 dp icon, loading, disabled |
+| `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, one fixed height `AppSizes.buttonHeight` (52 dp, no override), label 14/500 (`AppTextStyles.button`), 20 dp icon, loading, disabled |
 | `AppCircleButton` (`.close` / `.back`) | Round icon buttons (44 dp, gradient + neumorphic shadow): dialog ✕, back; `semanticLabel` doubles as the tooltip |
 | `AppLoadingIndicator` (`.page`) | Every spinner: `small` / `medium` / `large` / `extraLarge` (overlay ring); optional `trackColor` |
 | `MeasureSize` | Reading a child's laid-out size (`onChange`), e.g. to cap a `DraggableScrollableSheet` at its content height |
 | `PressableContainer` | Making any custom item tappable (press effect; `pressedScale: PressableContainer.noScale` to turn the shrink off; `tooltip:` for icon-only items) |
-| `CustomFormField` | Base text field (no built-in title); `hint:` takes a widget instead of `hintText`; `suffix:` takes a widget (e.g. a "Change" link) — use `readOnly` (not `enabled: false`) so it stays tappable; `EmailField` / `PhoneField` pass `readOnly` / `suffix` through; `bordered: false` drops the borders and fill when a container draws them (chat composer); `borderRadius:` replaces the pill corners (Rate Driver feedback box: `AppRadius.inputMultiline`); no `maxLength` → capped at `AppConstants.fieldMaxLength` (200) with no counter, an explicit `maxLength` shows a counter; when focused in a scroll view it scrolls fully clear of the keyboard (`AppSpacing.keyboardGap`) |
+| `CustomFormField` | Base text field (no built-in title); `maxLength:` shows a counter unless `showCounter: false`; `hint:` takes a widget instead of `hintText`; `suffix:` takes a widget (e.g. a "Change" link) — use `readOnly` (not `enabled: false`) so it stays tappable; `EmailField` / `PhoneField` pass `readOnly` / `suffix` through; `bordered: false` drops the borders and fill when a container draws them (chat composer); `borderRadius:` replaces the pill corners (Rate Driver feedback box: `AppRadius.inputMultiline`); no `maxLength` → capped at `AppConstants.fieldMaxLength` (200) with no counter, an explicit `maxLength` shows a counter; when focused in a scroll view it scrolls fully clear of the keyboard (`AppSpacing.keyboardGap`) |
 | `AnimatedHintField` | Search-style field whose placeholder rotates (slide up + fade); cycles only while empty and unfocused; `readOnly` + `onTap` for a tap-to-open field (Home drop-off) |
 | `FieldTitle` | Title above a field, with the gap below (fields never carry titles) |
 | `FieldIcon` (`.leading` / `.trailing`) | Icon inside a field from an asset path: 20px, grey, 16 from the edge (`AppSpacing.inputHorizontal`), 8 to the text; `onTap` for a tappable icon; `tint: false` keeps a full-colour asset's own colours |
@@ -59,7 +59,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `CountryPickerSheet.show` (`core/widgets/bottom_sheets`) | Searchable country list from `CountryPhones` (`core/constants`); opened by `PhoneField` |
 | `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav; `safeBottom: false` for dashboard tabs (content scrolls behind the floating ride card) |
 | `AppBottomNavBar` | Bottom tabs (Home / Trip History / Profile), yellow active + indicator |
-| `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit"); `centerTitle` for tab screens |
+| `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit"); `centerTitle` for tab screens (48 dp, others 64) |
 | `AppScreenHeader` | Screen title + gray subtitle ("Welcome back" / "Sign in to …"). The only place title/subtitle styles live: never restyle them per screen. `textAlign: center`, `gap`, `titleKey` / `subtitleKey` for success screens |
 | `AppRatingBar` | Row of 5 stars (`star.svg` tinted); tappable with `onChanged` (Rate Driver) |
 | `AppSoftCircle` | Soft yellow circle (accent at badge tint) behind an icon: chat empty state |
@@ -68,5 +68,5 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
 | `UniversalImage`, `CommonDivider` | Images from any source; divider |
 | `AppWebViewScreen` | In-app web page: `context.push(AppWebViewScreen.routeName, extra: WebPageArgs.staticPage(StaticPage.x, l10n))` (or any `WebPageArgs(title, url)`). Loader, error + retry, back steps through page history, non-web links open outside |
-| `PageNotFoundScreen` | Shown by the router for an unknown location (`errorBuilder`): message + "Go Back", or "Back to Home" when there is no previous screen. Never opened directly |
+| `PageNotFoundScreen` | Shown by the router for an unknown location (`errorBuilder`): message + "Go Back", or "Back to Home" ("Back to Welcome" when signed out) when there is no previous screen. Never opened directly |
 | `ImageViewerScreen` | Full-screen photo, pinch zoom, ✕: `context.push(ImageViewerScreen.routeName, extra: ImageViewerArgs(path: url))`; keeps `UniversalImage`'s disk cache |

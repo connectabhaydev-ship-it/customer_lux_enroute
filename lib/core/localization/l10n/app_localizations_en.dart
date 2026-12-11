@@ -474,6 +474,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kBackToHome => 'Back to Home';
 
   @override
+  String get kBackToWelcome => 'Back to Welcome';
+
+  @override
   String get kBackToPastRides => 'Back to past rides';
 
   @override

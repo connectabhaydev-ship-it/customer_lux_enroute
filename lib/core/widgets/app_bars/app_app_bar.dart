@@ -9,7 +9,8 @@ import '../buttons/app_circle_button.dart';
 ///
 /// The back button shows when the route can pop (or [showBack] is true) and
 /// calls [onBack] or `Navigator.maybePop`. [centerTitle] centres the title
-/// (tab screens such as "Trip History").
+/// (tab screens such as "Trip History") and uses the shorter
+/// [AppSizes.tabAppBarHeight], as there is no back button to fit.
 class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
   const AppAppBar({
     this.title,
@@ -35,7 +36,10 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool centerTitle;
 
   @override
-  Size get preferredSize => const Size.fromHeight(AppSizes.appBarHeight);
+  Size get preferredSize => Size.fromHeight(_height);
+
+  double get _height =>
+      centerTitle ? AppSizes.tabAppBarHeight : AppSizes.appBarHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +47,7 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       automaticallyImplyLeading: false,
       titleSpacing: AppSpacing.screenHorizontal,
-      toolbarHeight: AppSizes.appBarHeight,
+      toolbarHeight: _height,
       centerTitle: centerTitle,
       title: Row(
         mainAxisSize: centerTitle ? MainAxisSize.min : MainAxisSize.max,
@@ -77,6 +81,8 @@ class AppAppBar extends StatelessWidget implements PreferredSizeWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.text.bodySmall?.copyWith(
+                        // Ellipsis clips to the line: 100% would crop the glyphs.
+                        height: AppTextStyles.captionMediumLineHeight,
                         color: context.colors.onSurface,
                       ),
                     ),
