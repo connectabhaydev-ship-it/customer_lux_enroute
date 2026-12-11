@@ -212,15 +212,20 @@ class _TripListState extends State<_TripList> with InfiniteScrollMixin {
 
   @override
   Widget build(BuildContext context) {
-    final trips = widget.trips;
-    if (widget.loading) {
-      return ListView.separated(
+    return SkeletonSwitcher(
+      loading: widget.loading,
+      skeleton: ListView.separated(
         padding: AppSpacing.vMd,
         itemCount: _TripList._placeholders.length,
         separatorBuilder: (_, _) => AppSpacing.vGapMd,
         itemBuilder: (_, i) => _placeholder(i),
-      ).skeletonize();
-    }
+      ).skeletonize(),
+      child: _buildTrips(context),
+    );
+  }
+
+  Widget _buildTrips(BuildContext context) {
+    final trips = widget.trips;
     final Widget list = trips.isEmpty
         ? Padding(
             padding: EdgeInsets.only(bottom: context.bottomInset),

@@ -162,72 +162,77 @@ class _List extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      CustomScrollView(
-        key: ChatWidgetKeys.conversationsList,
-        controller: controller,
-        physics: const AlwaysScrollableScrollPhysics(),
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        slivers: [
-          const SliverToBoxAdapter(child: AppSpacing.vGapMd),
-          BlocBuilder<ConversationsCubit, ConversationsState>(
-            buildWhen: (a, b) =>
-                a.conversations != b.conversations ||
-                a.loadingMore != b.loadingMore ||
-                a.deletingId != b.deletingId,
-            builder: (context, data) {
-              final list = data.conversations;
-              if (list == null) return const _Skeleton();
-              if (list.isEmpty) {
-                return SliverEmptyFill(
-                  bottom: context.bottomInset,
-                  child: const ChatEmptyState(
-                    key: ChatWidgetKeys.conversationsEmptyState,
-                  ),
-                );
-              }
-              return SliverMainAxisGroup(
-                slivers: [
-                  SliverList.separated(
-                    itemCount: list.length,
-                    separatorBuilder: (_, _) => AppSpacing.vGapSmd,
-                    itemBuilder: (context, i) {
-                      final conversation = list[i];
-                      return EntranceAnimation(
-                        delay: AppMotion.stagger(
-                          i % AppConstants.defaultPageSize,
-                        ),
-                        child: ConversationTile(
-                          key: ChatWidgetKeys.conversationTile(
-                            conversation.conversationId,
-                          ),
-                          conversation: conversation,
-                          deleting:
-                              data.deletingId == conversation.conversationId,
-                          onTap: () => unawaited(onOpen(conversation)),
-                          onLongPress: () => unawaited(onDelete(conversation)),
-                        ),
-                      );
-                    },
-                  ),
-                  if (data.loadingMore)
-                    const SliverToBoxAdapter(
-                      child: Column(
-                        children: [AppSpacing.vGapSmd, _PlaceholderTile()],
-                      ),
-                    ),
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height: AppSpacing.md + context.bottomInset,
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        ],
+      // Pull to refresh stays outside, so a failed first load can be retried
+      // from the skeleton.
+      BlocSelector<ConversationsCubit, ConversationsState, bool>(
+        selector: (state) => state.conversations == null,
+        builder: (context, loading) => SkeletonSwitcher(
+          loading: loading,
+          skeleton: const _Skeleton(),
+          child: _buildList(context),
+        ),
       ).withPullToRefresh(
         onRefresh: () => context.read<ConversationsCubit>().refresh(),
       );
+
+  Widget _buildList(BuildContext context) => CustomScrollView(
+    key: ChatWidgetKeys.conversationsList,
+    controller: controller,
+    physics: const AlwaysScrollableScrollPhysics(),
+    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+    slivers: [
+      const SliverToBoxAdapter(child: AppSpacing.vGapMd),
+      BlocBuilder<ConversationsCubit, ConversationsState>(
+        buildWhen: (a, b) =>
+            a.conversations != b.conversations ||
+            a.loadingMore != b.loadingMore ||
+            a.deletingId != b.deletingId,
+        builder: (context, data) {
+          final list = data.conversations ?? const [];
+          if (list.isEmpty) {
+            return SliverEmptyFill(
+              bottom: context.bottomInset,
+              child: const ChatEmptyState(
+                key: ChatWidgetKeys.conversationsEmptyState,
+              ),
+            );
+          }
+          return SliverMainAxisGroup(
+            slivers: [
+              SliverList.separated(
+                itemCount: list.length,
+                separatorBuilder: (_, _) => AppSpacing.vGapSmd,
+                itemBuilder: (context, i) {
+                  final conversation = list[i];
+                  return EntranceAnimation(
+                    delay: AppMotion.stagger(i % AppConstants.defaultPageSize),
+                    child: ConversationTile(
+                      key: ChatWidgetKeys.conversationTile(
+                        conversation.conversationId,
+                      ),
+                      conversation: conversation,
+                      deleting: data.deletingId == conversation.conversationId,
+                      onTap: () => unawaited(onOpen(conversation)),
+                      onLongPress: () => unawaited(onDelete(conversation)),
+                    ),
+                  );
+                },
+              ),
+              if (data.loadingMore)
+                const SliverToBoxAdapter(
+                  child: Column(
+                    children: [AppSpacing.vGapSmd, _PlaceholderTile()],
+                  ),
+                ),
+              SliverToBoxAdapter(
+                child: SizedBox(height: AppSpacing.md + context.bottomInset),
+              ),
+            ],
+          );
+        },
+      ),
+    ],
+  );
 }
 
 class _Skeleton extends StatelessWidget {
@@ -236,7 +241,9 @@ class _Skeleton extends StatelessWidget {
   static const int _count = 6;
 
   @override
-  Widget build(BuildContext context) => SliverList.separated(
+  Widget build(BuildContext context) => ListView.separated(
+    physics: const AlwaysScrollableScrollPhysics(),
+    padding: AppSpacing.vMd,
     itemCount: _count,
     separatorBuilder: (_, _) => AppSpacing.vGapSmd,
     itemBuilder: (_, _) => const _PlaceholderTile(),

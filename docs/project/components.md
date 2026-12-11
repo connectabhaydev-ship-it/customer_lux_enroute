@@ -46,6 +46,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppCalendar` (`core/widgets/calendar`) | Inline month calendar from the design: ‹ month › header, Mon-first weekday names, other-month days gray, selected day black square; `firstDate` / `lastDate`; state held by the screen's bloc |
 | `showDatePicker` | Dialog date picker, themed by `CustomDatePickerTheme`. No package. |
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
+| `SkeletonSwitcher` (`core/motion`) | Skeleton → content without a flash, when the skeleton is a separate widget (lists); otherwise `.skeletonize(loading: …)` |
 | `TypewriterText` (`core/motion`) | Text typed in once, character by character, no layout jump (Home greeting) |
 | `CountUpText` (`core/motion`) | Number counts up to its value, then animates between values (Choose Vehicle fares) |
 | `VerticalTextCycler` (`core/motion`) | Texts that slide up one after another on a loop (rotating hints); pauses offstage, static with reduce motion |
