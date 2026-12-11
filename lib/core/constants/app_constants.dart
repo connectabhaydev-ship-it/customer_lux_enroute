@@ -31,8 +31,12 @@ abstract final class AppConstants {
   /// details and other screens show it in full).
   static const int addressPreviewMaxLines = 2;
 
+  /// Shows the caption chips ("PICKUP", address …) above map markers;
+  /// false hides them on every map.
+  static const bool showMapLabels = true;
+
   /// Lines the address under a map marker's label may take (1 or 2).
-  static const int mapLabelAddressMaxLines = 2;
+  static const int mapLabelAddressMaxLines = 1;
 
   /// Sent as `deviceToken` (required at sign-up) when there is no FCM token:
   /// no Firebase config for the flavor, or the token couldn't be fetched.

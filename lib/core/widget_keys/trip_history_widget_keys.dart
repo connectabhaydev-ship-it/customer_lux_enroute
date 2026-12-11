@@ -382,6 +382,11 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_activeRide_recenterButton',
   );
 
+  /// Open directions in Google Maps | AppCircleButton | tap | added 2026-12-12
+  static const activeOpenInMapsButton = ValueKey<String>(
+    'tripHistory_activeRide_openInMapsButton',
+  );
+
   /// Trip status title ("Driver on the way") | Text | read | added 2026-12-09
   static const activeTitleText = ValueKey<String>(
     'tripHistory_activeRide_titleText',

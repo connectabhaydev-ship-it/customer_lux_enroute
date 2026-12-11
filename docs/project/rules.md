@@ -239,6 +239,7 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 
 ## API integration
 - **Always read the API doc first.** Before integrating an endpoint, read its request in `docs/api/lux_livery.postman_collection.json`: method, URL, access/auth, body fields with required flags and limits, the description, and any response examples. Build the request model, endpoint and parsing from that doc, not from guesses or another endpoint. Note anything the doc leaves open (no response example, unclear fields) in the reply and in `decisions.md`.
+- **Show API values only, nothing static.** Content a screen displays (names, descriptions, features, perks, policies, prices, limits) comes from the API. If a design shows content the API doesn't send, don't hard-code it (not even as an ARB string): leave a `// TODO(<feature>): …` and list it as open in the reply. ARB strings only label or format API values (e.g. "Max {count}").
 - **Parse every response field, used or not.** Models read every field the response sends into the entity (typed: numbers, bools, `DateTime` for epochs/ISO dates with `0`/`""` → null, enums where the API doc lists the values, else the raw string). Skip only exact duplicates (GeoJSON `…LocationPoint`) and Mongo's `__v`. Group large responses into sub-entities. Cached forms (`toJson`) write every field back. Use the `JsonUtils` readers.
 
 ## Git

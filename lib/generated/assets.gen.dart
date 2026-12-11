@@ -134,6 +134,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/cross.svg
   SvgGenImage get cross => const SvgGenImage('assets/svgs/cross.svg');
 
+  /// File path: assets/svgs/directions.svg
+  SvgGenImage get directions => const SvgGenImage('assets/svgs/directions.svg');
+
   /// File path: assets/svgs/email.svg
   SvgGenImage get email => const SvgGenImage('assets/svgs/email.svg');
 
@@ -256,6 +259,7 @@ class $AssetsSvgsGen {
     clock,
     copyright,
     cross,
+    directions,
     email,
     emailChange,
     emptyChat,

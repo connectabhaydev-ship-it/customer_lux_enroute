@@ -40,9 +40,9 @@ class VehicleInfoDialog extends StatelessWidget {
       if (option.hourlyBookingDetails case final details?
           when details.isNotEmpty)
         details,
-      // TODO(vehicle-info): the design's fixed perks (all-inclusive rates,
+      // TODO(vehicle-info): the design's other perks (all-inclusive rates,
       // free internet, chauffeur, meet & greet, free cancellation) aren't in
-      // the API; add them once the API or the copy is confirmed.
+      // the API; show them only once the API sends them (no static text).
     ];
     return AppDialogFrame(
       title: option.name,
@@ -56,11 +56,8 @@ class VehicleInfoDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (passengers != null || luggage != null)
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surfaceContainerHighest,
-                borderRadius: AppRadius.rLg,
-              ),
+            _InfoBox(
+              padding: AppSpacing.vMd,
               child: IntrinsicHeight(
                 child: Row(
                   children: [
@@ -86,25 +83,46 @@ class VehicleInfoDialog extends StatelessWidget {
                       ),
                   ],
                 ),
-              ).withPadding(AppSpacing.vMd),
+              ),
             ),
           if (perks.isNotEmpty) ...[
-            AppSpacing.vGapLg,
-            Column(
+            AppSpacing.vGapMd,
+            _InfoBox(
               key: BookingWidgetKeys.vehicleInfoPerksList,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (i, perk) in perks.indexed) ...[
-                  if (i > 0) AppSpacing.vGapMd,
-                  _Perk(perk),
+              padding: AppSpacing.allMd,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final (i, perk) in perks.indexed) ...[
+                    if (i > 0) AppSpacing.vGapMd,
+                    _Perk(perk),
+                  ],
                 ],
-              ],
+              ),
             ),
           ],
         ],
       ),
     );
   }
+}
+
+/// Tinted rounded panel; the capacity row and the perks share it so the
+/// dialog's two blocks line up edge to edge.
+class _InfoBox extends StatelessWidget {
+  const _InfoBox({required this.padding, required this.child, super.key});
+
+  final EdgeInsetsGeometry padding;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: context.colors.surfaceContainerHighest,
+      borderRadius: AppRadius.rLg,
+    ),
+    child: Padding(padding: padding, child: child),
+  );
 }
 
 /// Icon over "Max N".

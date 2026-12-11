@@ -384,9 +384,6 @@ class _FormSheet extends StatelessWidget {
                           key: BookingWidgetKeys.hourlyChargeBanner,
                           title: l10n.kHourlyChargeTitle,
                           message: l10n.kHourlyChargeMessage,
-                          // Text starts where the field text starts.
-                          padding: AppSpacing.allLg,
-                          borderRadius: AppRadius.dialog,
                         ),
                       ],
                     )

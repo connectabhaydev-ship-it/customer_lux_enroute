@@ -403,6 +403,7 @@
   "kAddressNotFound": "No address here. Move the pin a little.",
   "kMyLocation": "My location",
   "kRecenterMap": "Re-center map",
+  "kOpenInGoogleMaps": "Open in Google Maps",
   "kLocationPermissionMessage": "Allow location access so we can set your pickup to where you are.",
   "@kGreetingWithName": {
     "placeholders": {
@@ -462,7 +463,7 @@
   "@kHourlyChargeTitle": {
     "description": "Where to? (hourly): warning title."
   },
-  "kHourlyChargeMessage": "Ending the ride early doesn't lower the price. Need more time? Extend the hours during the ride.",
+  "kHourlyChargeMessage": "Ending the ride early doesn't lower the price.",
   "@kHourlyChargeMessage": {
     "description": "Where to? (hourly): warning message."
   },

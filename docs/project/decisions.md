@@ -4,6 +4,7 @@ Newest first. One entry per decision: what, why, date.
 
 ## 2026-12-12 — Map marker chips show the address
 `AppMapMarker.detail` adds the address under the caption on every map (speech bubble with an arrow; border yellow, black for drop-off; lines from `AppConstants.mapLabelAddressMaxLines`); Home reverse-geocodes the current position via `BaseMapsService.addressAt`. `mapLabelMaxWidth` 160 → 150. Driver app: driver-fixes.md #24.
+`AppConstants.showMapLabels` turns the chips off on every map.
 
 ## 2026-12-12 — `driverDetails` and the ratings are typed on the booking
 `TripDriver` / `TripDriverModel` moved to the booking feature as `BookingDriver` / `BookingDriverModel`. `BookingEntity.driver` and `BookingRating.driver` use it instead of a raw map (null until a driver is assigned), and `TripEntity.driver` takes it as is. Likewise `TripRating` / `TripRatingModel` moved to the rating feature as `RideRating` / `RideRatingModel`, used for `ratingByUser` and `ratingByDriver` (null until rated; the latter is still never shown to the rider). The cached JSON is unchanged.
@@ -668,3 +669,6 @@ Profile lists Disclaimer, Terms and Conditions, Privacy Policy, Refund Policy, C
 
 ## 2026-12-12 — Menu icon size
 Profile menu icons render at `AppSizes.menuIcon` (26) inside the 48 dp card, so they fill more of it. Driver app: driver-fixes.md #23.
+
+## 2026-12-12 — Route dot alignment
+Route stop dots are centred on the caption line by measuring it (`TextPainter`, text scale included) instead of a fixed gap, so they stay aligned at any font size. Driver app: driver-fixes.md #25.

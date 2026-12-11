@@ -992,6 +992,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kRecenterMap => 'Re-center map';
 
   @override
+  String get kOpenInGoogleMaps => 'Open in Google Maps';
+
+  @override
   String get kLocationPermissionMessage =>
       'Allow location access so we can set your pickup to where you are.';
 
@@ -1036,7 +1039,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kHourlyChargeMessage =>
-      'Ending the ride early doesn\'t lower the price. Need more time? Extend the hours during the ride.';
+      'Ending the ride early doesn\'t lower the price.';
 
   @override
   String get kPickupLocationRequired => 'Please select a pickup location';
