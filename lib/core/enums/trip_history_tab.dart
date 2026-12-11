@@ -17,14 +17,11 @@ enum TripHistoryTab {
     TripHistoryTab.past => BookingTimeFilter.past,
   };
 
-  /// `sortBy`: both tabs sort by pickup time.
-  BookingSortBy get sortBy => BookingSortBy.scheduledDate;
+  /// `sortBy`: both tabs show new and just updated bookings on top.
+  BookingSortBy get sortBy => BookingSortBy.updatedDate;
 
-  /// `sortOrder`: Upcoming soonest pickup first, Past newest first.
-  SortOrder get sortOrder => switch (this) {
-    TripHistoryTab.upcoming => SortOrder.asc,
-    TripHistoryTab.past => SortOrder.desc,
-  };
+  /// `sortOrder`: latest updated first.
+  SortOrder get sortOrder => SortOrder.desc;
 }
 
 /// UI text for [TripHistoryTab].

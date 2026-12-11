@@ -76,6 +76,7 @@ class FareTrip extends Equatable {
     this.type,
     this.distanceMiles,
     this.durationMins,
+    this.bookedHours,
     this.isActual = false,
   });
 
@@ -84,12 +85,21 @@ class FareTrip extends Equatable {
   final num? distanceMiles;
   final num? durationMins;
 
+  /// Hourly rides only.
+  final num? bookedHours;
+
   /// Whether priced on the ride's actual distance and time (after it ends)
   /// rather than the estimate.
   final bool isActual;
 
   @override
-  List<Object?> get props => [type, distanceMiles, durationMins, isActual];
+  List<Object?> get props => [
+    type,
+    distanceMiles,
+    durationMins,
+    bookedHours,
+    isActual,
+  ];
 }
 
 /// One line of [FareDetails] (`charges[]` / `discounts[]`).

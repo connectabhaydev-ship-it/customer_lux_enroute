@@ -625,6 +625,24 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load this page'**
   String get kPageLoadFailed;
 
+  /// No description provided for @kPageNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get kPageNotFound;
+
+  /// No description provided for @kPageNotFoundMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This page doesn\'t exist or is no longer available.'**
+  String get kPageNotFoundMessage;
+
+  /// No description provided for @kGoBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Back'**
+  String get kGoBack;
+
   /// No description provided for @kCreateYourAccount.
   ///
   /// In en, this message translates to:
@@ -1735,11 +1753,11 @@ abstract class AppLocalizations {
   /// **'Schedule your ride now'**
   String get kScheduleYourRideNow;
 
-  /// No description provided for @kEvent.
+  /// No description provided for @kPickupLabel.
   ///
   /// In en, this message translates to:
-  /// **'Event:'**
-  String get kEvent;
+  /// **'Pickup:'**
+  String get kPickupLabel;
 
   /// No description provided for @kDateAtTime.
   ///
@@ -1950,6 +1968,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
   String kHoursOption(int count);
+
+  /// Floating ride card: booking type of an hourly ride with its booked hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Hourly · 1 hour} other{Hourly · {count} hours}}'**
+  String kHourlyRideHours(int count);
 
   /// Where to? (hourly): warning title.
   ///
@@ -2407,11 +2431,23 @@ abstract class AppLocalizations {
   /// **'Enter a tip amount above 0'**
   String get kTipAmountInvalid;
 
+  /// Rate Driver, Retry Tip: error when the tip is above the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'The maximum tip is {amount}'**
+  String kTipAmountTooHigh(String amount);
+
   /// Rate Driver: remarks field title.
   ///
   /// In en, this message translates to:
   /// **'Give Feedback and Suggestion'**
   String get kFeedbackTitle;
+
+  /// Rate Driver: remarks field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your feedback or suggestions (optional)'**
+  String get kFeedbackHint;
 
   /// Rate Driver: skips rating the driver.
   ///
@@ -2442,6 +2478,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booked on: {date}'**
   String kBookedOnDate(String date);
+
+  /// Trip Details: when the ride started.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride started'**
+  String get kRideStarted;
+
+  /// Trip Details: when the ride ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride ended'**
+  String get kRideEnded;
+
+  /// Trip Details: title of the rider's rating section.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Rating'**
+  String get kYourRating;
+
+  /// Trip Details: label of the stars given.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get kRating;
+
+  /// Trip Details: label of the feedback questions the rider picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get kRatingHighlights;
+
+  /// Trip Details: label of the rider's remarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get kRatingComments;
+
+  /// Trip Details: title of the failed tip notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip not paid'**
+  String get kTipFailed;
+
+  /// Trip Details: failed tip notice and toast when the server gives no reason.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t process your tip. Please try again later.'**
+  String get kTipFailedMessage;
+
+  /// Trip Details: button that charges a failed tip again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry Tip'**
+  String get kRetryTip;
+
+  /// Trip Details: toast after a tip retry when the server sends only Success.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tip was paid'**
+  String get kTipPaid;
+
+  /// Retry Tip sheet: sends the chosen amount and card.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Tip'**
+  String get kPayTip;
+
+  /// Retry Tip sheet: shown when no saved card can be listed.
+  ///
+  /// In en, this message translates to:
+  /// **'The card used for this ride will be charged.'**
+  String get kTipUsesRideCard;
 }
 
 class _AppLocalizationsDelegate

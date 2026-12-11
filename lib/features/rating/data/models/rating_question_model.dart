@@ -13,6 +13,7 @@ class RatingQuestionModel extends RatingQuestion {
     super.type,
     super.sortOrder,
     super.insertedAt,
+    super.isSelected,
   });
 
   /// Null without an id or text.
@@ -26,6 +27,7 @@ class RatingQuestionModel extends RatingQuestion {
       type: JsonUtils.toText(json['type']),
       sortOrder: JsonUtils.toInt(json['sortOrder']),
       insertedAt: JsonUtils.fromEpochSeconds(json['insertDate']),
+      isSelected: JsonUtils.toBool(json['isSelected']),
     );
   }
 
@@ -60,6 +62,7 @@ class RatingQuestionModel extends RatingQuestion {
         type: e.type,
         sortOrder: e.sortOrder,
         insertedAt: e.insertedAt,
+        isSelected: e.isSelected,
       );
 
   Map<String, dynamic> toJson() => {
@@ -71,5 +74,6 @@ class RatingQuestionModel extends RatingQuestion {
       final at? => at.millisecondsSinceEpoch ~/ Duration.millisecondsPerSecond,
       null => null,
     },
+    'isSelected': isSelected,
   };
 }

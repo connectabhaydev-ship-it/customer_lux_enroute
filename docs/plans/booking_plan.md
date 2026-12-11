@@ -18,7 +18,7 @@ Date: 2026-12-02 · Branch: `feature/2026-12-02-home` · Status: **Where to? scr
 - Open: fare / vehicle API (distance comes with it), car images, Book Now, full-form check before Continue.
 
 ## Booking confirmation (2026-12-02)
-- `/booking/vehicle/confirmation` (`BookingConfirmationScreen`, `BookingConfirmationArgs`), opened by Book Now: black panel (title, `RouteStops` on dark, pickup time + "Driver pending", car), Share Ride, Cancel Ride.
+- `/booking/vehicle/confirmation` (`BookingConfirmationScreen`, `BookingConfirmationArgs`), opened by Book Now: black panel (title, `RouteStops` on dark, pickup time + status, car), then Back to Home and a red Cancel link (2026-12-11). Share Ride hidden.
 - Cancel Ride → `/booking/vehicle/confirmation/cancel`: the shared trip-history `CancelTripScreen`, with the booking mapped to a `TripEntity` (`BookingConfirmationArgs.toTrip()`; distance passed from Choose your Ride).
 - Open: booking API (trip id, duration, cancel call), car image, Share action, where back goes.
 

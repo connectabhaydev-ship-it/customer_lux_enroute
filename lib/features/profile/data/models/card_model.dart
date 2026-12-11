@@ -5,7 +5,7 @@ import '../../../../core/utils/json_utils.dart';
 import '../../domain/entities/payment_method_entity.dart';
 
 /// A card in `GET /api/card` → `data.cardList[]` and `POST /api/card` →
-/// `data`. Held in memory only (cards are never cached).
+/// `data`. Stored with the API's keys in secure storage only.
 @immutable
 class CardModel extends PaymentMethodEntity {
   const CardModel({
@@ -41,4 +41,39 @@ class CardModel extends PaymentMethodEntity {
     createdAt: JsonUtils.toDate(json['creationDate']),
     insertedAt: JsonUtils.fromEpochSeconds(json['insertDate']),
   );
+
+  factory CardModel.fromEntity(PaymentMethodEntity card) => CardModel(
+    id: card.id,
+    maskedCard: card.maskedCard,
+    scheme: card.scheme,
+    funding: card.funding,
+    holderName: card.holderName,
+    expiryMonth: card.expiryMonth,
+    expiryYear: card.expiryYear,
+    isDefault: card.isDefault,
+    userId: card.userId,
+    stripeCustomerId: card.stripeCustomerId,
+    paymentMethodId: card.paymentMethodId,
+    status: card.status,
+    createdAt: card.createdAt,
+    insertedAt: card.insertedAt,
+  );
+
+  /// The stored form, read back by [CardModel.fromJson].
+  Map<String, dynamic> toJson() => {
+    'cardId': id,
+    'maskedCard': maskedCard,
+    'cardScheme': scheme.apiValue,
+    'cardType': funding?.apiValue,
+    'nameOnCard': holderName,
+    'expiryMonth': expiryMonth,
+    'expiryYear': expiryYear,
+    'isDefault': isDefault,
+    'userId': userId,
+    'stripeCustomerId': stripeCustomerId,
+    'paymentMethodId': paymentMethodId,
+    'status': status,
+    'creationDate': createdAt?.toUtc().toIso8601String(),
+    'insertDate': JsonUtils.toEpochSecondsOrNull(insertedAt),
+  };
 }

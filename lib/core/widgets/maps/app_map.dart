@@ -176,12 +176,20 @@ class AppMap extends StatefulWidget {
   /// (null when unavailable) and centres the map on it.
   final Future<GeoPoint?> Function()? onFocus;
 
+  /// Every point a fitted camera keeps in view: the whole route and all
+  /// markers (a car or a pin can be off the route line).
+  @visibleForTesting
+  static List<GeoPoint> fitPoints(
+    List<AppMapMarker> markers,
+    List<GeoPoint> route,
+  ) => [...route, for (final m in markers) m.point];
+
   @override
   State<AppMap> createState() => AppMapState();
 }
 
 /// Public so a screen that places its own [MapFocusButton] (e.g. above a
-/// moving sheet) can call [focusOn] through a `GlobalKey<AppMapState>`.
+/// moving sheet) can call [recenter] through a `GlobalKey<AppMapState>`.
 class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   GoogleMapController? _controller;
   late LatLng _center = _latLng(
@@ -242,6 +250,14 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   });
 
   static String _markerId(AppMapMarker m) => m.type.name;
+
+  /// The id on the native map. A pin's id holds its point, so a moved pin is
+  /// removed and drawn again: moving the existing one can leave it at its old
+  /// place when another screen covers the map. Cars keep one id and glide.
+  static String _mapMarkerId(AppMapMarker m) =>
+      m.motion == AppMapMarkerMotion.snap
+      ? '${_markerId(m)}@${m.point.latitude},${m.point.longitude}'
+      : _markerId(m);
 
   /// Label chips drawn so far, by [_labelKey]; redrawn on a theme change.
   final _labels = ValueNotifier<Map<String, BitmapDescriptor>>(const {});
@@ -432,7 +448,7 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
-  /// Zooms to the route (or the markers). Camera moves can fail before the
+  /// Zooms to the route and all markers. Camera moves can fail before the
   /// map is laid out (e.g. bounds on a zero-size map), so a failure is logged
   /// and the map keeps its initial position instead of crashing.
   Future<void> _fitContent({bool animate = true}) async {
@@ -448,8 +464,8 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
     }
   }
 
-  /// Moves the camera back onto the route / markers (e.g. after the user
-  /// panned away). Markers and route are left as they are.
+  /// Moves the camera back so the whole route and every marker (driver,
+  /// pickup, drop-off) are in view, e.g. after the user panned away. Markers and route are left as they are.
   Future<void> recenter() => _fitContent();
 
   /// Centres the map on the point [locate] returns (null: stays put).
@@ -475,9 +491,7 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   /// in all the way); more places fit their bounds.
   Future<void> _moveToContent({required bool animate}) async {
     final controller = _controller;
-    final points = widget.route.isNotEmpty
-        ? widget.route
-        : [for (final m in widget.markers) m.point];
+    final points = AppMap.fitPoints(widget.markers, widget.route);
     if (controller == null || points.isEmpty) return;
     final move = animate ? controller.animateCamera : controller.moveCamera;
     if (points.toSet().length == 1) {
@@ -582,7 +596,7 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
       markers: {
         for (final m in widget.markers)
           Marker(
-            markerId: MarkerId(_markerId(m)),
+            markerId: MarkerId(_mapMarkerId(m)),
             position: _latLng(pose(m).point),
             rotation: pose(m).rotation ?? 0,
             flat: pose(m).rotation != null,
@@ -595,7 +609,7 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
         for (final m in widget.markers)
           if (labels[_labelKey(m)] case final icon?)
             Marker(
-              markerId: MarkerId('${_markerId(m)}_label'),
+              markerId: MarkerId('${_mapMarkerId(m)}_label'),
               position: _latLng(pose(m).point),
               icon: icon,
               anchor: _bottomAnchor,

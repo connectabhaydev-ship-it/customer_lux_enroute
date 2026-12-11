@@ -117,6 +117,9 @@
   "kRefundPolicy": "Refund Policy",
   "kDisclaimer": "Disclaimer",
   "kPageLoadFailed": "Couldn't load this page",
+  "kPageNotFound": "Page not found",
+  "kPageNotFoundMessage": "This page doesn't exist or is no longer available.",
+  "kGoBack": "Go Back",
   "kCreateYourAccount": "Create your account",
   "kCreateAccountSubtitle": "A few details, then you're ready to ride.",
   "kFullName": "Full name",
@@ -359,7 +362,7 @@
   "kPickupDate": "Pickup date",
   "kBookACar": "Book a Car",
   "kScheduleYourRideNow": "Schedule your ride now",
-  "kEvent": "Event:",
+  "kPickupLabel": "Pickup:",
   "kDateAtTime": "{date} at {time}",
   "@kDateAtTime": {
     "placeholders": {
@@ -439,6 +442,15 @@
   "kHoursOption": "{count, plural, =1{1 hour} other{{count} hours}}",
   "@kHoursOption": {
     "description": "Hourly ride: an hours option, e.g. \"3 hours\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "kHourlyRideHours": "{count, plural, =1{Hourly · 1 hour} other{Hourly · {count} hours}}",
+  "@kHourlyRideHours": {
+    "description": "Floating ride card: booking type of an hourly ride with its booked hours.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -696,9 +708,22 @@
   "@kTipAmountInvalid": {
     "description": "Rate Driver: custom tip validation error."
   },
+  "kTipAmountTooHigh": "The maximum tip is {amount}",
+  "@kTipAmountTooHigh": {
+    "description": "Rate Driver, Retry Tip: error when the tip is above the limit.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "kFeedbackTitle": "Give Feedback and Suggestion",
   "@kFeedbackTitle": {
     "description": "Rate Driver: remarks field title."
+  },
+  "kFeedbackHint": "Share your feedback or suggestions (optional)",
+  "@kFeedbackHint": {
+    "description": "Rate Driver: remarks field hint."
   },
   "kSkip": "Skip",
   "@kSkip": {
@@ -724,5 +749,53 @@
         "type": "String"
       }
     }
+  },
+  "kRideStarted": "Ride started",
+  "@kRideStarted": {
+    "description": "Trip Details: when the ride started."
+  },
+  "kRideEnded": "Ride ended",
+  "@kRideEnded": {
+    "description": "Trip Details: when the ride ended."
+  },
+  "kYourRating": "Your Rating",
+  "@kYourRating": {
+    "description": "Trip Details: title of the rider's rating section."
+  },
+  "kRating": "Rating",
+  "@kRating": {
+    "description": "Trip Details: label of the stars given."
+  },
+  "kRatingHighlights": "Feedback",
+  "@kRatingHighlights": {
+    "description": "Trip Details: label of the feedback questions the rider picked."
+  },
+  "kRatingComments": "Comments",
+  "@kRatingComments": {
+    "description": "Trip Details: label of the rider's remarks."
+  },
+  "kTipFailed": "Tip not paid",
+  "@kTipFailed": {
+    "description": "Trip Details: title of the failed tip notice."
+  },
+  "kTipFailedMessage": "We couldn't process your tip. Please try again later.",
+  "@kTipFailedMessage": {
+    "description": "Trip Details: failed tip notice and toast when the server gives no reason."
+  },
+  "kRetryTip": "Retry Tip",
+  "@kRetryTip": {
+    "description": "Trip Details: button that charges a failed tip again."
+  },
+  "kTipPaid": "Your tip was paid",
+  "@kTipPaid": {
+    "description": "Trip Details: toast after a tip retry when the server sends only Success."
+  },
+  "kPayTip": "Pay Tip",
+  "@kPayTip": {
+    "description": "Retry Tip sheet: sends the chosen amount and card."
+  },
+  "kTipUsesRideCard": "The card used for this ride will be charged.",
+  "@kTipUsesRideCard": {
+    "description": "Retry Tip sheet: shown when no saved card can be listed."
   }
 }

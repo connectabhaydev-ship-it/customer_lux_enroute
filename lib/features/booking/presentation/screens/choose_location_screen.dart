@@ -173,7 +173,6 @@ class _ChooseLocationViewState extends State<_ChooseLocationView> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppSpacing.vGapMd,
           _StopRow(
             isPickup: true,
             isLast: !_withDropOff,

@@ -47,6 +47,9 @@ abstract final class AppMotion {
   /// `VerticalTextCycler` swap: one symmetric curve for slide and fade.
   static const Curve textCycleCurve = Curves.easeInOutCubic;
 
+  /// How long a carousel card stays before the next one slides in.
+  static const Duration carouselInterval = Duration(seconds: 5);
+
   // ── Map markers (AppMap) ──
 
   /// A marker settling on a nearby point (a stopped car's last fix).

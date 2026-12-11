@@ -11,6 +11,7 @@ class RatingQuestion extends Equatable {
     this.type,
     this.sortOrder,
     this.insertedAt,
+    this.isSelected = false,
   });
 
   /// `questionId`, sent back in `customQuestions`.
@@ -29,6 +30,16 @@ class RatingQuestion extends Equatable {
   /// `insertDate` (epoch seconds).
   final DateTime? insertedAt;
 
+  /// Picked by the rater (only in a sent rating, `ratingByUser`).
+  final bool isSelected;
+
   @override
-  List<Object?> get props => [id, text, type, sortOrder, insertedAt];
+  List<Object?> get props => [
+    id,
+    text,
+    type,
+    sortOrder,
+    insertedAt,
+    isSelected,
+  ];
 }

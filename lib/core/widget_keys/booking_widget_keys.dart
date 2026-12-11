@@ -168,10 +168,7 @@ abstract final class BookingWidgetKeys {
     'booking_chooseVehicle_page',
   );
 
-  /// "Choose your Ride" title | Text | read | added 2026-12-02
-  static const chooseVehicleTitleText = ValueKey<String>(
-    'booking_chooseVehicle_titleText',
-  );
+  // removed 2026-12-11: booking_chooseVehicle_titleText (the app bar already shows the title)
 
   /// "Home → TechHub | 3.4km" route summary | Container | read | added 2026-12-02
   static const chooseVehicleRouteSummary = ValueKey<String>(
@@ -212,7 +209,7 @@ abstract final class BookingWidgetKeys {
   static ValueKey<String> pickupTimeSlot(String id) =>
       ValueKey<String>('booking_pickupDateTime_timeSlot_$id');
 
-  /// "Event: July 20 at 11:00 am" | Text | read | added 2026-12-02
+  /// "Pickup: July 20 at 11:00 am" | Text | read | added 2026-12-02
   static const pickupDateTimeEventText = ValueKey<String>(
     'booking_pickupDateTime_eventText',
   );
@@ -347,7 +344,7 @@ abstract final class BookingWidgetKeys {
     'booking_confirmation_homeButton',
   );
 
-  /// "Cancel Ride" | AppButton | tap | added 2026-12-02
+  /// "Cancel" | AppTextLink | tap | added 2026-12-02
   static const confirmationCancelButton = ValueKey<String>(
     'booking_confirmation_cancelButton',
   );

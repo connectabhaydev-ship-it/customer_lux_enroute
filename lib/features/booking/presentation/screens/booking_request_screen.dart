@@ -73,13 +73,9 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
   /// The map, so the focus button above the sheet can move its camera.
   final _mapKey = GlobalKey<AppMapState>();
 
-  /// Fields show the chosen places; "Current Location" until the pickup's
-  /// address is known.
-  void _syncFields(BuildContext context, BookingRequestState state) {
-    final pickup = state.pickup;
-    _pickupController.text = pickup == null
-        ? ''
-        : (pickup.label.isEmpty ? context.l10n.kCurrentLocation : pickup.label);
+  /// Fields show the chosen places (empty until chosen).
+  void _syncFields(BuildContext _, BookingRequestState state) {
+    _pickupController.text = state.pickup?.label ?? '';
     _dropOffController.text = state.dropOff?.label ?? '';
   }
 
@@ -320,7 +316,6 @@ class _FormSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppSpacing.vGapLg,
             Text(
               l10n.kWhereTo,
               key: BookingWidgetKeys.whereToText,

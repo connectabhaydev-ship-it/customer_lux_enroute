@@ -34,7 +34,7 @@ class PickupDateTimeScreen extends StatelessWidget {
         scrollable: true,
         body: const Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [AppSpacing.vGapMd, _ScheduleCard(), AppSpacing.vGapMd],
+          children: [_ScheduleCard(), AppSpacing.vGapMd],
         ),
       ),
     );
@@ -111,8 +111,8 @@ class _ScheduleCard extends StatelessWidget {
                   TextSpan(
                     children: [
                       TextSpan(
-                        text: '${l10n.kEvent} ',
-                        style: context.text.bodyLarge?.copyWith(
+                        text: '${l10n.kPickupLabel} ',
+                        style: context.text.titleMedium?.copyWith(
                           color: colors.onSurfaceVariant,
                         ),
                       ),

@@ -104,7 +104,6 @@ class CancelTripScreen extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppSpacing.vGapSm,
           TripRouteMap(key: TripHistoryWidgetKeys.cancelMap, trip: trip),
           AppSpacing.vGapLg,
           Text(

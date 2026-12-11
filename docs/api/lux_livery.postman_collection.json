@@ -3357,10 +3357,65 @@
                 }
               ]
             },
-            "description": "**Access:** user\n\n| Field | Req | Notes |\n|---|---|---|\n| bookingId | ✔ | |\n| rating | ✔ unless skipped | 0–5 |\n| remarks | | |\n| customQuestions | | array of selected `questionId`s |\n| tipForDriver | | amount in USD, charged to the booking's card |\n| isRatingSkippedByUser | | `true` = \"Skip\" button, no rating required |",
+            "description": "**Access:** user\n\n| Field | Req | Notes |\n|---|---|---|\n| bookingId | ✔ | |\n| rating | ✔ unless skipped | 0–5 |\n| remarks | | |\n| customQuestions | | array of selected `questionId`s |\n| tipForDriver | | amount in USD, charged to the booking's card. Ignored if the tip is already paid: never charged twice |\n| isRatingSkippedByUser | | `true` = \"Skip\" button, no rating required |\n\nA failed tip does not fail the rating: the call still returns 200, with `transactionStatusForTip: \"failure\"`.\n\n**Response `data`** (same object from `/rating/user` and `/rating/user/tip`):\n\n```json\n{\n  \"message\": \"Rating submitted successfully\",\n  \"bookingId\": \"...\",\n  \"userRatingId\": \"...\",\n  \"isRatingSkippedByUser\": false,\n  \"payableAmount\": 85.5,\n  \"totalPayableAmount\": 100.5,\n  \"tipForDriver\": 15,\n  \"isTipIncluded\": true,\n  \"transactionStatusForTip\": \"completed\",\n  \"tipFailureReason\": \"\",\n  \"canRetryTip\": false,\n  \"driverDetails\": { \"driverId\": \"...\", \"fullName\": \"...\", \"profilePic\": \"...\", \"avgRating\": 4.8, \"...\": \"same fields as GET /api/booking\" },\n  \"ratingByUser\": { \"_id\": \"...\", \"rating\": 5, \"remarks\": \"...\", \"customQuestions\": [] }\n}\n```\n\n- `transactionStatusForTip`: `completed` | `failure` | `notPaid` | `pending`\n- `totalPayableAmount` = `payableAmount` + tip only when the tip is `completed`\n- `canRetryTip` true → offer retry via `POST /api/rating/user/tip`, show `tipFailureReason`\n- 409 `A tip payment for this ride is already in progress` → a charge for this ride is running; wait and refresh.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"bookingId\": \"{{bookingId}}\",\n  \"rating\": 5,\n  \"remarks\": \"Great ride\",\n  \"customQuestions\": [],\n  \"tipForDriver\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "[User] Retry tip payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rating/user/tip",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rating",
+                "user",
+                "tip"
+              ]
+            },
+            "auth": {
+              "type": "apikey",
+              "apikey": [
+                {
+                  "key": "key",
+                  "value": "Authorization",
+                  "type": "string"
+                },
+                {
+                  "key": "value",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                },
+                {
+                  "key": "in",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "**Access:** user\n\nRetry a tip whose charge failed (`canRetryTip: true`). Ride must be `completed`.\n\n| Field | Req | Notes |\n|---|---|---|\n| bookingId | ✔ | |\n| tipForDriver | | USD, > 0. Defaults to the booking's `tipForDriver` |\n| cardId | | one of the customer's cards; defaults to the card used for the ride |\n\n**Never charges twice.** If the tip is already paid, the call charges nothing (whatever `tipForDriver` / `cardId` say) and returns 200 with `message: \"The tip for this ride has already been paid\"`. Before charging, it also checks Stripe for a tip already taken for this ride and marks it paid instead.\n\n| Status | Meaning |\n|---|---|\n| 200 | tip paid (`message: \"Tip paid successfully\"`) or already paid |\n| 400, `data` object | charge failed; `data.message` / `data.tipFailureReason` has the reason |\n| 400, `data` string | validation, booking not found, ride not completed, invalid card |\n| 409 | another tip charge for this ride is running |\n\n**Response `data`** (same object from `/rating/user` and `/rating/user/tip`):\n\n```json\n{\n  \"message\": \"Tip paid successfully\",\n  \"bookingId\": \"...\",\n  \"userRatingId\": \"...\",\n  \"isRatingSkippedByUser\": false,\n  \"payableAmount\": 85.5,\n  \"totalPayableAmount\": 100.5,\n  \"tipForDriver\": 15,\n  \"isTipIncluded\": true,\n  \"transactionStatusForTip\": \"completed\",\n  \"tipFailureReason\": \"\",\n  \"canRetryTip\": false,\n  \"driverDetails\": { \"driverId\": \"...\", \"fullName\": \"...\", \"profilePic\": \"...\", \"avgRating\": 4.8, \"...\": \"same fields as GET /api/booking\" },\n  \"ratingByUser\": { \"_id\": \"...\", \"rating\": 5, \"remarks\": \"...\", \"customQuestions\": [] }\n}\n```\n\n- `transactionStatusForTip`: `completed` | `failure` | `notPaid` | `pending`\n- `totalPayableAmount` = `payableAmount` + tip only when the tip is `completed`\n- `canRetryTip` true → offer retry via `POST /api/rating/user/tip`, show `tipFailureReason`\n- 409 `A tip payment for this ride is already in progress` → a charge for this ride is running; wait and refresh.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": \"{{bookingId}}\",\n  \"tipForDriver\": 15,\n  \"cardId\": \"{{cardId}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

@@ -4,6 +4,7 @@ import '../constants/app_constants.dart';
 import '../constants/country_phone_metadata.dart';
 import '../localization/app_l10n.dart';
 import '../utils/card_utils.dart';
+import '../utils/currency_utils.dart';
 
 /// `TextFormField` validators. Each returns null when valid, otherwise a
 /// localized message: `validator: AppValidators.email`.
@@ -33,10 +34,17 @@ abstract final class AppValidators {
   static String? required(String? value) =>
       _isBlank(value) ? appL10n.kFieldRequired : null;
 
-  /// A money amount above 0 (custom driver tip).
+  /// A money amount above 0, up to [AppConstants.maxTipAmount] (custom
+  /// driver tip).
   static String? tipAmount(String? value) {
     final amount = num.tryParse(value?.trim() ?? '');
-    return amount == null || amount <= 0 ? appL10n.kTipAmountInvalid : null;
+    if (amount == null || amount <= 0) return appL10n.kTipAmountInvalid;
+    if (amount > AppConstants.maxTipAmount) {
+      return appL10n.kTipAmountTooHigh(
+        CurrencyUtils.format(AppConstants.maxTipAmount),
+      );
+    }
+    return null;
   }
 
   // ── Booking (Where to?) ──

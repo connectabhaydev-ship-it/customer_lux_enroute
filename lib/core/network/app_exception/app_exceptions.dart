@@ -20,7 +20,12 @@ class FetchDataException extends AppExceptions {
 
 /// 400
 class BadRequestException extends AppExceptions {
-  const BadRequestException([String? message]) : super(message ?? '');
+  const BadRequestException([String? message, this.data])
+    : super(message ?? '');
+
+  /// The error body's `data`, for endpoints that explain a failure with an
+  /// object (a declined tip); null otherwise.
+  final Map<String, dynamic>? data;
 }
 
 /// 401

@@ -183,7 +183,6 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppSpacing.vGapLg,
             FieldTitle(l10n.kCardNumber),
             CustomFormField(
               key: ProfileWidgetKeys.cardDetailsNumberField,

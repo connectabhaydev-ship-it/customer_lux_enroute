@@ -30,7 +30,6 @@ class RideSupportScreen extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppSpacing.vGapMd,
           Text(
             l10n.kHowCanWeHelp,
             key: TripHistoryWidgetKeys.supportTitleText,

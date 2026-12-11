@@ -7,6 +7,7 @@ import '../../../../core/constants/constants.dart';
 import '../../../../core/network/network.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
 import '../../../booking/domain/entities/booking_live_event.dart';
+import '../../../booking/domain/entities/booking_rating.dart';
 import '../../../booking/domain/use_cases/booking_updates_use_case.dart';
 import '../../../booking/domain/use_cases/ride_tracking_use_case.dart';
 import '../../data/models/trip_model.dart';
@@ -33,6 +34,9 @@ class TripDetailsCubit extends HydratedCubit<TripDetailsState> {
     _updatesSub = _updates.updates
         .where((booking) => booking.id == tripId)
         .listen(_onBookingUpdated);
+    _ratingsSub = _updates.ratings
+        .where((rating) => rating.bookingId == tripId)
+        .listen(_onRated);
   }
 
   final String tripId;
@@ -40,6 +44,7 @@ class TripDetailsCubit extends HydratedCubit<TripDetailsState> {
   final BookingUpdatesUseCase _updates;
   final RideTrackingUseCase _tracking;
   late final StreamSubscription<BookingEntity> _updatesSub;
+  late final StreamSubscription<BookingRating> _ratingsSub;
 
   /// The booking topic, followed while the trip is upcoming.
   StreamSubscription<BookingLiveEvent>? _liveSub;
@@ -106,6 +111,13 @@ class TripDetailsCubit extends HydratedCubit<TripDetailsState> {
     _emitTrip(trip);
   }
 
+  /// A rating or tip result carries all it changes: no fetch.
+  void _onRated(BookingRating rating) {
+    final trip = state.trip;
+    if (trip == null || isClosed) return;
+    _emitTrip(TripModel.applyRating(trip, rating));
+  }
+
   void _emitTrip(TripEntity trip) {
     emit(state.copyWith(trip: trip, apiStatus: ApiStatus.success));
     _syncLive();
@@ -142,6 +154,7 @@ class TripDetailsCubit extends HydratedCubit<TripDetailsState> {
   Future<void> close() async {
     _poll?.cancel();
     await _updatesSub.cancel();
+    await _ratingsSub.cancel();
     await _liveSub?.cancel();
     return super.close();
   }

@@ -8,6 +8,7 @@ import '../../../booking/domain/entities/fare_breakdown_item.dart';
 import '../../../booking/domain/entities/fare_breakdown_mixin.dart';
 import '../../../booking/domain/entities/fare_details.dart';
 import 'trip_driver.dart';
+import 'trip_rating.dart';
 
 /// A booked trip as shown in Trip History.
 @immutable
@@ -25,6 +26,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     required this.status,
     this.vehicleImageUrl,
     this.amountPaid,
+    this.chargedFare,
     this.pickupPoint,
     this.dropOffPoint,
     this.ticketId,
@@ -40,6 +42,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     this.fareDetails,
     this.cardScheme,
     this.maskedCard,
+    this.cardId,
     this.paymentStatus,
     this.transactionStatus,
     this.tipStatus,
@@ -55,6 +58,13 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     this.driver,
     this.userRatingId,
     this.isRatingSkippedByUser = false,
+    this.tipAmount,
+    this.canRetryTip = false,
+    this.tipFailureReason,
+    this.driverArrivedAt,
+    this.rideStartedAt,
+    this.rideEndedAt,
+    this.userRating,
   });
 
   final String id;
@@ -75,8 +85,16 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   final DateTime scheduledAt;
   final TripStatus status;
 
-  /// What the rider was charged (completed trips); null until paid.
+  /// What the rider was charged (completed trips), with the tip once that is
+  /// paid; null until paid.
   final num? amountPaid;
+
+  /// [amountPaid] without the tip (`payableAmount`, completed trips).
+  final num? chargedFare;
+
+  /// The tip was charged (it is part of [amountPaid]).
+  bool get isTipPaid =>
+      tipStatus == TipStatus.completed && (tipAmount ?? 0) > 0;
 
   /// Map pins (drop-off absent on hourly rides).
   final GeoPoint? pickupPoint;
@@ -111,11 +129,14 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   List<FareBreakdownItem> get fareItems => fareBreakdown;
 
   @override
-  num get fareAmount => amountPaid ?? fare;
+  num get fareAmount => chargedFare ?? amountPaid ?? fare;
 
   /// The card the ride is paid with; null when unknown.
   final CardScheme? cardScheme;
   final String? maskedCard;
+
+  /// Its saved-card id (preselected when a failed tip is retried).
+  final String? cardId;
 
   /// The card hold (upcoming trips). Each status is null when unknown.
   final PaymentStatus? paymentStatus;
@@ -152,6 +173,23 @@ class TripEntity extends Equatable with FareBreakdownMixin {
 
   /// The rider skipped rating the driver.
   final bool isRatingSkippedByUser;
+
+  /// The tip the rider chose (`tipForDriver`); [tipStatus] says whether it
+  /// was charged.
+  final num? tipAmount;
+
+  /// Whether the failed tip can be charged again, and why it failed.
+  final bool canRetryTip;
+  final String? tipFailureReason;
+
+  /// When the driver reached the pickup and the ride started and ended;
+  /// null until then.
+  final DateTime? driverArrivedAt;
+  final DateTime? rideStartedAt;
+  final DateTime? rideEndedAt;
+
+  /// The rider's rating of the driver (`ratingByUser`); null until rated.
+  final TripRating? userRating;
 
   /// Completed and neither rated nor skipped: Rate Driver can open.
   bool get canRateDriver =>
@@ -192,6 +230,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     scheduledAt: scheduledAt,
     status: status ?? this.status,
     amountPaid: amountPaid,
+    chargedFare: chargedFare,
     pickupPoint: pickupPoint,
     dropOffPoint: dropOffPoint ?? this.dropOffPoint,
     ticketId: ticketId,
@@ -207,6 +246,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     fareDetails: fareDetails,
     cardScheme: cardScheme,
     maskedCard: maskedCard,
+    cardId: cardId,
     paymentStatus: paymentStatus,
     transactionStatus: transactionStatus,
     tipStatus: tipStatus,
@@ -222,6 +262,13 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     driver: driver,
     userRatingId: userRatingId,
     isRatingSkippedByUser: isRatingSkippedByUser,
+    tipAmount: tipAmount,
+    canRetryTip: canRetryTip,
+    tipFailureReason: tipFailureReason,
+    driverArrivedAt: driverArrivedAt,
+    rideStartedAt: rideStartedAt,
+    rideEndedAt: rideEndedAt,
+    userRating: userRating,
   );
 
   @override
@@ -238,6 +285,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     scheduledAt,
     status,
     amountPaid,
+    chargedFare,
     pickupPoint,
     dropOffPoint,
     ticketId,
@@ -253,6 +301,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     fareDetails,
     cardScheme,
     maskedCard,
+    cardId,
     paymentStatus,
     transactionStatus,
     tipStatus,
@@ -268,5 +317,12 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     driver,
     userRatingId,
     isRatingSkippedByUser,
+    tipAmount,
+    canRetryTip,
+    tipFailureReason,
+    driverArrivedAt,
+    rideStartedAt,
+    rideEndedAt,
+    userRating,
   ];
 }

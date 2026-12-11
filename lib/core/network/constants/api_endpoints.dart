@@ -72,6 +72,9 @@ abstract final class ApiEndpoints {
   /// `POST` (user): rates the driver of a completed ride (+ tip), or skips.
   static const String rateDriver = '/api/rating/user';
 
+  /// `POST` (user): charges a failed driver tip again.
+  static const String retryTip = '/api/rating/user/tip';
+
   /// `GET`: feedback questions shown as chips on Rate Driver.
   static const String ratingQuestions = '/api/rating/questions';
 

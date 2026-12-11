@@ -16,6 +16,7 @@ final Map<String, dynamic> _booking = {
   'estimatedAmountBreakdown': [
     {'type': 'airportBooking', 'isCalculated': true, 'amount': 10},
   ],
+  'cardId': 'c1',
   'maskedCard': 'XXXX-XXXX-XXXX-4444',
   'cardScheme': 'mastercard',
   'isAirportBooking': true,
@@ -68,6 +69,7 @@ void main() {
     expect(trip.boosterSeat, isTrue);
     expect(trip.note, isNull);
     expect(trip.cardScheme, CardScheme.mastercard);
+    expect(trip.cardId, 'c1');
     expect(trip.fareDetails?.charges.map((c) => c.key), [
       'airportBooking',
       'distance',
@@ -166,5 +168,82 @@ void main() {
     expect(trip.refundStatus, RefundStatus.refunded);
     expect(trip.refundAmount, 45);
     expect(trip.holdReleased, isTrue);
+  });
+
+  test('a completed hourly ride keeps its driver, times, tip and rating', () {
+    // Trimmed `GET /api/booking?bookingId=` item (2026-12-11 response).
+    final booking = BookingModel.fromJson({
+      ..._booking,
+      'type': 'hourly',
+      'status': 'completed',
+      'bookedHours': 2,
+      'payableAmount': 180,
+      'totalPayableAmount': 180,
+      'rideStartEpoch': 1796804772,
+      'rideEndEpoch': 1796804797,
+      'driverArrivedAt': 1796804740,
+      'destName': '',
+      'destLocation': const <String, dynamic>{},
+      'tipForDriver': 15,
+      'transactionStatusForTip': 'failure',
+      'canRetryTip': true,
+      'tipFailureReason': 'Card declined',
+      'amountDue': 0,
+      'initialCaptureSuccess': true,
+      'driverDetails': const {
+        'driverId': 'd1',
+        'fullName': 'Test Driver',
+        'vehiclePlateNumber': '8ABC123',
+        'avgRating': 3,
+      },
+      'ratingByUser': const {
+        '_id': 'r1',
+        'rating': 1,
+        'remarks': 'Average driver.',
+        'customQuestions': [
+          {
+            'questionId': 'q1',
+            'question': 'Arrived on time',
+            'sortOrder': 1,
+            'isSelected': true,
+          },
+          {
+            'questionId': 'q2',
+            'question': 'Clean vehicle',
+            'sortOrder': 2,
+            'isSelected': false,
+          },
+        ],
+        'insertDate': 1796970943,
+        'rater': 'user',
+        'rated': 'driver',
+      },
+      'fareBreakdown': const {
+        'trip': {'type': 'hourly', 'bookedHours': 2},
+        'charges': <Object>[],
+        'total': 180,
+      },
+    });
+    expect(booking.fare.amountDue, 0);
+    expect(booking.payment.initialCaptureSuccess, isTrue);
+
+    final trip = TripModel.fromBooking(booking)!;
+    expect(trip.amountPaid, 180);
+    expect(trip.isTipPaid, isFalse);
+    expect(trip.dropOffAddress, isEmpty);
+    expect(trip.driver?.fullName, 'Test Driver');
+    expect(
+      trip.rideEndedAt!.difference(trip.rideStartedAt!),
+      const Duration(seconds: 25),
+    );
+    expect(trip.driverArrivedAt, isNotNull);
+    expect(trip.tipAmount, 15);
+    expect(trip.tipStatus, TipStatus.failure);
+    expect(trip.canRetryTip, isTrue);
+    expect(trip.tipFailureReason, 'Card declined');
+    expect(trip.userRating?.rating, 1);
+    expect(trip.userRating?.highlights, ['Arrived on time']);
+    expect(trip.fareDetails?.trip?.bookedHours, 2);
+    expect(TripModel.fromJson(trip.toJson()), trip);
   });
 }

@@ -82,11 +82,11 @@ void main() {
       expect(tracking.followedBookings, unorderedEquals(['u1', 'u2']));
     });
 
-    test('a status change updates the card in place, no call', () {
+    test('a status change moves the card to the top, no call', () {
       tracking.sendEvent(event('u2', BookingStatus.enRoute));
       expect(cubit.state.upcoming.map((t) => (t.id, t.status)), [
-        ('u1', TripStatus.driverPending),
         ('u2', TripStatus.driverEnRoute),
+        ('u1', TripStatus.driverPending),
       ]);
       expect(updates.refreshed, isEmpty);
     });
@@ -273,8 +273,8 @@ void main() {
       await cubit.refresh(TripHistoryTab.upcoming);
       expect(bookings.bookingCalls, [BookingTimeFilter.presentAndFuture]);
       expect(bookings.bookingSorts[BookingTimeFilter.presentAndFuture], (
-        BookingSortBy.scheduledDate,
-        SortOrder.asc,
+        BookingSortBy.updatedDate,
+        SortOrder.desc,
       ));
       expect(cubit.state.upcoming.map((t) => t.id), ['u9']);
       expect(cubit.state.past, past);
@@ -284,7 +284,7 @@ void main() {
       await cubit.refresh(TripHistoryTab.past);
       expect(bookings.bookingCalls, [BookingTimeFilter.past]);
       expect(bookings.bookingSorts[BookingTimeFilter.past], (
-        BookingSortBy.scheduledDate,
+        BookingSortBy.updatedDate,
         SortOrder.desc,
       ));
       expect(cubit.state.past.map((t) => t.id), ['p9']);
@@ -300,6 +300,92 @@ void main() {
           BookingTimeFilter.past,
         ]),
       );
+    });
+  });
+
+  group('TripHistoryCubit paging', () {
+    late FakeBookingRepository bookings;
+    late FakeBookingUpdatesRepository updates;
+    late FakeRideTrackingRepository tracking;
+    late TripHistoryCubit cubit;
+    const tab = TripHistoryTab.upcoming;
+    List<String> ids(int from, int to) => [
+      for (var i = from; i < to; i++) 'u$i',
+    ];
+
+    setUp(() async {
+      bookings = FakeBookingRepository()
+        ..bookings[BookingTimeFilter.presentAndFuture] = [
+          for (final id in ids(0, 25)) _booking(id, BookingStatus.scheduled),
+        ];
+      updates = FakeBookingUpdatesRepository();
+      tracking = FakeRideTrackingRepository();
+      cubit = TripHistoryCubit(
+        rideTracking: fakeRideTracking(tracking),
+        bookingUseCase: BookingUseCase(bookings),
+        bookingUpdates: fakeBookingUpdates(updates),
+      );
+      await cubit.refresh(tab);
+    });
+
+    tearDown(() => cubit.close());
+
+    List<String> shown() => [for (final t in cubit.state.upcoming) t.id];
+
+    test('the next page is appended and followed live', () async {
+      expect(shown(), ids(0, 20));
+      expect(cubit.state.hasMore, {tab});
+      await cubit.loadMore(tab);
+      expect(bookings.bookingOffsets, [0, 20]);
+      expect(shown(), ids(0, 25));
+      await pumpEventQueue();
+      expect(tracking.followedBookings, unorderedEquals(ids(0, 25)));
+      expect(cubit.state.hasMore, isEmpty);
+      expect(cubit.state.loadingMore, isEmpty);
+
+      await cubit.loadMore(tab);
+      expect(bookings.bookingOffsets, hasLength(2));
+    });
+
+    test('a trip added locally does not make the next page skip one', () async {
+      updates.push(_booking('new', BookingStatus.scheduled));
+      await cubit.loadMore(tab);
+      expect(bookings.bookingOffsets.last, 20);
+      expect(shown(), ['new', ...ids(0, 25)]);
+    });
+
+    test('a trip that ended does not make the next page skip one', () async {
+      updates.push(_booking('u0', BookingStatus.completed));
+      bookings.bookings[BookingTimeFilter.presentAndFuture]!.removeAt(0);
+      await cubit.loadMore(tab);
+      expect(bookings.bookingOffsets.last, 19);
+      expect(shown(), ids(1, 25));
+    });
+
+    test('a failure keeps the list and can be retried', () async {
+      bookings.failure = Exception('offline');
+      await cubit.loadMore(tab);
+      expect(shown(), ids(0, 20));
+      expect(cubit.state.errorMessage, isNotNull);
+      expect(cubit.state.loadingMore, isEmpty);
+      bookings.failure = null;
+      await cubit.loadMore(tab);
+      expect(shown(), ids(0, 25));
+    });
+
+    test('a page that arrives during a refresh is dropped', () async {
+      final more = cubit.loadMore(tab);
+      final refresh = cubit.refresh(tab);
+      await [more, refresh].wait;
+      expect(shown(), ids(0, 20));
+      expect(cubit.state.hasMore, {tab});
+      expect(cubit.state.loadingMore, isEmpty);
+    });
+
+    test('only the first page is cached', () async {
+      await cubit.loadMore(tab);
+      final cached = cubit.fromJson(cubit.toJson(cubit.state)!)!;
+      expect(cached.upcoming.map((t) => t.id), ids(0, 20));
     });
   });
 }

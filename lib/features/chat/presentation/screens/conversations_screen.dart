@@ -127,7 +127,6 @@ class _ConversationsViewState extends State<_ConversationsView>
         appBar: AppAppBar(title: l10n.kMessages),
         body: Column(
           children: [
-            AppSpacing.vGapSm,
             CustomFormField(
               key: ChatWidgetKeys.conversationsSearchField,
               controller: _searchController,

@@ -297,6 +297,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kPageLoadFailed => 'Couldn\'t load this page';
 
   @override
+  String get kPageNotFound => 'Page not found';
+
+  @override
+  String get kPageNotFoundMessage =>
+      'This page doesn\'t exist or is no longer available.';
+
+  @override
+  String get kGoBack => 'Go Back';
+
+  @override
   String get kCreateYourAccount => 'Create your account';
 
   @override
@@ -883,7 +893,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kScheduleYourRideNow => 'Schedule your ride now';
 
   @override
-  String get kEvent => 'Event:';
+  String get kPickupLabel => 'Pickup:';
 
   @override
   String kDateAtTime(String date, String time) {
@@ -1003,6 +1013,17 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count hours',
       one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kHourlyRideHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hourly · $count hours',
+      one: 'Hourly · 1 hour',
     );
     return '$_temp0';
   }
@@ -1261,7 +1282,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kTipAmountInvalid => 'Enter a tip amount above 0';
 
   @override
+  String kTipAmountTooHigh(String amount) {
+    return 'The maximum tip is $amount';
+  }
+
+  @override
   String get kFeedbackTitle => 'Give Feedback and Suggestion';
+
+  @override
+  String get kFeedbackHint => 'Share your feedback or suggestions (optional)';
 
   @override
   String get kSkip => 'Skip';
@@ -1279,4 +1308,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String kBookedOnDate(String date) {
     return 'Booked on: $date';
   }
+
+  @override
+  String get kRideStarted => 'Ride started';
+
+  @override
+  String get kRideEnded => 'Ride ended';
+
+  @override
+  String get kYourRating => 'Your Rating';
+
+  @override
+  String get kRating => 'Rating';
+
+  @override
+  String get kRatingHighlights => 'Feedback';
+
+  @override
+  String get kRatingComments => 'Comments';
+
+  @override
+  String get kTipFailed => 'Tip not paid';
+
+  @override
+  String get kTipFailedMessage =>
+      'We couldn\'t process your tip. Please try again later.';
+
+  @override
+  String get kRetryTip => 'Retry Tip';
+
+  @override
+  String get kTipPaid => 'Your tip was paid';
+
+  @override
+  String get kPayTip => 'Pay Tip';
+
+  @override
+  String get kTipUsesRideCard => 'The card used for this ride will be charged.';
 }

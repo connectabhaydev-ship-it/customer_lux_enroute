@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_rating.dart';
 import 'package:customer_lux_enroute/features/booking/domain/repositories/booking_updates_repository.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:dartz/dartz.dart';
@@ -33,7 +34,19 @@ class FakeBookingUpdatesRepository implements BookingUpdatesRepository {
     return Right(booking);
   }
 
-  Future<void> close() => _updates.close();
+  final StreamController<BookingRating> _ratings =
+      StreamController<BookingRating>.broadcast(sync: true);
+
+  @override
+  Stream<BookingRating> get ratings => _ratings.stream;
+
+  @override
+  void publishRating(BookingRating rating) => _ratings.add(rating);
+
+  Future<void> close() async {
+    await _updates.close();
+    await _ratings.close();
+  }
 }
 
 /// A [BookingUpdatesUseCase] over a fresh [FakeBookingUpdatesRepository].

@@ -10,7 +10,8 @@ enum AppButtonVariant {
   /// Black pill, white label: main action ("Login", "Share Ride").
   primary,
 
-  /// Red pill, white label: destructive action ("Cancel Ride").
+  /// Red pill, white label: confirming a destructive action
+  /// ("Yes, Cancel"). Opening one is a red `AppTextLink`.
   destructive,
 
   /// Light-gray pill with a thin border and dark label: alternative
@@ -23,7 +24,7 @@ enum AppButtonVariant {
 ///
 /// ```dart
 /// AppButton.primary(label: l10n.kLogin, onPressed: _login, isLoading: state.apiStatus.isLoading);
-/// AppButton.destructive(label: l10n.kCancelRide, onPressed: _cancel);
+/// AppButton.destructive(label: l10n.kYesCancel, onPressed: _cancel);
 /// AppButton.secondary(label: l10n.kContinueWithGoogle, icon: Assets.svgs.google.svg(), onPressed: _google);
 /// // Side by side:
 /// Row(children: [Expanded(child: AppButton.secondary(..., expand: false)), AppSpacing.hGapMd, Expanded(...)]);

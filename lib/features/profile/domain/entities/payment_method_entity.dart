@@ -106,4 +106,29 @@ extension PaymentMethodListX on Iterable<PaymentMethodEntity> {
     ...where((c) => c.isDefault),
     ...where((c) => !c.isDefault),
   ];
+
+  /// The cards after [card] was added: it comes first and is the default
+  /// (every card is created with `isDefault: true`).
+  List<PaymentMethodEntity> withAdded(PaymentMethodEntity card) => [
+    card.copyWith(isDefault: true),
+    for (final c in this)
+      if (c.id != card.id) c.copyWith(isDefault: false),
+  ];
+
+  /// The cards after the default flag of [id] was set to [isDefault],
+  /// default first: setting it moves the flag to [id]; clearing it only
+  /// unflags [id].
+  List<PaymentMethodEntity> withDefault(String id, {required bool isDefault}) =>
+      [
+        for (final c in this)
+          c.copyWith(
+            isDefault: c.id == id ? isDefault : !isDefault && c.isDefault,
+          ),
+      ].defaultFirst;
+
+  /// The cards after [id] was deleted.
+  List<PaymentMethodEntity> without(String id) => [
+    for (final c in this)
+      if (c.id != id) c,
+  ];
 }

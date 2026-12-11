@@ -43,6 +43,13 @@ abstract final class AppConstants {
   static const Duration otpResendWait = Duration(seconds: 30);
   static const Duration countdownTick = Duration(seconds: 1);
 
+  /// Wait before re-reading a booking whose tip charge is already running
+  /// (409 from the rating endpoints).
+  static const Duration tipChargeWait = Duration(seconds: 3);
+
+  /// Highest driver tip (USD) the rider can enter.
+  static const int maxTipAmount = 500;
+
   // Payment cards
   /// Digit groups of a card number (`1234-5678-9012-3456`) and an expiry
   /// (`MM-YYYY`).

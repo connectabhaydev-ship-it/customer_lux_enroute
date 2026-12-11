@@ -1,4 +1,5 @@
 import '../../injection_container.dart';
+import 'data/data_sources/local/card_local_data_source.dart';
 import 'data/data_sources/remote/card_remote_data_source.dart';
 import 'data/data_sources/remote/profile_remote_data_source.dart';
 import 'data/repositories/card_repository_impl.dart';
@@ -31,8 +32,16 @@ void injectProfile() {
     ..registerLazySingleton<CardRemoteDataSource>(
       () => CardRemoteDataSourceImpl(getIt()),
     )
+    ..registerLazySingleton<CardLocalDataSource>(
+      () => CardLocalDataSourceImpl(getIt()),
+    )
     ..registerLazySingleton<CardRepository>(
-      () => CardRepositoryImpl(remote: getIt(), cardTokenService: getIt()),
+      () => CardRepositoryImpl(
+        remote: getIt(),
+        local: getIt(),
+        authService: getIt(),
+        cardTokenService: getIt(),
+      ),
     )
     ..registerLazySingleton(() => CardUseCase(getIt()))
     // Blocs: a new instance per screen.

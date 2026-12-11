@@ -9,8 +9,8 @@ import '../../domain/entities/trip_entity.dart';
 import '../widgets/trip_date_time.dart';
 import 'trip_details_screen.dart';
 
-/// Receipt of a completed trip: date, pickup, drop-off, ride fare and total
-/// paid, with a support hint below.
+/// Receipt of a completed trip: date, pickup, drop-off, ride fare, the tip
+/// once paid and total paid, with a support hint below.
 class TripReceiptScreen extends StatelessWidget {
   const TripReceiptScreen({required this.trip, super.key});
 
@@ -24,11 +24,9 @@ class TripReceiptScreen extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final text = context.text;
-    // TODO(trips): fare breakdown (fees, tips) once the API returns it.
-    final paid = CurrencyUtils.format(
-      trip.amountPaid ?? trip.fare,
-      currencyCode: trip.currencyCode,
-    );
+    // TODO(trips): itemised fare (`trip.fareDetails`): not in the design.
+    String money(num amount) =>
+        CurrencyUtils.format(amount, currencyCode: trip.currencyCode);
     return AppScaffold(
       key: TripHistoryWidgetKeys.receiptPage,
       appBar: AppAppBar(title: l10n.kTripDetails),
@@ -36,7 +34,6 @@ class TripReceiptScreen extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppSpacing.vGapSm,
           AppSectionCard(
             color: colors.surface,
             child: Column(
@@ -62,15 +59,25 @@ class TripReceiptScreen extends StatelessWidget {
                 AppSpacing.vGapLg,
                 _AmountRow(
                   label: l10n.kRideFare,
-                  amount: paid,
+                  amount: money(trip.fareAmount),
                   amountKey: TripHistoryWidgetKeys.receiptRideFareText,
                   labelStyle: text.bodyLarge,
                   amountStyle: text.bodyLarge,
                 ),
+                if (trip.tipAmount case final tip? when trip.isTipPaid) ...[
+                  AppSpacing.vGapSm,
+                  _AmountRow(
+                    label: l10n.kDriverTip,
+                    amount: money(tip),
+                    amountKey: TripHistoryWidgetKeys.receiptTipText,
+                    labelStyle: text.bodyLarge,
+                    amountStyle: text.bodyLarge,
+                  ),
+                ],
                 AppSpacing.vGapSm,
                 _AmountRow(
                   label: l10n.kTotalPaid,
-                  amount: paid,
+                  amount: money(trip.amountPaid ?? trip.fare),
                   amountKey: TripHistoryWidgetKeys.receiptTotalPaidText,
                   labelStyle: text.titleMedium,
                   amountStyle: text.headlineSmall,

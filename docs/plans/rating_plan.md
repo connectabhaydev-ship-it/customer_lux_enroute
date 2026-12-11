@@ -7,6 +7,7 @@ After a completed ride the rider rates the driver (0–5 stars), picks feedback 
 
 ## Scope / API
 - `POST /api/rating/user` (`ApiEndpoints.rateDriver`): `bookingId`, `rating`, `remarks`, `customQuestions`, `tipForDriver`, or `isRatingSkippedByUser: true`.
+- `POST /api/rating/user/tip` (`ApiEndpoints.retryTip`): retries a failed tip from Trip Details (`RetryTipCubit`).
 - `GET /api/rating/questions` (`ApiEndpoints.ratingQuestions`): optional chips (not in the design; the API offers them), `data.questionList[]` sorted by `sortOrder`.
 - Entry: "Rate your driver" on Active Ride and Trip Details once the trip is completed and not yet rated/skipped. Out: the profile `ratingPendingBookingId` prompt (TODO).
 

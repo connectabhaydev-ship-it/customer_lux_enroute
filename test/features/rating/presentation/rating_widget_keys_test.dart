@@ -1,15 +1,19 @@
 import 'dart:async';
 
+import 'package:customer_lux_enroute/core/constants/constants.dart';
 import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/localization/l10n/app_localizations.dart';
+import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_rating.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:customer_lux_enroute/features/rating/data/models/rating_question_model.dart';
 import 'package:customer_lux_enroute/features/rating/data/models/request/rate_driver_request_model.dart';
 import 'package:customer_lux_enroute/features/rating/domain/entities/rate_driver_params.dart';
 import 'package:customer_lux_enroute/features/rating/domain/entities/rating_question.dart';
+import 'package:customer_lux_enroute/features/rating/domain/entities/retry_tip_params.dart';
 import 'package:customer_lux_enroute/features/rating/domain/repositories/rating_repository.dart';
 import 'package:customer_lux_enroute/features/rating/domain/use_cases/rating_use_case.dart';
 import 'package:customer_lux_enroute/features/rating/presentation/bloc/rate_driver_cubit.dart';
@@ -29,19 +33,28 @@ import '../../../support/fake_booking_updates_repository.dart';
 class _FakeRatingRepository implements RatingRepository {
   final List<RateDriverParams> sent = [];
 
-  /// What the server returns after rating; null = no booking in `data`.
-  BookingEntity? booking;
+  /// What the server returns after rating; null = no object in `data`.
+  BookingRating? rating;
+
+  /// Thrown instead, when set.
+  Exception? error;
 
   @override
   Future<Either<Exception, List<RatingQuestion>>> getQuestions() async =>
       const Right([RatingQuestion(id: 'q1', text: 'Clean car')]);
 
   @override
-  Future<Either<Exception, ({BookingEntity? booking, String message})>>
+  Future<Either<Exception, ({BookingRating? rating, String message})>>
   rateDriver(RateDriverParams params) async {
     sent.add(params);
-    return Right((booking: booking, message: ''));
+    if (error case final e?) return Left(e);
+    return Right((rating: rating, message: ''));
   }
+
+  @override
+  Future<Either<Exception, ({BookingRating? rating, String message})>> retryTip(
+    RetryTipParams params,
+  ) => throw UnimplementedError();
 }
 
 void main() {
@@ -156,28 +169,39 @@ void main() {
         tip: 7.5,
       ),
     );
-    // No booking in the response: it is re-read; the screen closes.
+    // No object in the response: it is re-read; the screen closes.
     expect(updates.refreshed, ['b1']);
     expect(find.byKey(RatingWidgetKeys.page), findsNothing);
   });
 
-  testWidgets('Skip publishes the returned booking without a fetch', (
+  testWidgets('Skip publishes the returned result without a fetch', (
     tester,
   ) async {
-    const rated = BookingEntity(
-      id: 'b1',
-      status: BookingStatus.completed,
-      isRatingSkippedByUser: true,
-    );
-    repo.booking = rated;
-    final published = <BookingEntity>[];
-    final sub = updates.updates.listen(published.add);
+    const rated = BookingRating(bookingId: 'b1', isRatingSkippedByUser: true);
+    repo.rating = rated;
+    final published = <BookingRating>[];
+    final sub = updates.ratings.listen(published.add);
     addTearDown(sub.cancel);
     await open(tester);
     await tapVisible(tester, RatingWidgetKeys.skipLink);
     expect(repo.sent.single, const RateDriverParams.skip('b1'));
     expect(published, [rated]);
     expect(updates.refreshed, isEmpty);
+    expect(find.byKey(RatingWidgetKeys.page), findsNothing);
+  });
+
+  testWidgets('409: waits, then closes if the first send rated it', (
+    tester,
+  ) async {
+    repo.error = const ConflictException('In progress');
+    updates.bookings['b1'] = const BookingEntity(id: 'b1', userRatingId: 'r1');
+    await open(tester);
+    await tester.tap(find.byKey(RatingWidgetKeys.submitButton));
+    await tester.pump();
+    expect(updates.refreshed, isEmpty);
+    await tester.pump(AppConstants.tipChargeWait);
+    await tester.pumpAndSettle();
+    expect(updates.refreshed, ['b1']);
     expect(find.byKey(RatingWidgetKeys.page), findsNothing);
   });
 

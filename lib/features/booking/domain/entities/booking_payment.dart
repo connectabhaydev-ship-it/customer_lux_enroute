@@ -20,6 +20,9 @@ class BookingPayment extends Equatable {
     this.paymentStatus,
     this.transactionStatus,
     this.transactionStatusForTip,
+    this.canRetryTip = false,
+    this.tipFailureReason,
+    this.initialCaptureSuccess = false,
   });
 
   final String? cardId;
@@ -47,6 +50,15 @@ class BookingPayment extends Equatable {
   /// The tip's payment (`transactionStatusForTip`).
   final TipStatus? transactionStatusForTip;
 
+  /// Whether a failed tip can be charged again (`POST /api/rating/user/tip`).
+  final bool canRetryTip;
+
+  /// Why the tip failed, worded for the rider.
+  final String? tipFailureReason;
+
+  /// Whether the first capture of the hold went through.
+  final bool initialCaptureSuccess;
+
   @override
   List<Object?> get props => [
     cardId,
@@ -61,5 +73,8 @@ class BookingPayment extends Equatable {
     paymentStatus,
     transactionStatus,
     transactionStatusForTip,
+    canRetryTip,
+    tipFailureReason,
+    initialCaptureSuccess,
   ];
 }
