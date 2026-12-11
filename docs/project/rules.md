@@ -161,7 +161,7 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 
 ## Loading indicators
 - Every spinner is `AppLoadingIndicator` (`core/widgets/app_loading_indicator.dart`): `small` / `medium` / `large`, `.page()` for a screen or section, `color:` on dark backgrounds. Don't build or use another loader (`CircularProgressIndicator` etc.). `test/architecture/single_loader_test.dart` enforces this.
-- **Component loading uses a skeleton shimmer, not a spinner.** While a card, list, tile, text, image or section loads its content, wrap the real widget in `.skeletonize(loading: …)` (`core/extensions/widget_extensions.dart`, Skeletonizer) and feed it placeholder data of the same shape, so the layout doesn't jump. Never put an `AppLoadingIndicator` in place of content.
+- **Component loading uses a skeleton shimmer, not a spinner.** While a card, list, tile, text, image or section loads its content, wrap the real widget in `.skeletonize(loading: …)` (`core/extensions/widget_extensions.dart`, Skeletonizer) and feed it placeholder data of the same shape, so the layout doesn't jump. When the skeleton is a separate widget (a placeholder list), swap with `SkeletonSwitcher`, never a bare `if (loading)`: that flashes. Never put an `AppLoadingIndicator` in place of content.
 - Spinners (`AppLoadingIndicator`) are only for actions (button submitting, pull to refresh, a blocking `AppLoadingOverlay`) and for a whole screen with no layout to mimic.
 
 ## Empty states

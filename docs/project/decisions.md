@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-11 — Skeletons fade out over the content
+Content flashed when a shimmer ended: the package's cross-fade makes both sides half transparent midway, and lists cut to an entrance that starts blank. `SkeletonSwitcher` (`core/motion`, used by `skeletonize()`) shows the content at once and fades only the skeleton on top; an `EntranceAnimation` inside is skipped after a skeleton. Photos in `UniversalImage` do the same. Skeleton colours now follow the app theme, not the phone's dark mode. Driver app: `driver-fixes.md` #18.
+
 ## 2026-12-11 — Cancel / reject are red text links
 On Trip Details (was a red button) and Active Ride (was a yellow link), Cancel now looks like the booking confirmation's: a red `AppTextLink` below the primary button, so it reads as low priority. Confirmation steps (dialogs, Cancel Ride screen) keep their buttons. Keys unchanged. Rule in `rules.md`. Driver app: `driver-fixes.md` #17.
 

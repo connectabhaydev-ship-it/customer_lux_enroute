@@ -89,6 +89,9 @@ abstract final class AppMotion {
   /// Elements leaving the screen.
   static const Curve exit = Easing.emphasizedAccelerate;
 
+  /// A skeleton fading out over the loaded content.
+  static const Curve skeletonFade = Curves.easeInOut;
+
   static const Curve standardDecelerate = Easing.standardDecelerate;
   static const Curve standardAccelerate = Easing.standardAccelerate;
 }

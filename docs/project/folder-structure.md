@@ -93,7 +93,7 @@ core/
 │   ├── app_l10n.dart   ✅ `appL10n` — strings without a BuildContext (validators, network, services)
 │   └── l10n/           app_en.arb (+ generated app_localizations*.dart)
 ├── mixins/             ✅ infinite_scroll_mixin + mixins.dart barrel
-├── motion/             ✅ EntranceAnimation, AppAnimatedSwitcher + motion.dart barrel (Flutter built-ins only)
+├── motion/             ✅ EntranceAnimation, AppAnimatedSwitcher, SkeletonSwitcher + motion.dart barrel (Flutter built-ins only)
 ├── network/            ✅ network.dart barrel
 │   ├── api_response/   ApiStatus (+ isLoading/isSuccess…) + ApiResponse<T>
 │   ├── app_exception/  AppExceptions + one subclass per failure (BadRequest, UnAuthorized, NotFound …)
