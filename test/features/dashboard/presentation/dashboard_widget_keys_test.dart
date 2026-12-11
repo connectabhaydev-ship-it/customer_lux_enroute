@@ -157,7 +157,7 @@ void main() {
     }
 
     for (final (hours, type, place) in [
-      (null, 'Sedan · Pickup / Drop Off', 'Drop-off a'),
+      (null, 'Sedan · Pickup / Drop-off', 'Drop-off a'),
       (1, 'Sedan · Hourly · 1 hour', 'Pickup address'),
       (3, 'Sedan · Hourly · 3 hours', 'Pickup address'),
     ]) {

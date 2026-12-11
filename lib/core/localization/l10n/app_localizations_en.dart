@@ -246,6 +246,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kGoogle => 'Google';
 
   @override
+  String get kComingSoon => 'Coming soon';
+
+  @override
   String get kNoAccount => 'Don\'t have an account?';
 
   @override
@@ -256,9 +259,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kLogIn => 'Log in';
-
-  @override
-  String get kComingSoon => 'Coming soon';
 
   @override
   String get kSocialSignInUnavailable =>
@@ -714,16 +714,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kCardFundingDebit => 'Debit';
 
   @override
-  String kCardExpiresOn(String date) {
-    return 'Expires $date';
-  }
-
-  @override
-  String kCardExpiredOn(String date) {
-    return 'Expired $date';
-  }
-
-  @override
   String get kDeleteAccount => 'Delete Account';
 
   @override
@@ -833,14 +823,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kChooseRide => 'Choose Ride';
 
   @override
-  String get kChooseYourRide => 'Choose\nyour Ride';
-
-  @override
-  String kRouteSummary(String from, String to, String distance) {
-    return '$from → $to | ${distance}km';
-  }
-
-  @override
   String get kEstimatedFare => '(Estimated Fare)';
 
   @override
@@ -890,15 +872,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kCancellationCharges => 'Cancellation charges';
 
   @override
-  String get kBookNow => 'Book Now';
-
-  @override
   String kRideBooked(String vehicle) {
     return 'Your $vehicle Ride is booked.';
   }
-
-  @override
-  String get kShareRide => 'Share Ride';
 
   @override
   String get kPickupDate => 'Pickup date';

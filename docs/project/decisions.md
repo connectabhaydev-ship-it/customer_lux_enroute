@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-12 — Dead and driver-only code removed
+Removed `AppRole` / `AppConstants.appRole` and the driver `appType`s (`androidD` / `iosD`) from `AppVersionPlatform`: this app only sends `android` / `ios`. Also removed unused `ApiResponse<T>`, `PaginationModel`, `SvgUtils` (SVGs go through `UniversalImage`), the empty `DownloadService` stub, `UiUtils.enterFullScreen` / `exitFullScreen` / `runAfterFrame`, `CardUtils.formatExpiry`, `context.screenSize` / `screenHeight`, `AppConstants.defaultScrollPhysics` and 7 unused ARB strings. Driver app: keeps its own copies; nothing to mirror.
+
 ## 2026-12-12 — Social login on native SDKs
 Google / Apple sign-in use `google_sign_in` and `sign_in_with_apple` (no Firebase) behind `BaseSocialAuthService`. A provider with empty env keys is off with a readable error. `social/login` has no response example: `isNewUser` is read from the body or `data`; a new rider adds a mobile (`SocialPhoneScreen`, `UR` code) and the call is repeated. `mobile` is sent as `+digits` like the other auth calls (doc says number). The API trusts the provider id without a token check: asked of the backend. Setup: `social-login-setup.md`. Driver app: no social login, nothing to mirror.
 

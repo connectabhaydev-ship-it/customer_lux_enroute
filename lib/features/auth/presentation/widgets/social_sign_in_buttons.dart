@@ -51,7 +51,6 @@ class SocialSignInButtons extends StatelessWidget {
           buildWhen: (a, b) =>
               a.apiStatus != b.apiStatus || a.provider != b.provider,
           builder: (context, state) {
-            final cubit = context.read<SocialSignInCubit>();
             bool loading(SocialProvider p) =>
                 state.apiStatus.isLoading && state.provider == p;
             final apple = AppButton.secondary(
@@ -60,7 +59,8 @@ class SocialSignInButtons extends StatelessWidget {
               icon: UniversalImage(path: Assets.svgs.apple.path),
               expand: !compact,
               isLoading: loading(SocialProvider.apple),
-              onPressed: () => cubit.signIn(SocialProvider.apple),
+              // TODO(auth): restore cubit.signIn(SocialProvider.apple) when social login launches.
+              onPressed: () => alertService.showAlert(l10n.kComingSoon),
             );
             final google = AppButton.secondary(
               key: googleKey,
@@ -68,7 +68,8 @@ class SocialSignInButtons extends StatelessWidget {
               icon: UniversalImage(path: Assets.svgs.google.path),
               expand: !compact,
               isLoading: loading(SocialProvider.google),
-              onPressed: () => cubit.signIn(SocialProvider.google),
+              // TODO(auth): restore cubit.signIn(SocialProvider.google) when social login launches.
+              onPressed: () => alertService.showAlert(l10n.kComingSoon),
             );
             return compact
                 ? Row(
