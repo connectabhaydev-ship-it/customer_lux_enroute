@@ -1,16 +1,11 @@
 import 'package:flutter/widgets.dart';
 
-import '../enums/app_role.dart';
 import '../services/location_service/geo_point.dart';
 
 /// Fixed, non-design values. App name comes from env (`EnvironmentConfig`).
 @immutable
 abstract final class AppConstants {
   const AppConstants._();
-
-  /// This app (customer). The driver app sets [AppRole.driver]; shared code
-  /// branches on it instead of on the package name.
-  static const AppRole appRole = AppRole.customer;
 
   // Pagination
   static const int defaultPage = 1;
@@ -21,8 +16,6 @@ abstract final class AppConstants {
 
   /// Distance from the bottom (px) at which the next page is requested.
   static const double scrollOffset = 100;
-
-  static const ScrollPhysics defaultScrollPhysics = BouncingScrollPhysics();
 
   /// Digits in an SMS code (`/api/otp/verify`).
   static const int otpLength = 4;

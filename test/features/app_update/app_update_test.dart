@@ -52,13 +52,9 @@ void main() {
     });
   });
 
-  test('AppVersionPlatform maps role × platform to appType', () {
-    String key(AppRole role, {required bool isIos}) =>
-        AppVersionPlatform.of(role: role, isIos: isIos).apiKey;
-    expect(key(AppRole.customer, isIos: false), 'android');
-    expect(key(AppRole.customer, isIos: true), 'ios');
-    expect(key(AppRole.driver, isIos: false), 'androidD');
-    expect(key(AppRole.driver, isIos: true), 'iosD');
+  test('AppVersionPlatform maps the platform to appType', () {
+    expect(AppVersionPlatform.of(isIos: false).apiKey, 'android');
+    expect(AppVersionPlatform.of(isIos: true).apiKey, 'ios');
   });
 
   test('model parses every field and round-trips', () {

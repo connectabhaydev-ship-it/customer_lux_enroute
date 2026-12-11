@@ -86,7 +86,6 @@ core/
 ├── global/             global.dart barrel
 │   ├── cubits/         ✅ theme_cubit, locale_cubit (HydratedCubit, provided in app.dart)
 │   ├── states/         ✅ locale_state
-│   ├── models/         ✅ pagination_model
 │   └── observer/       ✅ bloc_observer (AppBlocObserver)
 ├── localization/       localization.dart barrel
 │   ├── app_locale.dart ✅ SupportedLanguage enum + AppLocale.supportedLocales
@@ -95,7 +94,7 @@ core/
 ├── mixins/             ✅ infinite_scroll_mixin + mixins.dart barrel
 ├── motion/             ✅ EntranceAnimation, AppAnimatedSwitcher, SkeletonSwitcher + motion.dart barrel (Flutter built-ins only)
 ├── network/            ✅ network.dart barrel
-│   ├── api_response/   ApiStatus (+ isLoading/isSuccess…) + ApiResponse<T>
+│   ├── api_response/   ApiStatus (+ isLoading/isSuccess…)
 │   ├── app_exception/  AppExceptions + one subclass per failure (BadRequest, UnAuthorized, NotFound …)
 │   ├── constants/      api_endpoints (endpoint paths, relative to env base URL), network_constants (timeouts, content types, auth header)
 │   ├── dio/            ApiService (abstract) + DioApiService (HTTP calls + error mapping; takes interceptors)
@@ -122,9 +121,9 @@ core/
 │   ├── maps_service/   ✅ BaseMapsService + GoogleMapsService (Geocoding, Places (New), Routes over its own ApiService) + `models/` request models (ComputeRouteRequestModel, PlaceAutocompleteRequestModel) + PlaceAddress, PlaceSuggestion + RouteProgress (live route: forward-only matching cuts off the travelled part, off-route → reroute)
 │   ├── internet_service ✅ (online/offline + `onNetworkChanged` for Wi-Fi ↔ mobile), permission_service ✅
 │   ├── realtime_service/ ✅ BaseRealtimeService + MqttRealtimeService (the only `mqtt_client` import: backoff reconnect, re-subscribe) + RealtimeConfig, RealtimeTopics (`lux/{env}/…`), RealtimeMessage, RealtimeConnectionManager (session / lifecycle / network → connect, foreground status) + realtime_service.dart barrel (same files as the driver app, minus its location publisher and retained publishing; also carries chat)
-│   └── file_picker_service, download_service   stubs (need file_picker / file saver packages)
+│   └── file_picker_service   stub (needs file_picker package)
 ├── utils/              utils.dart barrel
-│   ├── date_time_utils, enum_utils, svg_utils, ui_utils   ✅
+│   ├── date_time_utils, enum_utils, ui_utils   ✅
 │   ├── geo_utils, polyline_utils                          ✅ distance, bearing, short-way turn, nearest point on a segment; Google encoded polylines
 │   └── url_launcher_utils                                 ✅ UrlLauncherUtils.open (external links)
 ├── validators/         ✅ app_validators (localized) + validators.dart barrel
@@ -172,7 +171,7 @@ features/<feature>/
 ```
 
 Current features:
-- `app_update`: launch version check, identical in both apps; `AppUpdateCubit` (cache off) → `AppUpdateUseCase` (version from `BaseAppInfoService`, `appType` from `AppConstants.appRole` × platform via `core/enums/AppVersionPlatform`) → `GET /api/version/check`; `presentation/widgets/AppUpdateGate` (in `App`'s builder) shows `UpdateAvailableDialog` once the app leaves the splash, optional or forced (`AppUpdateType`), and opens the store (`StoreEndpoints`); `inject_app_update.dart`.
+- `app_update`: launch version check, customer-only `appType`; `AppUpdateCubit` (cache off) → `AppUpdateUseCase` (version from `BaseAppInfoService`, `appType` android/ios from the platform via `core/enums/AppVersionPlatform`) → `GET /api/version/check`; `presentation/widgets/AppUpdateGate` (in `App`'s builder) shows `UpdateAvailableDialog` once the app leaves the splash, optional or forced (`AppUpdateType`), and opens the store (`StoreEndpoints`); `inject_app_update.dart`.
 - `static_pages`: Terms, Privacy … (`/static-page`, extra: `StaticPage`); `StaticPageCubit` (cached per page) → `GET /api/webview?status=` → shown in `AppWebViewScreen`.
 - `splash`: launch screen; `/splash` forwards to Home or Welcome by session.
 - `auth`: Welcome, Login, Sign up, common Verify code, Forgot password, Reset password; `AuthService` (`data/services/`); `presentation/auth_routes.dart` (routes + public set); `args/`, `widgets/` (`AuthFormLayout`, `AuthLogo`, `SocialSignInButtons`, `LegalLinks`).

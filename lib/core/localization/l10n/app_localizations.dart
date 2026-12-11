@@ -523,6 +523,12 @@ abstract class AppLocalizations {
   /// **'Google'**
   String get kGoogle;
 
+  /// No description provided for @kComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get kComingSoon;
+
   /// No description provided for @kNoAccount.
   ///
   /// In en, this message translates to:
@@ -546,12 +552,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log in'**
   String get kLogIn;
-
-  /// No description provided for @kComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get kComingSoon;
 
   /// No description provided for @kSocialSignInUnavailable.
   ///
@@ -1417,18 +1417,6 @@ abstract class AppLocalizations {
   /// **'Debit'**
   String get kCardFundingDebit;
 
-  /// No description provided for @kCardExpiresOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Expires {date}'**
-  String kCardExpiresOn(String date);
-
-  /// No description provided for @kCardExpiredOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Expired {date}'**
-  String kCardExpiredOn(String date);
-
   /// No description provided for @kDeleteAccount.
   ///
   /// In en, this message translates to:
@@ -1639,18 +1627,6 @@ abstract class AppLocalizations {
   /// **'Choose Ride'**
   String get kChooseRide;
 
-  /// No description provided for @kChooseYourRide.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose\nyour Ride'**
-  String get kChooseYourRide;
-
-  /// No description provided for @kRouteSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'{from} → {to} | {distance}km'**
-  String kRouteSummary(String from, String to, String distance);
-
   /// No description provided for @kEstimatedFare.
   ///
   /// In en, this message translates to:
@@ -1747,23 +1723,11 @@ abstract class AppLocalizations {
   /// **'Cancellation charges'**
   String get kCancellationCharges;
 
-  /// No description provided for @kBookNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Book Now'**
-  String get kBookNow;
-
   /// No description provided for @kRideBooked.
   ///
   /// In en, this message translates to:
   /// **'Your {vehicle} Ride is booked.'**
   String kRideBooked(String vehicle);
-
-  /// No description provided for @kShareRide.
-  ///
-  /// In en, this message translates to:
-  /// **'Share Ride'**
-  String get kShareRide;
 
   /// No description provided for @kPickupDate.
   ///

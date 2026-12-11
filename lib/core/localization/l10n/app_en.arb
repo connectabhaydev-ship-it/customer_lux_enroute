@@ -100,11 +100,11 @@
   "kOrContinueWith": "or continue with",
   "kApple": "Apple",
   "kGoogle": "Google",
+  "kComingSoon": "Coming soon",
   "kNoAccount": "Don't have an account?",
   "kSignUp": "Sign Up",
   "kHaveAccount": "Already have an account?",
   "kLogIn": "Log in",
-  "kComingSoon": "Coming soon",
   "kSocialSignInUnavailable": "This sign-in option isn't available yet.",
   "kSocialSignInFailed": "Couldn't sign in. Please try again.",
   "kAddPhoneNumber": "Add your phone number",
@@ -272,22 +272,6 @@
   "kDefaultCardSet": "Default card updated",
   "kCardFundingCredit": "Credit",
   "kCardFundingDebit": "Debit",
-  "kCardExpiresOn": "Expires {date}",
-  "@kCardExpiresOn": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "kCardExpiredOn": "Expired {date}",
-  "@kCardExpiredOn": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "kDeleteAccount": "Delete Account",
   "kDeleteAccountTitle": "Delete Account?",
   "kDeleteAccountMessage": "Are you sure you want to delete your account?",
@@ -323,21 +307,6 @@
   "kContinue": "Continue",
   "kChooseLocations": "Choose Locations",
   "kChooseRide": "Choose Ride",
-  "kChooseYourRide": "Choose\nyour Ride",
-  "kRouteSummary": "{from} → {to} | {distance}km",
-  "@kRouteSummary": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      },
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
   "kEstimatedFare": "(Estimated Fare)",
   "kEstimatingFare": "Estimating fare…",
   "kFareUnavailable": "We couldn't get a price for this ride. We're trying again. Please wait a moment or choose another vehicle.",
@@ -354,7 +323,6 @@
   "kCouponDiscount": "Coupon discount",
   "kReferralDiscount": "Referral discount",
   "kCancellationCharges": "Cancellation charges",
-  "kBookNow": "Book Now",
   "kRideBooked": "Your {vehicle} Ride is booked.",
   "@kRideBooked": {
     "placeholders": {
@@ -363,7 +331,6 @@
       }
     }
   },
-  "kShareRide": "Share Ride",
   "kPickupDate": "Pickup date",
   "kBookACar": "Book a Car",
   "kScheduleYourRideNow": "Schedule your ride now",
