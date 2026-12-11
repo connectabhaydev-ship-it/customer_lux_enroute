@@ -60,4 +60,32 @@ abstract final class RatingWidgetKeys {
   static const submitButton = ValueKey<String>(
     'rating_rateDriver_submitButton',
   );
+
+  // ── Screen: Retry Tip | lib/features/rating/presentation/widgets/retry_tip_sheet.dart
+  /// Sheet root | RetryTipSheet | wait | added 2026-12-11
+  static const retryTipSheet = ValueKey<String>('rating_retryTip_sheet');
+
+  /// Tip amount (starts on the failed tip) | CustomFormField | type | added 2026-12-11
+  static const retryTipAmountField = ValueKey<String>(
+    'rating_retryTip_amountField',
+  );
+
+  /// "Add card" | AppTextLink | tap | added 2026-12-11
+  static const retryTipAddCardLink = ValueKey<String>(
+    'rating_retryTip_addCardLink',
+  );
+
+  /// Saved card by card id | AppTile | tap | added 2026-12-11
+  static ValueKey<String> retryTipCardTile(String cardId) =>
+      ValueKey<String>('rating_retryTip_cardTile_$cardId');
+
+  /// "The card used for this ride will be charged" (no saved cards) | Text | read | added 2026-12-11
+  static const retryTipRideCardText = ValueKey<String>(
+    'rating_retryTip_rideCardText',
+  );
+
+  /// "Pay Tip" | AppButton | tap | added 2026-12-11
+  static const retryTipPayButton = ValueKey<String>(
+    'rating_retryTip_payButton',
+  );
 }

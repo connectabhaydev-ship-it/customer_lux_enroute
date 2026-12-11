@@ -68,6 +68,14 @@ class FakeCardRepository implements CardRepository {
   final List<String> unsetDefaults = [];
   Exception? failure;
   int loads = 0;
+  int refreshes = 0;
+
+  /// Cards already in memory; null makes screens load with [getCards].
+  @override
+  List<PaymentMethodEntity>? storedCards;
+
+  @override
+  Future<void> warmUp() async {}
 
   Future<Either<Exception, T>> _run<T>(T Function() value) async {
     final error = failure;
@@ -75,8 +83,11 @@ class FakeCardRepository implements CardRepository {
   }
 
   @override
-  Future<Either<Exception, List<PaymentMethodEntity>>> getCards() {
+  Future<Either<Exception, List<PaymentMethodEntity>>> getCards({
+    bool refresh = false,
+  }) {
     loads++;
+    if (refresh) refreshes++;
     return _run(() => List.unmodifiable(cards));
   }
 
@@ -264,6 +275,7 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
         chatUseCase: ChatUseCase(FakeChatRepository()..unreadCount = 2),
       ),
     )
+    ..registerLazySingleton(() => CardUseCase(FakeCardRepository()))
     ..registerFactory(
       () => AddCardCubit(cardUseCase: CardUseCase(FakeCardRepository())),
     )

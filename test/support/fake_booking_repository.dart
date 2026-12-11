@@ -37,6 +37,9 @@ class FakeBookingRepository implements BookingRepository {
   /// What [getBookings] returns for each filter (none = empty list).
   final Map<BookingTimeFilter, List<BookingEntity>> bookings = {};
 
+  /// The offsets [getBookings] was called with, in order.
+  final List<int> bookingOffsets = [];
+
   /// The filters [getBookings] was called with, in order.
   final List<BookingTimeFilter> bookingCalls = [];
 
@@ -98,9 +101,13 @@ class FakeBookingRepository implements BookingRepository {
     SortOrder? sortOrder,
   }) => _run(() {
     bookingCalls.add(time);
+    bookingOffsets.add(offset);
     bookingSorts[time] = (sortBy, sortOrder);
     final list = bookings[time] ?? const <BookingEntity>[];
-    return (bookings: list, totalCount: list.length);
+    return (
+      bookings: list.skip(offset).take(limit).toList(),
+      totalCount: list.length,
+    );
   });
 
   @override

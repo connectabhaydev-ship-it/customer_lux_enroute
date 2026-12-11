@@ -149,6 +149,11 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - A field's title is a separate `FieldTitle` widget placed by the screen above the field. Fields (`CustomFormField`, `EmailField`, `PasswordField`, `PhoneField`, `AppSelectField`) never carry their own title.
 - **No helper text under fields.** Don't add hint/rule lines below a field (e.g. "*Use at least 8 characters."), even if a design shows one; no `helperText` either. Requirements are reported by the field's validator error only.
 
+## Cancel and reject actions
+- Cancel, reject and decline are **low priority**: on a screen they are a red text link, never a filled or outlined button: `AppTextLink(color: colors.error, style: AppTextStyles.button)`, centred, **below** the primary button (reference: `booking_confirmation_screen.dart`).
+- The text is **always red** (`colors.error`), in dialogs too: `AppDialog`'s `cancelLabel` does this. Only a postpone action ("Update Later", accent tone) is yellow.
+- Exception: the confirmation step itself (`AppDialog`, the Cancel Ride screen's "Confirm Cancellation") keeps its buttons.
+
 ## Toasts
 - A user-triggered action that succeeds (send/resend code, reset password, save, submit …) shows `alertService.showSuccessMessage(...)` wherever it fits the UX. Failures show `showErrorMessage`.
 - Use the server's readable message when it has one (a string `data`, else `message`). When the API returns only "Success", use an ARB string.
@@ -166,6 +171,7 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - Every image (PNG or SVG; asset, network, file or memory) is shown with `UniversalImage` (`core/widgets/universal_image.dart`). For assets, pass the generated path: `UniversalImage(path: Assets.images.x.path)`.
 - Don't call `Image.asset` / `Image.network` / `Image.file` / `Image.memory`, `SvgPicture.*` or the generated `.image()` / `.svg()` directly, and don't build another image widget. If `UniversalImage` lacks something, extend it.
 - Without a `semanticLabel` the image is decorative and hidden from screen readers. Pass one when the image carries meaning.
+- **Precache large images and SVGs.** Every large raster image (backgrounds, banners, full-screen artwork) and every SVG on the first screens after launch is added to `PrecacheAssets.paths` (`core/constants/precache_assets.dart`). `bootstrap.dart` precaches them at startup with `UiUtils.precacheAssets`, without waiting for it. They then appear on first frame, without a pop-in.
 - **Network images are cached on disk.** `UniversalImage` shows raster URLs with `cached_network_image`, so a photo (profile, vehicle, documents) shows on the next launch and offline without downloading again. Never bypass it with `Image.network` / `NetworkImage`. Network SVGs are not disk-cached yet.
 
 ## Tappable items
@@ -197,7 +203,7 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - Keep cached state small: the first page of a list, not every page loaded.
 - **Always paginate.** A list whose API supports paging (`offset`/`limit`, `page`/`limit`) loads further pages on scroll (`InfiniteScrollMixin`), in the same task; never ship first-page-only. Next page from `offset = items.length`, a skeleton card while it loads, a failure keeps the list and toasts; pull to refresh resets to page one.
 - UI: show the cached data whenever it exists. A full-screen loader appears only when there is no data. If a refresh fails while data is shown, keep the data and show an alert (offline / error).
-- Forms, login/OTP, payment and anything sensitive are **not** cached: plain `Bloc`/`Cubit` with `// cache: off — <reason>` directly above the class.
+- Forms, login/OTP, payment and anything sensitive are **not** cached: plain `Bloc`/`Cubit` with `// cache: off — <reason>` directly above the class. Exception: the saved-cards list (masked numbers) is kept in **secure storage** by `CardRepository`, never in Hive; the full number and CVC are never stored.
 - **Silent refresh:** when data is already on screen, refreshing (pull to refresh, returning to a screen, retry after reconnect) never clears it and never shows a full-screen loader. The data stays; it's replaced when the new response arrives; a failure shows an alert. A loader shows only when there is no data at all.
 - **Tabs load once:** switching between tabs (bottom nav, segmented tabs) never refetches or rebuilds a tab from scratch. Keep tab pages alive (go_router `StatefulShellRoute` / `IndexedStack`), provide each tab's bloc above the tab so it outlives the switch, and fetch on first open only. Refetching happens only on pull to refresh (silently) or when the data is known to be stale.
 - **Call the API as little as possible.** If the data is already stored locally (session, HydratedBloc cache), screens read it and never fetch just because they open, including sub-screens that show the same data (e.g. Profile → Personal Details read the stored user). Data that is already stored is not fetched at launch either: at app/dashboard start (including after a restart) fetch only what isn't stored yet. After that, fetch only on a hard refresh (pull to refresh), after the user changes it (update → save the response locally), or when it is known to be stale. One response type is stored once: responses describing the same thing (login user + profile) are merged into one local record, not cached twice.

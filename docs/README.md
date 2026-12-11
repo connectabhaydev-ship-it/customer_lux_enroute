@@ -1,6 +1,6 @@
 # Lux Enroute Customer App — Knowledge Base
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 The KB for `customer_lux_enroute`, the customer app for Lux Enroute. The driver app (`driver_lux_enroute`) uses **the same structure, flavors and KB layout**; see [project/shared-structure.md](project/shared-structure.md).
 

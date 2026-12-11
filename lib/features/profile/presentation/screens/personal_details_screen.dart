@@ -218,7 +218,6 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AppSpacing.vGapLg,
               Center(
                 child: BlocBuilder<ProfileCubit, ProfileState>(
                   buildWhen: (a, b) =>

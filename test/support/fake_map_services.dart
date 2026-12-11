@@ -26,7 +26,12 @@ class FakeLocationService implements BaseLocationService {
 }
 
 /// Answers instantly with one address, one suggestion and a 2-point route.
+/// [hasAddress] false = the address lookup finds nothing.
 class FakeMapsService implements BaseMapsService {
+  FakeMapsService({this.hasAddress = true});
+
+  final bool hasAddress;
+
   static const PlaceSuggestion suggestion = PlaceSuggestion(
     placeId: 'p-search',
     title: 'Times Square',
@@ -34,8 +39,9 @@ class FakeMapsService implements BaseMapsService {
   );
 
   @override
-  Future<PlaceAddress?> addressAt(GeoPoint point) async =>
-      PlaceAddress(name: '203', address: 'Phase 8B, Sector 74', point: point);
+  Future<PlaceAddress?> addressAt(GeoPoint point) async => hasAddress
+      ? PlaceAddress(name: '203', address: 'Phase 8B, Sector 74', point: point)
+      : null;
 
   @override
   Future<List<PlaceSuggestion>> search(String query, {GeoPoint? near}) async =>

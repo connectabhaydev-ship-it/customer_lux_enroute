@@ -6,16 +6,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
-import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
 import '../../../profile/domain/entities/add_card_result.dart';
-import '../../../profile/domain/entities/payment_method_entity.dart';
 import '../../../profile/presentation/screens/card_details_screen.dart';
-import '../../../profile/presentation/widgets/payment_card_text.dart';
+import '../../../profile/presentation/widgets/payment_card_picker.dart';
 import '../../../trip_history/presentation/widgets/trip_date_time.dart';
 import '../../../trip_history/presentation/widgets/trip_extra_details.dart';
 import '../../../trip_history/presentation/widgets/trip_route_box.dart';
@@ -65,12 +63,6 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
 
   /// The name stays locked until its "Edit" is tapped; notes are editable.
   final _nameUnlocked = ValueNotifier<bool>(false);
-
-  /// Same-shaped rows shown as a skeleton during the first load.
-  static final List<PaymentMethodEntity> _placeholders = List.unmodifiable([
-    for (var i = 0; i < AppConstants.skeletonItemCount; i++)
-      PaymentMethodEntity(id: '$i', maskedCard: AppStrings.maskedCardPrefix),
-  ]);
 
   @override
   void initState() {
@@ -166,7 +158,6 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
           builder: (context, state) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AppSpacing.vGapSm,
               AppSectionCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -271,11 +262,13 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
                 ],
               ),
               AppSpacing.vGapMd,
-              _CardList(
-                cards: state.loadingCards ? _placeholders : state.cards,
-                selectedId: state.loadingCards ? null : state.selectedCardId,
+              PaymentCardPicker(
+                cards: state.cards,
+                selectedId: state.selectedCardId,
                 onSelect: cubit.selectCard,
-              ).skeletonize(loading: state.loadingCards),
+                tileKey: BookingWidgetKeys.rideSummaryCardTile,
+                loading: state.loadingCards,
+              ),
               AppSpacing.vGapLg,
             ],
           ),
@@ -292,47 +285,6 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Saved cards; tapping a row selects it (radio on the end).
-class _CardList extends StatelessWidget {
-  const _CardList({
-    required this.cards,
-    required this.selectedId,
-    required this.onSelect,
-  });
-
-  final List<PaymentMethodEntity> cards;
-  final String? selectedId;
-  final ValueChanged<String> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final card in cards) ...[
-          Semantics(
-            selected: card.id == selectedId,
-            child: AppTile(
-              key: BookingWidgetKeys.rideSummaryCardTile(card.id),
-              shape: AppTileShape.card,
-              leadingSize: AppSizes.menuIconBox,
-              leading: AppIconBox(
-                child: UniversalImage(path: card.scheme.logoPath),
-              ),
-              title: card.title(l10n),
-              subtitle: card.maskedLabel,
-              trailing: AppRadio(selected: card.id == selectedId),
-              onTap: () => onSelect(card.id),
-            ),
-          ),
-          if (card != cards.last) AppSpacing.vGapMd,
-        ],
-      ],
     );
   }
 }

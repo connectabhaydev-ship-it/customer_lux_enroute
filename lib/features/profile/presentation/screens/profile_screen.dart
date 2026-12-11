@@ -118,6 +118,8 @@ class _ProfileView extends StatelessWidget {
                       SingleChildScrollView(
                         key: ProfileWidgetKeys.scrollView,
                         physics: const AlwaysScrollableScrollPhysics(),
+                        // Clears the dashboard's floating ride card.
+                        padding: EdgeInsets.only(bottom: context.bottomInset),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [

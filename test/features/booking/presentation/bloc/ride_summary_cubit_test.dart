@@ -177,7 +177,8 @@ void main() {
     await c.loadCards();
     const added = PaymentMethodEntity(id: 'card-3', maskedCard: 'xxxx-0005');
     await c.cardAdded(added);
-    expect(c.state.cards.first, added);
+    expect(c.state.cards.first.id, added.id);
+    expect(c.state.cards.where((c) => c.isDefault).single.id, added.id);
     expect(c.state.selectedCardId, 'card-3');
     await c.close();
   });

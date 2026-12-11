@@ -13,6 +13,9 @@ abstract final class KeyConstants {
   /// Drop-offs of the rider's booked rides (JSON list), for suggestions.
   static const String recentDropOffs = 'recent_drop_offs';
 
+  /// The rider's saved cards (JSON, masked numbers only) and their owner.
+  static const String paymentCards = 'payment_cards';
+
   // ── Local storage keys ──
 
   /// Id of the local notification whose launch was last handled, so a

@@ -24,12 +24,28 @@ void main() {
       expect(cubit.state.isFirstLoad, isFalse);
     });
 
+    test('stored cards show at once: no loading state, no call', () {
+      final repo = FakeCardRepository()..storedCards = const [card];
+      final cubit = PaymentMethodsCubit(cardUseCase: CardUseCase(repo))..load();
+      expect(cubit.state.cards, const [card]);
+      expect(cubit.state.isFirstLoad, isFalse);
+      expect(repo.loads, 0);
+    });
+
+    test('a stored empty list shows the empty state at once', () {
+      final repo = FakeCardRepository()..storedCards = const [];
+      final cubit = PaymentMethodsCubit(cardUseCase: CardUseCase(repo))..load();
+      expect(cubit.state.isFirstLoad, isFalse);
+      expect(repo.loads, 0);
+    });
+
     test('a failed refresh keeps the cards and reports the error', () async {
       final repo = FakeCardRepository(const [card]);
       final cubit = PaymentMethodsCubit(cardUseCase: CardUseCase(repo));
       await cubit.load();
       repo.failure = const FetchDataException('Offline');
-      await cubit.load();
+      await cubit.refresh();
+      expect(repo.refreshes, 1);
       expect(cubit.state.cards, const [card]);
       expect(cubit.state.errorMessage, 'Offline');
     });

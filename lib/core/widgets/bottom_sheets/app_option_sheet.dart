@@ -18,7 +18,7 @@ class AppOption<T> {
 }
 
 /// Modal sheet with a title and a short list of options; the selected one
-/// is bold. Returns the tapped value, or null when dismissed.
+/// is bold. A long list scrolls under the handle and title. Returns the tapped value, or null when dismissed.
 class AppOptionSheet<T> extends StatelessWidget {
   const AppOptionSheet({
     required this.title,
@@ -63,20 +63,29 @@ class AppOptionSheet<T> extends StatelessWidget {
             style: text.titleMedium,
           ).withPadding(AppSpacing.screen),
           AppSpacing.vGapSm,
-          for (final option in options)
-            PressableContainer(
-              key: option.key,
-              onTap: () => Navigator.of(context).pop(option.value),
-              child: Text(
-                option.label,
-                style: text.bodyLarge?.copyWith(
-                  fontWeight: option.value == selected
-                      ? AppFonts.semiBold
-                      : null,
-                ),
-              ).withPadding(AppSpacing.screen.add(AppSpacing.vMd)),
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final option in options)
+                    PressableContainer(
+                      key: option.key,
+                      onTap: () => Navigator.of(context).pop(option.value),
+                      child: Text(
+                        option.label,
+                        style: text.bodyLarge?.copyWith(
+                          fontWeight: option.value == selected
+                              ? AppFonts.semiBold
+                              : null,
+                        ),
+                      ).withPadding(AppSpacing.screen.add(AppSpacing.vMd)),
+                    ),
+                  AppSpacing.vGapLg,
+                ],
+              ),
             ),
-          AppSpacing.vGapLg,
+          ),
         ],
       ),
     );

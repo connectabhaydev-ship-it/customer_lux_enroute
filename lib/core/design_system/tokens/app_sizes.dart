@@ -144,6 +144,10 @@ abstract final class AppSizes {
   static const double vehicleCardImageWidthFactor =
       0.55; // design: Choose your Ride car image
 
+  /// Booking confirmation: the car's share of the content width, so it fits
+  /// under the cards without scrolling on a regular phone.
+  static const double confirmationCarWidthFactor = 0.8;
+
   /// Trip details route map (design: 362 × 193).
   static const double tripMapAspectRatio = 362 / 193;
 
@@ -178,9 +182,9 @@ abstract final class AppSizes {
   static const double draggableSheetInitial = 0.7;
   static const double draggableSheetMax = 1;
 
-  /// `AppDetailRow` value: the widest it gets, as a fraction of the row;
-  /// the label takes the rest.
-  static const double detailRowValueMaxFraction = 0.4;
+  /// `AppDetailRow` value: the share of the row it can always use, even
+  /// beside a long label. Beside a short label it gets all the free space.
+  static const double detailRowValueMinFraction = 0.4;
   static const double progressIndicatorSm = 16;
   static const double progressIndicatorMd = 24;
   static const double progressIndicatorLg = 48;
@@ -191,6 +195,12 @@ abstract final class AppSizes {
 
   /// Logo inside the loading overlay's ring.
   static const double loadingOverlayLogo = 56;
+
+  // ── Carousel ──
+
+  /// Width of a carousel page, as a fraction of the carousel: the rest shows
+  /// the edge of the next card.
+  static const double carouselPageFraction = 0.9;
 
   // ── Borders ──
   static const double borderHairline = 0.5;

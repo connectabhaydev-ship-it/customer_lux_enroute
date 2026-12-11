@@ -12,6 +12,7 @@ import 'package:customer_lux_enroute/features/booking/presentation/args/choose_l
 import 'package:customer_lux_enroute/features/booking/presentation/args/choose_vehicle_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/pickup_date_time_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/ride_summary_args.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/booking_request_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_location_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/pickup_date_time_cubit.dart';
@@ -68,6 +69,7 @@ void main() {
       await tester.ensureVisible(
         find.byKey(BookingWidgetKeys.airportPickupCheckbox),
       );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(BookingWidgetKeys.airportPickupCheckbox));
       await tester.pumpAndSettle();
       for (final key in [
@@ -89,6 +91,7 @@ void main() {
 
       // Continue on an incomplete form shows the missing fields.
       await tester.ensureVisible(find.byKey(BookingWidgetKeys.continueButton));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(BookingWidgetKeys.continueButton));
       await tester.pumpAndSettle();
       for (final error in [
@@ -102,6 +105,7 @@ void main() {
 
       // The hours sheet offers 2 / 3 / 4 hours; the field shows the choice.
       await tester.ensureVisible(find.byKey(BookingWidgetKeys.hoursField));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(BookingWidgetKeys.hoursField));
       await tester.pumpAndSettle();
       for (final key in [
@@ -119,6 +123,27 @@ void main() {
       expect(find.text('Please select the hours'), findsNothing);
     },
   );
+
+  testWidgets('Continue with an empty pickup shows its error and stays', (
+    tester,
+  ) async {
+    await setUpAuthScreens();
+    await getIt.unregister<BookingRequestCubit>();
+    getIt.registerFactory(
+      () => BookingRequestCubit(
+        locationService: getIt(),
+        mapsService: FakeMapsService(hasAddress: false),
+      ),
+    );
+    await tester.pumpWidget(authApp(const BookingRequestScreen()));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(BookingWidgetKeys.continueButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(BookingWidgetKeys.continueButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Please select a pickup location'), findsOneWidget);
+    expect(find.byKey(BookingWidgetKeys.page), findsOneWidget);
+  });
 
   testWidgets('Choose Locations keys are wired; search fills the drop-off', (
     tester,
@@ -232,7 +257,6 @@ void main() {
     final [sedan, suv] = FakeVehicleOptions.options;
     for (final key in [
       BookingWidgetKeys.chooseVehiclePage,
-      BookingWidgetKeys.chooseVehicleTitleText,
       BookingWidgetKeys.chooseVehicleRouteSummary,
       BookingWidgetKeys.vehicleCard(sedan.id),
       BookingWidgetKeys.vehicleCard(suv.id),
@@ -245,7 +269,7 @@ void main() {
     expect(find.text('TechHub'), findsOneWidget);
 
     final cubit = BlocProvider.of<ChooseVehicleCubit>(
-      tester.element(find.byKey(BookingWidgetKeys.chooseVehicleTitleText)),
+      tester.element(find.byKey(BookingWidgetKeys.chooseVehicleRouteSummary)),
     );
     expect(cubit.state.selectedId, sedan.id);
     final suvCard = find.byKey(BookingWidgetKeys.vehicleCard(suv.id));

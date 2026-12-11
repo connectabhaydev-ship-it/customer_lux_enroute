@@ -20,7 +20,8 @@ import 'card_details_screen.dart';
 
 /// Payment: saved cards (network · funding, masked number, "Default"
 /// badge; default card first; ⋮ or long press for set as default / remove)
-/// and "+" to add one.
+/// and "+" to add one. Cards come from secure storage; pull to refresh
+/// loads them from the server.
 class PaymentScreen extends StatelessWidget {
   const PaymentScreen({super.key});
 
@@ -93,22 +94,28 @@ class _PaymentView extends StatelessWidget {
             ),
         ],
       ),
-      body: AppAnimatedSwitcher(
-        child: cards.isEmpty && !loading
-            ? AppEmptyState(
-                key: ProfileWidgetKeys.paymentEmptyState,
-                image: UniversalImage(path: Assets.images.noSavedCards.path),
-                title: l10n.kNoSavedCards,
-                message: l10n.kNoSavedCardsMessage,
-                action: AppButton.primary(
-                  key: ProfileWidgetKeys.paymentEmptyAddButton,
-                  label: l10n.kAddYourCard,
-                  onPressed: () => _addCard(context),
-                ),
-              )
-            : _CardList(cards: loading ? _placeholders : cards)
-                  .skeletonize(loading: loading),
-      ),
+      body:
+          AppAnimatedSwitcher(
+            child: cards.isEmpty && !loading
+                ? AppEmptyState(
+                    key: ProfileWidgetKeys.paymentEmptyState,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    image: UniversalImage(
+                      path: Assets.images.noSavedCards.path,
+                    ),
+                    title: l10n.kNoSavedCards,
+                    message: l10n.kNoSavedCardsMessage,
+                    action: AppButton.primary(
+                      key: ProfileWidgetKeys.paymentEmptyAddButton,
+                      label: l10n.kAddYourCard,
+                      onPressed: () => _addCard(context),
+                    ),
+                  )
+                : _CardList(cards: loading ? _placeholders : cards)
+                      .skeletonize(loading: loading),
+          ).withPullToRefresh(
+            onRefresh: () => context.read<PaymentMethodsCubit>().refresh(),
+          ),
     );
   }
 }
@@ -120,7 +127,8 @@ class _CardList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView.separated(
-    padding: AppSpacing.vLg,
+    physics: const AlwaysScrollableScrollPhysics(),
+    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
     itemCount: cards.length,
     separatorBuilder: (_, _) => AppSpacing.vGapMd,
     itemBuilder: (context, i) => EntranceAnimation(

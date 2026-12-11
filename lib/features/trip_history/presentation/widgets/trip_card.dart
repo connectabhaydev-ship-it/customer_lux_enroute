@@ -12,7 +12,8 @@ import 'trip_status_label.dart';
 import 'trip_vehicle_row.dart';
 
 /// Trip History card: car, type, time and distance, fare, route, pickup
-/// time, status and "View trip details ›".
+/// time, status and "View trip details ›". The whole card and the link both
+/// call [onViewDetails].
 class TripCard extends StatelessWidget {
   const TripCard({required this.trip, this.onViewDetails, super.key});
 
@@ -23,56 +24,61 @@ class TripCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = context.text;
-    return AppSectionCard(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TripVehicleRow(trip: trip),
-          AppSpacing.vGapSmd,
-          TripRouteBox(trip: trip, onCard: true),
-          AppSpacing.vGapSmd,
-          Row(
-            // Both sides size to their content; the link sits on the
-            // trailing edge, level with the card's content.
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      tripDateTime(context, trip),
-                      style: text.labelMedium?.copyWith(color: colors.outline),
-                    ),
-                    AppSpacing.vGapXxs,
-                    TripStatusLabel(status: trip.status),
-                  ],
+    return PressableContainer(
+      onTap: onViewDetails,
+      child: AppSectionCard(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TripVehicleRow(trip: trip),
+            AppSpacing.vGapSmd,
+            TripRouteBox(trip: trip, onCard: true),
+            AppSpacing.vGapSmd,
+            Row(
+              // Both sides size to their content; the link sits on the
+              // trailing edge, level with the card's content.
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        tripDateTime(context, trip),
+                        style: text.labelMedium?.copyWith(
+                          color: colors.outline,
+                        ),
+                      ),
+                      AppSpacing.vGapXxs,
+                      TripStatusLabel(status: trip.status),
+                    ],
+                  ),
                 ),
-              ),
-              AppSpacing.hGapSm,
-              Flexible(
-                child: AppTextLink(
-                  key: TripHistoryWidgetKeys.viewDetailsLink(trip.id),
-                  text: context.l10n.kViewTripDetails,
-                  onTap: onViewDetails,
-                  style: text.labelMedium,
-                  // Design: 16 icon frame with a small chevron inside.
-                  trailing: SizedBox.square(
-                    dimension: AppSizes.iconXs,
-                    child: Center(
-                      child: UniversalImage(
-                        path: Assets.svgs.arrowRight.path,
-                        height: AppSizes.chevronGlyph,
-                        color: colors.tertiary,
+                AppSpacing.hGapSm,
+                Flexible(
+                  child: AppTextLink(
+                    key: TripHistoryWidgetKeys.viewDetailsLink(trip.id),
+                    text: context.l10n.kViewTripDetails,
+                    onTap: onViewDetails,
+                    style: text.labelMedium,
+                    // Design: 16 icon frame with a small chevron inside.
+                    trailing: SizedBox.square(
+                      dimension: AppSizes.iconXs,
+                      child: Center(
+                        child: UniversalImage(
+                          path: Assets.svgs.arrowRight.path,
+                          height: AppSizes.chevronGlyph,
+                          color: colors.tertiary,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

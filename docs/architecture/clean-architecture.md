@@ -86,7 +86,7 @@ class BookingListBloc extends HydratedBloc<BookingListEvent, BookingListState> {
 | Override `id` for per-item blocs (`String get id => bookingId;`) | Each booking caches separately |
 | Cache the first page, not every page loaded | The whole state is rewritten on each change |
 | UI: data if present; full loader only when empty; failed refresh with data → keep data + alert | "Never looks empty" |
-| Forms / login / OTP / payment / sensitive → plain `Bloc` + `// cache: off — <reason>` | Never persist credentials or half-filled forms |
+| Forms / login / OTP / payment / sensitive → plain `Bloc` + `// cache: off — <reason>` | Never persist credentials or half-filled forms (saved cards: secure storage, by `CardRepository`) |
 | Bad cached JSON → `fromJson` returns `null` | hydrated_bloc's default `overwrite` discards it, no crash |
 
 **Two HydratedBloc storages** (set up in `bootstrap.dart`):
@@ -300,7 +300,7 @@ All app buttons use `AppButton` (`core/widgets/buttons/app_button.dart`): a pill
 | Variant | Look | Use |
 |---|---|---|
 | `AppButton.primary` | black, white label | main action (Login, Share Ride) |
-| `AppButton.destructive` | red, white label | destructive action (Cancel Ride) |
+| `AppButton.destructive` | red, white label | confirming a destructive action in a dialog (Yes, Cancel); Cancel / Reject on a screen is a red `AppTextLink` |
 | `AppButton.secondary` | light gray, thin border, dark label, optional `icon` | alternatives, social sign-in |
 
 - `onPressed: null` disables it (dimmed to `AppOpacity.disabledContent`). `isLoading: true` swaps the label for a spinner and blocks taps.

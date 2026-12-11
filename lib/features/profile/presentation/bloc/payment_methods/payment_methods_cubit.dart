@@ -11,19 +11,31 @@ part 'payment_methods_state.dart';
 
 /// Profile → Payment: `GET /api/card`, `POST /api/card/default`,
 /// `DELETE /api/card/{id}`.
-// cache: off — payment details are sensitive and never stored on the device
+// cache: off — CardRepository keeps the cards in secure storage, never in Hive
 class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
   PaymentMethodsCubit({required this._cardUseCase})
     : super(const PaymentMethodsState());
 
   final CardUseCase _cardUseCase;
 
-  /// Loads the cards, default first. With cards already shown this is a silent refresh:
-  /// they stay until the new list arrives, and a failure only shows an alert.
+  /// Shows the stored cards, default first, at once (no skeleton); calls the
+  /// API only when none are stored yet.
   Future<void> load() async {
+    final stored = _cardUseCase.storedCards;
+    if (stored == null) return _load(refresh: false);
+    emit(
+      state.copyWith(cards: stored.defaultFirst, apiStatus: ApiStatus.success),
+    );
+  }
+
+  /// Pull to refresh: loads from the server. The cards shown stay until the
+  /// new list arrives, and a failure only shows an alert.
+  Future<void> refresh() => _load(refresh: true);
+
+  Future<void> _load({required bool refresh}) async {
     if (state.apiStatus.isLoading) return;
     emit(state.copyWith(apiStatus: ApiStatus.loading));
-    final result = await _cardUseCase.getCards();
+    final result = await _cardUseCase.getCards(refresh: refresh);
     if (isClosed) return;
     result.fold(
       (e) => emit(
@@ -43,15 +55,7 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
   /// `isDefault: true`); reloads when the response had no card.
   Future<void> added(PaymentMethodEntity? card) async {
     if (card == null) return load();
-    emit(
-      state.copyWith(
-        cards: [
-          card.isDefault ? card : card.copyWith(isDefault: true),
-          for (final c in state.cards)
-            if (c.id != card.id) c.isDefault ? c.copyWith(isDefault: false) : c,
-        ],
-      ),
-    );
+    emit(state.copyWith(cards: state.cards.withAdded(card)));
   }
 
   /// Sets ([isDefault] true) or clears (false) the card's default flag on
@@ -79,10 +83,7 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
       (message) {
         emit(
           state.copyWith(
-            cards: [
-              for (final card in state.cards)
-                _withDefault(card, id: id, isDefault: isDefault),
-            ].defaultFirst,
+            cards: state.cards.withDefault(id, isDefault: isDefault),
             successMessage: silent ? null : message,
             successAction: silent ? null : PaymentCardAction.setDefault,
           ),
@@ -114,25 +115,11 @@ class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
       ),
       (message) => emit(
         state.copyWith(
-          cards: [
-            for (final card in state.cards)
-              if (card.id != id) card,
-          ],
+          cards: state.cards.without(id),
           successMessage: message,
           successAction: PaymentCardAction.remove,
         ),
       ),
     );
-  }
-
-  /// [card] after the default flag of [id] was set to [isDefault]: setting
-  /// it moves the flag to [id]; clearing it only unflags [id].
-  static PaymentMethodEntity _withDefault(
-    PaymentMethodEntity card, {
-    required String id,
-    required bool isDefault,
-  }) {
-    final flag = card.id == id ? isDefault : (!isDefault && card.isDefault);
-    return card.isDefault == flag ? card : card.copyWith(isDefault: flag);
   }
 }

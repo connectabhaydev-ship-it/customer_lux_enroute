@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../design_system/design_system.dart';
+import '../extensions/context_extensions.dart';
 
 /// Standard screen: optional [appBar], [body] with the screen padding, and an
 /// optional [bottomAction] pinned at the bottom above the keyboard / home
@@ -23,6 +24,7 @@ class AppScaffold extends StatelessWidget {
     this.scrollable = false,
     this.padded = true,
     this.safeTop = true,
+    this.safeBottom = true,
     super.key,
   });
 
@@ -44,6 +46,11 @@ class AppScaffold extends StatelessWidget {
   /// their own top inset (e.g. a header drawn behind the status bar).
   final bool safeTop;
 
+  /// Keeps [body] above the bottom inset. Off for a dashboard tab, whose
+  /// content scrolls behind the floating ride card: a [scrollable] body then
+  /// ends with that inset, any other pads its own list (`context.bottomInset`).
+  final bool safeBottom;
+
   @override
   Widget build(BuildContext context) {
     Widget content = padded
@@ -52,6 +59,16 @@ class AppScaffold extends StatelessWidget {
     if (scrollable) {
       content = SingleChildScrollView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        // Room for the last field to scroll clear of the keyboard; a
+        // [bottomAction] already keeps the body above it. Never null: that
+        // would rebuild the form and drop its focus.
+        padding: EdgeInsets.only(
+          bottom:
+              (bottomAction == null && context.isKeyboardOpen
+                  ? AppSpacing.keyboardGap
+                  : AppSpacing.none) +
+              (safeBottom ? AppSpacing.none : context.bottomInset),
+        ),
         child: content,
       );
     }
@@ -60,6 +77,7 @@ class AppScaffold extends StatelessWidget {
       bottomNavigationBar: bottomNavigationBar,
       body: SafeArea(
         top: safeTop,
+        bottom: safeBottom,
         child: Column(
           // Full width: a scrollable body must not shrink-wrap and centre.
           crossAxisAlignment: CrossAxisAlignment.stretch,

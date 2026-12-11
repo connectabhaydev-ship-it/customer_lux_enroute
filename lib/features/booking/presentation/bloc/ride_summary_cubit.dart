@@ -17,7 +17,7 @@ import 'ride_summary_state.dart';
 /// held booking's drop-off is saved for Choose Location's suggestions, and
 /// the booking is published on [BookingUpdatesUseCase] so Trip History's
 /// Upcoming list shows it at once, without reloading the list.
-// cache: off — payment details are sensitive, and booking is a payment
+// cache: off — booking is a payment; CardRepository stores the cards securely
 class RideSummaryCubit extends Cubit<RideSummaryState> {
   RideSummaryCubit({
     required BookingUseCase bookingUseCase,
@@ -40,6 +40,9 @@ class RideSummaryCubit extends Cubit<RideSummaryState> {
 
   Future<void> loadCards() async {
     if (state.cardsStatus.isLoading) return;
+    // Already in memory: shown at once, with no skeleton.
+    final stored = _cards.storedCards;
+    if (stored != null) return _showCards(stored);
     emit(state.copyWith(cardsStatus: ApiStatus.loading, clearError: true));
     final result = await _cards.getCards();
     if (isClosed) return;
@@ -47,18 +50,20 @@ class RideSummaryCubit extends Cubit<RideSummaryState> {
       (e) => emit(
         state.copyWith(cardsStatus: ApiStatus.error, errorMessage: _message(e)),
       ),
-      (cards) => emit(
-        state.copyWith(
-          cards: cards.defaultFirst,
-          cardsStatus: ApiStatus.success,
-          selectedCardId:
-              state.selectedCardId ??
-              cards.where((c) => c.isDefault).firstOrNull?.id ??
-              cards.firstOrNull?.id,
-        ),
-      ),
+      _showCards,
     );
   }
+
+  void _showCards(List<PaymentMethodEntity> cards) => emit(
+    state.copyWith(
+      cards: cards.defaultFirst,
+      cardsStatus: ApiStatus.success,
+      selectedCardId:
+          state.selectedCardId ??
+          cards.where((c) => c.isDefault).firstOrNull?.id ??
+          cards.firstOrNull?.id,
+    ),
+  );
 
   /// A card saved from Add Card: shown first and selected (no refetch);
   /// reloads when the response had no card.
@@ -66,7 +71,7 @@ class RideSummaryCubit extends Cubit<RideSummaryState> {
     if (card == null) return loadCards();
     emit(
       state.copyWith(
-        cards: [card, ...state.cards.where((c) => c.id != card.id)],
+        cards: state.cards.withAdded(card),
         selectedCardId: card.id,
       ),
     );

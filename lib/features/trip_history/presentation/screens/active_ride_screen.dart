@@ -9,27 +9,24 @@ import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/services/location_service/geo_point.dart';
-import '../../../../core/utils/url_launcher_utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
-import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../../../booking/domain/entities/driver_location_fix.dart';
-import '../../../chat/presentation/args/chat_args.dart';
-import '../../../chat/presentation/screens/chat_screen.dart';
 import '../../../rating/presentation/screens/rate_driver_screen.dart';
-import '../../domain/entities/trip_driver.dart';
 import '../../domain/entities/trip_entity.dart';
 import '../bloc/driver_location_cubit.dart';
 import '../bloc/trip_details_cubit.dart';
 import '../bloc/trip_route_cubit.dart';
 import '../bloc/trip_route_state.dart';
+import '../widgets/trip_driver_header.dart';
 import '../widgets/trip_route_map.dart';
 import 'cancel_trip_screen.dart';
 import 'trip_history_screen.dart';
 
 /// Active Ride: full-bleed map (route, pins and the driver's live position)
-/// with the trip in a sheet: status, driver (call), booking ID, booked on,
+/// with the trip in a sheet: status, driver (chat and call
+/// until the ride is over), booking ID, booked on,
 /// pickup time, route and "Cancel" until the trip starts; once completed,
 /// "Rate your driver" (until rated or skipped). Only the driver moves the
 /// ride on, so there is no step button. [trip] is kept live by the
@@ -104,15 +101,6 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
   static String? _liveDriverId(TripEntity trip) =>
       trip.status.isLive ? trip.driver?.id : null;
 
-  /// Onto the driver when their position is known, else the route.
-  void _focus() {
-    final map = _mapKey.currentState;
-    final driverAt = driverPosition(_driverLocation.state, widget.trip);
-    unawaited(
-      driverAt == null ? map?.recenter() : map?.focusOn(() async => driverAt),
-    );
-  }
-
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [
@@ -152,7 +140,8 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
                           ),
                           MapFocusButton.recenter(
                             key: TripHistoryWidgetKeys.activeRecenterButton,
-                            onTap: _focus,
+                            onTap: () =>
+                                unawaited(_mapKey.currentState?.recenter()),
                           ),
                         ],
                       ),
@@ -173,8 +162,9 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
 }
 
 /// The driver's live position, else the last one the trip was loaded with.
+/// Null once the ride is over: where the driver is then is private.
 GeoPoint? driverPosition(DriverLocationFix? fix, TripEntity trip) =>
-    fix?.point ?? trip.driver?.currentLocation;
+    trip.status.isLive ? fix?.point ?? trip.driver?.currentLocation : null;
 
 /// The route with its pins and the driver's live position, kept clear of
 /// the resting sheet. Shows only the route still ahead of the car: before
@@ -253,24 +243,19 @@ class _TripSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppSpacing.vGapLg,
           Text(
             trip.status.label(l10n),
             key: TripHistoryWidgetKeys.activeTitleText,
             style: context.text.headlineLarge,
           ),
-          if (trip.canRateDriver) ...[
-            AppSpacing.vGapMd,
-            AppButton.primary(
-              key: TripHistoryWidgetKeys.activeRateButton,
-              label: l10n.kRateDriver,
-              onPressed: () =>
-                  context.push(RateDriverScreen.routeName, extra: trip),
-            ),
-          ],
           if (trip.driver case final driver?) ...[
             AppSpacing.vGapMd,
-            _DriverHeader(driver: driver),
+            TripDriverHeader(
+              key: TripHistoryWidgetKeys.activeDriverHeader,
+              driver: driver,
+              status: trip.status,
+              showActions: true,
+            ),
           ],
           AppSpacing.vGapMd,
           _BookingDetails(trip: trip),
@@ -280,12 +265,23 @@ class _TripSheet extends StatelessWidget {
             pickup: trip.pickupAddress,
             dropOff: trip.dropOffAddress.isEmpty ? null : trip.dropOffAddress,
           ),
+          if (trip.canRateDriver) ...[
+            AppSpacing.vGapLg,
+            AppButton.primary(
+              key: TripHistoryWidgetKeys.activeRateButton,
+              label: l10n.kRateDriver,
+              onPressed: () =>
+                  context.push(RateDriverScreen.routeName, extra: trip),
+            ),
+          ],
           if (trip.status.canCancel) ...[
             AppSpacing.vGapLg,
             Center(
               child: AppTextLink(
                 key: TripHistoryWidgetKeys.activeCancelLink,
                 text: l10n.kCancel,
+                color: context.colors.error,
+                style: AppTextStyles.button,
                 onTap: () =>
                     context.push(CancelTripScreen.routeName, extra: trip),
               ),
@@ -294,60 +290,6 @@ class _TripSheet extends StatelessWidget {
           AppSpacing.vGapLg,
         ],
       ),
-    );
-  }
-}
-
-/// The driver: photo, name, vehicle and plate, rating, and chat and call
-/// buttons.
-class _DriverHeader extends StatelessWidget {
-  const _DriverHeader({required this.driver});
-
-  final TripDriver driver;
-
-  Future<void> _call(BuildContext context, String mobile) async {
-    final message = context.l10n.kCouldNotCall;
-    if (!await UrlLauncherUtils.open('tel:$mobile')) {
-      alertService.showErrorMessage(message);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final vehicle = [
-      ?driver.vehicleMakerType,
-      ?driver.plate,
-    ].join(' ${AppStrings.dotSeparator} ');
-    return AppPersonHeader(
-      key: TripHistoryWidgetKeys.activeDriverHeader,
-      name: driver.fullName,
-      imageUrl: driver.profilePicUrl,
-      rating: driver.avgRating,
-      details: vehicle,
-      actions: [
-        if (driver.id case final driverId?)
-          AppCircleButton(
-            key: TripHistoryWidgetKeys.activeChatButton,
-            icon: UniversalImage(path: Assets.svgs.message.path),
-            semanticLabel: context.l10n.kChatWithDriver,
-            onTap: () => context.push(
-              ChatScreen.routeName,
-              extra: ChatArgs(
-                peerId: driverId,
-                name: driver.fullName,
-                subtitle: vehicle.isEmpty ? null : vehicle,
-                imageUrl: driver.profilePicUrl,
-              ),
-            ),
-          ),
-        if (driver.mobile case final mobile? when mobile.isNotEmpty)
-          AppCircleButton(
-            key: TripHistoryWidgetKeys.activeCallButton,
-            icon: UniversalImage(path: Assets.svgs.call.path),
-            semanticLabel: context.l10n.kCallDriver,
-            onTap: () => unawaited(_call(context, mobile)),
-          ),
-      ],
     );
   }
 }

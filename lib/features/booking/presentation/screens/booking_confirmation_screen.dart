@@ -19,7 +19,7 @@ import '../args/booking_confirmation_args.dart';
 import 'choose_vehicle_screen.dart';
 
 /// Booking confirmation: black panel with "Your SUV Ride is booked.", the
-/// route, pickup time + status and the car; Cancel Ride and Back to Home
+/// route, pickup time + status and the car; Back to Home and a red Cancel link
 /// below. Back to Home (or system back) goes Home: the ride is booked, so returning to
 /// Ride Summary would only allow booking it twice. The status updates live
 /// when a push about the booking arrives (driver assigned …).
@@ -182,21 +182,23 @@ class BookingConfirmationScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         // TODO(share): Share Ride is hidden for now.
-                        AppButton.destructive(
+                        AppButton.primary(
+                          key: BookingWidgetKeys.confirmationHomeButton,
+                          label: l10n.kBackToHome,
+                          onPressed: goHome,
+                        ),
+                        // No gap: the link's line height already spaces it.
+                        AppTextLink(
                           key: BookingWidgetKeys.confirmationCancelButton,
-                          label: l10n.kCancelRide,
-                          onPressed: () => unawaited(
+                          text: l10n.kCancel,
+                          color: colors.error,
+                          style: AppTextStyles.button,
+                          onTap: () => unawaited(
                             context.push<void>(
                               BookingConfirmationScreen.cancelRouteName,
                               extra: args.toTrip(),
                             ),
                           ),
-                        ),
-                        AppSpacing.vGapMd,
-                        AppButton.primary(
-                          key: BookingWidgetKeys.confirmationHomeButton,
-                          label: l10n.kBackToHome,
-                          onPressed: goHome,
                         ),
                       ],
                     ),

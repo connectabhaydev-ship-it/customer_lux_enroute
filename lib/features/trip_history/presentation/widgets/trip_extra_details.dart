@@ -6,12 +6,13 @@ import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/trip_entity.dart';
 
 /// The booking choices as read-only lines, only those that apply: booking
-/// code, hours, airport terminal / flight, meet & greet (and its sign name),
+/// code, booked on, hours, airport terminal / flight, meet & greet (and its sign name),
 /// booster seat (Ride Summary, Trip Details). Keys are per screen (Appium).
 class TripExtraDetails extends StatelessWidget {
   const TripExtraDetails({
     required this.trip,
     this.bookingIdKey,
+    this.bookedOnKey,
     this.hoursKey,
     this.terminalKey,
     this.flightNumberKey,
@@ -23,6 +24,7 @@ class TripExtraDetails extends StatelessWidget {
 
   final TripEntity trip;
   final Key? bookingIdKey;
+  final Key? bookedOnKey;
   final Key? hoursKey;
   final Key? terminalKey;
   final Key? flightNumberKey;
@@ -42,6 +44,12 @@ class TripExtraDetails extends StatelessWidget {
           key: bookingIdKey,
           label: l10n.kBookingId,
           value: ticketId,
+        ),
+      if (trip.createdAt case final at?)
+        AppDetailRow(
+          key: bookedOnKey,
+          label: l10n.kBookedOn,
+          value: context.pickupDateTime(at),
         ),
       if (hours != null)
         AppDetailRow(

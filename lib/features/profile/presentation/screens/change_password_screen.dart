@@ -97,7 +97,6 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppSpacing.vGapLg,
             FieldTitle(l10n.kCurrentPassword),
             PasswordField(
               key: ProfileWidgetKeys.changePasswordCurrentField,

@@ -39,8 +39,9 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
   }
 
   /// Sets the pickup to the current location, reusing the one Home already
-  /// read (address looked up; the field shows "Current Location" if that
-  /// fails). [BookingRequestState.locatingPickup] is true meanwhile.
+  /// read. If its address can't be looked up the pickup stays empty, so the
+  /// customer has to choose one before continuing.
+  /// [BookingRequestState.locatingPickup] is true meanwhile.
   Future<void> locatePickup() async {
     if (state.pickup != null) return;
     emit(state.copyWith(locatingPickup: true));
@@ -62,23 +63,27 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
       );
     }
     if (isClosed) return;
-    if (state.pickup != null) {
+    if (address == null || state.pickup != null) {
       emit(state.copyWith(locatingPickup: false));
       return;
     }
-    emit(
-      state.copyWith(
-        pickup: address ?? PlaceAddress(name: '', address: '', point: point),
-        locatingPickup: false,
-      ),
-    );
+    emit(state.copyWith(pickup: address, locatingPickup: false));
     await _loadRoute();
   }
 
+  /// Sets the chosen places. The old route goes at once, so the map fits the
+  /// new places and then the new route, even when only the pickup changed
+  /// (both routes end at the same drop-off).
   Future<void> setLocations(PlaceAddress pickup, PlaceAddress? dropOff) async {
-    emit(
-      state.copyWith(pickup: pickup, dropOff: dropOff, locatingPickup: false),
+    final next = state.copyWith(
+      pickup: pickup,
+      dropOff: dropOff,
+      locatingPickup: false,
     );
+    final changed =
+        next.pickup != state.pickup || next.dropOff != state.dropOff;
+    if (!changed && state.route.isNotEmpty) return;
+    emit(next.copyWith(route: const []));
     await _loadRoute();
   }
 
@@ -114,16 +119,18 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
       emit(state.copyWith(route: const []));
       return;
     }
+    // A late answer (or failure) for a trip that changed meanwhile is ignored.
+    bool outdated() =>
+        isClosed ||
+        state.type.isHourly ||
+        state.pickup != pickup ||
+        state.dropOff != dropOff;
     try {
       final route = await _maps.route(pickup.point, dropOff.point);
-      // Ignore a late answer for places that changed meanwhile.
-      if (isClosed || state.pickup != pickup || state.dropOff != dropOff) {
-        return;
-      }
-      emit(state.copyWith(route: route));
+      if (!outdated()) emit(state.copyWith(route: route));
     } on Object catch (e, s) {
       AppLogger.warning('Route failed', tag: _tag, error: e, stackTrace: s);
-      if (!isClosed) emit(state.copyWith(route: const []));
+      if (!outdated()) emit(state.copyWith(route: const []));
     }
   }
 }

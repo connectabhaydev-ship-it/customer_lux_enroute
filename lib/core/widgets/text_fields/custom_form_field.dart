@@ -122,6 +122,20 @@ class CustomFormField extends StatelessWidget {
     required int? maxLength,
   }) => null;
 
+  /// Flutter scrolls the cursor line into view, not the field. This adds the
+  /// rest of the field below that line plus [AppSpacing.keyboardGap], so the
+  /// whole field clears the keyboard.
+  EdgeInsets _scrollPadding(BuildContext context) {
+    final lines = obscureText ? 1 : (minLines ?? maxLines ?? 1);
+    final line = MediaQuery.textScalerOf(context).scale(AppSizes.inputTextLine);
+    return EdgeInsets.fromLTRB(
+      AppSpacing.mlg,
+      AppSpacing.mlg,
+      AppSpacing.mlg,
+      AppSpacing.input.bottom + line * (lines - 1) + AppSpacing.keyboardGap,
+    );
+  }
+
   void _submitted(String value) {
     nextFocusNode?.requestFocus();
     onFieldSubmitted?.call(value);
@@ -147,6 +161,7 @@ class CustomFormField extends StatelessWidget {
       onFieldSubmitted: _submitted,
       onTap: onTap,
       onTapOutside: (_) => context.unfocus(),
+      scrollPadding: _scrollPadding(context),
       keyboardType: keyboardType,
       textInputAction:
           textInputAction ??

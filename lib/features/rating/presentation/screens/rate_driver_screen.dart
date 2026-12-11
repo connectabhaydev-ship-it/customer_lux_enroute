@@ -133,7 +133,6 @@ class _RateDriverViewState extends State<_RateDriverView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AppSpacing.vGapSm,
               _CompleteCard(trip: widget.trip),
               if (driver != null) ...[
                 AppSpacing.vGapLg,
@@ -160,6 +159,7 @@ class _RateDriverViewState extends State<_RateDriverView> {
                 key: RatingWidgetKeys.remarksField,
                 controller: _remarksController,
                 focusNode: _remarksFocus,
+                hintText: l10n.kFeedbackHint,
                 maxLines: AppConstants.multilineFieldLines,
                 borderRadius: AppRadius.inputMultiline,
                 keyboardType: TextInputType.multiline,

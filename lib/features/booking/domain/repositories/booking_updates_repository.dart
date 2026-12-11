@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import '../entities/booking_entity.dart';
+import '../entities/booking_rating.dart';
 
 /// Live booking changes. A booking is fetched by id (one call) when a push
 /// says it changed, or when a screen asks; every fetched booking goes out on
@@ -18,4 +19,11 @@ abstract class BookingUpdatesRepository {
   /// Sends a booking the app already has fresh (e.g. the response of a
   /// cancel) on [updates], without a fetch.
   void publish(BookingEntity booking);
+
+  /// Ratings and tip results sent with [publishRating].
+  Stream<BookingRating> get ratings;
+
+  /// Sends a rating or tip result on [ratings], so screens showing the trip
+  /// apply it without a fetch.
+  void publishRating(BookingRating rating);
 }

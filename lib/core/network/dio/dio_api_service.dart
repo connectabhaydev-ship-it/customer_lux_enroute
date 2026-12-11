@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 
 import '../../../config/env/environment_config.dart';
 import '../../localization/app_l10n.dart';
+import '../../utils/json_utils.dart';
 import '../api_response/api_raw_response.dart';
 import '../app_exception/app_exceptions.dart';
 import '../constants/api_endpoints.dart';
@@ -202,7 +203,11 @@ class DioApiService implements ApiService {
             ApiErrorParser.message(response) ?? l10n.kSomethingWentWrong;
         switch (statusCode) {
           case HttpStatus.badRequest:
-            return BadRequestException(message);
+            final body = response.data;
+            return BadRequestException(
+              message,
+              body is Map ? JsonUtils.toMap(body['data']) : null,
+            );
           case HttpStatus.unauthorized:
             // A protected endpoint's 401 text is technical ("No authorization
             // token provided"): show the readable session-expired message.

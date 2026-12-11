@@ -9,8 +9,10 @@ import '../../../booking/data/models/fare_breakdown_item_model.dart';
 import '../../../booking/data/models/fare_details_model.dart';
 import '../../../booking/domain/entities/booking_entity.dart';
 import '../../../booking/domain/entities/booking_live_event.dart';
+import '../../../booking/domain/entities/booking_rating.dart';
 import '../../domain/entities/trip_entity.dart';
 import 'trip_driver_model.dart';
+import 'trip_rating_model.dart';
 
 /// JSON mapping for [TripEntity] (API and HydratedBloc cache).
 @immutable
@@ -28,6 +30,7 @@ class TripModel extends TripEntity {
     required super.status,
     super.vehicleImageUrl,
     super.amountPaid,
+    super.chargedFare,
     super.pickupPoint,
     super.dropOffPoint,
     super.ticketId,
@@ -43,6 +46,7 @@ class TripModel extends TripEntity {
     super.fareDetails,
     super.cardScheme,
     super.maskedCard,
+    super.cardId,
     super.paymentStatus,
     super.transactionStatus,
     super.tipStatus,
@@ -58,6 +62,13 @@ class TripModel extends TripEntity {
     super.driver,
     super.userRatingId,
     super.isRatingSkippedByUser,
+    super.tipAmount,
+    super.canRetryTip,
+    super.tipFailureReason,
+    super.driverArrivedAt,
+    super.rideStartedAt,
+    super.rideEndedAt,
+    super.userRating,
   });
 
   /// Throws [FormatException] on a missing date or unknown status.
@@ -76,6 +87,7 @@ class TripModel extends TripEntity {
         TripStatus.values.asNameMap()[json['status']] ??
         (throw FormatException('Unknown trip status: ${json['status']}')),
     amountPaid: json['amountPaid'] as num?,
+    chargedFare: JsonUtils.toNum(json['chargedFare']),
     pickupPoint: _point(json['pickupPoint']),
     dropOffPoint: _point(json['dropOffPoint']),
     ticketId: JsonUtils.toText(json['ticketId']),
@@ -93,6 +105,7 @@ class TripModel extends TripEntity {
         ? null
         : CardScheme.fromName(json['cardScheme'] as String?),
     maskedCard: JsonUtils.toText(json['maskedCard']),
+    cardId: JsonUtils.toText(json['cardId']),
     paymentStatus: PaymentStatus.fromApi(json['paymentStatus'] as String?),
     transactionStatus: TransactionStatus.fromApi(
       json['transactionStatus'] as String?,
@@ -112,6 +125,13 @@ class TripModel extends TripEntity {
     driver: TripDriverModel.fromJson(json['driver']),
     userRatingId: JsonUtils.toText(json['userRatingId']),
     isRatingSkippedByUser: JsonUtils.toBool(json['isRatingSkippedByUser']),
+    tipAmount: JsonUtils.toNum(json['tipAmount']),
+    canRetryTip: JsonUtils.toBool(json['canRetryTip']),
+    tipFailureReason: JsonUtils.toText(json['tipFailureReason']),
+    driverArrivedAt: JsonUtils.toDate(json['driverArrivedAt']),
+    rideStartedAt: JsonUtils.toDate(json['rideStartedAt']),
+    rideEndedAt: JsonUtils.toDate(json['rideEndedAt']),
+    userRating: TripRatingModel.fromJson(json['userRating']),
   );
 
   static GeoPoint? _point(Object? json) =>
@@ -145,6 +165,7 @@ class TripModel extends TripEntity {
       amountPaid: completed
           ? b.fare.totalPayableAmount ?? b.fare.payableAmount
           : null,
+      chargedFare: completed ? b.fare.payableAmount : null,
       pickupPoint: b.sourceLocation,
       dropOffPoint: b.destLocation,
       ticketId: b.ticketId,
@@ -164,6 +185,7 @@ class TripModel extends TripEntity {
       fareDetails: b.fare.details,
       cardScheme: b.payment.maskedCard == null ? null : b.payment.cardScheme,
       maskedCard: b.payment.maskedCard,
+      cardId: b.payment.cardId,
       paymentStatus: b.payment.paymentStatus,
       transactionStatus: b.payment.transactionStatus,
       tipStatus: b.payment.transactionStatusForTip,
@@ -179,6 +201,13 @@ class TripModel extends TripEntity {
       driver: TripDriverModel.fromJson(b.driverDetails),
       userRatingId: b.userRatingId,
       isRatingSkippedByUser: b.isRatingSkippedByUser,
+      tipAmount: b.fare.tipForDriver,
+      canRetryTip: b.payment.canRetryTip,
+      tipFailureReason: b.payment.tipFailureReason,
+      driverArrivedAt: b.driverArrivedAt,
+      rideStartedAt: b.rideStartAt,
+      rideEndedAt: b.rideEndAt,
+      userRating: TripRatingModel.fromJson(b.ratingByUser),
     );
   }
 
@@ -201,6 +230,25 @@ class TripModel extends TripEntity {
         dropOffAddress: event.destName,
         dropOffPoint: event.destLocation,
       );
+
+  /// [trip] with a rating, skip or tip result applied. What [rating] leaves
+  /// out keeps the trip's value, except the tip fields, which it always sends.
+  static TripEntity applyRating(TripEntity trip, BookingRating rating) {
+    final json = TripModel.fromEntity(trip).toJson();
+    return TripModel.fromJson({
+      ...json,
+      'userRatingId': rating.userRatingId ?? trip.userRatingId,
+      'isRatingSkippedByUser': rating.isRatingSkippedByUser,
+      'amountPaid': rating.totalPayableAmount ?? trip.amountPaid,
+      'chargedFare': rating.payableAmount ?? trip.chargedFare,
+      'tipAmount': rating.tipForDriver,
+      'tipStatus': rating.tipStatus?.name,
+      'tipFailureReason': rating.tipFailureReason,
+      'canRetryTip': rating.canRetryTip,
+      if (rating.driverDetails.isNotEmpty) 'driver': rating.driverDetails,
+      if (rating.ratingByUser.isNotEmpty) 'userRating': rating.ratingByUser,
+    });
+  }
 
   /// The topic doesn't carry it all: a new driver (their details) or the end
   /// of the ride (final fare) needs the booking fetched once.
@@ -237,6 +285,7 @@ class TripModel extends TripEntity {
     scheduledAt: e.scheduledAt,
     status: e.status,
     amountPaid: e.amountPaid,
+    chargedFare: e.chargedFare,
     pickupPoint: e.pickupPoint,
     dropOffPoint: e.dropOffPoint,
     ticketId: e.ticketId,
@@ -252,6 +301,7 @@ class TripModel extends TripEntity {
     fareDetails: e.fareDetails,
     cardScheme: e.cardScheme,
     maskedCard: e.maskedCard,
+    cardId: e.cardId,
     paymentStatus: e.paymentStatus,
     transactionStatus: e.transactionStatus,
     tipStatus: e.tipStatus,
@@ -267,6 +317,13 @@ class TripModel extends TripEntity {
     driver: e.driver,
     userRatingId: e.userRatingId,
     isRatingSkippedByUser: e.isRatingSkippedByUser,
+    tipAmount: e.tipAmount,
+    canRetryTip: e.canRetryTip,
+    tipFailureReason: e.tipFailureReason,
+    driverArrivedAt: e.driverArrivedAt,
+    rideStartedAt: e.rideStartedAt,
+    rideEndedAt: e.rideEndedAt,
+    userRating: e.userRating,
   );
 
   Map<String, dynamic> toJson() => {
@@ -282,6 +339,7 @@ class TripModel extends TripEntity {
     'scheduledAt': scheduledAt.toUtc().toIso8601String(),
     'status': status.name,
     'amountPaid': amountPaid,
+    'chargedFare': chargedFare,
     'pickupPoint': pickupPoint?.toJson(),
     'dropOffPoint': dropOffPoint?.toJson(),
     'ticketId': ticketId,
@@ -303,6 +361,7 @@ class TripModel extends TripEntity {
     },
     'cardScheme': cardScheme?.apiValue,
     'maskedCard': maskedCard,
+    'cardId': cardId,
     'paymentStatus': paymentStatus?.apiKey,
     'transactionStatus': transactionStatus?.name,
     'tipStatus': tipStatus?.name,
@@ -324,5 +383,15 @@ class TripModel extends TripEntity {
     },
     'userRatingId': userRatingId,
     'isRatingSkippedByUser': isRatingSkippedByUser,
+    'tipAmount': tipAmount,
+    'canRetryTip': canRetryTip,
+    'tipFailureReason': tipFailureReason,
+    'driverArrivedAt': driverArrivedAt?.toUtc().toIso8601String(),
+    'rideStartedAt': rideStartedAt?.toUtc().toIso8601String(),
+    'rideEndedAt': rideEndedAt?.toUtc().toIso8601String(),
+    'userRating': switch (userRating) {
+      final r? => TripRatingModel.fromEntity(r).toJson(),
+      null => null,
+    },
   };
 }

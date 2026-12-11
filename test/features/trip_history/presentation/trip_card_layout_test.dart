@@ -1,4 +1,5 @@
 import 'package:customer_lux_enroute/core/enums/enums.dart';
+import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/widgets/trip_card.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,4 +51,24 @@ void main() {
       });
     }
   }
+
+  testWidgets('card and link each open the trip once', (tester) async {
+    var opened = 0;
+    await tester.pumpWidget(
+      authApp(
+        Scaffold(
+          body: SingleChildScrollView(
+            child: TripCard(trip: _trip, onViewDetails: () => opened++),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(_trip.vehicleType));
+    await tester.pumpAndSettle();
+    expect(opened, 1);
+    await tester.tap(find.byKey(TripHistoryWidgetKeys.viewDetailsLink('t1')));
+    await tester.pumpAndSettle();
+    expect(opened, 2);
+  });
 }

@@ -167,6 +167,7 @@ class BookingModel extends BookingEntity {
     waitingStartFcmSent: JsonUtils.toBool(json['waitingStartFcmSent']),
     tipForDriver: JsonUtils.toNum(json['tipForDriver']),
     isTipIncluded: JsonUtils.toBool(json['isTipIncluded']),
+    amountDue: JsonUtils.toNum(json['amountDue']),
     details: FareDetailsModel.fromJson(json['fareBreakdown']),
   );
 
@@ -187,6 +188,9 @@ class BookingModel extends BookingEntity {
     transactionStatusForTip: TipStatus.fromApi(
       json['transactionStatusForTip'] as String?,
     ),
+    canRetryTip: JsonUtils.toBool(json['canRetryTip']),
+    tipFailureReason: JsonUtils.toText(json['tipFailureReason']),
+    initialCaptureSuccess: JsonUtils.toBool(json['initialCaptureSuccess']),
   );
 
   static BookingCancellation _cancellation(Map<String, dynamic> json) =>

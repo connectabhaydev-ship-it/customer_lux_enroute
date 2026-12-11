@@ -12,9 +12,11 @@ import 'package:customer_lux_enroute/features/booking/domain/entities/cancellati
 import 'package:customer_lux_enroute/features/booking/domain/entities/fare_breakdown_item.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
+import 'package:customer_lux_enroute/features/rating/domain/entities/rating_question.dart';
 import 'package:customer_lux_enroute/features/trip_history/data/models/trip_model.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_driver.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
+import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_rating.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/driver_location_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
@@ -66,6 +68,10 @@ TripHistoryCubit cubitWith(TripHistoryState state) => TripHistoryCubit(
   initialState: state,
 );
 
+/// The dashboard shell provides the cubit in the app.
+Widget tripHistory(TripHistoryScreen screen) =>
+    BlocProvider(create: (_) => getIt<TripHistoryCubit>(), child: screen);
+
 Future<void> pumpScreen(WidgetTester tester, TripHistoryState state) async {
   await getIt.reset();
   HydratedBloc.storage = InMemoryHydratedStorage();
@@ -84,7 +90,7 @@ Future<void> pumpScreen(WidgetTester tester, TripHistoryState state) async {
     ..registerFactory(
       () => DriverLocationCubit(rideTracking: fakeRideTracking()),
     );
-  await tester.pumpWidget(authApp(const TripHistoryScreen()));
+  await tester.pumpWidget(authApp(tripHistory(const TripHistoryScreen())));
   await tester.pumpAndSettle();
 }
 
@@ -133,6 +139,40 @@ void main() {
     await tapPast(tester);
     expect(find.byKey(TripHistoryWidgetKeys.pastList), findsOneWidget);
     expect(find.byKey(TripHistoryWidgetKeys.tripCard('p1')), findsOneWidget);
+  });
+
+  testWidgets('scrolling to the end loads the next page', (tester) async {
+    await pumpScreen(tester, const TripHistoryState());
+    final repo = FakeBookingRepository()
+      ..bookings[BookingTimeFilter.presentAndFuture] = [
+        for (var i = 0; i < 25; i++)
+          BookingEntity(
+            id: 'b$i',
+            status: BookingStatus.scheduled,
+            scheduledAt: DateTime(2026, 12, 10, 9),
+          ),
+      ];
+    await getIt.unregister<TripHistoryCubit>();
+    getIt.registerFactory(
+      () => TripHistoryCubit(
+        rideTracking: fakeRideTracking(),
+        bookingUseCase: BookingUseCase(repo),
+        bookingUpdates: fakeBookingUpdates(),
+      ),
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(authApp(tripHistory(const TripHistoryScreen())));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(TripHistoryWidgetKeys.tripCard('b24')),
+      400,
+      scrollable: find.descendant(
+        of: find.byKey(TripHistoryWidgetKeys.upcomingList),
+        matching: find.byType(Scrollable),
+      ),
+      maxScrolls: 100,
+    );
+    expect(repo.bookingOffsets, [0, 0, 20]);
   });
 
   test('TripHistoryCubit cache round-trips trips', () {
@@ -431,6 +471,70 @@ void main() {
       );
     });
 
+    testWidgets('TripHistoryWidgetKeys are wired (completed ride)', (
+      tester,
+    ) async {
+      final done = TripEntity(
+        id: 't4',
+        vehicleType: 'Premium SUV',
+        durationMinutes: 0,
+        distanceKm: 0,
+        fare: 180,
+        currencyCode: 'USD',
+        pickupAddress: 'Pickup address',
+        dropOffAddress: '',
+        scheduledAt: DateTime(2026, 10, 13, 9),
+        status: TripStatus.completed,
+        createdAt: DateTime(2026, 10, 12, 8),
+        driverArrivedAt: DateTime(2026, 10, 13, 8, 55),
+        rideStartedAt: DateTime(2026, 10, 13, 9, 1),
+        rideEndedAt: DateTime(2026, 10, 13, 11, 2),
+        driver: const TripDriver(
+          id: 'd1',
+          fullName: 'Test Driver',
+          mobile: '+18095550100',
+          vehiclePlateNumber: '8ABC123',
+          avgRating: 3,
+        ),
+        tipAmount: 15,
+        tipStatus: TipStatus.failure,
+        userRatingId: 'r1',
+        userRating: const TripRating(
+          rating: 1,
+          remarks: 'Average driver.',
+          questions: [
+            RatingQuestion(id: 'q1', text: 'Arrived on time', isSelected: true),
+          ],
+        ),
+      );
+      await tester.pumpWidget(authApp(TripDetailsScreen(trip: done)));
+      await tester.pumpAndSettle();
+      for (final key in [
+        TripHistoryWidgetKeys.detailsDriverHeader,
+        TripHistoryWidgetKeys.detailsBookedOnRow,
+        TripHistoryWidgetKeys.detailsDriverArrivedRow,
+        TripHistoryWidgetKeys.detailsRideStartedRow,
+        TripHistoryWidgetKeys.detailsRideEndedRow,
+        TripHistoryWidgetKeys.detailsTipRow,
+        TripHistoryWidgetKeys.detailsRatingRow,
+        TripHistoryWidgetKeys.detailsRatingHighlightsRow,
+        TripHistoryWidgetKeys.detailsRatingCommentsRow,
+      ]) {
+        expect(
+          find.byKey(key, skipOffstage: false),
+          findsOneWidget,
+          reason: '$key',
+        );
+      }
+      // The tip shows its amount with the failed charge under the label.
+      expect(find.text(r'$15', skipOffstage: false), findsOneWidget);
+      expect(find.text('Failed', skipOffstage: false), findsOneWidget);
+      // No plate or contact once the ride is over.
+      expect(find.textContaining('8ABC123', skipOffstage: false), findsNothing);
+      expect(find.byKey(TripHistoryWidgetKeys.activeCallButton), findsNothing);
+      expect(find.byKey(TripHistoryWidgetKeys.activeChatButton), findsNothing);
+    });
+
     testWidgets(
       'completed trips hide amount paid, book again and the more menu',
       (tester) async {
@@ -484,6 +588,22 @@ void main() {
       expect(find.byKey(key), findsOneWidget, reason: '$key');
     }
     expect(find.text(r'$70.99'), findsNWidgets(2));
+    expect(find.byKey(TripHistoryWidgetKeys.receiptTipText), findsNothing);
+
+    // A paid tip is its own line: fare + tip = total.
+    final tipped = TripModel.fromJson({
+      ...TripModel.fromEntity(trip('t1', TripStatus.completed)).toJson(),
+      'chargedFare': 180,
+      'amountPaid': 195,
+      'tipAmount': 15,
+      'tipStatus': TipStatus.completed.name,
+    });
+    await tester.pumpWidget(authApp(TripReceiptScreen(trip: tipped)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(TripHistoryWidgetKeys.receiptTipText), findsOneWidget);
+    for (final amount in [r'$180', r'$15', r'$195']) {
+      expect(find.text(amount), findsOneWidget, reason: amount);
+    }
   });
 
   testWidgets('TripHistoryWidgetKeys are wired (cancel ride)', (tester) async {
@@ -570,6 +690,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(TripHistoryWidgetKeys.activeCancelLink), findsNothing);
     expect(find.byKey(TripHistoryWidgetKeys.activeDriverHeader), findsNothing);
+  });
+
+  testWidgets('a finished ride hides contact, plate and driver position', (
+    tester,
+  ) async {
+    for (final status in [TripStatus.completed, TripStatus.cancelled]) {
+      final over = TripEntity(
+        id: 't1',
+        vehicleType: 'Sedan',
+        durationMinutes: 12,
+        distanceKm: 4.6,
+        fare: 80,
+        currencyCode: 'USD',
+        pickupAddress: 'Pickup address',
+        dropOffAddress: 'Drop-off address',
+        scheduledAt: DateTime(2026, 10, 13, 9),
+        status: status,
+        driver: const TripDriver(
+          id: 'd1',
+          fullName: 'Jane Driver',
+          mobile: '+15551234567',
+          vehiclePlateNumber: 'AB12 CDE',
+          vehicleMakerType: 'Mercedes S-Class',
+          currentLocation: GeoPoint(30.71, 76.72),
+        ),
+      );
+      await tester.pumpWidget(authApp(_activeRide(over)));
+      await tester.pumpAndSettle();
+      expect(find.byKey(TripHistoryWidgetKeys.activeChatButton), findsNothing);
+      expect(find.byKey(TripHistoryWidgetKeys.activeCallButton), findsNothing);
+      expect(find.text('Jane Driver'), findsOneWidget);
+      expect(find.text('Mercedes S-Class'), findsOneWidget);
+      expect(find.textContaining('AB12 CDE'), findsNothing);
+      expect(driverPosition(null, over), isNull);
+    }
   });
 
   testWidgets('active ride offers Rate your driver once completed', (
@@ -721,7 +876,7 @@ void main() {
     await getIt.reset();
     HydratedBloc.storage = InMemoryHydratedStorage();
     getIt.registerFactory(() => cubitWith(const TripHistoryState()));
-    await tester.pumpWidget(authApp(const TripHistoryScreen()));
+    await tester.pumpWidget(authApp(tripHistory(const TripHistoryScreen())));
     await tester.pumpAndSettle();
     expect(
       find.byKey(TripHistoryWidgetKeys.upcomingEmptyState),
@@ -729,7 +884,9 @@ void main() {
     );
 
     await tester.pumpWidget(
-      authApp(const TripHistoryScreen(initialTab: TripHistoryTab.past)),
+      authApp(
+        tripHistory(const TripHistoryScreen(initialTab: TripHistoryTab.past)),
+      ),
     );
     await tester.pumpAndSettle();
     expect(find.byKey(TripHistoryWidgetKeys.pastEmptyState), findsOneWidget);

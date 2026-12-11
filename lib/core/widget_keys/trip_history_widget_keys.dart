@@ -40,7 +40,7 @@ abstract final class TripHistoryWidgetKeys {
   /// Past trips list | ListView | scroll | added 2026-12-02
   static const pastList = ValueKey<String>('tripHistory_tripHistory_pastList');
 
-  /// Trip card by trip id | TripCard | read | added 2026-12-02
+  /// Trip card by trip id | TripCard | tap | added 2026-12-02
   static ValueKey<String> tripCard(String id) =>
       ValueKey<String>('tripHistory_tripHistory_tripCard_$id');
 
@@ -219,7 +219,7 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_bookAgainButton',
   );
 
-  /// "Cancel Ride" | AppButton | tap | added 2026-12-02
+  /// "Cancel Ride" | AppTextLink | tap | added 2026-12-02
   static const detailsCancelRideButton = ValueKey<String>(
     'tripHistory_tripDetails_cancelRideButton',
   );
@@ -232,6 +232,56 @@ abstract final class TripHistoryWidgetKeys {
   /// "Go to Ride" (driver assigned → on trip) | AppButton | tap | added 2026-12-09
   static const detailsGoToRideButton = ValueKey<String>(
     'tripHistory_tripDetails_goToRideButton',
+  );
+
+  /// Assigned driver (name, vehicle, plate, rating) | AppPersonHeader | read | added 2026-12-11
+  static const detailsDriverHeader = ValueKey<String>(
+    'tripHistory_tripDetails_driverHeader',
+  );
+
+  /// When the ride was booked | AppDetailRow | read | added 2026-12-11
+  static const detailsBookedOnRow = ValueKey<String>(
+    'tripHistory_tripDetails_bookedOnRow',
+  );
+
+  /// When the driver reached the pickup | AppDetailRow | read | added 2026-12-11
+  static const detailsDriverArrivedRow = ValueKey<String>(
+    'tripHistory_tripDetails_driverArrivedRow',
+  );
+
+  /// When the ride started | AppDetailRow | read | added 2026-12-11
+  static const detailsRideStartedRow = ValueKey<String>(
+    'tripHistory_tripDetails_rideStartedRow',
+  );
+
+  /// When the ride ended | AppDetailRow | read | added 2026-12-11
+  static const detailsRideEndedRow = ValueKey<String>(
+    'tripHistory_tripDetails_rideEndedRow',
+  );
+
+  /// Rider's rating of the driver (rated trips) | AppDetailRow | read | added 2026-12-11
+  static const detailsRatingRow = ValueKey<String>(
+    'tripHistory_tripDetails_ratingRow',
+  );
+
+  /// Feedback the rider picked (rated trips) | AppDetailRow | read | added 2026-12-11
+  static const detailsRatingHighlightsRow = ValueKey<String>(
+    'tripHistory_tripDetails_ratingHighlightsRow',
+  );
+
+  /// Rider's comments (rated trips) | AppDetailRow | read | added 2026-12-11
+  static const detailsRatingCommentsRow = ValueKey<String>(
+    'tripHistory_tripDetails_ratingCommentsRow',
+  );
+
+  /// "Tip not paid" notice with the reason | AppInfoBanner | read | added 2026-12-11
+  static const detailsTipFailedBanner = ValueKey<String>(
+    'tripHistory_tripDetails_tipFailedBanner',
+  );
+
+  /// "Retry Tip" (failed tip the server lets retry) | AppButton | tap | added 2026-12-11
+  static const detailsRetryTipButton = ValueKey<String>(
+    'tripHistory_tripDetails_retryTipButton',
   );
 
   // ── Screen: Trip Receipt | lib/features/trip_history/presentation/screens/trip_receipt_screen.dart
@@ -256,6 +306,11 @@ abstract final class TripHistoryWidgetKeys {
   /// Ride fare amount | Text | read | added 2026-12-02
   static const receiptRideFareText = ValueKey<String>(
     'tripHistory_tripReceipt_rideFareText',
+  );
+
+  /// Driver tip amount (once paid) | Text | read | added 2026-12-11
+  static const receiptTipText = ValueKey<String>(
+    'tripHistory_tripReceipt_tipText',
   );
 
   /// Total paid amount | Text | read | added 2026-12-02

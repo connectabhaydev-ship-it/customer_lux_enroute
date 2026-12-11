@@ -40,6 +40,7 @@ class HomeScreen extends StatelessWidget {
       child: AppScaffold(
         key: HomeWidgetKeys.page,
         scrollable: true,
+        safeBottom: false,
         body: BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

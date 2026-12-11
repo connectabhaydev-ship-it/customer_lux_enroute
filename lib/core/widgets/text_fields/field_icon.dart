@@ -53,12 +53,12 @@ class FieldIcon extends StatelessWidget {
   Widget _icon(BuildContext context) => Padding(
     padding: _leading
         ? const EdgeInsetsDirectional.only(
-            start: AppSpacing.lg,
+            start: AppSpacing.inputHorizontal,
             end: AppSpacing.sm,
           )
         : const EdgeInsetsDirectional.only(
             start: AppSpacing.sm,
-            end: AppSpacing.lg,
+            end: AppSpacing.inputHorizontal,
           ),
     // Every icon sits in the same 20×20 box (Center loosens the field's tight
     // icon height). The box sets the size, not the image's width/height: the
@@ -71,9 +71,7 @@ class FieldIcon extends StatelessWidget {
         child: UniversalImage(
           path: path,
           fit: BoxFit.scaleDown,
-          color: tint
-              ? Theme.of(context).colorScheme.onSurfaceVariant
-              : null,
+          color: tint ? Theme.of(context).colorScheme.onSurfaceVariant : null,
         ),
       ),
     ),

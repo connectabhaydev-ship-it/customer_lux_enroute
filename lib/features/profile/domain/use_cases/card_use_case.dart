@@ -10,8 +10,13 @@ class CardUseCase {
 
   final CardRepository _repository;
 
-  Future<Either<Exception, List<PaymentMethodEntity>>> getCards() =>
-      _repository.getCards();
+  List<PaymentMethodEntity>? get storedCards => _repository.storedCards;
+
+  Future<void> warmUp() => _repository.warmUp();
+
+  Future<Either<Exception, List<PaymentMethodEntity>>> getCards({
+    bool refresh = false,
+  }) => _repository.getCards(refresh: refresh);
 
   Future<Either<Exception, AddCardResult>> addCard(AddCardParams params) =>
       _repository.addCard(params);

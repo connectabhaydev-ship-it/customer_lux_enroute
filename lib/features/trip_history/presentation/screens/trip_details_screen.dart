@@ -11,8 +11,10 @@ import '../../../rating/presentation/screens/rate_driver_screen.dart';
 import '../../domain/entities/trip_entity.dart';
 import '../widgets/trip_cancellation_charges.dart';
 import '../widgets/trip_date_time.dart';
+import '../widgets/trip_driver_header.dart';
 import '../widgets/trip_extra_details.dart';
 import '../widgets/trip_payment_details.dart';
+import '../widgets/trip_rating_details.dart';
 import '../widgets/trip_ride_summary.dart';
 import '../widgets/trip_route_map.dart';
 import '../widgets/trip_status_label.dart';
@@ -22,10 +24,12 @@ import 'ride_support_screen.dart';
 import 'trip_history_screen.dart';
 import 'trip_receipt_screen.dart';
 
-/// Trip details: route map, pickup time and status, vehicle, route, the
-/// booking choices, notes, fare breakdown (cancelled: the booked fare,
+/// Trip details: route map, pickup time, status and ride times (arrived,
+/// started, ended), the driver, vehicle, route, the booking code, date and
+/// choices, notes, fare breakdown (cancelled: the booked fare,
 /// then the fee in its own section), payment card and payment /
-/// refund statuses (who cancelled, under the status), and the actions for
+/// refund statuses (who cancelled, under the status), the tip and the
+/// rider's rating, and the actions for
 /// the trip's [TripStatus] (pending → notice banner, driver assigned → on
 /// trip → "Go to Ride" (Active Ride), upcoming → "Cancel Ride", completed → receipt and "Rate your driver" until rated or skipped).
 class TripDetailsScreen extends StatelessWidget {
@@ -40,9 +44,11 @@ class TripDetailsScreen extends StatelessWidget {
   // for now; set to true to show it again.
   static const bool _showMoreMenu = false;
 
-  /// Booking code or any booking choice to list.
+  /// Booking code, date or any booking choice to list.
   bool get _hasDetails =>
-      (trip.ticketId?.isNotEmpty ?? false) || trip.hasExtras;
+      (trip.ticketId?.isNotEmpty ?? false) ||
+      trip.createdAt != null ||
+      trip.hasExtras;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +84,6 @@ class TripDetailsScreen extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppSpacing.vGapSm,
           TripRouteMap(key: TripHistoryWidgetKeys.detailsMap, trip: trip),
           AppSpacing.vGapMd,
           AppSectionCard(
@@ -96,6 +101,30 @@ class TripDetailsScreen extends StatelessWidget {
                   status: trip.status,
                   style: text.titleMedium,
                 ),
+                if (trip.driverArrivedAt case final at?) ...[
+                  AppSpacing.vGapSmd,
+                  AppDetailRow(
+                    key: TripHistoryWidgetKeys.detailsDriverArrivedRow,
+                    label: l10n.kDriverArrived,
+                    value: context.pickupDateTime(at),
+                  ),
+                ],
+                if (trip.rideStartedAt case final at?) ...[
+                  AppSpacing.vGapSmd,
+                  AppDetailRow(
+                    key: TripHistoryWidgetKeys.detailsRideStartedRow,
+                    label: l10n.kRideStarted,
+                    value: context.pickupDateTime(at),
+                  ),
+                ],
+                if (trip.rideEndedAt case final at?) ...[
+                  AppSpacing.vGapSmd,
+                  AppDetailRow(
+                    key: TripHistoryWidgetKeys.detailsRideEndedRow,
+                    label: l10n.kRideEnded,
+                    value: context.pickupDateTime(at),
+                  ),
+                ],
                 if (trip.status == TripStatus.cancelled) ...[
                   if (trip.cancelledBy case final by?) ...[
                     AppSpacing.vGapSmd,
@@ -127,6 +156,16 @@ class TripDetailsScreen extends StatelessWidget {
             ),
           ),
           AppSpacing.vGapMd,
+          if (trip.driver case final driver?) ...[
+            AppSectionCard(
+              child: TripDriverHeader(
+                key: TripHistoryWidgetKeys.detailsDriverHeader,
+                driver: driver,
+                status: trip.status,
+              ),
+            ),
+            AppSpacing.vGapMd,
+          ],
           TripRideSummary(
             trip: trip,
             vehicleKey: TripHistoryWidgetKeys.detailsVehicleRow,
@@ -138,6 +177,7 @@ class TripDetailsScreen extends StatelessWidget {
               child: TripExtraDetails(
                 trip: trip,
                 bookingIdKey: TripHistoryWidgetKeys.detailsBookingIdRow,
+                bookedOnKey: TripHistoryWidgetKeys.detailsBookedOnRow,
                 hoursKey: TripHistoryWidgetKeys.detailsHoursRow,
                 terminalKey: TripHistoryWidgetKeys.detailsTerminalRow,
                 flightNumberKey: TripHistoryWidgetKeys.detailsFlightNumberRow,
@@ -175,6 +215,8 @@ class TripDetailsScreen extends StatelessWidget {
           if (trip.status == TripStatus.cancelled)
             TripCancellationCharges(trip: trip),
           TripPaymentDetails(trip: trip),
+          if (trip.userRating case final rating?)
+            TripRatingDetails(rating: rating),
           if (trip.status == TripStatus.driverPending) ...[
             AppSpacing.vGapMd,
             AppInfoBanner(
@@ -193,13 +235,17 @@ class TripDetailsScreen extends StatelessWidget {
             ),
           ],
           if (trip.status.canCancel) ...[
-            // Stacked buttons sit closer than sections.
-            if (trip.status.isLive) AppSpacing.vGapMd else AppSpacing.vGapLg,
-            AppButton.destructive(
-              key: TripHistoryWidgetKeys.detailsCancelRideButton,
-              label: l10n.kCancelRide,
-              onPressed: () =>
-                  context.push(CancelTripScreen.routeName, extra: trip),
+            // No gap under Go to Ride: the link's line height already spaces it.
+            if (!trip.status.isLive) AppSpacing.vGapLg,
+            Center(
+              child: AppTextLink(
+                key: TripHistoryWidgetKeys.detailsCancelRideButton,
+                text: l10n.kCancelRide,
+                color: context.colors.error,
+                style: AppTextStyles.button,
+                onTap: () =>
+                    context.push(CancelTripScreen.routeName, extra: trip),
+              ),
             ),
           ],
           if (trip.status == TripStatus.completed) ...[

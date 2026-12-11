@@ -6,6 +6,7 @@ import '../../../../core/network/network.dart';
 import '../../../../core/services/logger_service/logger_service.dart';
 import '../../../../core/services/notification_service/notification_service.dart';
 import '../../domain/entities/booking_entity.dart';
+import '../../domain/entities/booking_rating.dart';
 import '../../domain/repositories/booking_updates_repository.dart';
 import '../data_sources/realtime/ride_tracking_realtime_data_source.dart';
 import '../data_sources/remote/booking_remote_data_source.dart';
@@ -28,6 +29,8 @@ class BookingUpdatesRepositoryImpl implements BookingUpdatesRepository {
   final BaseNotificationService _notifications;
   final RideTrackingRealtimeDataSource _live;
   late final StreamController<BookingEntity> _updates;
+  final StreamController<BookingRating> _ratings =
+      StreamController<BookingRating>.broadcast();
   StreamSubscription<PushNotificationModel>? _pushSub;
 
   /// The running fetch per booking id.
@@ -53,6 +56,14 @@ class BookingUpdatesRepositoryImpl implements BookingUpdatesRepository {
   @override
   void publish(BookingEntity booking) {
     if (!_updates.isClosed) _updates.add(booking);
+  }
+
+  @override
+  Stream<BookingRating> get ratings => _ratings.stream;
+
+  @override
+  void publishRating(BookingRating rating) {
+    if (!_ratings.isClosed) _ratings.add(rating);
   }
 
   Future<Either<Exception, BookingEntity>> _fetch(String bookingId) async {
@@ -95,9 +106,10 @@ class BookingUpdatesRepositoryImpl implements BookingUpdatesRepository {
     unawaited(refresh(bookingId));
   }
 
-  /// Closes [updates] (GetIt calls it on reset).
+  /// Closes [updates] and [ratings] (GetIt calls it on reset).
   Future<void> dispose() async {
     _stopListening();
     await _updates.close();
+    await _ratings.close();
   }
 }

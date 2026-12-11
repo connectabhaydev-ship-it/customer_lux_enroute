@@ -8,7 +8,7 @@ import 'package:meta/meta.dart';
 import '../../../../core/constants/constants.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/network/network.dart';
-import '../../../booking/domain/entities/booking_entity.dart';
+import '../../../booking/domain/entities/booking_rating.dart';
 import '../../../booking/domain/use_cases/booking_updates_use_case.dart';
 import '../../domain/entities/rate_driver_params.dart';
 import '../../domain/use_cases/rating_use_case.dart';
@@ -16,10 +16,10 @@ import '../../domain/use_cases/rating_use_case.dart';
 part 'rate_driver_state.dart';
 
 /// Rate Driver after a completed ride (`POST /api/rating/user`): stars
-/// (0–5), feedback questions, a tip and remarks, or Skip. The response is
-/// the updated booking; it is published on [BookingUpdatesUseCase], so Trip
-/// Details and Trip History drop the rate button without a fetch (one is
-/// re-read only if the response has no booking).
+/// (0–5), feedback questions, a tip and remarks, or Skip. What it changed is
+/// published on [BookingUpdatesUseCase], so Trip Details and Trip History
+/// show the rating and tip and drop the rate button without a fetch (the
+/// booking is re-read only if the response has no object).
 // cache: off — a one-off form that charges a tip, nothing to restore
 class RateDriverCubit extends Cubit<RateDriverState> {
   RateDriverCubit({
@@ -74,7 +74,7 @@ class RateDriverCubit extends Cubit<RateDriverState> {
   Future<void> _send({
     required bool skipped,
     required Future<
-      Either<Exception, ({BookingEntity? booking, String message})>
+      Either<Exception, ({BookingRating? rating, String message})>
     >
     Function()
     call,
@@ -83,25 +83,43 @@ class RateDriverCubit extends Cubit<RateDriverState> {
     // Clears old messages so a repeated one still toasts.
     emit(state.sending(ApiStatus.loading, skipped: skipped));
     final result = await call();
-    if (isClosed) return;
-    emit(
-      result.fold(
-        (e) => e is RequestCancelledException
+    await result.fold<Future<void>>((e) async {
+      if (e is ConflictException) return _onTipRunning(e);
+      if (isClosed) return;
+      emit(
+        e is RequestCancelledException
             ? state.sending(ApiStatus.initial)
             : state.sending(ApiStatus.error, errorMessage: e.toString()),
-        (result) {
-          switch (result.booking) {
-            case final booking?:
-              _updates.publish(booking);
-            case null:
-              unawaited(_updates.refresh(_bookingId));
-          }
-          return state.sending(
-            ApiStatus.success,
-            successMessage: result.message,
-          );
-        },
-      ),
+      );
+    }, (result) async => _onSent(result.rating, result.message));
+  }
+
+  void _onSent(BookingRating? rating, String message) {
+    if (rating != null) {
+      _updates.publishRating(rating);
+    } else {
+      unawaited(_updates.refresh(_bookingId));
+    }
+    if (isClosed) return;
+    emit(state.sending(ApiStatus.success, successMessage: message));
+  }
+
+  /// 409: an earlier send is still charging the tip. Waits, re-reads the
+  /// booking, and is done if that send rated it.
+  Future<void> _onTipRunning(ConflictException e) async {
+    final result = await _updates.refreshAfter(
+      AppConstants.tipChargeWait,
+      _bookingId,
+    );
+    if (isClosed) return;
+    final done = result.fold(
+      (_) => false,
+      (b) => b.userRatingId != null || b.isRatingSkippedByUser,
+    );
+    emit(
+      done
+          ? state.sending(ApiStatus.success, successMessage: '')
+          : state.sending(ApiStatus.error, errorMessage: e.toString()),
     );
   }
 }

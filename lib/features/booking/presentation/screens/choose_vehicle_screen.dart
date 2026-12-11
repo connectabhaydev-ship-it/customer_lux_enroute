@@ -66,13 +66,6 @@ class ChooseVehicleScreen extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  AppSpacing.vGapMd,
-                  Text(
-                    l10n.kChooseYourRide,
-                    key: BookingWidgetKeys.chooseVehicleTitleText,
-                    style: context.text.headlineLarge,
-                  ),
-                  AppSpacing.vGapLg,
                   _RouteSummary(args: args),
                   if (!loading && options.isEmpty) ...[
                     AppSpacing.vGapXl,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/services/location_service/geo_point.dart';
 import 'package:customer_lux_enroute/core/services/maps_service/place_address.dart';
@@ -5,6 +7,18 @@ import 'package:customer_lux_enroute/features/booking/presentation/bloc/booking_
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../support/fake_map_services.dart';
+
+/// Routes answer only when the test completes them, in request order.
+class _PendingRoutes extends FakeMapsService {
+  final List<Completer<List<GeoPoint>>> requests = [];
+
+  @override
+  Future<List<GeoPoint>> route(GeoPoint from, GeoPoint to) {
+    final request = Completer<List<GeoPoint>>();
+    requests.add(request);
+    return request.future;
+  }
+}
 
 void main() {
   const pickup = PlaceAddress(
@@ -50,11 +64,72 @@ void main() {
     await c.close();
   });
 
+  test('pickup stays empty without an address, so there is no draft', () async {
+    final c = BookingRequestCubit(
+      locationService: FakeLocationService(),
+      mapsService: FakeMapsService(hasAddress: false),
+    );
+    await c.start(dropOff: dropOff);
+    c.setScheduledAt(DateTime(2026, 12, 20, 9));
+    expect(c.state.pickup, isNull);
+    expect(c.state.locatingPickup, isFalse);
+    expect(c.state.toDraft(), isNull);
+    await c.setLocations(pickup, dropOff);
+    expect(c.state.toDraft(), isNotNull);
+    await c.close();
+  });
+
   test('hourly rides have no route', () async {
     final c = cubit();
     await c.setLocations(pickup, dropOff);
     await c.setType(BookingType.hourly);
     expect(c.state.route, isEmpty);
     await c.close();
+  });
+
+  group('changing a place', () {
+    const other = PlaceAddress(
+      name: 'C',
+      address: 'c',
+      point: GeoPoint(30.65, 76.80),
+    );
+
+    for (final (name, from, to) in [
+      ('pickup', other, dropOff),
+      ('drop-off', pickup, other),
+    ]) {
+      test('$name clears the old route until the new one loads', () async {
+        final maps = _PendingRoutes();
+        final c = BookingRequestCubit(
+          locationService: FakeLocationService(),
+          mapsService: maps,
+        );
+        final first = c.setLocations(pickup, dropOff);
+        maps.requests[0].complete([pickup.point, dropOff.point]);
+        await first;
+        final second = c.setLocations(from, to);
+        expect(c.state.route, isEmpty);
+        maps.requests[1].complete([from.point, to.point]);
+        await second;
+        expect(c.state.route, [from.point, to.point]);
+        await c.close();
+      });
+    }
+
+    test('a late failure of the old route keeps the new one', () async {
+      final maps = _PendingRoutes();
+      final c = BookingRequestCubit(
+        locationService: FakeLocationService(),
+        mapsService: maps,
+      );
+      final first = c.setLocations(pickup, dropOff);
+      final second = c.setLocations(other, dropOff);
+      maps.requests[1].complete([other.point, dropOff.point]);
+      await second;
+      maps.requests[0].completeError(Exception('timeout'));
+      await first;
+      expect(c.state.route, [other.point, dropOff.point]);
+      await c.close();
+    });
   });
 }

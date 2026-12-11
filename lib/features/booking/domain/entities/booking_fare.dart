@@ -28,6 +28,7 @@ class BookingFare extends Equatable {
     this.waitingStartFcmSent = false,
     this.tipForDriver,
     this.isTipIncluded = false,
+    this.amountDue,
     this.details,
   });
 
@@ -60,6 +61,9 @@ class BookingFare extends Equatable {
   final num? tipForDriver;
   final bool isTipIncluded;
 
+  /// `amountDue`: not in the API doc, so not shown.
+  final num? amountDue;
+
   /// The itemised fare (`fareBreakdown`); null when not sent.
   final FareDetails? details;
 
@@ -84,6 +88,7 @@ class BookingFare extends Equatable {
     waitingStartFcmSent,
     tipForDriver,
     isTipIncluded,
+    amountDue,
     details,
   ];
 }

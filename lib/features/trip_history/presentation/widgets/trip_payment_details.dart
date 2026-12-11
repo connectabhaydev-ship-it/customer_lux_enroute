@@ -8,13 +8,16 @@ import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/trip_entity.dart';
+import 'trip_retry_tip_button.dart';
 
 /// Trip Details' "Payment" section: the card, then only the statuses that
 /// apply to the trip's stage. Upcoming → the card hold. Completed → the
-/// fare's payment and the tip (hidden while pending). Cancelled → the
+/// fare's payment and the tip: its amount with the status under the label,
+/// or the status alone without an amount (hidden while pending). Cancelled → the
 /// refund (badge) and amount; with a fee, whether it was collected (badge;
 /// the fee has its own section), then a banner: hold
-/// released, or fee unpaid. Nothing
+/// released, or fee unpaid. A failed tip shows why in a banner, with
+/// "Retry Tip" when the server allows it. Nothing
 /// shows when there is no card, no status and no banner.
 class TripPaymentDetails extends StatelessWidget {
   const TripPaymentDetails({required this.trip, super.key});
@@ -63,13 +66,31 @@ class TripPaymentDetails extends StatelessWidget {
           ),
         ],
         if (banner != null) ...[AppSpacing.vGapMd, banner],
+        if (_tipFailed && trip.canRetryTip) ...[
+          AppSpacing.vGapMd,
+          TripRetryTipButton(trip: trip),
+        ],
       ],
     );
   }
 
-  /// Cancelled trips only: the fee couldn't be charged, or the hold was
-  /// released with nothing charged.
+  /// A completed trip whose tip wasn't paid, with a reason or a retry.
+  bool get _tipFailed =>
+      trip.status == TripStatus.completed &&
+      trip.tipStatus != TipStatus.completed &&
+      (trip.canRetryTip || trip.tipFailureReason != null);
+
+  /// Completed: the tip failed. Cancelled: the fee couldn't be charged, or
+  /// the hold was released with nothing charged.
   Widget? _banner(AppLocalizations l10n) {
+    if (_tipFailed) {
+      return AppInfoBanner(
+        key: TripHistoryWidgetKeys.detailsTipFailedBanner,
+        tone: AppTone.error,
+        title: l10n.kTipFailed,
+        message: trip.tipFailureReason ?? l10n.kTipFailedMessage,
+      );
+    }
     if (trip.status != TripStatus.cancelled) return null;
     final feeCharged = trip.refundStatus == RefundStatus.feeCharged;
     if (feeCharged && trip.transactionStatus == TransactionStatus.failure) {
@@ -104,7 +125,14 @@ class TripPaymentDetails extends StatelessWidget {
     return switch (trip.status) {
       TripStatus.completed => [
         ?settledRow,
-        if (trip.tipStatus case final tip? when tip != TipStatus.pending)
+        if (trip.tipAmount case final amount? when amount > 0)
+          _row(
+            TripHistoryWidgetKeys.detailsTipRow,
+            l10n.kDriverTip,
+            CurrencyUtils.format(amount, currencyCode: trip.currencyCode),
+            note: trip.tipStatus?.label(l10n),
+          )
+        else if (trip.tipStatus case final tip? when tip != TipStatus.pending)
           _row(
             TripHistoryWidgetKeys.detailsTipRow,
             l10n.kDriverTip,

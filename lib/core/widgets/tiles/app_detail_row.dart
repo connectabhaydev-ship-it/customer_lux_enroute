@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../design_system/design_system.dart';
@@ -5,7 +7,8 @@ import '../../extensions/context_extensions.dart';
 import '../status/app_tone_badge.dart';
 
 /// A read-only "label · value" line: grey label on the start, the value
-/// on the end (Ride Summary trip details). Long values wrap. An optional
+/// on the end (Ride Summary trip details). The value uses all the space the
+/// label leaves free and wraps only when that is full. An optional
 /// [note] shows in small text under the label. With a [valueTone] the
 /// value shows as an [AppToneBadge] (statuses).
 class AppDetailRow extends StatelessWidget {
@@ -25,8 +28,12 @@ class AppDetailRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = context.text;
-    // The value takes only the width it needs (up to a cap, then wraps);
-    // the label gets the rest.
+    final labelStyle = text.bodyMedium?.copyWith(
+      color: context.colors.onSurfaceVariant,
+    );
+    final noteStyle = text.bodySmall?.copyWith(
+      color: context.colors.onSurfaceVariant,
+    );
     return LayoutBuilder(
       builder: (context, constraints) => Row(
         // A badge is taller than a line of text: centre it on the label.
@@ -38,27 +45,20 @@ class AppDetailRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  label,
-                  style: text.bodyMedium?.copyWith(
-                    color: context.colors.onSurfaceVariant,
-                  ),
-                ),
-                if (note case final note?)
-                  Text(
-                    note,
-                    style: text.bodySmall?.copyWith(
-                      color: context.colors.onSurfaceVariant,
-                    ),
-                  ),
+                Text(label, style: labelStyle),
+                if (note case final note?) Text(note, style: noteStyle),
               ],
             ),
           ),
           AppSpacing.hGapMd,
           ConstrainedBox(
             constraints: BoxConstraints(
-              maxWidth:
-                  constraints.maxWidth * AppSizes.detailRowValueMaxFraction,
+              maxWidth: _valueMaxWidth(
+                context,
+                constraints.maxWidth,
+                labelStyle,
+                noteStyle,
+              ),
             ),
             child: switch (valueTone) {
               final tone? => AppToneBadge(label: value, tone: tone),
@@ -72,5 +72,43 @@ class AppDetailRow extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// The space left beside the label (and note) on one line, but never less
+  /// than the minimum share, so a long label can't squeeze the value out.
+  double _valueMaxWidth(
+    BuildContext context,
+    double rowWidth,
+    TextStyle? labelStyle,
+    TextStyle? noteStyle,
+  ) {
+    final note = this.note;
+    final labelWidth = math.max(
+      _lineWidth(context, label, labelStyle),
+      note == null ? 0.0 : _lineWidth(context, note, noteStyle),
+    );
+    return math.max(
+      rowWidth - labelWidth - AppSpacing.md,
+      rowWidth * AppSizes.detailRowValueMinFraction,
+    );
+  }
+
+  static double _lineWidth(
+    BuildContext context,
+    String value,
+    TextStyle? style,
+  ) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: value,
+        style: DefaultTextStyle.of(context).style.merge(style),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+    )..layout();
+    final width = painter.width.ceilToDouble();
+    painter.dispose();
+    return width;
   }
 }

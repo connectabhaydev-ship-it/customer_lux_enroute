@@ -218,6 +218,15 @@ abstract final class CommonWidgetKeys {
     'common_webPage_retryButton',
   );
 
+  // ── Screen: Page not found | lib/core/widgets/page_not_found_screen.dart
+  /// Page not found root (unknown route) | AppScaffold | wait | added 2026-12-11
+  static const pageNotFoundPage = ValueKey<String>('common_pageNotFound_page');
+
+  /// "Go Back" / "Back to Home" | AppButton | tap | added 2026-12-11
+  static const pageNotFoundBackButton = ValueKey<String>(
+    'common_pageNotFound_backButton',
+  );
+
   // ── Screen: Image viewer | lib/core/widgets/image_viewer/image_viewer_screen.dart
   /// Image viewer root | Scaffold | wait | added 2026-12-10
   static const imageViewerPage = ValueKey<String>('common_imageViewer_page');

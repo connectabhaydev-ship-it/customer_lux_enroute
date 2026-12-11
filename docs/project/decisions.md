@@ -2,6 +2,45 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-11 — Cancel / reject are red text links
+On Trip Details (was a red button) and Active Ride (was a yellow link), Cancel now looks like the booking confirmation's: a red `AppTextLink` below the primary button, so it reads as low priority. Confirmation steps (dialogs, Cancel Ride screen) keep their buttons. Keys unchanged. Rule in `rules.md`. Driver app: `driver-fixes.md` #17.
+
+## 2026-12-11 — Trip History: new and updated rides on top
+Both tabs sort by `updatedDate` desc again (asked for; replaces the pickup-time sort from customer-fixes #24). Live MQTT updates also move the card to the top, so the order is the same before and after a refresh.
+
+## 2026-12-11 — Trip History loads further pages on scroll
+`TripHistoryCubit.loadMore(tab)` appends the next page; new upcoming trips get their booking topic like the rest. The offset is not plain `items.length`: trips added locally (new booking, ride just ended) don't count and bookings without a date do, so no ride is skipped. Only the first page is cached. Rides booked outside this app are still announced by push only (no per-user topic, see `docs/api/mqtt_backend.md`, Open).
+
+## 2026-12-11 — Floating ride card on the dashboard
+`OnTripCards` floats over all tabs for rides under way (`TripStatus.isUnderway`: driver on the way, arrived, on trip). `TripHistoryCubit` moved up to `DashboardShell`, shared with Trip History, so both show the same live trips. At dashboard start it fetches only when no trip is stored; stored trips follow their booking topics. The shell gives the card's height to the tabs as their bottom inset, so tabs use `AppScaffold(safeBottom: false)` and end their scroll view with `context.bottomInset`. The carousel moves on its own (asked for), except with reduced motion or a screen reader. Driver app: driver-fixes.md #16.
+
+## 2026-12-11 — Unknown routes show "Page not found"
+The router's `errorBuilder` shows `PageNotFoundScreen` instead of go_router's default error page. The session redirect skips unknown locations (`sessionRedirect`), otherwise a signed-out user would land on Welcome without an explanation. The button goes back, or through `/splash` (Home or Welcome by session) when there is no previous screen. Driver app: driver-fixes.md #15.
+
+## 2026-12-11 — Large assets are precached at app start
+Same as the driver app: `bootstrap.dart` starts `UiUtils.precacheAssets(PrecacheAssets.paths)` right after binding init, unawaited, so decoding overlaps storage/Firebase/DI and launch isn't delayed. It no longer needs a `BuildContext`. Map markers are left out: the native map loads them itself, not through the image cache.
+
+## 2026-12-11 — The camera-refit button shows the whole trip
+The refit button now fits the route, pickup, drop-off and driver on every map. Before, `AppMap` fitted only the route line when there was one (a car or pin off the line could be cut off), and Active Ride zoomed onto the driver alone. `AppMap.fitPoints` is the one place that picks the points, so automatic fits use it too. Driver app: driver-fixes.md #14.
+
+## 2026-12-11 — Detail row values use the free space
+`AppDetailRow` capped its value at 40 % of the row, so a date and time wrapped beside a short label. The value now gets everything the label leaves free; 40 % is only its minimum beside a long label. Driver app: driver-fixes.md #13.
+
+## 2026-12-11 — A moved map pin is redrawn, not moved
+On the booking map the pickup pin stayed at its old place after a new pickup was chosen, although the right position was sent to the map plugin. `AppMap` now puts a pin's point in its marker id, so a move is a remove + add (adding always showed up). Gliding markers (the car) keep one id. The booking route is also cleared as soon as a place changes, so the camera fits the new places, then the new route. Driver app: driver-fixes.md #12.
+
+## 2026-12-11 — Tighter text field sides
+Text fields have 16 dp at the start/end instead of 24, requested by the developer. Content, `FieldIcon` and the `PhoneField` prefix share one token, `AppSpacing.inputHorizontal`. Driver app: driver-fixes.md #10.
+
+## 2026-12-11 — Focused fields clear the keyboard
+A focused field keeps at least 50 dp above the keyboard (`AppSpacing.keyboardGap`, 64). Flutter reveals only the cursor line + 20, so `CustomFormField` and `OtpField` set `scrollPadding` for the whole field, and a scrollable `AppScaffold` without a `bottomAction` adds the same room at its end while the keyboard is open. The chat composer stays docked on the keyboard. Driver app: driver-fixes.md #9.
+
+## 2026-12-11 — Pickup needs an address
+When the current location's address can't be looked up, the booking pickup stays empty (it used to be a place with a blank address, shown as "Current Location", which passed validation). Continue then shows the pickup error and Choose your Ride doesn't open.
+
+## 2026-12-11 — No leading gap in a padded AppScaffold
+`AppScaffold` already adds 16 dp under the app bar, so screens don't start their body with an `AppSpacing.vGap…` (removed from 14 screens). Only `padded: false` bodies and sheets add their own. Driver app: driver-fixes.md #8.
+
 ## 2026-12-10 — Checkbox rows have no touch-target slack
 `AppCheckbox` dropped its 48 dp minimum height: the 12 dp of empty space above and below the 24 dp box made checkbox rows look far apart. The row is now as tall as its content and screens set the gaps with spacing tokens (booking request: 16 dp around and between the checkboxes, 24 dp before the Request button). Every checkbox has a label, so the whole row stays the tap target. Follow-up: driver app, `docs/project/driver-fixes.md` #1–2.
 
@@ -120,9 +159,9 @@ iOS plugins build through Swift Package Manager, so `permission_handler` turns p
 
 ## 2026-12-01 — Text field default style
 
-- Pill fields, 52 high (`AppSizes.inputHeight`), 1px border, content padding `AppSpacing.input` (24 start/end; top/bottom = (52 − 14 text line) / 2 = 19, so the field box itself is exactly 52), set once in `CustomInputDecorationTheme`. (An earlier `constraints: minHeight 52` only padded the whole decorator: the box stayed 48 and the extra went below it.) `CustomFormField` / `AppSelectField` no longer override it. The design's `padding-right: 158` is Figma filler for the hint width, not real padding, so the end padding matches the start (24).
+- Pill fields, 52 high (`AppSizes.inputHeight`), 1px border, content padding `AppSpacing.input` (16 start/end since 2026-12-11, was 24; top/bottom = (52 − 14 text line) / 2 = 19, so the field box itself is exactly 52), set once in `CustomInputDecorationTheme`. (An earlier `constraints: minHeight 52` only padded the whole decorator: the box stayed 48 and the extra went below it.) `CustomFormField` / `AppSelectField` no longer override it. The design's `padding-right: 158` is Figma filler for the hint width, not real padding, so the end padding matches the start.
 - Enabled border is the light outline (`outlineVariant`); only the focused border is the accent yellow (`colors.tertiary`, `AppSizes.focusOutline`). The cursor/selection colours are yellow via `textSelectionTheme`. Error borders are unchanged.
-- Field text and hint use `AppTextStyles.input` (14 / 500, line height 100%). Leading and trailing icons are `FieldIcon` (20px `AppSizes.fieldIcon`, 24 from the edge, 8 gap = the design's `gap`); `CustomFormField.prefixIcon` is an asset path; `suffixIcon` is a `FieldIcon` (with `onTap` for the password eye, so its padding is tappable too).
+- Field text and hint use `AppTextStyles.input` (14 / 500, line height 100%). Leading and trailing icons are `FieldIcon` (20px `AppSizes.fieldIcon`, 16 from the edge since 2026-12-11, 8 gap = the design's `gap`); `CustomFormField.prefixIcon` is an asset path; `suffixIcon` is a `FieldIcon` (with `onTap` for the password eye, so its padding is tappable too).
 - Field icons all go through `FieldIcon(path)`, which draws the asset in a fixed 20×20 box (`BoxFit.scaleDown`, so each asset keeps its designed size; the box sets the size because the SVG renderer derives width from height and wide assets overflowed) in `onSurfaceVariant` grey, so leading and trailing icons always match. The provided `phone`, `lock`, `eye_slash`, `arrow_down` and `person` SVGs had a baked-in 50% fill/stroke opacity that made them lighter than `email`/`eye` under the same tint; it was removed so the tint alone sets the colour (the avatar placeholder uses the same grey).
 
 ## 2026-12-01 — Welcome matches the design; button text and icons
@@ -567,3 +606,26 @@ Choose Locations: the Map button is gone; each field has a full-colour map icon 
 
 ## 2026-12-10 — Default field limit
 `CustomFormField` without a `maxLength` is capped at `AppConstants.fieldMaxLength` (200) with no counter. An explicit `maxLength` (booking note 500) keeps its counter. Phone, OTP and card fields keep their own formatter limits. Driver app: `driver-fixes.md` #7.
+
+## 2026-12-11 — Sheet handles stay pinned
+`AppDraggableSheet` pins its handle (`PinnedHeaderSliver`, so it still drags the sheet) while the content scrolls under it. `AppSheetHandle` now includes its gaps: 16 dp above, 4 dp below (the heading's line adds about 11 dp, so both look equal), so sheet content starts without a leading gap. `AppOptionSheet` scrolls only its options, under the handle and title. Driver app: `driver-fixes.md` #11.
+
+## 2026-12-11 — Booking confirmation buttons
+Back to Home comes first, then Cancel as a red `AppTextLink` (was a red Cancel Ride button above it). It keeps its key `booking_confirmation_cancelButton`. The black panel stays; the white-screen version was not kept.
+
+## 2026-12-11 — Trip Details: driver, ride times, tip amount and rating
+Added from `GET /api/booking`: driver card (`TripDriverHeader`, shared with Active Ride, which alone shows chat / call), booked on, driver arrived / ride started / ride ended, tip amount with its charge status, and "Your Rating" (`ratingByUser` → `TripRating`). No design yet: plain `AppDetailRow`s. Newly parsed, not shown (not in the API doc): `amountDue`, `initialCaptureSuccess`. Never shown to the rider: `driverAmount` (payout) and `ratingByDriver`. Completed trips cached earlier get the new fields on the next pull to refresh of Past.
+
+## 2026-12-11 — Retry a failed driver tip
+`POST /api/rating/user/tip` (API doc, "9. Ratings"). Trip Details shows `tipFailureReason` in a banner, with "Retry Tip" when `canRetryTip`. The button opens `RetryTipSheet` (no design): amount (starts on the failed tip) and saved card (starts on the ride's `cardId`, else the default) with Add card; both are sent. With no saved card listed, `cardId` is left out and the server uses the ride's card. Its card rows are `PaymentCardPicker`, extracted from Ride Summary. 200 = paid or already paid; 400 with an object = declined (returned as a result with its reason, through the new `BadRequestException.data`); 409 = a charge is running: wait `AppConstants.tipChargeWait`, re-read the booking. Same 409 rule on Rate Driver.
+
+Both rating endpoints return only what changed (`BookingRating`), not a booking: it goes out on `BookingUpdatesUseCase.ratings` and is applied to the trip (`TripModel.applyRating`) with no fetch. `totalPayableAmount` includes the tip once paid, so the fare alone is `TripEntity.chargedFare` (`payableAmount`) and the receipt lists the tip on its own line. Follow-up: `BadRequestException.data` in the driver app if it needs it.
+
+## 2026-12-11 — Driver privacy after the ride
+Once a trip is no longer live (completed or cancelled), `TripDriverHeader` (Active Ride, Trip Details) hides chat, call and the plate; photo, name, vehicle model and rating stay, for rating and recognising the driver. Active Ride also drops the driver's car from the map (`driverPosition`). UI only: the API still sends the driver's mobile and email.
+
+## 2026-12-11 — Maximum driver tip
+A tip is at most $500 (`AppConstants.maxTipAmount`), checked by `AppValidators.tipAmount` on Rate Driver and Retry Tip. App-side only: the API doc lists no limit.
+
+## 2026-12-11 — Saved cards are stored (secure storage)
+Replaces "cards are not cached" (2026-12-02, 2026-12-03). `CardRepository` keeps the list from `GET /api/card` in secure storage (`CardLocalDataSource`, key `payment_cards`, tied to the user id, cleared on logout): masked numbers only, never the full number or CVC. Payment, Ride Summary and Retry Tip read it; the API is called only when nothing is stored or on pull to refresh (new on Payment). Add, set default and delete update the stored list. A card changed on another device shows after a pull to refresh. The list is also held in memory (read at dashboard start with `CardUseCase.warmUp`, no API call; forgotten on logout), so these screens open without a skeleton; it shows only on the very first load.
