@@ -67,7 +67,10 @@ class ServiceLocator {
       ..registerSingletonAsync<InternetService>(
         () => _timed(
           _ServiceLabel.internet,
-          () => InternetService(getIt()).init(),
+          () => InternetService(
+            getIt(),
+            reachabilityUrl: EnvironmentConfig.instance.apiBaseUrl,
+          ).init(),
         ),
       )
       ..registerLazySingleton<PermissionService>(
