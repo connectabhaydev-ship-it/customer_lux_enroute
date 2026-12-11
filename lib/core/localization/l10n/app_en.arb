@@ -175,6 +175,7 @@
   "kRideWasCancelled": "This ride was cancelled",
   "kNoCancellationCharge": "No cancellation charge",
   "kBackToHome": "Back to Home",
+  "kBackToWelcome": "Back to Welcome",
   "kBackToPastRides": "Back to past rides",
   "kViewReceipt": "View Receipt",
   "kAmountPaid": "Amount paid",

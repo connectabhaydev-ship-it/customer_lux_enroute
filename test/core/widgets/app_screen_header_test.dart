@@ -16,7 +16,7 @@ void main() {
         ),
       );
       final title = tester.widget<Text>(find.text('Welcome back')).style;
-      expect(title?.fontSize, 24);
+      expect(title?.fontSize, 20);
       expect(title?.fontWeight, FontWeight.w600);
       final subtitle = tester.widget<Text>(find.text('Sign in')).style;
       expect(subtitle?.color, AppLightTheme.colorScheme.onSurfaceVariant);

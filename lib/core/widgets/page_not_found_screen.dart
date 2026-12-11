@@ -9,11 +9,17 @@ import 'buttons/app_button.dart';
 
 /// Fallback for a location the app has no route for (a bad link or an
 /// outdated notification). Its button returns to the previous screen, or opens
-/// [homeLocation] when there is none.
+/// [homeLocation] when there is none: "Back to Home", or "Back to Welcome"
+/// when not [signedIn].
 class PageNotFoundScreen extends StatelessWidget {
-  const PageNotFoundScreen({required this.homeLocation, super.key});
+  const PageNotFoundScreen({
+    required this.homeLocation,
+    required this.signedIn,
+    super.key,
+  });
 
   final String homeLocation;
+  final bool signedIn;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +34,11 @@ class PageNotFoundScreen extends StatelessWidget {
         message: l10n.kPageNotFoundMessage,
         action: AppButton.primary(
           key: CommonWidgetKeys.pageNotFoundBackButton,
-          label: canPop ? l10n.kGoBack : l10n.kBackToHome,
+          label: canPop
+              ? l10n.kGoBack
+              : signedIn
+              ? l10n.kBackToHome
+              : l10n.kBackToWelcome,
           onPressed: () => canPop ? context.pop() : context.go(homeLocation),
         ),
       ),

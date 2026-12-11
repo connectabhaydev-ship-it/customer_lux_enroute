@@ -955,6 +955,12 @@ abstract class AppLocalizations {
   /// **'Back to Home'**
   String get kBackToHome;
 
+  /// No description provided for @kBackToWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Welcome'**
+  String get kBackToWelcome;
+
   /// No description provided for @kBackToPastRides.
   ///
   /// In en, this message translates to:

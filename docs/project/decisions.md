@@ -2,6 +2,18 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-11 — Chat messages are capped at 1000 characters, rating feedback at 500
+The composer had the common 200 limit, too short for a message (developer request; the API doc gives no limit, the developer confirmed the backend accepts both). It uses `AppConstants.chatMessageMaxLength`, with no counter so the pill keeps its height (`CustomFormField(showCounter: false)`). Rating feedback matches the booking note: 500 with a counter (`AppConstants.ratingFeedbackMaxLength`). Driver app: `driver-fixes.md` #22.
+
+## 2026-12-11 — Dashboard tab app bars are 48 high
+The 64 dp bar is sized for the back button, which tabs don't have, so Trip History and Profile looked too tall (developer request). `AppAppBar(centerTitle: true)` and `ProfileHeader` use `AppSizes.tabAppBarHeight` (24 title line + 12 above and below). Screens with a back button stay 64. Driver app: `driver-fixes.md` #21.
+
+## 2026-12-11 — Field text uses a 20px line
+Home's rotating hint was cropped: field text had the design's 100% line height (14px), but Poppins glyphs need 1.4, so any clip (rotating hint, ellipsis, scrolled text) cut them. `AppTextStyles.input` now has a 20px line and `AppSpacing.input` shrinks to match, so one-line fields stay 52. One-line captions that ellipsize (app bar subtitle, conversation preview, person header details) use the 140% line. Driver app: `driver-fixes.md` #20.
+
+## 2026-12-11 — Larger text is one step smaller
+The large text looked too big (developer request). Every size above Body drops one step in `AppTextStyles`: Heading 1 32 → 28, Heading 2 24 → 20, Large Text 18 → 16, button 16 → 14. Body (14) and captions (12) stay, for readability. Weights are unchanged. This overrides the stylesheet sizes and the earlier 16/500 button spec. Driver app: `driver-fixes.md` #19.
+
 ## 2026-12-11 — Skeletons fade out over the content
 Content flashed when a shimmer ended: the package's cross-fade makes both sides half transparent midway, and lists cut to an entrance that starts blank. `SkeletonSwitcher` (`core/motion`, used by `skeletonize()`) shows the content at once and fades only the skeleton on top; an `EntranceAnimation` inside is skipped after a skeleton. Photos in `UniversalImage` do the same. Skeleton colours now follow the app theme, not the phone's dark mode. Driver app: `driver-fixes.md` #18.
 
@@ -18,7 +30,7 @@ Both tabs sort by `updatedDate` desc again (asked for; replaces the pickup-time 
 `OnTripCards` floats over all tabs for rides under way (`TripStatus.isUnderway`: driver on the way, arrived, on trip). `TripHistoryCubit` moved up to `DashboardShell`, shared with Trip History, so both show the same live trips. At dashboard start it fetches only when no trip is stored; stored trips follow their booking topics. The shell gives the card's height to the tabs as their bottom inset, so tabs use `AppScaffold(safeBottom: false)` and end their scroll view with `context.bottomInset`. The carousel moves on its own (asked for), except with reduced motion or a screen reader. Driver app: driver-fixes.md #16.
 
 ## 2026-12-11 — Unknown routes show "Page not found"
-The router's `errorBuilder` shows `PageNotFoundScreen` instead of go_router's default error page. The session redirect skips unknown locations (`sessionRedirect`), otherwise a signed-out user would land on Welcome without an explanation. The button goes back, or through `/splash` (Home or Welcome by session) when there is no previous screen. Driver app: driver-fixes.md #15.
+The router's `errorBuilder` shows `PageNotFoundScreen` instead of go_router's default error page. The session redirect skips unknown locations (`sessionRedirect`), otherwise a signed-out user would land on Welcome without an explanation. The button goes back, or through `/splash` (Home or Welcome by session) when there is no previous screen, labelled "Back to Home" or "Back to Welcome" to match. A notification tapped there goes home first, then opens: go_router can't push onto an error page. Driver app: driver-fixes.md #15.
 
 ## 2026-12-11 — Large assets are precached at app start
 Same as the driver app: `bootstrap.dart` starts `UiUtils.precacheAssets(PrecacheAssets.paths)` right after binding init, unawaited, so decoding overlaps storage/Firebase/DI and launch isn't delayed. It no longer needs a `BuildContext`. Map markers are left out: the native map loads them itself, not through the image cache.
@@ -164,13 +176,13 @@ iOS plugins build through Swift Package Manager, so `permission_handler` turns p
 
 - Pill fields, 52 high (`AppSizes.inputHeight`), 1px border, content padding `AppSpacing.input` (16 start/end since 2026-12-11, was 24; top/bottom = (52 − 14 text line) / 2 = 19, so the field box itself is exactly 52), set once in `CustomInputDecorationTheme`. (An earlier `constraints: minHeight 52` only padded the whole decorator: the box stayed 48 and the extra went below it.) `CustomFormField` / `AppSelectField` no longer override it. The design's `padding-right: 158` is Figma filler for the hint width, not real padding, so the end padding matches the start.
 - Enabled border is the light outline (`outlineVariant`); only the focused border is the accent yellow (`colors.tertiary`, `AppSizes.focusOutline`). The cursor/selection colours are yellow via `textSelectionTheme`. Error borders are unchanged.
-- Field text and hint use `AppTextStyles.input` (14 / 500, line height 100%). Leading and trailing icons are `FieldIcon` (20px `AppSizes.fieldIcon`, 16 from the edge since 2026-12-11, 8 gap = the design's `gap`); `CustomFormField.prefixIcon` is an asset path; `suffixIcon` is a `FieldIcon` (with `onTap` for the password eye, so its padding is tappable too).
+- Field text and hint use `AppTextStyles.input` (14 / 500, 20px line since 2026-12-11). Leading and trailing icons are `FieldIcon` (20px `AppSizes.fieldIcon`, 16 from the edge since 2026-12-11, 8 gap = the design's `gap`); `CustomFormField.prefixIcon` is an asset path; `suffixIcon` is a `FieldIcon` (with `onTap` for the password eye, so its padding is tappable too).
 - Field icons all go through `FieldIcon(path)`, which draws the asset in a fixed 20×20 box (`BoxFit.scaleDown`, so each asset keeps its designed size; the box sets the size because the SVG renderer derives width from height and wide assets overflowed) in `onSurfaceVariant` grey, so leading and trailing icons always match. The provided `phone`, `lock`, `eye_slash`, `arrow_down` and `person` SVGs had a baked-in 50% fill/stroke opacity that made them lighter than `email`/`eye` under the same tint; it was removed so the tint alone sets the colour (the avatar placeholder uses the same grey).
 
 ## 2026-12-01 — Welcome matches the design; button text and icons
 
 - **Welcome intro:** the provided `welcome_intro.svg` (title, subtitle and illustration in one image) replaces the text title and subtitle, matching the design exactly ("planned" yellow, "ahead" black). It has a screen-reader label built from the existing ARB strings, so it stays accessible and translatable for screen readers.
-- **Button text:** `AppTextStyles.button`, 16/500 (developer spec; the stylesheet had no button style). **Button icon:** 20 dp (`AppSizes.iconSm`).
+- **Button text:** `AppTextStyles.button`, 14/500 since 2026-12-11 (was 16/500, developer spec; the stylesheet had no button style). **Button icon:** 20 dp (`AppSizes.iconSm`).
 - **Auth logo:** the provided `auth_form_logo.png` (402 × 255, 3x of 134 × 85; dark text for white screens), height 84 (`AppSizes.authLogo`).
 
 ## 2026-12-01 — Auth screens and routing

@@ -26,6 +26,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Trip Details'), findsNothing);
   });
+
+  testWidgets('tab bar (centred title) is shorter and fits scaled text', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppLightTheme.theme,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: const TextScaler.linear(2)),
+          child: child!,
+        ),
+        home: const Scaffold(
+          appBar: AppAppBar(title: 'Trip History', centerTitle: true),
+        ),
+      ),
+    );
+    expect(
+      tester.getSize(find.byType(AppBar)).height,
+      AppSizes.tabAppBarHeight,
+    );
+    expect(tester.takeException(), isNull);
+  });
 }
 
 void unawaitedPush(NavigatorState navigator) => navigator.push<void>(

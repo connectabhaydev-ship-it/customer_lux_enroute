@@ -19,9 +19,9 @@ class ProfileHeader extends StatelessWidget {
     final top = MediaQuery.paddingOf(context).top;
     const ringed = AppSizes.avatarProfile + AppSizes.borderThick * 2;
     final darkHeight =
-        top + AppSizes.appBarHeight + AppSizes.profileAvatarOverlap;
+        top + AppSizes.tabAppBarHeight + AppSizes.profileAvatarOverlap;
     return SizedBox(
-      height: top + AppSizes.appBarHeight + ringed,
+      height: top + AppSizes.tabAppBarHeight + ringed,
       child: Stack(
         children: [
           Container(
@@ -37,7 +37,7 @@ class ProfileHeader extends StatelessWidget {
             top: top,
             start: AppSpacing.none,
             end: AppSpacing.none,
-            height: AppSizes.appBarHeight,
+            height: AppSizes.tabAppBarHeight,
             child: Center(
               child: Text(
                 title,
@@ -50,7 +50,7 @@ class ProfileHeader extends StatelessWidget {
             ),
           ),
           PositionedDirectional(
-            top: top + AppSizes.appBarHeight,
+            top: top + AppSizes.tabAppBarHeight,
             start: AppSpacing.screenHorizontal,
             child: DecoratedBox(
               key: ProfileWidgetKeys.avatarImage,

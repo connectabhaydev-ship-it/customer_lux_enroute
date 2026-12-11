@@ -162,6 +162,7 @@ class _RateDriverViewState extends State<_RateDriverView> {
                 hintText: l10n.kFeedbackHint,
                 maxLines: AppConstants.multilineFieldLines,
                 borderRadius: AppRadius.inputMultiline,
+                maxLength: AppConstants.ratingFeedbackMaxLength,
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,
               ),

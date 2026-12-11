@@ -28,7 +28,8 @@ final GoRouter router = RouteLogger.attach(
       state,
       signedIn: getIt<BaseAuthService>().isAuthenticated,
     ),
-    errorBuilder: pageNotFoundBuilder,
+    errorBuilder: (_, _) =>
+        pageNotFound(signedIn: getIt<BaseAuthService>().isAuthenticated),
     routes: [
       appRoute(
         path: SplashScreen.routeName,
@@ -49,11 +50,13 @@ const String signedInHome = HomeScreen.routeName;
 
 /// Shown for a location without a route. Its button goes through `/splash`,
 /// which forwards by session (Home or Welcome).
-Widget pageNotFoundBuilder(BuildContext _, GoRouterState _) =>
-    const PageNotFoundScreen(homeLocation: SplashScreen.routeName);
+Widget pageNotFound({required bool signedIn}) => PageNotFoundScreen(
+  homeLocation: SplashScreen.routeName,
+  signedIn: signedIn,
+);
 
 /// [authRedirect] for every known location. An unknown one stays, signed in or
-/// out, so [pageNotFoundBuilder] can show it.
+/// out, so [pageNotFound] can show it.
 String? sessionRedirect(GoRouterState state, {required bool signedIn}) =>
     state.error != null
     ? null

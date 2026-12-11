@@ -43,6 +43,7 @@ class CustomFormField extends StatelessWidget {
     this.fillColor,
     this.maxLines = 1,
     this.maxLength,
+    this.showCounter = true,
     this.bordered = true,
     this.borderRadius,
     super.key,
@@ -102,9 +103,12 @@ class CustomFormField extends StatelessWidget {
   final Color? fillColor;
   final int? maxLines;
 
-  /// Character limit with a visible counter. Null applies the common
+  /// Character limit, with a counter if [showCounter]. Null applies the common
   /// [AppConstants.fieldMaxLength] limit without a counter.
   final int? maxLength;
+
+  /// False hides the counter of an explicit [maxLength] (the chat composer).
+  final bool showCounter;
 
   /// False drops every border and the fill, for a field drawn inside a
   /// container that paints its own background and outline (the chat
@@ -175,7 +179,7 @@ class CustomFormField extends StatelessWidget {
       minLines: obscureText ? null : minLines,
       maxLines: obscureText ? 1 : maxLines,
       maxLength: maxLength ?? AppConstants.fieldMaxLength,
-      buildCounter: maxLength == null ? _noCounter : null,
+      buildCounter: maxLength == null || !showCounter ? _noCounter : null,
       style: AppTextStyles.input.copyWith(color: theme.colorScheme.onSurface),
       decoration: InputDecoration(
         hintText: hintText,

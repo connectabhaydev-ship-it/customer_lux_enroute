@@ -34,4 +34,15 @@ void main() {
     expect(field.maxLength, 500);
     expect(find.text('0/500'), findsOneWidget);
   });
+
+  testWidgets('showCounter: false keeps the limit, hides the counter', (
+    tester,
+  ) async {
+    final field = await pump(
+      tester,
+      const CustomFormField(maxLength: 500, showCounter: false),
+    );
+    expect(field.maxLength, 500);
+    expect(find.text('0/500'), findsNothing);
+  });
 }

@@ -55,6 +55,8 @@ class AppPersonHeader extends StatelessWidget {
                 Text(
                   details,
                   style: text.bodySmall?.copyWith(
+                    // Ellipsis clips to the line: 100% would crop the glyphs.
+                    height: AppTextStyles.captionMediumLineHeight,
                     color: context.colors.onSurfaceVariant,
                   ),
                   maxLines: 1,
