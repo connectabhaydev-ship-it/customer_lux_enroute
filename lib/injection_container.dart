@@ -15,6 +15,7 @@ import 'features/chat/inject_chat.dart';
 import 'features/home/inject_home.dart';
 import 'features/profile/inject_profile.dart';
 import 'features/rating/inject_rating.dart';
+import 'features/static_pages/inject_static_pages.dart';
 import 'features/trip_history/inject_trip_history.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -95,7 +96,13 @@ class ServiceLocator {
       )
       ..registerLazySingleton<BaseAppBadgeService>(AppBadgePlusService.new)
       ..registerLazySingleton<BaseNotificationService>(
-        () => FcmNotificationService(getIt(), getIt(), getIt()),
+        () => FcmNotificationService(
+          getIt(),
+          getIt(),
+          getIt(),
+          getIt(),
+          () => _authServiceOrNull?.isAuthenticated ?? false,
+        ),
         dispose: (service) => (service as FcmNotificationService).dispose(),
       )
       ..registerLazySingleton<BaseFilePickerService>(
@@ -121,6 +128,7 @@ class ServiceLocator {
     injectHome();
     injectProfile();
     injectRating();
+    injectStaticPages();
     injectTripHistory();
 
     await getIt.allReady();

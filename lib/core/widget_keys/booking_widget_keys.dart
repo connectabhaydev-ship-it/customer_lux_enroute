@@ -179,6 +179,10 @@ abstract final class BookingWidgetKeys {
   static ValueKey<String> vehicleCard(String id) =>
       ValueKey<String>('booking_chooseVehicle_vehicleCard_$id');
 
+  /// ⓘ on a vehicle card by vehicle id (opens the info dialog) | PressableContainer | tap | added 2026-12-12
+  static ValueKey<String> vehicleInfoButton(String id) =>
+      ValueKey<String>('booking_chooseVehicle_vehicleInfoButton_$id');
+
   /// "No rides available" (no vehicle for the trip, or loading failed) | AppEmptyState | read | added 2026-12-03
   static const chooseVehicleEmptyState = ValueKey<String>(
     'booking_chooseVehicle_emptyState',
@@ -192,6 +196,32 @@ abstract final class BookingWidgetKeys {
   /// "Continue" (opens Ride Summary; was "Book Now", same key) | AppButton | tap | added 2026-12-02
   static const chooseVehicleBookNowButton = ValueKey<String>(
     'booking_chooseVehicle_bookNowButton',
+  );
+
+  // ── Screen: Vehicle info dialog | lib/features/booking/presentation/widgets/vehicle_info_dialog.dart
+  /// Dialog root | VehicleInfoDialog | wait | added 2026-12-12
+  static const vehicleInfoDialog = ValueKey<String>(
+    'booking_vehicleInfo_dialog',
+  );
+
+  /// Close ✕ | AppCircleButton (AppDialogFrame) | tap | added 2026-12-12
+  static const vehicleInfoCloseButton = ValueKey<String>(
+    'booking_vehicleInfo_closeButton',
+  );
+
+  /// "Max 3" passengers | Text | read | added 2026-12-12
+  static const vehicleInfoPassengersText = ValueKey<String>(
+    'booking_vehicleInfo_passengersText',
+  );
+
+  /// "Max 2" luggage | Text | read | added 2026-12-12
+  static const vehicleInfoLuggageText = ValueKey<String>(
+    'booking_vehicleInfo_luggageText',
+  );
+
+  /// Perks list (star bullets) | Column | read | added 2026-12-12
+  static const vehicleInfoPerksList = ValueKey<String>(
+    'booking_vehicleInfo_perksList',
   );
 
   // ── Screen: Pickup date | lib/features/booking/presentation/screens/pickup_date_time_screen.dart

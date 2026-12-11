@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-11 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-12 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**358 keys** · 35 of them are key builders that end with an id (shown as `<id>`).
+**370 keys** · 36 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,18 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-12 | added | `booking_chooseVehicle_vehicleInfoButton_<id>` | Booking | Choose vehicle | ⓘ on a vehicle card by vehicle id (opens the info dialog) | `PressableContainer` | tap | `BookingWidgetKeys.vehicleInfoButton(String id)` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
+| 2026-12-12 | added | `booking_vehicleInfo_dialog` | Booking | Vehicle info dialog | Dialog root | `VehicleInfoDialog` | wait | `BookingWidgetKeys.vehicleInfoDialog` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-12 | added | `booking_vehicleInfo_closeButton` | Booking | Vehicle info dialog | Close ✕ | `AppCircleButton (AppDialogFrame)` | tap | `BookingWidgetKeys.vehicleInfoCloseButton` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-12 | added | `booking_vehicleInfo_passengersText` | Booking | Vehicle info dialog | "Max 3" passengers | `Text` | read | `BookingWidgetKeys.vehicleInfoPassengersText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-12 | added | `booking_vehicleInfo_luggageText` | Booking | Vehicle info dialog | "Max 2" luggage | `Text` | read | `BookingWidgetKeys.vehicleInfoLuggageText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-12 | added | `booking_vehicleInfo_perksList` | Booking | Vehicle info dialog | Perks list (star bullets) | `Column` | read | `BookingWidgetKeys.vehicleInfoPerksList` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-12 | added | `profile_profile_disclaimerTile` | Profile | Profile | "Disclaimer" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.disclaimerTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-12 | added | `profile_profile_termsTile` | Profile | Profile | "Terms and Conditions" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.termsTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-12 | added | `profile_profile_privacyPolicyTile` | Profile | Profile | "Privacy Policy" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.privacyPolicyTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-12 | added | `profile_profile_refundPolicyTile` | Profile | Profile | "Refund Policy" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.refundPolicyTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-12 | added | `profile_profile_copyrightTile` | Profile | Profile | "Copyright" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.copyrightTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
+| 2026-12-12 | added | `profile_profile_helpTile` | Profile | Profile | "Help" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.helpTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-11 | added | `common_pageNotFound_page` | Common | Page not found | Page not found root (unknown route) | `AppScaffold` | wait | `CommonWidgetKeys.pageNotFoundPage` | `lib/core/widgets/page_not_found_screen.dart` |
 | 2026-12-11 | added | `common_pageNotFound_backButton` | Common | Page not found | "Go Back" / "Back to Home" | `AppButton` | tap | `CommonWidgetKeys.pageNotFoundBackButton` | `lib/core/widgets/page_not_found_screen.dart` |
 | 2026-12-11 | added | `dashboard_onTrip_tripCard_<id>` | Dashboard | On-trip card | Floating ride card by trip id, opens Active Ride | `PressableContainer` | tap | `DashboardWidgetKeys.onTripCard(String id)` | `lib/features/dashboard/presentation/widgets/on_trip_cards.dart` |
@@ -699,9 +711,22 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Page root | `Scaffold` | wait | `booking_chooseVehicle_page` | `BookingWidgetKeys.chooseVehiclePage` |
 | "Home → TechHub | `3.4km" route summary` | Container | read | added 2026-12-02 | `booking_chooseVehicle_routeSummary` | `BookingWidgetKeys.chooseVehicleRouteSummary` |
 | Vehicle card by vehicle id (tap selects) | `PressableContainer` | tap | `booking_chooseVehicle_vehicleCard_<id>` | `BookingWidgetKeys.vehicleCard(String id)` |
+| ⓘ on a vehicle card by vehicle id (opens the info dialog) | `PressableContainer` | tap | `booking_chooseVehicle_vehicleInfoButton_<id>` | `BookingWidgetKeys.vehicleInfoButton(String id)` |
 | "No rides available" (no vehicle for the trip, or loading failed) | `AppEmptyState` | read | `booking_chooseVehicle_emptyState` | `BookingWidgetKeys.chooseVehicleEmptyState` |
 | Retry under the empty state | `AppButton` | tap | `booking_chooseVehicle_retryButton` | `BookingWidgetKeys.chooseVehicleRetryButton` |
 | "Continue" (opens Ride Summary; was "Book Now", same key) | `AppButton` | tap | `booking_chooseVehicle_bookNowButton` | `BookingWidgetKeys.chooseVehicleBookNowButton` |
+
+### Vehicle info dialog
+
+`lib/features/booking/presentation/widgets/vehicle_info_dialog.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Dialog root | `VehicleInfoDialog` | wait | `booking_vehicleInfo_dialog` | `BookingWidgetKeys.vehicleInfoDialog` |
+| Close ✕ | `AppCircleButton (AppDialogFrame)` | tap | `booking_vehicleInfo_closeButton` | `BookingWidgetKeys.vehicleInfoCloseButton` |
+| "Max 3" passengers | `Text` | read | `booking_vehicleInfo_passengersText` | `BookingWidgetKeys.vehicleInfoPassengersText` |
+| "Max 2" luggage | `Text` | read | `booking_vehicleInfo_luggageText` | `BookingWidgetKeys.vehicleInfoLuggageText` |
+| Perks list (star bullets) | `Column` | read | `booking_vehicleInfo_perksList` | `BookingWidgetKeys.vehicleInfoPerksList` |
 
 ### Pickup date
 
@@ -847,6 +872,12 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Personal Details" row | `ProfileMenuTile` | tap | `profile_profile_personalDetailsTile` | `ProfileWidgetKeys.personalDetailsTile` |
 | "Change Password" row | `ProfileMenuTile` | tap | `profile_profile_changePasswordTile` | `ProfileWidgetKeys.changePasswordTile` |
 | "Payment" row | `ProfileMenuTile` | tap | `profile_profile_paymentTile` | `ProfileWidgetKeys.paymentTile` |
+| "Disclaimer" row | `ProfileMenuTile` | tap | `profile_profile_disclaimerTile` | `ProfileWidgetKeys.disclaimerTile` |
+| "Terms and Conditions" row | `ProfileMenuTile` | tap | `profile_profile_termsTile` | `ProfileWidgetKeys.termsTile` |
+| "Privacy Policy" row | `ProfileMenuTile` | tap | `profile_profile_privacyPolicyTile` | `ProfileWidgetKeys.privacyPolicyTile` |
+| "Refund Policy" row | `ProfileMenuTile` | tap | `profile_profile_refundPolicyTile` | `ProfileWidgetKeys.refundPolicyTile` |
+| "Copyright" row | `ProfileMenuTile` | tap | `profile_profile_copyrightTile` | `ProfileWidgetKeys.copyrightTile` |
+| "Help" row | `ProfileMenuTile` | tap | `profile_profile_helpTile` | `ProfileWidgetKeys.helpTile` |
 | "Delete Account" row | `ProfileMenuTile` | tap | `profile_profile_deleteAccountTile` | `ProfileWidgetKeys.deleteAccountTile` |
 | "Logout" row | `ProfileMenuTile` | tap | `profile_profile_logoutButton` | `ProfileWidgetKeys.logoutButton` |
 

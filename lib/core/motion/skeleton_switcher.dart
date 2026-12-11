@@ -49,9 +49,8 @@ class _SkeletonSwitcherState extends State<SkeletonSwitcher> {
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
           : AppMotion.normal,
-      // The new side is opaque from the first tick.
-      switchInCurve: const Threshold(0),
-      switchOutCurve: AppMotion.skeletonFade,
+      transitionBuilder: (child, animation) =>
+          FadeTransition(opacity: _OutgoingFade(animation), child: child),
       // The old side on top; same constraints as without the switcher.
       layoutBuilder: (current, previous) => Stack(
         alignment: AlignmentDirectional.topStart,
@@ -74,4 +73,22 @@ class _SkeletonSwitcherScope extends InheritedWidget {
   @override
   bool updateShouldNotify(_SkeletonSwitcherScope oldWidget) =>
       shown != oldWidget.shown;
+}
+
+/// Opaque while its side is shown, fading only once that side is leaving.
+/// Goes by the status, not by in/out curves: a side that leaves before its own
+/// entrance ended would keep the "in" curve and vanish without a fade.
+class _OutgoingFade extends Animation<double>
+    with AnimationWithParentMixin<double> {
+  _OutgoingFade(this.parent);
+
+  @override
+  final Animation<double> parent;
+
+  @override
+  double get value => switch (parent.status) {
+    AnimationStatus.forward || AnimationStatus.completed => 1,
+    AnimationStatus.reverse => AppMotion.skeletonFade.transform(parent.value),
+    AnimationStatus.dismissed => 0,
+  };
 }

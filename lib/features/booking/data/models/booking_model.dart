@@ -3,12 +3,14 @@ import 'package:meta/meta.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/services/location_service/geo_point.dart';
 import '../../../../core/utils/json_utils.dart';
+import '../../../rating/data/models/ride_rating_model.dart';
 import '../../domain/entities/booking_cancellation.dart';
 import '../../domain/entities/booking_dispatch.dart';
 import '../../domain/entities/booking_entity.dart';
 import '../../domain/entities/booking_fare.dart';
 import '../../domain/entities/booking_payment.dart';
 import '../../domain/entities/booking_rider.dart';
+import 'booking_driver_model.dart';
 import 'cancellation_breakdown_model.dart';
 import 'fare_breakdown_item_model.dart';
 import 'fare_details_model.dart';
@@ -62,7 +64,7 @@ class BookingModel extends BookingEntity {
     super.couponId,
     super.couponDetails,
     super.rider,
-    super.driverDetails,
+    super.driver,
     super.ratingByDriver,
     super.ratingByUser,
     super.conversationId,
@@ -119,9 +121,9 @@ class BookingModel extends BookingEntity {
       couponId: JsonUtils.toText(json['couponId']),
       couponDetails: JsonUtils.toMap(json['couponDetails']) ?? const {},
       rider: _rider(JsonUtils.toMap(json['userDetails'])),
-      driverDetails: JsonUtils.toMap(json['driverDetails']) ?? const {},
-      ratingByDriver: JsonUtils.toMap(json['ratingByDriver']) ?? const {},
-      ratingByUser: JsonUtils.toMap(json['ratingByUser']) ?? const {},
+      driver: BookingDriverModel.fromJson(json['driverDetails']),
+      ratingByDriver: RideRatingModel.fromJson(json['ratingByDriver']),
+      ratingByUser: RideRatingModel.fromJson(json['ratingByUser']),
       conversationId: JsonUtils.toText(json['conversationId']),
       unreadChatCount: JsonUtils.toInt(json['unreadChatCount']) ?? 0,
       createdAt: JsonUtils.toDate(json['creationDate']),

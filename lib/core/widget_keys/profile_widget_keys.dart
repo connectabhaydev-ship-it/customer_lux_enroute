@@ -50,6 +50,36 @@ abstract final class ProfileWidgetKeys {
   /// "Payment" row | ProfileMenuTile | tap | added 2026-12-01
   static const paymentTile = ValueKey<String>('profile_profile_paymentTile');
 
+  /// "Disclaimer" row | ProfileMenuTile | tap | added 2026-12-12
+  static const disclaimerTile = ValueKey<String>(
+    'profile_profile_disclaimerTile',
+  );
+
+  /// "Terms and Conditions" row | ProfileMenuTile | tap | added 2026-12-12
+  static const termsTile = ValueKey<String>(
+    'profile_profile_termsTile',
+  );
+
+  /// "Privacy Policy" row | ProfileMenuTile | tap | added 2026-12-12
+  static const privacyPolicyTile = ValueKey<String>(
+    'profile_profile_privacyPolicyTile',
+  );
+
+  /// "Refund Policy" row | ProfileMenuTile | tap | added 2026-12-12
+  static const refundPolicyTile = ValueKey<String>(
+    'profile_profile_refundPolicyTile',
+  );
+
+  /// "Copyright" row | ProfileMenuTile | tap | added 2026-12-12
+  static const copyrightTile = ValueKey<String>(
+    'profile_profile_copyrightTile',
+  );
+
+  /// "Help" row | ProfileMenuTile | tap | added 2026-12-12
+  static const helpTile = ValueKey<String>(
+    'profile_profile_helpTile',
+  );
+
   /// "Delete Account" row | ProfileMenuTile | tap | added 2026-12-01
   static const deleteAccountTile = ValueKey<String>(
     'profile_profile_deleteAccountTile',

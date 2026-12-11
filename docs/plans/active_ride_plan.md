@@ -13,7 +13,7 @@ Date: 2026-12-09 · Branch: `fix/2026-12-09-customer-fixes` · Status: Integrate
 
   There is no step button: only the driver can move the ride to the next step.
 - **Data:** no new API.
-  - Parse `driverDetails` into `TripDriver` (every field, ported from the driver app's `RideDriver`).
+  - Parse `driverDetails` into `BookingDriver` (every field, ported from the driver app's `RideDriver`).
   - Add `createdAt` (Booked On) to `TripEntity`/`TripModel`.
   - Status changes come from the existing trip push updates, as on Trip Details.
 - **Reuse:** core `AppMap`, `AppDraggableSheet`, `MapFocusButton`, `AppCircleButton`, `RouteCard`, `AppDetailRow`, `UrlLauncherUtils`, plus the existing `TripRouteCubit`. Port the driver app's `AppSectionCard` and its rider header (as a driver header) into core, reviewed for bugs.

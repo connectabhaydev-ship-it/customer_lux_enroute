@@ -276,7 +276,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kLogin => 'Login';
 
   @override
-  String get kTermsOfService => 'Terms of Service';
+  String get kTermsAndConditions => 'Terms and Conditions';
 
   @override
   String get kPrivacyPolicy => 'Privacy Policy';
@@ -750,7 +750,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kWhereTo => 'Where to?';
 
   @override
-  String get kEnterDropOffLocation => 'Enter DropOff Location';
+  String get kEnterDropOffLocation => 'Enter Drop-off Location';
 
   @override
   String get kDropOffHintAirport => 'Heading to the airport?';
@@ -765,7 +765,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kDropOffHintDinner => 'Dinner reservation tonight?';
 
   @override
-  String get kPickupDropOff => 'Pickup / Drop Off';
+  String get kPickupDropOff => 'Pickup / Drop-off';
 
   @override
   String get kOptionForHourly => 'Option for Hourly';
@@ -1348,4 +1348,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kTipUsesRideCard => 'The card used for this ride will be charged.';
+
+  @override
+  String get kVehicleInfo => 'Vehicle details';
+
+  @override
+  String kMaxCount(int count) {
+    return 'Max $count';
+  }
+
+  @override
+  String get kMaxPassengers => 'Passengers';
+
+  @override
+  String get kMaxLuggage => 'Luggage';
+
+  @override
+  String kFreeWaitMinutes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes of free wait time',
+      one: '1 minute of free wait time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kMinBookingHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Book hourly from $count hours',
+      one: 'Book hourly from 1 hour',
+    );
+    return '$_temp0';
+  }
 }

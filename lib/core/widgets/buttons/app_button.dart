@@ -19,8 +19,9 @@ enum AppButtonVariant {
   secondary,
 }
 
-/// The app's button. Pill-shaped, 72 dp tall by default, full width by default, with
-/// press feedback from [PressableContainer].
+/// The app's button. Pill-shaped, [AppSizes.buttonHeight] (52) tall (it only
+/// grows when larger text needs it), full width by default, with press feedback
+/// from [PressableContainer].
 ///
 /// ```dart
 /// AppButton.primary(label: l10n.kLogin, onPressed: _login, isLoading: state.apiStatus.isLoading);
@@ -98,46 +99,53 @@ class AppButton extends StatelessWidget {
       ),
     };
 
+    final labelRow = Row(
+      key: const ValueKey<bool>(false),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (icon != null) ...[
+          IconTheme(
+            data: IconThemeData(color: foreground, size: AppSizes.iconSm),
+            child: SizedBox.square(dimension: AppSizes.iconSm, child: icon),
+          ),
+          AppSpacing.hGapSmd,
+        ],
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.button.copyWith(color: foreground),
+          ),
+        ),
+      ],
+    );
     final content = AppAnimatedSwitcher(
       child: isLoading
-          ? AppLoadingIndicator(
+          ? Stack(
               key: const ValueKey<bool>(true),
-              color: foreground,
-            )
-          : Row(
-              key: const ValueKey<bool>(false),
-              mainAxisSize: MainAxisSize.min,
+              alignment: Alignment.center,
               children: [
-                if (icon != null) ...[
-                  IconTheme(
-                    data: IconThemeData(
-                      color: foreground,
-                      size: AppSizes.iconSm,
-                    ),
-                    child: SizedBox.square(
-                      dimension: AppSizes.iconSm,
-                      child: icon,
-                    ),
-                  ),
-                  AppSpacing.hGapSmd,
-                ],
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.button.copyWith(color: foreground),
-                  ),
+                // Keeps the label's space, so a button grown by larger text
+                // doesn't shrink while it loads.
+                Visibility(
+                  visible: false,
+                  maintainState: true,
+                  maintainAnimation: true,
+                  maintainSize: true,
+                  child: labelRow,
                 ),
+                AppLoadingIndicator(color: foreground),
               ],
-            ),
+            )
+          : labelRow,
     );
 
     final button = Container(
-      height: AppSizes.buttonHeight,
+      // A minimum, so the label isn't cut off at larger text.
+      constraints: const BoxConstraints(minHeight: AppSizes.buttonHeight),
       width: expand ? double.infinity : null,
       padding: AppSpacing.hLg,
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: background,
         borderRadius: AppRadius.button,
@@ -145,7 +153,7 @@ class AppButton extends StatelessWidget {
             ? null
             : Border.all(color: border, width: AppSizes.borderThin),
       ),
-      child: content,
+      child: Center(heightFactor: 1, child: content),
     );
 
     return Opacity(

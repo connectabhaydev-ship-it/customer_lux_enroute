@@ -3,12 +3,12 @@ import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
 import '../../../../core/services/location_service/geo_point.dart';
+import '../../../booking/domain/entities/booking_driver.dart';
 import '../../../booking/domain/entities/cancellation_breakdown.dart';
 import '../../../booking/domain/entities/fare_breakdown_item.dart';
 import '../../../booking/domain/entities/fare_breakdown_mixin.dart';
 import '../../../booking/domain/entities/fare_details.dart';
-import 'trip_driver.dart';
-import 'trip_rating.dart';
+import '../../../rating/domain/entities/ride_rating.dart';
 
 /// A booked trip as shown in Trip History.
 @immutable
@@ -166,7 +166,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   final DateTime? createdAt;
 
   /// The assigned driver (`driverDetails`); null until one is assigned.
-  final TripDriver? driver;
+  final BookingDriver? driver;
 
   /// The rider's rating of the driver (`userRatingId`); null until rated.
   final String? userRatingId;
@@ -189,7 +189,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   final DateTime? rideEndedAt;
 
   /// The rider's rating of the driver (`ratingByUser`); null until rated.
-  final TripRating? userRating;
+  final RideRating? userRating;
 
   /// Completed and neither rated nor skipped: Rate Driver can open.
   bool get canRateDriver =>

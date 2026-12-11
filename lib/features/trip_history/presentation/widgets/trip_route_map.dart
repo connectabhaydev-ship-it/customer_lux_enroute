@@ -71,6 +71,7 @@ List<AppMapMarker> tripMarkers(BuildContext context, TripEntity trip) {
               ? AppMapMarkerType.pickup
               : AppMapMarkerType.dropOff,
           label: pickup != null ? l10n.kPickupCaption : l10n.kDropOffCaption,
+          detail: pickup != null ? trip.pickupAddress : trip.dropOffAddress,
         ),
     ];
   }
@@ -79,11 +80,13 @@ List<AppMapMarker> tripMarkers(BuildContext context, TripEntity trip) {
       point: pickup,
       type: AppMapMarkerType.pickup,
       label: l10n.kPickupCaption,
+      detail: trip.pickupAddress,
     ),
     AppMapMarker(
       point: dropOff,
       type: AppMapMarkerType.dropOff,
       label: l10n.kDropOffCaption,
+      detail: trip.dropOffAddress,
     ),
   ];
 }

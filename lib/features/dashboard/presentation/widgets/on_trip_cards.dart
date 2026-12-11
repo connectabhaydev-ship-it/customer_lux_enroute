@@ -5,9 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
-import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../../../../core/motion/motion.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -16,7 +17,6 @@ import '../../../trip_history/domain/entities/trip_entity.dart';
 import '../../../trip_history/presentation/bloc/trip_history_cubit.dart';
 import '../../../trip_history/presentation/bloc/trip_history_state.dart';
 import '../../../trip_history/presentation/screens/active_ride_screen.dart';
-import '../../../trip_history/presentation/widgets/trip_status_label.dart';
 
 /// Card floating over every dashboard tab while a ride is under way
 /// ([TripHistoryState.underway]: driver on the way, arrived or on trip); a tap opens Active Ride. Several rides form
@@ -171,9 +171,9 @@ class _OnTripCarouselState extends State<_OnTripCarousel> {
   );
 }
 
-/// Status, booking type, addresses (pickup only when hourly) and vehicle of a
-/// ride under way.
-// TODO(design): placeholder look until the card is designed.
+/// Dark "live ride" card, the same height for every booking type: car
+/// image (when the trip has one), then status, where the ride goes (pickup for hourly rides) and
+/// vehicle · type, and a yellow arrow.
 class _OnTripCard extends StatelessWidget {
   const _OnTripCard({required this.trip, this.keyed = true});
 
@@ -188,79 +188,87 @@ class _OnTripCard extends StatelessWidget {
     final text = context.text;
     final l10n = context.l10n;
     final hours = trip.bookedHours;
+    final imageUrl = trip.vehicleImageUrl;
+    final onCard = colors.onInverseSurface;
+    final address = trip.isHourly || trip.dropOffAddress.isEmpty
+        ? trip.pickupAddress
+        : trip.dropOffAddress;
+    final type = hours != null
+        ? l10n.kHourlyRideHours(hours)
+        : BookingType.pointToPoint.label(l10n);
     return PressableContainer(
       key: keyed ? DashboardWidgetKeys.onTripCard(trip.id) : null,
       onTap: () => context.push(ActiveRideScreen.routeName, extra: trip),
       child: DecoratedBox(
         decoration: BoxDecoration(
+          color: colors.inverseSurface,
           borderRadius: AppRadius.tripCard,
           boxShadow: AppElevation.shadows(AppElevation.level3, colors.shadow),
         ),
-        child: AppSectionCard(
-          color: colors.surface,
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // The type drops below the status when both don't fit.
-                    Wrap(
-                      alignment: WrapAlignment.spaceBetween,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: AppSpacing.sm,
-                      runSpacing: AppSpacing.xs,
-                      children: [
-                        TripStatusLabel(status: trip.status),
-                        AppToneBadge(
-                          key: keyed
-                              ? DashboardWidgetKeys.onTripBookingType(trip.id)
-                              : null,
-                          label: hours != null
-                              ? l10n.kHourlyRideHours(hours)
-                              : BookingType.pointToPoint.label(l10n),
-                          tone: AppTone.neutral,
-                        ),
-                      ],
-                    ),
-                    AppSpacing.vGapSm,
-                    RouteStops(
-                      key: keyed
-                          ? DashboardWidgetKeys.onTripRoute(trip.id)
-                          : null,
-                      addressMaxLines: 1,
-                      stops: [
-                        RouteStop(
-                          caption: l10n.kPickupCaption,
-                          address: trip.pickupAddress,
-                        ),
-                        if (!trip.isHourly && trip.dropOffAddress.isNotEmpty)
-                          RouteStop(
-                            caption: l10n.kDropOffCaption,
-                            address: trip.dropOffAddress,
-                          ),
-                      ],
-                    ),
-                    AppSpacing.vGapSm,
-                    Text(
-                      trip.vehicleType,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.labelMedium?.copyWith(color: colors.outline),
-                    ),
-                  ],
-                ),
+        child: Row(
+          children: [
+            // No box when the trip has no car image; the text moves left.
+            if (imageUrl != null) ...[
+              AppIconBox(
+                size: AppSizes.avatarLg,
+                elevated: false,
+                child: UniversalImage.network(imageUrl, fit: BoxFit.contain),
               ),
-              AppSpacing.hGapSm,
-              UniversalImage(
+              AppSpacing.hGapSmd,
+            ],
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Yellow: the status tone can be black, unreadable here.
+                  Text(
+                    trip.status.label(l10n),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.labelSmall?.copyWith(color: colors.tertiary),
+                  ),
+                  AppSpacing.vGapXxs,
+                  Text(
+                    key: keyed
+                        ? DashboardWidgetKeys.onTripRoute(trip.id)
+                        : null,
+                    address,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.titleSmall?.copyWith(color: onCard),
+                  ),
+                  AppSpacing.vGapXxs,
+                  Text(
+                    key: keyed
+                        ? DashboardWidgetKeys.onTripBookingType(trip.id)
+                        : null,
+                    '${trip.vehicleType} ${AppStrings.dotSeparator} $type',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.labelSmall?.copyWith(
+                      color: onCard.withValues(
+                        alpha: AppOpacity.mediumEmphasis,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            AppSpacing.hGapSm,
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: colors.tertiary,
+                shape: BoxShape.circle,
+              ),
+              child: UniversalImage(
                 path: Assets.svgs.arrowRight.path,
                 height: AppSizes.iconXs,
-                color: colors.onSurface,
-              ),
-            ],
-          ),
-        ),
+                color: colors.onTertiary,
+              ).withPadding(AppSpacing.allSm),
+            ),
+          ],
+        ).withPadding(AppSpacing.allSmd),
       ),
     );
   }

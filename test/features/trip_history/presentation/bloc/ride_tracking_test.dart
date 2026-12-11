@@ -1,8 +1,8 @@
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/services/location_service/geo_point.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_driver.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_live_event.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/driver_location_fix.dart';
-import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_driver.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/driver_location_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
@@ -26,7 +26,7 @@ TripEntity _trip(TripStatus status, {String? driverId}) => TripEntity(
   dropOffAddress: 'B',
   scheduledAt: _at,
   status: status,
-  driver: driverId == null ? null : TripDriver(id: driverId),
+  driver: driverId == null ? null : BookingDriver(id: driverId),
 );
 
 BookingLiveEvent _event(

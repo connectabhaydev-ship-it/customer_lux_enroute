@@ -5,7 +5,9 @@ import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/core/services/location_service/geo_point.dart';
 import 'package:customer_lux_enroute/core/services/maps_service/maps_service.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/features/booking/data/models/booking_driver_model.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_dispatch.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_driver.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_fare.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/cancellation_breakdown.dart';
@@ -13,10 +15,9 @@ import 'package:customer_lux_enroute/features/booking/domain/entities/fare_break
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/rating/domain/entities/rating_question.dart';
+import 'package:customer_lux_enroute/features/rating/domain/entities/ride_rating.dart';
 import 'package:customer_lux_enroute/features/trip_history/data/models/trip_model.dart';
-import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_driver.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
-import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_rating.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/cancel_trip_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/driver_location_cubit.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/bloc/trip_details_cubit.dart';
@@ -489,7 +490,7 @@ void main() {
         driverArrivedAt: DateTime(2026, 10, 13, 8, 55),
         rideStartedAt: DateTime(2026, 10, 13, 9, 1),
         rideEndedAt: DateTime(2026, 10, 13, 11, 2),
-        driver: const TripDriver(
+        driver: const BookingDriver(
           id: 'd1',
           fullName: 'Test Driver',
           mobile: '+18095550100',
@@ -499,7 +500,7 @@ void main() {
         tipAmount: 15,
         tipStatus: TipStatus.failure,
         userRatingId: 'r1',
-        userRating: const TripRating(
+        userRating: const RideRating(
           rating: 1,
           remarks: 'Average driver.',
           questions: [
@@ -649,7 +650,7 @@ void main() {
       createdAt: DateTime(2026, 10, 1, 8),
       pickupPoint: const GeoPoint(30.70, 76.71),
       dropOffPoint: const GeoPoint(30.73, 76.78),
-      driver: const TripDriver(
+      driver: const BookingDriver(
         id: 'd1',
         fullName: 'Jane Driver',
         mobile: '+15551234567',
@@ -707,7 +708,7 @@ void main() {
         dropOffAddress: 'Drop-off address',
         scheduledAt: DateTime(2026, 10, 13, 9),
         status: status,
-        driver: const TripDriver(
+        driver: const BookingDriver(
           id: 'd1',
           fullName: 'Jane Driver',
           mobile: '+15551234567',
@@ -781,16 +782,16 @@ void main() {
         status: BookingStatus.enRoute,
         scheduledAt: at,
         createdAt: at,
-        driverDetails: const {
-          'driverId': 'd1',
-          'fullName': 'Jane Driver',
-          'mobile': '+15551234567',
-          'vehiclePlateNumber': 'AB12 CDE',
-          'vehicleMakerType': 'Mercedes S-Class',
-          'currentLocation': {'lat': 30.7, 'lng': 76.7},
-          'currentLocationUpdatedAt': 1764576000,
-          'avgRating': 4.8,
-        },
+        driver: BookingDriverModel(
+          id: 'd1',
+          fullName: 'Jane Driver',
+          mobile: '+15551234567',
+          vehiclePlateNumber: 'AB12 CDE',
+          vehicleMakerType: 'Mercedes S-Class',
+          currentLocation: const GeoPoint(30.7, 76.7),
+          currentLocationUpdatedAt: at,
+          avgRating: 4.8,
+        ),
       ),
     )!;
     expect(model.createdAt, at);

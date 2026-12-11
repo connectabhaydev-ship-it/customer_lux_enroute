@@ -128,6 +128,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/clock.svg
   SvgGenImage get clock => const SvgGenImage('assets/svgs/clock.svg');
 
+  /// File path: assets/svgs/copyright.svg
+  SvgGenImage get copyright => const SvgGenImage('assets/svgs/copyright.svg');
+
   /// File path: assets/svgs/cross.svg
   SvgGenImage get cross => const SvgGenImage('assets/svgs/cross.svg');
 
@@ -152,11 +155,17 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/google.svg
   SvgGenImage get google => const SvgGenImage('assets/svgs/google.svg');
 
+  /// File path: assets/svgs/help.svg
+  SvgGenImage get help => const SvgGenImage('assets/svgs/help.svg');
+
   /// File path: assets/svgs/home.svg
   SvgGenImage get home => const SvgGenImage('assets/svgs/home.svg');
 
   /// File path: assets/svgs/import.svg
   SvgGenImage get import => const SvgGenImage('assets/svgs/import.svg');
+
+  /// File path: assets/svgs/info.svg
+  SvgGenImage get info => const SvgGenImage('assets/svgs/info.svg');
 
   /// File path: assets/svgs/location_pin.svg
   SvgGenImage get locationPin => const SvgGenImage('assets/svgs/location_pin.svg');
@@ -170,6 +179,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/logout.svg
   SvgGenImage get logout => const SvgGenImage('assets/svgs/logout.svg');
 
+  /// File path: assets/svgs/luggage.svg
+  SvgGenImage get luggage => const SvgGenImage('assets/svgs/luggage.svg');
+
   /// File path: assets/svgs/map_camera_refit.svg
   SvgGenImage get mapCameraRefit => const SvgGenImage('assets/svgs/map_camera_refit.svg');
 
@@ -182,6 +194,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/more.svg
   SvgGenImage get more => const SvgGenImage('assets/svgs/more.svg');
 
+  /// File path: assets/svgs/passengers.svg
+  SvgGenImage get passengers => const SvgGenImage('assets/svgs/passengers.svg');
+
   /// File path: assets/svgs/person.svg
   SvgGenImage get person => const SvgGenImage('assets/svgs/person.svg');
 
@@ -190,6 +205,9 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/phone_change.svg
   SvgGenImage get phoneChange => const SvgGenImage('assets/svgs/phone_change.svg');
+
+  /// File path: assets/svgs/privacy_policy.svg
+  SvgGenImage get privacyPolicy => const SvgGenImage('assets/svgs/privacy_policy.svg');
 
   /// File path: assets/svgs/profile.svg
   SvgGenImage get profile => const SvgGenImage('assets/svgs/profile.svg');
@@ -203,11 +221,20 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/rating_star.svg
   SvgGenImage get ratingStar => const SvgGenImage('assets/svgs/rating_star.svg');
 
+  /// File path: assets/svgs/refund_policy.svg
+  SvgGenImage get refundPolicy => const SvgGenImage('assets/svgs/refund_policy.svg');
+
   /// File path: assets/svgs/send.svg
   SvgGenImage get send => const SvgGenImage('assets/svgs/send.svg');
 
   /// File path: assets/svgs/star.svg
   SvgGenImage get star => const SvgGenImage('assets/svgs/star.svg');
+
+  /// File path: assets/svgs/terms_and_conditions.svg
+  SvgGenImage get termsAndConditions => const SvgGenImage('assets/svgs/terms_and_conditions.svg');
+
+  /// File path: assets/svgs/warning.svg
+  SvgGenImage get warning => const SvgGenImage('assets/svgs/warning.svg');
 
   /// File path: assets/svgs/welcome_intro.svg
   SvgGenImage get welcomeIntro => const SvgGenImage('assets/svgs/welcome_intro.svg');
@@ -227,6 +254,7 @@ class $AssetsSvgsGen {
     card,
     check,
     clock,
+    copyright,
     cross,
     email,
     emailChange,
@@ -235,25 +263,33 @@ class $AssetsSvgsGen {
     eyeSlash,
     gallery,
     google,
+    help,
     home,
     import,
+    info,
     locationPin,
     lock,
     lock1,
     logout,
+    luggage,
     mapCameraRefit,
     message,
     moneys,
     more,
+    passengers,
     person,
     phone,
     phoneChange,
+    privacyPolicy,
     profile,
     profile1,
     profileImageEdit,
     ratingStar,
+    refundPolicy,
     send,
     star,
+    termsAndConditions,
+    warning,
     welcomeIntro,
   ];
 }

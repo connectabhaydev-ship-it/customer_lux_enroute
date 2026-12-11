@@ -75,4 +75,16 @@ void main() {
     expect(find.bySubtype<Skeletonizer>(), findsNothing);
     expect(find.text('A'), findsOneWidget);
   });
+
+  testWidgets('a skeleton cut short fades out too', (tester) async {
+    await tester.pumpWidget(_app(_switcher(loading: false)));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(_app(_switcher(loading: true)));
+    await tester.pump(AppMotion.normal ~/ 2);
+    await tester.pumpWidget(_app(_switcher(loading: false)));
+    await tester.pump(AppMotion.normal ~/ 10);
+    expect(_opacity(tester, 'Skeleton'), inExclusiveRange(0, 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Skeleton'), findsNothing);
+  });
 }

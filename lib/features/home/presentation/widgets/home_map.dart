@@ -6,14 +6,17 @@ import '../../../../core/services/location_service/geo_point.dart';
 import '../../../../core/widgets/widgets.dart';
 
 /// Rounded map on Home centred on the customer's position (location pin, no
-/// default my-location dot) labelled "Current Location", with the focus
+/// default my-location dot) labelled "Current Location" and its address, with the focus
 /// button.
 class HomeMap extends StatelessWidget {
-  const HomeMap({this.location, this.onFocus, super.key});
+  const HomeMap({this.location, this.address, this.onFocus, super.key});
 
   /// Null until the current location is known (the map shows a default
   /// area, then moves to the pin).
   final GeoPoint? location;
+
+  /// The address of [location], shown under the label; null until found.
+  final String? address;
 
   /// Focus button tap; see [AppMap.onFocus].
   final Future<GeoPoint?> Function()? onFocus;
@@ -34,6 +37,7 @@ class HomeMap extends StatelessWidget {
                 point: point,
                 type: AppMapMarkerType.location,
                 label: context.l10n.kCurrentLocation,
+                detail: address,
               ),
           ],
         ),

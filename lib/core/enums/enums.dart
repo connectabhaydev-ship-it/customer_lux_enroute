@@ -38,6 +38,7 @@ export 'ride_support_topic.dart';
 export 'route_leg.dart';
 export 'sort_order.dart';
 export 'static_page.dart';
+export 'static_page_doc_type.dart';
 export 'tip_option.dart';
 export 'tip_status.dart';
 export 'transaction_status.dart';

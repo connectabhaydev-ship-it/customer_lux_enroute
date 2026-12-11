@@ -143,9 +143,16 @@ class _PlacePanel extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.xs),
-                        child: RouteDot(isPickup: field.isPickup),
+                      // The empty text is one title line high at any text
+                      // scale, so the dot centres on the name's first line.
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          ExcludeSemantics(
+                            child: Text('', style: context.text.titleMedium),
+                          ),
+                          RouteDot(isPickup: field.isPickup),
+                        ],
                       ),
                       AppSpacing.hGapMd,
                       Expanded(

@@ -38,7 +38,13 @@ class ProfileMenuTile extends StatelessWidget {
         padding: AppSpacing.vMd,
         child: Row(
           children: [
-            AppIconBox(child: UniversalImage(path: iconPath)),
+            AppIconBox(
+              child: UniversalImage(
+                path: iconPath,
+                width: AppSizes.menuIcon,
+                height: AppSizes.menuIcon,
+              ),
+            ),
             AppSpacing.hGapMd,
             Expanded(
               child: Text(

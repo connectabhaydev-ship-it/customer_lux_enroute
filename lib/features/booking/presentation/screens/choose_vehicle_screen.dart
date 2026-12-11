@@ -12,12 +12,14 @@ import '../../../../core/network/network.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../../domain/entities/vehicle_option.dart';
 import '../args/choose_vehicle_args.dart';
 import '../args/ride_summary_args.dart';
 import '../bloc/choose_vehicle_cubit.dart';
 import '../bloc/choose_vehicle_state.dart';
+import '../widgets/vehicle_info_dialog.dart';
 import 'booking_request_screen.dart';
 import 'ride_summary_screen.dart';
 
@@ -264,6 +266,24 @@ class _VehicleCard extends StatelessWidget {
                         : const SizedBox.shrink(),
                   ),
                 ],
+              ),
+            ),
+            // ⓘ in the top-end corner, clear of the car (bottom-end) and
+            // the text (start); opens the vehicle's details.
+            PositionedDirectional(
+              top: AppSpacing.none,
+              end: AppSpacing.none,
+              child: PressableContainer(
+                key: BookingWidgetKeys.vehicleInfoButton(option.id),
+                tooltip: context.l10n.kVehicleInfo,
+                onTap: () =>
+                    unawaited(VehicleInfoDialog.show(context, option)),
+                child: UniversalImage(
+                  path: Assets.svgs.info.path,
+                  width: AppSizes.iconSm,
+                  height: AppSizes.iconSm,
+                  color: selected ? onCard : colors.onSurfaceVariant,
+                ).withPadding(AppSpacing.allMd),
               ),
             ),
           ],

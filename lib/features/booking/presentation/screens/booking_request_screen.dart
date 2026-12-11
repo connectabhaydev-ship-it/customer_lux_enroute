@@ -259,17 +259,20 @@ class _RouteMap extends StatelessWidget {
                         label: single == pickup
                             ? l10n.kPickupCaption
                             : l10n.kDropOffCaption,
+                        detail: single.label,
                       )
                     else if (pickup != null && dropOff != null) ...[
                       AppMapMarker(
                         point: pickup.point,
                         type: AppMapMarkerType.pickup,
                         label: l10n.kPickupCaption,
+                        detail: pickup.label,
                       ),
                       AppMapMarker(
                         point: dropOff.point,
                         type: AppMapMarkerType.dropOff,
                         label: l10n.kDropOffCaption,
+                        detail: dropOff.label,
                       ),
                     ],
                   ],

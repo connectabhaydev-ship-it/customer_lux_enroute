@@ -46,10 +46,12 @@ class RecentDestinations extends StatelessWidget {
             title: place.name,
             subtitle: place.address,
             subtitleMaxLines: 1,
+            padding: AppTile.compactPadding,
+            minHeight: AppSizes.buttonHeight,
             onTap: () => onTap(place),
             onLongPress: () => onLongPress(place),
           ),
-          AppSpacing.vGapSmd,
+          AppSpacing.vGapSm,
         ],
       ],
     );

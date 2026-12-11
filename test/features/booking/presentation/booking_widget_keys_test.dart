@@ -5,6 +5,7 @@ import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/localization/l10n/app_localizations.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/core/widgets/widgets.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_draft.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/booking_confirmation_args.dart';
@@ -231,6 +232,17 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // The dot is centred on the place name's (single) line.
+    expect(
+      tester.getCenter(find.byType(RouteDot)).dy,
+      moreOrLessEquals(
+        tester
+            .getCenter(find.byKey(BookingWidgetKeys.chooseOnMapPlaceNameText))
+            .dy,
+        epsilon: 1,
+      ),
+    );
+
     for (final key in [
       BookingWidgetKeys.chooseOnMapPage,
       BookingWidgetKeys.chooseOnMapMap,
@@ -278,6 +290,21 @@ void main() {
     await tester.tap(suvCard);
     await tester.pumpAndSettle();
     expect(cubit.state.selectedId, suv.id);
+
+    // ⓘ opens the vehicle info dialog; ✕ closes it.
+    final info = find.byKey(BookingWidgetKeys.vehicleInfoButton(suv.id));
+    await tester.ensureVisible(info);
+    await tester.tap(info);
+    await tester.pumpAndSettle();
+    for (final key in [
+      BookingWidgetKeys.vehicleInfoDialog,
+      BookingWidgetKeys.vehicleInfoCloseButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: '$key');
+    }
+    await tester.tap(find.byKey(BookingWidgetKeys.vehicleInfoCloseButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(BookingWidgetKeys.vehicleInfoDialog), findsNothing);
   });
 
   testWidgets('Choose vehicle empty state keys are wired', (tester) async {

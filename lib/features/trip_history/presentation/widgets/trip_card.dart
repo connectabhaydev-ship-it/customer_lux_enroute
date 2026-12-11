@@ -62,16 +62,12 @@ class TripCard extends StatelessWidget {
                     text: context.l10n.kViewTripDetails,
                     onTap: onViewDetails,
                     style: text.labelMedium,
-                    // Design: 16 icon frame with a small chevron inside.
-                    trailing: SizedBox.square(
-                      dimension: AppSizes.iconXs,
-                      child: Center(
-                        child: UniversalImage(
-                          path: Assets.svgs.arrowRight.path,
-                          height: AppSizes.chevronGlyph,
-                          color: colors.tertiary,
-                        ),
-                      ),
+                    // Chevron sits directly beside the text; the row centres
+                    // it on the label's line (no padded icon frame).
+                    trailing: UniversalImage(
+                      path: Assets.svgs.arrowRight.path,
+                      height: AppSizes.chevronGlyph,
+                      color: colors.tertiary,
                     ),
                   ),
                 ),

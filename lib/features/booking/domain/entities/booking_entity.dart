@@ -3,8 +3,10 @@ import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
 import '../../../../core/services/location_service/geo_point.dart';
+import '../../../rating/domain/entities/ride_rating.dart';
 import 'booking_cancellation.dart';
 import 'booking_dispatch.dart';
+import 'booking_driver.dart';
 import 'booking_fare.dart';
 import 'booking_payment.dart';
 import 'booking_rider.dart';
@@ -58,9 +60,9 @@ class BookingEntity extends Equatable {
     this.couponId,
     this.couponDetails = const {},
     this.rider,
-    this.driverDetails = const {},
-    this.ratingByDriver = const {},
-    this.ratingByUser = const {},
+    this.driver,
+    this.ratingByDriver,
+    this.ratingByUser,
     this.conversationId,
     this.unreadChatCount = 0,
     this.createdAt,
@@ -135,11 +137,13 @@ class BookingEntity extends Equatable {
   /// `userDetails` (booking list).
   final BookingRider? rider;
 
-  /// The driver and both ratings (booking list). Empty until assigned /
-  /// rated; shape not documented yet.
-  final Map<String, dynamic> driverDetails;
-  final Map<String, dynamic> ratingByDriver;
-  final Map<String, dynamic> ratingByUser;
+  /// The assigned driver (`driverDetails`); null until one is assigned.
+  final BookingDriver? driver;
+
+  /// The driver's rating of the rider and the rider's of the driver; null
+  /// until rated.
+  final RideRating? ratingByDriver;
+  final RideRating? ratingByUser;
 
   /// Chat between rider and driver.
   final String? conversationId;
@@ -198,7 +202,7 @@ class BookingEntity extends Equatable {
     couponId,
     couponDetails,
     rider,
-    driverDetails,
+    driver,
     ratingByDriver,
     ratingByUser,
     conversationId,

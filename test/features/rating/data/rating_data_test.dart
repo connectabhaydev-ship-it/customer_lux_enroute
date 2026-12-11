@@ -66,8 +66,9 @@ void main() {
     expect((r.tipForDriver, r.isTipIncluded), (15, true));
     expect(r.tipStatus, TipStatus.completed);
     expect((r.tipFailureReason, r.canRetryTip), (null, false));
-    expect(r.driverDetails['driverId'], 'd1');
-    expect(r.ratingByUser['rating'], 5);
+    expect(r.driver?.id, 'd1');
+    expect(r.driver?.fullName, 'Test Driver');
+    expect(r.ratingByUser?.rating, 5);
   });
 
   test('a response without an object has no rating', () async {

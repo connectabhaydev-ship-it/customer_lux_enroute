@@ -8,6 +8,7 @@ void injectHome() {
       authUseCase: getIt(),
       locationService: getIt(),
       bookingUseCase: getIt(),
+      mapsService: getIt(),
     ),
   );
 }

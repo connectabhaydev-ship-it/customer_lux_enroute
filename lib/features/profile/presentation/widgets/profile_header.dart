@@ -16,16 +16,16 @@ class ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final top = MediaQuery.paddingOf(context).top;
     const ringed = AppSizes.avatarProfile + AppSizes.borderThick * 2;
-    final darkHeight =
-        top + AppSizes.tabAppBarHeight + AppSizes.profileAvatarOverlap;
-    return SizedBox(
-      height: top + AppSizes.tabAppBarHeight + ringed,
-      child: Stack(
-        children: [
-          Container(
-            height: darkHeight,
+    return Stack(
+      children: [
+        // The dark area ends behind the photo.
+        PositionedDirectional(
+          top: AppSpacing.none,
+          start: AppSpacing.none,
+          end: AppSpacing.none,
+          bottom: ringed - AppSizes.profileAvatarOverlap,
+          child: DecoratedBox(
             decoration: BoxDecoration(
               color: colors.inverseSurface,
               borderRadius: const BorderRadius.vertical(
@@ -33,42 +33,52 @@ class ProfileHeader extends StatelessWidget {
               ),
             ),
           ),
-          PositionedDirectional(
-            top: top,
-            start: AppSpacing.none,
-            end: AppSpacing.none,
-            height: AppSizes.tabAppBarHeight,
-            child: Center(
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.text.titleMedium?.copyWith(
-                  color: colors.onInverseSurface,
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(height: MediaQuery.paddingOf(context).top),
+            // A minimum, so the title isn't cut off at very large text.
+            ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: AppSizes.tabAppBarHeight,
+              ),
+              child: Center(
+                heightFactor: 1,
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.titleMedium?.copyWith(
+                    color: colors.onInverseSurface,
+                  ),
                 ),
               ),
             ),
-          ),
-          PositionedDirectional(
-            top: top + AppSizes.tabAppBarHeight,
-            start: AppSpacing.screenHorizontal,
-            child: DecoratedBox(
-              key: ProfileWidgetKeys.avatarImage,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: colors.surface,
-                  width: AppSizes.borderThick,
+            Container(
+              height: ringed,
+              alignment: AlignmentDirectional.topStart,
+              padding: const EdgeInsetsDirectional.only(
+                start: AppSpacing.screenHorizontal,
+              ),
+              child: DecoratedBox(
+                key: ProfileWidgetKeys.avatarImage,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: colors.surface,
+                    width: AppSizes.borderThick,
+                  ),
+                ),
+                child: AppAvatar(
+                  imageUrl: imageUrl,
+                  size: AppSizes.avatarProfile,
                 ),
               ),
-              child: AppAvatar(
-                imageUrl: imageUrl,
-                size: AppSizes.avatarProfile,
-              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
+      ],
     );
   }
 }

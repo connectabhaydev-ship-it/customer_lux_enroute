@@ -4,7 +4,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 
 | Component | Use for |
 |---|---|
-| `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, one fixed height `AppSizes.buttonHeight` (52 dp, no override), label 14/500 (`AppTextStyles.button`), 20 dp icon, loading, disabled |
+| `AppButton` (`.primary` / `.destructive` / `.secondary`) | All buttons: pill, one height `AppSizes.buttonHeight` (52 dp, no override; grows only for larger text), label 14/500 (`AppTextStyles.button`), 20 dp icon, loading, disabled |
 | `AppCircleButton` (`.close` / `.back`) | Round icon buttons (44 dp, gradient + neumorphic shadow): dialog ✕, back; `semanticLabel` doubles as the tooltip |
 | `AppLoadingIndicator` (`.page`) | Every spinner: `small` / `medium` / `large` / `extraLarge` (overlay ring); optional `trackColor` |
 | `MeasureSize` | Reading a child's laid-out size (`onChange`), e.g. to cap a `DraggableScrollableSheet` at its content height |
@@ -67,6 +67,6 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `SliverEmptyFill` | Puts an `AppEmptyState` in a `CustomScrollView`, centred in the space left |
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
 | `UniversalImage`, `CommonDivider` | Images from any source; divider |
-| `AppWebViewScreen` | In-app web page: `context.push(AppWebViewScreen.routeName, extra: WebPageArgs.staticPage(StaticPage.x, l10n))` (or any `WebPageArgs(title, url)`). Loader, error + retry, back steps through page history, non-web links open outside |
+| `AppWebViewScreen` | In-app web page: `context.push(AppWebViewScreen.routeName, extra: WebPageArgs(title, url, isPdf))`. Backend static pages: `context.push(StaticPageScreen.routeName, extra: StaticPage.x)` (`features/static_pages`). Loader, error + retry, back steps through page history, non-web links open outside |
 | `PageNotFoundScreen` | Shown by the router for an unknown location (`errorBuilder`): message + "Go Back", or "Back to Home" ("Back to Welcome" when signed out) when there is no previous screen. Never opened directly |
 | `ImageViewerScreen` | Full-screen photo, pinch zoom, ✕: `context.push(ImageViewerScreen.routeName, extra: ImageViewerArgs(path: url))`; keeps `UniversalImage`'s disk cache |

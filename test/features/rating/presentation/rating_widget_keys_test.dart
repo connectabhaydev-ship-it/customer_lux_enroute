@@ -6,6 +6,7 @@ import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/localization/l10n/app_localizations.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/booking_driver.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_entity.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_rating.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
@@ -19,7 +20,6 @@ import 'package:customer_lux_enroute/features/rating/domain/use_cases/rating_use
 import 'package:customer_lux_enroute/features/rating/presentation/bloc/rate_driver_cubit.dart';
 import 'package:customer_lux_enroute/features/rating/presentation/bloc/rating_questions_cubit.dart';
 import 'package:customer_lux_enroute/features/rating/presentation/screens/rate_driver_screen.dart';
-import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_driver.dart';
 import 'package:customer_lux_enroute/features/trip_history/domain/entities/trip_entity.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:dartz/dartz.dart';
@@ -90,7 +90,11 @@ void main() {
     scheduledAt: DateTime(2026, 10, 13, 9),
     status: TripStatus.completed,
     createdAt: DateTime(2026, 10, 13, 9),
-    driver: const TripDriver(id: 'd1', fullName: 'Cameron W', avgRating: 4.5),
+    driver: const BookingDriver(
+      id: 'd1',
+      fullName: 'Cameron W',
+      avgRating: 4.5,
+    ),
   );
 
   /// Rate Driver pushed over a stand-in screen (Trip Details / Active Ride).
