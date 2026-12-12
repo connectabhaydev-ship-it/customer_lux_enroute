@@ -45,7 +45,6 @@ env/.env.<flavor>
 | `GOOGLE_IOS_CLIENT_ID` | `EnvironmentConfig.googleIosClientId` → `NativeSocialAuthService`. Empty = Google off on iOS | — | `NATIVE_KEYS` → `GIDClientID` in Info.plist |
 | `GOOGLE_IOS_REVERSED_CLIENT_ID` | — | — | `NATIVE_KEYS` → `CFBundleURLSchemes` in Info.plist (Google callback) |
 | `APPLE_SERVICE_ID` / `APPLE_REDIRECT_URI` | `EnvironmentConfig.appleServiceId` / `appleRedirectUri` → Apple sign-in web flow on Android. Empty = Apple off on Android (iOS needs neither) | `SignInWithAppleCallback` activity in the manifest | — |
-| `DEBUG_EMAIL`, `DEBUG_PASSWORD` | `EnvironmentConfig.debugEmail` / `debugPassword`: test login prefilled on Login; debug builds only, empty in production | — | — |
 
 ## Android
 
