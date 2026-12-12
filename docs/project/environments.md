@@ -6,13 +6,13 @@
 |---|---|---|---|---|
 | development | `com.luxenroute.customer.dev` | `Lux Enroute Dev` | `lib/main_development.dart` | `env/.env.development` |
 | staging | `com.luxenroute.customer.staging` | `Lux Enroute Stg` | `lib/main_staging.dart` | `env/.env.staging` |
-| production | `com.luxenroute.customer` | `Lux Enroute` | `lib/main_production.dart` | `env/.env.production` |
+| production | Android `com.luxenroute.customer` · iOS `com.cluxapp.ios` | `Lux Enroute` | `lib/main_production.dart` | `env/.env.production` |
 
 Development and staging show a corner **banner** (`DEV` / `STAGING`, yellow, bottom-right; `AppEnvironment.bannerLabel`, `lib/app/flavor_banner.dart`). Production shows none, and Flutter's DEBUG banner is disabled.
 
 Run and build with `tool/run.sh` / `tool/build_flavor.sh` (they check the env file and regenerate env classes first). See README §4–5.
 
-All IDs start with the `com.luxenroute.customer` prefix. The driver app uses `com.luxenroute.driver` with the same suffixes. All three flavors can be installed side by side.
+All IDs start with the `com.luxenroute.customer` prefix, except the production iOS bundle ID `com.cluxapp.ios` (the existing App Store app: Apple ID `6454791295`, SKU `LuxEnroute`). The driver app uses `com.luxenroute.driver` with the same suffixes. All three flavors can be installed side by side.
 
 ## How values flow
 

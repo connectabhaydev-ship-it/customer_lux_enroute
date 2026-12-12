@@ -690,3 +690,7 @@ At the developer's request, missing icons were downloaded instead of waiting for
 
 ## 2026-12-12 — Live-ride pushes open tracking
 Pushes for an accepted, departed, arrived, waiting, started, extended or re-routed ride open `ActiveRideScreen` (`PushNotificationType.isLiveTracking`). Driver assigned or cancelled still opens Trip details.
+
+
+## 2026-12-12 — Production iOS bundle ID `com.cluxapp.ios`
+Production iOS ships as the existing App Store Connect app (Apple ID `6454791295`, SKU `LuxEnroute`), so its bundle ID is `com.cluxapp.ios` (tests: `com.cluxapp.ios.RunnerTests`). Android production and dev/staging IDs are unchanged. Follow-up: production `GoogleService-Info.plist`, Maps/Places key iOS restriction and Apple Sign In must use the new bundle ID.
