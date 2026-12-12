@@ -7,6 +7,11 @@ import '../services/location_service/geo_point.dart';
 abstract final class AppConstants {
   const AppConstants._();
 
+  // Debug login: prefilled on Login in debug, non-production builds only
+  // (gated by `EnvironmentConfig.debugEmail`). Empty strings turn it off.
+  static const String debugEmail = 'test@yopmail.com';
+  static const String debugPassword = 'Test@123';
+
   // Pagination
   static const int defaultPage = 1;
   static const int defaultPageSize = 20;

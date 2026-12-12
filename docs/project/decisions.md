@@ -694,3 +694,6 @@ Pushes for an accepted, departed, arrived, waiting, started, extended or re-rout
 
 ## 2026-12-12 — Production iOS bundle ID `com.cluxapp.ios`
 Production iOS ships as the existing App Store Connect app (Apple ID `6454791295`, SKU `LuxEnroute`), so its bundle ID is `com.cluxapp.ios` (tests: `com.cluxapp.ios.RunnerTests`). Android production and dev/staging IDs are unchanged. Follow-up: production `GoogleService-Info.plist`, Maps/Places key iOS restriction and Apple Sign In must use the new bundle ID.
+
+## 2026-12-12 — Debug login moved out of env
+`DEBUG_EMAIL`/`DEBUG_PASSWORD` removed from env; the test login is `AppConstants.debugEmail`/`debugPassword`, still shown only in debug, non-production builds via `EnvironmentConfig`. Changing it no longer needs build_runner. Driver app: follow-up if it has the same keys.
