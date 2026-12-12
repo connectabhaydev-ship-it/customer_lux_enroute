@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-12 — MQTT socket errors stay inside the realtime service (QA H4)
+`mqtt_client` leaves some socket errors unhandled (a write to a dead socket fails `Socket.done`), so losing the network sent a `SocketException` to the bootstrap zone handler. `MqttRealtimeService` now creates each client in a guarded zone: those errors are logged (`MQTT`, warning) and handled as a lost connection with the usual backoff retry. The updates stream has an `onError`; a test injects a fake client.
+
 ## 2026-12-12 — QA medium fixes (status bar, profile photo, booking wait, sheet buttons)
 `AppScaffold` always declares a status-bar style (`systemUiStyle`, default dark) and map screens declare dark, so a popped dark screen's style no longer sticks. Profile: only the title bar is pinned; the photo band scrolls under it (`ProfileAvatarBand`). Booking shows a blocking "Booking your ride…" overlay. `AppDraggableSheet` reports silent size changes too (controller, after the frame). Driver app: driver-fixes.md #1, #2.
 
