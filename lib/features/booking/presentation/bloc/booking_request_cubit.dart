@@ -87,8 +87,10 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
     await _loadRoute();
   }
 
+  /// Switching mode starts the new tab clean: errors show only after its own
+  /// Continue.
   Future<void> setType(BookingType type) async {
-    emit(state.copyWith(type: type));
+    emit(state.copyWith(type: type, showErrors: false));
     await _loadRoute();
   }
 

@@ -20,6 +20,9 @@ abstract final class AppStrings {
   /// Masked card number before the last four digits.
   static const String maskedCardPrefix = 'xxxx-xxxx-xxxx-';
 
+  /// Card lists: "•••• 4242", kept on one line (non-breaking space).
+  static const String maskedCardShortPrefix = '••••\u00A0';
+
   /// Between digit groups in a card number or expiry (`1234-5678`, `12-2030`).
   static const String groupSeparator = '-';
 

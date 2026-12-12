@@ -98,15 +98,21 @@ class AppCalendar extends StatelessWidget {
         Row(
           children: [
             for (var i = 0; i < _daysPerWeek; i++)
+              // One line, scaled down to fit a narrow column ("Mon" never
+              // wraps to "Mo / n" on small screens or with large text).
               Expanded(
-                child: Text(
-                  DateTimeUtils.format(
-                    DateTime(_monday.year, _monday.month, _monday.day + i),
-                    'EEE',
-                  ),
-                  textAlign: TextAlign.center,
-                  style: context.text.bodyMedium?.copyWith(
-                    color: context.colors.onSurfaceVariant,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    DateTimeUtils.format(
+                      DateTime(_monday.year, _monday.month, _monday.day + i),
+                      'EEE',
+                    ),
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    style: context.text.bodyMedium?.copyWith(
+                      color: context.colors.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ),

@@ -23,6 +23,7 @@ class AppDraggableSheet extends StatefulWidget {
     this.minSize = AppSizes.draggableSheetMin,
     this.initialSize = AppSizes.draggableSheetInitial,
     this.maxSize = AppSizes.draggableSheetMax,
+    this.openToContent = false,
     super.key = CommonWidgetKeys.draggableSheet,
   });
 
@@ -31,6 +32,11 @@ class AppDraggableSheet extends StatefulWidget {
   final double minSize;
   final double initialSize;
   final double maxSize;
+
+  /// Opens (and rests) tall enough to show all of [child], up to [maxSize],
+  /// instead of at [initialSize]: a form whose submit button must be in view
+  /// on small screens and with large text.
+  final bool openToContent;
 
   @override
   State<AppDraggableSheet> createState() => _AppDraggableSheetState();
@@ -104,7 +110,9 @@ class _AppDraggableSheetState extends State<AppDraggableSheet> {
                   widget.minSize,
                   widget.maxSize,
                 );
-          final initialSize = math.min(widget.initialSize, maxSize);
+          final initialSize = widget.openToContent && contentHeight != null
+              ? maxSize
+              : math.min(widget.initialSize, maxSize);
           // The sheet caps itself without a notification; report the cap
           // after this frame (listeners may rebuild).
           final capped = math.min(_extent ?? initialSize, maxSize);

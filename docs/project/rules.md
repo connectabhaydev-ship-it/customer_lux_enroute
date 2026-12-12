@@ -242,6 +242,15 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - **Show API values only, nothing static.** Content a screen displays (names, descriptions, features, perks, policies, prices, limits) comes from the API. If a design shows content the API doesn't send, don't hard-code it (not even as an ARB string): leave a `// TODO(<feature>): …` and list it as open in the reply. ARB strings only label or format API values (e.g. "Max {count}").
 - **Parse every response field, used or not.** Models read every field the response sends into the entity (typed: numbers, bools, `DateTime` for epochs/ISO dates with `0`/`""` → null, enums where the API doc lists the values, else the raw string). Skip only exact duplicates (GeoJSON `…LocationPoint`) and Mongo's `__v`. Group large responses into sub-entities. Cached forms (`toJson`) write every field back. Use the `JsonUtils` readers.
 
+## Small screens and large text
+- Bottom inset: scrolling content ends with the system inset as padding (it scrolls behind the gesture bar); never a `SafeArea` band that leaves empty white space.
+- Never split a word: names use `WordFitText`; one-line labels in fixed-height controls scale down (`FittedBox(fit: BoxFit.scaleDown)`), never ellipsis-cut or clip.
+- Below `AppBreakpoints.narrow`, stack side-by-side fields and collapse dense rows instead of squeezing them. Large screens keep the designed layout.
+- Money is shown only through `CurrencyUtils.format` (`AppConstants.currencyDecimals` places); dates only through `DateTimeUtils.format`.
+
+## Dialogs
+- Every simple title + message dialog shows an icon badge (`icon:` on `AppDialog` / `dialogService.confirm`), like the app's other dialogs. Use an existing asset, or generate a matching one if none fits. The icon must read clearly on its badge: a bold or filled glyph, never a thin one, and a neutral badge when a gold glyph would be lost on the yellow one.
+
 ## Git
 - Branches: `feature/YYYY-MM-DD-<name>`, `fix/YYYY-MM-DD-<name>`, branched from `main`.
 

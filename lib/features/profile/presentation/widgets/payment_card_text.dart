@@ -14,6 +14,6 @@ extension PaymentCardTextX on PaymentMethodEntity {
               '${funding.label(l10n)}';
   }
 
-  /// "xxxx-xxxx-xxxx-4242".
-  String get maskedLabel => '${AppStrings.maskedCardPrefix}$last4';
+  /// "•••• 4242": only the last four digits, so the row never wraps.
+  String get maskedLabel => '${AppStrings.maskedCardShortPrefix}$last4';
 }

@@ -116,11 +116,17 @@ class _Tab extends StatelessWidget {
             color: color,
           ),
           AppSpacing.vGapXs,
-          Text(
-            item.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: context.text.labelLarge?.copyWith(color: color),
+          // Scales down rather than crowding the edges on narrow screens or
+          // with large text.
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                item.label,
+                maxLines: 1,
+                style: context.text.labelLarge?.copyWith(color: color),
+              ),
+            ),
           ),
         ],
       ),

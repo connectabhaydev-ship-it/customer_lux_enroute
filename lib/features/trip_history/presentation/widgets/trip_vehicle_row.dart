@@ -44,7 +44,7 @@ class TripVehicleRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  WordFitText(
                     trip.vehicleType,
                     style: text.headlineSmall,
                     maxLines: 2,

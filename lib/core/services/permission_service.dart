@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../../generated/assets.gen.dart';
 import '../localization/app_l10n.dart';
 import '../widgets/dialogs/app_dialog.dart';
+import '../widgets/universal_image.dart';
 import 'dialog_service/dialog_service.dart';
 
 /// Runtime permissions. When one isn't granted, offers to open the app
@@ -40,6 +42,7 @@ class PermissionService {
   Future<bool> showOpenSettingsDialog({String? title, String? message}) async {
     final l10n = appL10n;
     final openSettings = await _dialogService.confirm(
+      icon: UniversalImage(path: Assets.svgs.warning.path),
       title: title ?? l10n.kPermissionRequired,
       message: message ?? l10n.kPermissionRequiredDescription,
       confirmLabel: l10n.kOpenSettings,

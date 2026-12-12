@@ -156,10 +156,13 @@ class _RouteSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final draft = args.draft;
+    // Narrow screens: one line per address, so more vehicles fit.
+    final narrow = MediaQuery.sizeOf(context).width < AppBreakpoints.narrow;
     return RouteCard(
       key: BookingWidgetKeys.chooseVehicleRouteSummary,
       pickup: draft.pickup.label,
       dropOff: draft.type.isHourly ? null : draft.dropOff?.label,
+      addressMaxLines: narrow ? 1 : null,
     );
   }
 }
@@ -221,46 +224,55 @@ class _VehicleCard extends StatelessWidget {
             ),
             Padding(
               padding: AppSpacing.card,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    option.name,
-                    style: text.headlineSmall?.copyWith(color: onCard),
-                  ),
-                  Text(
-                    option.tagline,
-                    style: text.bodySmall?.copyWith(color: colors.tertiary),
-                  ),
-                  AppSpacing.vGapSm,
-                  // Counts up to the fare. While it's being estimated the
-                  // amount stays empty and a typed "Estimating fare…" takes
-                  // the "(Estimated Fare)" line.
-                  AppAnimatedSwitcher(
-                    child: fare != null
-                        ? CountUpText(
-                            fare,
-                            format: (value) => CurrencyUtils.format(
-                              value,
-                              currencyCode: option.currencyCode,
-                            ),
-                            style: fareStyle,
-                          )
-                        : estimating
-                        ? const SizedBox.shrink()
-                        : Text(AppStrings.emptyValue, style: fareStyle),
-                  ),
-                  AppAnimatedSwitcher(
-                    child: fare == null && estimating
-                        ? TypewriterText(
-                            context.l10n.kEstimatingFare,
-                            style: noteStyle,
-                          )
-                        : isEstimate
-                        ? Text(context.l10n.kEstimatedFare, style: noteStyle)
-                        : const SizedBox.shrink(),
-                  ),
-                ],
+              // Narrow screens: the text keeps to the start, clear of the
+              // whole car image, which is never clipped.
+              child: FractionallySizedBox(
+                alignment: AlignmentDirectional.centerStart,
+                widthFactor:
+                    MediaQuery.sizeOf(context).width < AppBreakpoints.narrow
+                    ? 1 - AppSizes.vehicleCardImageWidthFactor
+                    : 1,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    WordFitText(
+                      option.name,
+                      style: text.headlineSmall?.copyWith(color: onCard),
+                    ),
+                    Text(
+                      option.tagline,
+                      style: text.bodySmall?.copyWith(color: colors.tertiary),
+                    ),
+                    AppSpacing.vGapSm,
+                    // Counts up to the fare. While it's being estimated the
+                    // amount stays empty and a typed "Estimating fare…" takes
+                    // the "(Estimated Fare)" line.
+                    AppAnimatedSwitcher(
+                      child: fare != null
+                          ? CountUpText(
+                              fare,
+                              format: (value) => CurrencyUtils.format(
+                                value,
+                                currencyCode: option.currencyCode,
+                              ),
+                              style: fareStyle,
+                            )
+                          : estimating
+                          ? const SizedBox.shrink()
+                          : Text(AppStrings.emptyValue, style: fareStyle),
+                    ),
+                    AppAnimatedSwitcher(
+                      child: fare == null && estimating
+                          ? TypewriterText(
+                              context.l10n.kEstimatingFare,
+                              style: noteStyle,
+                            )
+                          : isEstimate
+                          ? Text(context.l10n.kEstimatedFare, style: noteStyle)
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
               ),
             ),
             // ⓘ in the top-end corner, clear of the car (bottom-end) and

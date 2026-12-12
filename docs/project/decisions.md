@@ -700,3 +700,12 @@ Production iOS ships as the existing App Store Connect app (Apple ID `6454791295
 
 ## 2026-12-12 — Debug login moved out of env
 `DEBUG_EMAIL`/`DEBUG_PASSWORD` removed from env; the test login is `AppConstants.debugEmail`/`debugPassword`, still shown only in debug, non-production builds via `EnvironmentConfig`. Changing it no longer needs build_runner. Driver app: follow-up if it has the same keys.
+
+## 2026-12-12 — Device QA pass 2 (both apps, applied in each)
+- Money: `CurrencyUtils.format` always shows `AppConstants.currencyDecimals` (2) places, rounded half up with `CurrencyUtils.round`, so one value reads the same everywhere ($628.27, not $628.26 in one place).
+- Dates: `DateTimeUtils.format` returns non-breaking spaces, so a date or time never wraps mid-way; lines break only at separators.
+- Narrow screens / large text: `WordFitText` shrinks a word that can't fit instead of splitting it (re-measures, as Android text scaling is nonlinear); segment, chip and nav labels scale down (`FittedBox`); tile titles allow 2 lines; `AppBreakpoints.narrow` (360) stacks or collapses dense layouts.
+- Dialogs: every simple title + message dialog has an icon badge from existing assets (permission, complete trip).
+- Driver: permission explanations before the system prompts (`PermissionService.explain`; location inside `DeviceLocationService`, so it shows whoever asks first); sign-up marks the photo and terms inline in one pass; earnings weeks are a vertical list.
+- Customer: past trips reuse the cached route (no request); the booking sheet opens to fit its form (`AppDraggableSheet.openToContent`); the plate stays on finished rides.
+- Open (backend): the "You will be charged" capital Y is the server's cancellation text (L6); older bookings keep their saved "Sector 70, Sector 70" address.

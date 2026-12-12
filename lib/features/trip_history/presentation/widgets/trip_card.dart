@@ -35,40 +35,39 @@ class TripCard extends StatelessWidget {
             AppSpacing.vGapSmd,
             TripRouteBox(trip: trip, onCard: true),
             AppSpacing.vGapSmd,
-            Row(
+            Wrap(
               // Both sides size to their content; the link sits on the
-              // trailing edge, level with the card's content.
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              // trailing edge, level with the card's content. When both
+              // don't fit (narrow screen, large text) the link moves under
+              // the date instead of squeezing it.
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.end,
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
               children: [
-                Flexible(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        tripDateTime(context, trip),
-                        style: text.labelMedium?.copyWith(
-                          color: colors.outline,
-                        ),
-                      ),
-                      AppSpacing.vGapXxs,
-                      TripStatusLabel(status: trip.status),
-                    ],
-                  ),
-                ),
-                AppSpacing.hGapSm,
-                Flexible(
-                  child: AppTextLink(
-                    key: TripHistoryWidgetKeys.viewDetailsLink(trip.id),
-                    text: context.l10n.kViewTripDetails,
-                    onTap: onViewDetails,
-                    style: text.labelMedium,
-                    // Chevron sits directly beside the text; the row centres
-                    // it on the label's line (no padded icon frame).
-                    trailing: UniversalImage(
-                      path: Assets.svgs.arrowRight.path,
-                      height: AppSizes.chevronGlyph,
-                      color: colors.tertiary,
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tripDateTime(context, trip),
+                      style: text.labelMedium?.copyWith(color: colors.outline),
                     ),
+                    AppSpacing.vGapXxs,
+                    TripStatusLabel(status: trip.status),
+                  ],
+                ),
+                AppTextLink(
+                  key: TripHistoryWidgetKeys.viewDetailsLink(trip.id),
+                  text: context.l10n.kViewTripDetails,
+                  onTap: onViewDetails,
+                  style: text.labelMedium,
+                  // Chevron sits directly beside the text; the row centres
+                  // it on the label's line (no padded icon frame).
+                  trailing: UniversalImage(
+                    path: Assets.svgs.arrowRight.path,
+                    height: AppSizes.chevronGlyph,
+                    color: colors.tertiary,
                   ),
                 ),
               ],

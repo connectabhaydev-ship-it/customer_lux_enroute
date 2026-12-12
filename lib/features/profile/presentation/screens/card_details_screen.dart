@@ -156,7 +156,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
           ? ProfileWidgetKeys.cardDetailsPage
           : ProfileWidgetKeys.editCardPage,
       appBar: AppAppBar(
-        title: l10n.kPayment,
+        title: _adding ? l10n.kAddCard : l10n.kPayment,
         actions: [
           if (_readOnly)
             AppTextLink(
@@ -174,7 +174,7 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
                 key: _adding
                     ? ProfileWidgetKeys.addCardSubmitButton
                     : ProfileWidgetKeys.editCardSaveButton,
-                label: _adding ? l10n.kAddAccount : l10n.kSaveChanges,
+                label: _adding ? l10n.kAddCard : l10n.kSaveChanges,
                 isLoading: state.apiStatus.isLoading,
                 onPressed: () => _submit(context),
               ),
@@ -225,67 +225,75 @@ class _CardDetailsScreenState extends State<CardDetailsScreen> {
               enabled: editable,
             ),
             AppSpacing.vGapMd,
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: _expiryFlex,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      FieldTitle(l10n.kExpiryDate),
-                      CustomFormField(
-                        key: ProfileWidgetKeys.cardDetailsExpiryField,
-                        controller: _expiry,
-                        focusNode: _expiryFocus,
-                        nextFocusNode: _cvvFocus,
-                        hintText: l10n.kExpiryDateHint,
-                        keyboardType: TextInputType.number,
-                        autofillHints: const [
-                          AutofillHints.creditCardExpirationDate,
-                        ],
-                        inputFormatters: const [_expiryFormatter],
-                        validator: AppValidators.cardExpiry,
-                        enabled: editable,
-                      ),
-                    ],
-                  ),
-                ),
-                AppSpacing.hGapSm,
-                Expanded(
-                  flex: _cvvFlex,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      FieldTitle(l10n.kCvv),
-                      CustomFormField(
-                        key: ProfileWidgetKeys.cardDetailsCvvField,
-                        controller: _cvv,
-                        focusNode: _cvvFocus,
-                        hintText: l10n.kCvvHint,
-                        keyboardType: TextInputType.number,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: const [
-                          AutofillHints.creditCardSecurityCode,
-                        ],
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(
-                            AppConstants.cvvMaxLength,
-                          ),
-                        ],
-                        obscureText: true,
-                        validator: (value) => AppValidators.cvv(
-                          value,
-                          cardNumber: _adding ? _number.text : null,
+            // Side by side; stacked below [AppBreakpoints.narrow] so the
+            // fields and their errors keep a readable width.
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final expiry = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FieldTitle(l10n.kExpiryDate),
+                    CustomFormField(
+                      key: ProfileWidgetKeys.cardDetailsExpiryField,
+                      controller: _expiry,
+                      focusNode: _expiryFocus,
+                      nextFocusNode: _cvvFocus,
+                      hintText: l10n.kExpiryDateHint,
+                      keyboardType: TextInputType.number,
+                      autofillHints: const [
+                        AutofillHints.creditCardExpirationDate,
+                      ],
+                      inputFormatters: const [_expiryFormatter],
+                      validator: AppValidators.cardExpiry,
+                      enabled: editable,
+                    ),
+                  ],
+                );
+                final cvv = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    FieldTitle(l10n.kCvv),
+                    CustomFormField(
+                      key: ProfileWidgetKeys.cardDetailsCvvField,
+                      controller: _cvv,
+                      focusNode: _cvvFocus,
+                      hintText: l10n.kCvvHint,
+                      keyboardType: TextInputType.number,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const [
+                        AutofillHints.creditCardSecurityCode,
+                      ],
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(
+                          AppConstants.cvvMaxLength,
                         ),
-                        enabled: editable,
-                        onFieldSubmitted: (_) => _submit(context),
+                      ],
+                      obscureText: true,
+                      validator: (value) => AppValidators.cvv(
+                        value,
+                        cardNumber: _adding ? _number.text : null,
                       ),
-                    ],
-                  ),
-                ),
-              ],
+                      enabled: editable,
+                      onFieldSubmitted: (_) => _submit(context),
+                    ),
+                  ],
+                );
+                if (constraints.maxWidth < AppBreakpoints.narrow) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [expiry, AppSpacing.vGapMd, cvv],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: _expiryFlex, child: expiry),
+                    AppSpacing.hGapSm,
+                    Expanded(flex: _cvvFlex, child: cvv),
+                  ],
+                );
+              },
             ),
             AppSpacing.vGapLg,
           ],

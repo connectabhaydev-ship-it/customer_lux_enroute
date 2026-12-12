@@ -79,11 +79,11 @@
   "kEmailAddress": "Email address",
   "kEnterYourEmail": "Enter your email address",
   "kPassword": "Password",
-  "kEnterYourPassword": "Enter your password",
+  "kEnterYourPassword": "Password",
   "kShowPassword": "Show password",
   "kHidePassword": "Hide password",
   "kConfirmPassword": "Confirm password",
-  "kEnterConfirmPassword": "Re-enter your password",
+  "kEnterConfirmPassword": "Confirm password",
   "kVerificationCode": "Verification code",
   "kPhoneNumber": "Phone number",
   "kEnterYourPhone": "Enter your phone number",
@@ -199,7 +199,7 @@
   "kSupportFarePaymentHint": "Include the booking reference with your support request.",
   "kBackToTripDetails": "Back to trip details",
   "kMoreOptions": "More options",
-  "kTripDurationDistance": "{minutes} min - {distance} km",
+  "kTripDurationDistance": "{minutes}\u00A0min - {distance}\u00A0km",
   "@kTripDurationDistance": {
     "placeholders": {
       "minutes": {
@@ -284,11 +284,12 @@
   "kGreetingWithName": "{greeting}, {name}",
   "kNotifications": "Notifications",
   "kWhereTo": "Where to?",
+  "kBookByTheHour": "Book by the hour",
   "kEnterDropOffLocation": "Enter Drop-off Location",
   "kDropOffHintAirport": "Heading to the airport?",
   "kDropOffHintHotel": "Back to your hotel?",
-  "kDropOffHintMeeting": "Off to a business meeting?",
-  "kDropOffHintDinner": "Dinner reservation tonight?",
+  "kDropOffHintMeeting": "Off to a meeting?",
+  "kDropOffHintDinner": "Dinner tonight?",
   "kPickupDropOff": "Pickup / Drop-off",
   "kOptionForHourly": "Option for Hourly",
   "kEnterPickupLocation": "Enter Pickup Location",
@@ -454,7 +455,7 @@
   "@kPickupTimeRequired": {
     "description": "Where to?: pickup time missing."
   },
-  "kTerminalRequired": "Terminal details are required",
+  "kTerminalRequired": "Terminal number is required",
   "@kTerminalRequired": {
     "description": "Where to?: airport pickup without terminal."
   },

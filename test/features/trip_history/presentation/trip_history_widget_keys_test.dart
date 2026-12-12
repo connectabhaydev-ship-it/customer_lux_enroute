@@ -134,8 +134,8 @@ void main() {
       find.byKey(TripHistoryWidgetKeys.viewDetailsLink('u2')),
       findsOneWidget,
     );
-    expect(find.text(r'$80'), findsNWidgets(2));
-    expect(find.text('Tue, 13 Oct · 9:00 AM'), findsNWidgets(2));
+    expect(find.text(r'$80.00'), findsNWidgets(2));
+    expect(find.text('Tue,\u00A013\u00A0Oct · 9:00\u00A0AM'), findsNWidgets(2));
 
     await tapPast(tester);
     expect(find.byKey(TripHistoryWidgetKeys.pastList), findsOneWidget);
@@ -294,7 +294,7 @@ void main() {
         find.byKey(TripHistoryWidgetKeys.detailsPendingBanner),
         findsNothing,
       );
-      expect(find.text('Tue, 13 Oct · 9:00 AM'), findsOneWidget);
+      expect(find.text('Tue,\u00A013\u00A0Oct · 9:00\u00A0AM'), findsOneWidget);
       // The more menu is hidden for now.
       expect(find.byKey(TripHistoryWidgetKeys.detailsMoreButton), findsNothing);
     });
@@ -528,10 +528,13 @@ void main() {
         );
       }
       // The tip shows its amount with the failed charge under the label.
-      expect(find.text(r'$15', skipOffstage: false), findsOneWidget);
+      expect(find.text(r'$15.00', skipOffstage: false), findsOneWidget);
       expect(find.text('Failed', skipOffstage: false), findsOneWidget);
-      // No plate or contact once the ride is over.
-      expect(find.textContaining('8ABC123', skipOffstage: false), findsNothing);
+      // The plate stays once the ride is over; contact goes.
+      expect(
+        find.textContaining('8ABC123', skipOffstage: false),
+        findsOneWidget,
+      );
       expect(find.byKey(TripHistoryWidgetKeys.activeCallButton), findsNothing);
       expect(find.byKey(TripHistoryWidgetKeys.activeChatButton), findsNothing);
     });
@@ -602,7 +605,7 @@ void main() {
     await tester.pumpWidget(authApp(TripReceiptScreen(trip: tipped)));
     await tester.pumpAndSettle();
     expect(find.byKey(TripHistoryWidgetKeys.receiptTipText), findsOneWidget);
-    for (final amount in [r'$180', r'$15', r'$195']) {
+    for (final amount in [r'$180.00', r'$15.00', r'$195.00']) {
       expect(find.text(amount), findsOneWidget, reason: amount);
     }
   });
@@ -694,40 +697,47 @@ void main() {
     expect(find.byKey(TripHistoryWidgetKeys.activeDriverHeader), findsNothing);
   });
 
-  testWidgets('a finished ride hides contact, plate and driver position', (
-    tester,
-  ) async {
-    for (final status in [TripStatus.completed, TripStatus.cancelled]) {
-      final over = TripEntity(
-        id: 't1',
-        vehicleType: 'Sedan',
-        durationMinutes: 12,
-        distanceKm: 4.6,
-        fare: 80,
-        currencyCode: 'USD',
-        pickupAddress: 'Pickup address',
-        dropOffAddress: 'Drop-off address',
-        scheduledAt: DateTime(2026, 10, 13, 9),
-        status: status,
-        driver: const BookingDriver(
-          id: 'd1',
-          fullName: 'Jane Driver',
-          mobile: '+15551234567',
-          vehiclePlateNumber: 'AB12 CDE',
-          vehicleMakerType: 'Mercedes S-Class',
-          currentLocation: GeoPoint(30.71, 76.72),
-        ),
-      );
-      await tester.pumpWidget(authApp(_activeRide(over)));
-      await tester.pumpAndSettle();
-      expect(find.byKey(TripHistoryWidgetKeys.activeChatButton), findsNothing);
-      expect(find.byKey(TripHistoryWidgetKeys.activeCallButton), findsNothing);
-      expect(find.text('Jane Driver'), findsOneWidget);
-      expect(find.text('Mercedes S-Class'), findsOneWidget);
-      expect(find.textContaining('AB12 CDE'), findsNothing);
-      expect(driverPosition(null, over), isNull);
-    }
-  });
+  testWidgets(
+    'a finished ride hides contact and driver position, keeps the plate',
+    (tester) async {
+      for (final status in [TripStatus.completed, TripStatus.cancelled]) {
+        final over = TripEntity(
+          id: 't1',
+          vehicleType: 'Sedan',
+          durationMinutes: 12,
+          distanceKm: 4.6,
+          fare: 80,
+          currencyCode: 'USD',
+          pickupAddress: 'Pickup address',
+          dropOffAddress: 'Drop-off address',
+          scheduledAt: DateTime(2026, 10, 13, 9),
+          status: status,
+          driver: const BookingDriver(
+            id: 'd1',
+            fullName: 'Jane Driver',
+            mobile: '+15551234567',
+            vehiclePlateNumber: 'AB12 CDE',
+            vehicleMakerType: 'Mercedes S-Class',
+            currentLocation: GeoPoint(30.71, 76.72),
+          ),
+        );
+        await tester.pumpWidget(authApp(_activeRide(over)));
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(TripHistoryWidgetKeys.activeChatButton),
+          findsNothing,
+        );
+        expect(
+          find.byKey(TripHistoryWidgetKeys.activeCallButton),
+          findsNothing,
+        );
+        expect(find.text('Jane Driver'), findsOneWidget);
+        // The plate stays, so the rider can still identify the car.
+        expect(find.text('Mercedes S-Class · AB12 CDE'), findsOneWidget);
+        expect(driverPosition(null, over), isNull);
+      }
+    },
+  );
 
   testWidgets('active ride offers Rate your driver once completed', (
     tester,
@@ -841,7 +851,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      find.text('A cancellation fee of \$15 was charged.'),
+      find.text('A cancellation fee of \$15.00 was charged.'),
       findsOneWidget,
     );
     expect(find.text('No cancellation charge'), findsNothing);

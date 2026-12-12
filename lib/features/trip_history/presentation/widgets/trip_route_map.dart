@@ -13,8 +13,9 @@ import '../bloc/trip_route_state.dart';
 /// Rounded route map at the top of trip details / cancel screens: the same
 /// pins as the booking map (pickup ring and drop-off dot with the route, or
 /// the location pin when only one end is known), each with a small label chip.
-/// Past trips (completed / cancelled) draw a straight line between the pins
-/// instead of fetching the driving route.
+/// Past trips (completed / cancelled) never fetch: they reuse the driving
+/// route cached for the trip when there is one, else a straight line between
+/// the pins.
 class TripRouteMap extends StatelessWidget {
   const TripRouteMap({required this.trip, super.key});
 
@@ -28,11 +29,25 @@ class TripRouteMap extends StatelessWidget {
       child: ClipRRect(
         borderRadius: AppRadius.tripCard,
         child: !trip.status.isUpcoming
-            ? AppMap(
-                markers: tripMarkers(context, trip),
-                route: pickup != null && dropOff != null
-                    ? [pickup, dropOff]
-                    : const [],
+            ? BlocProvider(
+                // Restores the cached route only: no `load`, so no request.
+                create: (_) => getIt<TripRouteCubit>(param1: trip.id),
+                child:
+                    BlocSelector<
+                      TripRouteCubit,
+                      TripRouteState,
+                      List<GeoPoint>
+                    >(
+                      selector: (state) => state.fullRoute,
+                      builder: (context, cached) => AppMap(
+                        markers: tripMarkers(context, trip),
+                        route: cached.isNotEmpty
+                            ? cached
+                            : pickup != null && dropOff != null
+                            ? [pickup, dropOff]
+                            : const [],
+                      ),
+                    ),
               )
             : BlocProvider(
                 create: (_) =>

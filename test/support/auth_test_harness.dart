@@ -252,6 +252,7 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
   final useCase = AuthUseCase(repo);
   getIt
     ..registerSingleton<BaseAlertService>(SilentAlertService())
+    ..registerSingleton<AuthUseCase>(useCase)
     ..registerFactory(() => LoginBloc(authUseCase: useCase))
     ..registerFactory(() => SignUpBloc(authUseCase: useCase))
     ..registerFactory(() => VerifyOtpBloc(authUseCase: useCase))

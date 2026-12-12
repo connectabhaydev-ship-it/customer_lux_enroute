@@ -46,6 +46,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppCalendar` (`core/widgets/calendar`) | Inline month calendar from the design: ‹ month › header, Mon-first weekday names, other-month days gray, selected day black square; `firstDate` / `lastDate`; state held by the screen's bloc |
 | `showDatePicker` | Dialog date picker, themed by `CustomDatePickerTheme`. No package. |
 | `EntranceAnimation`, `AppAnimatedSwitcher` (`core/motion`) | Entrance and state-change animations |
+| `AppDraggableSheet(openToContent: true)` | Map sheet that opens tall enough for its whole form (submit in view on small screens) |
 | `SkeletonSwitcher` (`core/motion`) | Skeleton → content without a flash, when the skeleton is a separate widget (lists); otherwise `.skeletonize(loading: …)` |
 | `TypewriterText` (`core/motion`) | Text typed in once, character by character, no layout jump (Home greeting) |
 | `CountUpText` (`core/motion`) | Number counts up to its value, then animates between values (Choose Vehicle fares) |
@@ -67,6 +68,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `SliverEmptyFill` | Puts an `AppEmptyState` in a `CustomScrollView`, centred in the space left |
 | `AppDividerText` | "OR" / "or continue with" separators (with or without lines) |
 | `UniversalImage`, `CommonDivider` | Images from any source; divider |
+| `WordFitText` | Text that wraps between words but shrinks a word too wide for its space (vehicle names) instead of splitting it |
 | `AppWebViewScreen` | In-app web page: `context.push(AppWebViewScreen.routeName, extra: WebPageArgs(title, url, isPdf))`. Backend static pages: `context.push(StaticPageScreen.routeName, extra: StaticPage.x)` (`features/static_pages`). Loader, error + retry, back steps through page history, non-web links open outside |
 | `PageNotFoundScreen` | Shown by the router for an unknown location (`errorBuilder`): message + "Go Back", or "Back to Home" ("Back to Welcome" when signed out) when there is no previous screen. Never opened directly |
 | `ImageViewerScreen` | Full-screen photo, pinch zoom, ✕: `context.push(ImageViewerScreen.routeName, extra: ImageViewerArgs(path: url))`; keeps `UniversalImage`'s disk cache |

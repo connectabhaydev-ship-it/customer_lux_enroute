@@ -120,7 +120,7 @@ void main() {
           controller: confirm,
         ),
       );
-      expect(find.text('Re-enter your password'), findsOneWidget);
+      expect(find.text('Confirm password'), findsOneWidget);
 
       final form = tester.state<FormState>(find.byType(Form));
       confirm.text = 'other';

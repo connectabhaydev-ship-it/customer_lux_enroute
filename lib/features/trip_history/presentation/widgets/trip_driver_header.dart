@@ -17,8 +17,8 @@ import '../../../chat/presentation/screens/chat_screen.dart';
 
 /// The driver: photo, name, vehicle and plate, rating (Active Ride, Trip
 /// Details). With [showActions] also the chat and call buttons (Active Ride).
-/// Once the ride is over ([status] not live) the driver can't be contacted
-/// and the plate is hidden: only photo, name, vehicle model and rating stay.
+/// Once the ride is over ([status] not live) the driver can't be contacted;
+/// the vehicle and plate stay, so the rider can still identify the car.
 class TripDriverHeader extends StatelessWidget {
   const TripDriverHeader({
     required this.driver,
@@ -46,7 +46,7 @@ class TripDriverHeader extends StatelessWidget {
     final canContact = showActions && isLive;
     final vehicle = [
       ?driver.vehicleMakerType,
-      if (isLive) ?driver.plate,
+      ?driver.plate,
     ].join(' ${AppStrings.dotSeparator} ');
     return AppPersonHeader(
       name: driver.fullName,

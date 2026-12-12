@@ -98,7 +98,7 @@ void main() {
       for (final error in [
         'Please select the hours',
         'Please select the pickup date & time',
-        'Terminal details are required',
+        'Terminal number is required',
         'Flight number is required',
       ]) {
         expect(find.text(error), findsOneWidget, reason: error);
@@ -375,9 +375,12 @@ void main() {
     expect(find.text('AA100'), findsOneWidget);
     Finder within(Key key, String text) =>
         find.descendant(of: find.byKey(key), matching: find.text(text));
-    expect(within(BookingWidgetKeys.rideSummaryVehicleRow, r'$80'), findsOne);
     expect(
-      within(BookingWidgetKeys.rideSummaryFareRow('baseFare'), r'$20'),
+      within(BookingWidgetKeys.rideSummaryVehicleRow, r'$80.00'),
+      findsOne,
+    );
+    expect(
+      within(BookingWidgetKeys.rideSummaryFareRow('baseFare'), r'$20.00'),
       findsOne,
     );
     expect(
@@ -388,7 +391,7 @@ void main() {
       findsOne,
     );
     expect(
-      within(BookingWidgetKeys.rideSummaryFareSubtotalRow, r'$90'),
+      within(BookingWidgetKeys.rideSummaryFareSubtotalRow, r'$90.00'),
       findsOne,
     );
     expect(
@@ -398,7 +401,10 @@ void main() {
       ),
       findsOne,
     );
-    expect(within(BookingWidgetKeys.rideSummaryFareTotalRow, r'$80'), findsOne);
+    expect(
+      within(BookingWidgetKeys.rideSummaryFareTotalRow, r'$80.00'),
+      findsOne,
+    );
     final cubit = BlocProvider.of<RideSummaryCubit>(
       tester.element(find.byKey(BookingWidgetKeys.rideSummaryNameField)),
     );
@@ -491,7 +497,7 @@ void main() {
       expect(find.byKey(key), findsOneWidget, reason: '$key');
     }
     expect(find.text('Your SUV Ride is booked.'), findsOneWidget);
-    expect(find.text('Tue, 13 Oct · 9:00 AM'), findsOneWidget);
+    expect(find.text('Tue,\u00A013\u00A0Oct · 9:00\u00A0AM'), findsOneWidget);
   });
 
   testWidgets('Cancel Ride on the confirmation opens the Cancel Ride page', (
@@ -579,7 +585,7 @@ void main() {
     ]) {
       expect(find.byKey(key), findsOneWidget, reason: '$key');
     }
-    expect(find.text('July 2026'), findsOneWidget);
+    expect(find.text('July\u00A02026'), findsOneWidget);
     expect(find.text('Mon'), findsOneWidget);
 
     final cubit = BlocProvider.of<PickupDateTimeCubit>(

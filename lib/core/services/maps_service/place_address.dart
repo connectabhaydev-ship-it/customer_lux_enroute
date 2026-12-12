@@ -28,9 +28,15 @@ class PlaceAddress extends Equatable {
   /// Provider id (Google place id, saved place id); null for a map pin.
   final String? placeId;
 
-  /// "203, Phase 8B, Sector 74" — name and address in one line.
-  String get label =>
-      [name, address].where((part) => part.isNotEmpty).join(', ');
+  /// "203, Phase 8B, Sector 74" — name and address in one line. The name is
+  /// left out when the address already starts with it ("Sector 70" +
+  /// "Sector 70, Mohali" → "Sector 70, Mohali").
+  String get label {
+    if (name.isEmpty) return address;
+    if (address.isEmpty) return name;
+    final repeats = address.toLowerCase().startsWith(name.toLowerCase());
+    return repeats ? address : '$name, $address';
+  }
 
   Map<String, dynamic> toJson() => {
     'name': name,

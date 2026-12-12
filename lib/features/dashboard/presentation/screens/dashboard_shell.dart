@@ -6,10 +6,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/services/services.dart';
+import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
+import '../../../auth/domain/use_cases/auth_use_case.dart';
 import '../../../profile/domain/use_cases/card_use_case.dart';
 import '../../../profile/presentation/bloc/profile/profile_cubit.dart';
 import '../../../trip_history/presentation/bloc/trip_history_cubit.dart';
@@ -43,6 +45,13 @@ class _DashboardShellState extends State<DashboardShell> {
     // Ask for the permissions the app needs once the rider reaches the
     // dashboard, after the first frame so the dialogs show over it.
     WidgetsBinding.instance.addPostFrameCallback((_) => _requestPermissions());
+    // The Profile header shows this photo: load it now, so opening the tab
+    // doesn't show a placeholder while it downloads or decodes.
+    unawaited(
+      UiUtils.precacheNetworkImage(
+        getIt<AuthUseCase>().currentUser?.profilePic,
+      ),
+    );
     // TODO(api): sync the icon badge (`BaseAppBadgeService.sync`) from
     // `GET /api/notification/unread-count` here and on resume, once the
     // backend opens it to customers (admin-only in Postman today).

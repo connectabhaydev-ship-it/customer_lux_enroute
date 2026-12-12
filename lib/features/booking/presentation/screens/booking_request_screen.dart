@@ -183,6 +183,8 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
                               ),
                             ),
                             AppDraggableSheet(
+                              // Continue stays in view on small screens.
+                              openToContent: true,
                               onExtentChanged: (extent) =>
                                   _sheetExtent.value = extent,
                               child: _FormSheet(
@@ -327,7 +329,7 @@ class _FormSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              l10n.kWhereTo,
+              state.type.isHourly ? l10n.kBookByTheHour : l10n.kWhereTo,
               key: BookingWidgetKeys.whereToText,
               style: context.text.headlineLarge,
             ),
@@ -366,15 +368,20 @@ class _FormSheet extends StatelessWidget {
                     ),
             ),
             AppSpacing.vGapSmd,
-            AppSelectField(
-              key: BookingWidgetKeys.dateTimeField,
-              hintText: l10n.kSelectDateTime,
-              value: state.scheduledAt == null
-                  ? null
-                  : context.pickupDateTime(state.scheduledAt!),
-              validator: AppValidators.pickupTime,
-              autovalidateMode: _autovalidate(state),
-              onTap: () => _pickDateTime(context),
+            // Shared by both modes: a fresh field state per mode, so an error
+            // from the other tab doesn't carry over.
+            KeyedSubtree(
+              key: ValueKey(state.type),
+              child: AppSelectField(
+                key: BookingWidgetKeys.dateTimeField,
+                hintText: l10n.kSelectDateTime,
+                value: state.scheduledAt == null
+                    ? null
+                    : context.pickupDateTime(state.scheduledAt!),
+                validator: AppValidators.pickupTime,
+                autovalidateMode: _autovalidate(state),
+                onTap: () => _pickDateTime(context),
+              ),
             ),
             // Hourly note sits after the last field, with the same gap
             // the fields use between each other.

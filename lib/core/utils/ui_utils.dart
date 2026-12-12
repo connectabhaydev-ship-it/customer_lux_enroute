@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -31,6 +32,22 @@ abstract final class UiUtils {
         }
       }),
     );
+  }
+
+  /// Warms a network photo (disk cache, then memory) before a screen shows
+  /// it, e.g. the rider's photo in the Profile header: the same provider
+  /// `UniversalImage` uses, so the screen hits the memory cache instead of
+  /// showing a placeholder. Never throws (failures are logged).
+  static Future<void> precacheNetworkImage(String? url) async {
+    if (url == null || url.isEmpty) return;
+    try {
+      await _precacheImage(
+        CachedNetworkImageProvider(url),
+        _imageConfiguration(),
+      );
+    } on Object catch (e, s) {
+      _logPrecacheFailure(url, e, s);
+    }
   }
 
   /// What `createLocalImageConfiguration` gives a widget, from the platform

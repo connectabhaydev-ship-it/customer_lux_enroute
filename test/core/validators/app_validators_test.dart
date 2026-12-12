@@ -16,7 +16,7 @@ void main() {
       expect(AppValidators.tipAmount('0'), isNotNull);
       expect(AppValidators.tipAmount('7.5'), isNull);
       expect(AppValidators.tipAmount('500'), isNull);
-      expect(AppValidators.tipAmount('500.01'), 'The maximum tip is \$500');
+      expect(AppValidators.tipAmount('500.01'), 'The maximum tip is \$500.00');
     });
 
     test('password requires length, cases, digit and symbol', () {

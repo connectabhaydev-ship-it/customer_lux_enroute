@@ -164,6 +164,8 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final editing = widget.editing;
+    // Narrow screens: "Change" goes under its field, so the value isn't cut.
+    final linkBelow = MediaQuery.sizeOf(context).width < AppBreakpoints.narrow;
     return MultiBlocListener(
       listeners: [
         BlocListener<ProfileCubit, ProfileState>(
@@ -251,7 +253,7 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
                 controller: _email,
                 enabled: editing,
                 readOnly: editing,
-                suffix: editing
+                suffix: editing && !linkBelow
                     ? FieldSuffixLink(
                         text: l10n.kChange,
                         key: ProfileWidgetKeys.editProfileEmailChangeButton,
@@ -259,6 +261,15 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
                       )
                     : null,
               ),
+              if (editing && linkBelow)
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: FieldSuffixLink(
+                    text: l10n.kChange,
+                    key: ProfileWidgetKeys.editProfileEmailChangeButton,
+                    onTap: () => _changeContact(OtpChannel.email),
+                  ),
+                ),
               AppSpacing.vGapMd,
               FieldTitle(l10n.kPhoneNumber),
               PhoneField(
@@ -267,7 +278,7 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
                 controller: _phone,
                 enabled: editing,
                 readOnly: editing,
-                suffix: editing
+                suffix: editing && !linkBelow
                     ? FieldSuffixLink(
                         text: l10n.kChange,
                         key: ProfileWidgetKeys.editProfilePhoneChangeButton,
@@ -275,6 +286,15 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
                       )
                     : null,
               ),
+              if (editing && linkBelow)
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: FieldSuffixLink(
+                    text: l10n.kChange,
+                    key: ProfileWidgetKeys.editProfilePhoneChangeButton,
+                    onTap: () => _changeContact(OtpChannel.phone),
+                  ),
+                ),
               AppSpacing.vGapLg,
             ],
           ),

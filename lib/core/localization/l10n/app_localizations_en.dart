@@ -182,7 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kPassword => 'Password';
 
   @override
-  String get kEnterYourPassword => 'Enter your password';
+  String get kEnterYourPassword => 'Password';
 
   @override
   String get kShowPassword => 'Show password';
@@ -194,7 +194,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kConfirmPassword => 'Confirm password';
 
   @override
-  String get kEnterConfirmPassword => 'Re-enter your password';
+  String get kEnterConfirmPassword => 'Confirm password';
 
   @override
   String get kVerificationCode => 'Verification code';
@@ -552,7 +552,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String kTripDurationDistance(int minutes, String distance) {
-    return '$minutes min - $distance km';
+    return '$minutes min - $distance km';
   }
 
   @override
@@ -754,6 +754,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kWhereTo => 'Where to?';
 
   @override
+  String get kBookByTheHour => 'Book by the hour';
+
+  @override
   String get kEnterDropOffLocation => 'Enter Drop-off Location';
 
   @override
@@ -763,10 +766,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kDropOffHintHotel => 'Back to your hotel?';
 
   @override
-  String get kDropOffHintMeeting => 'Off to a business meeting?';
+  String get kDropOffHintMeeting => 'Off to a meeting?';
 
   @override
-  String get kDropOffHintDinner => 'Dinner reservation tonight?';
+  String get kDropOffHintDinner => 'Dinner tonight?';
 
   @override
   String get kPickupDropOff => 'Pickup / Drop-off';
@@ -1044,7 +1047,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kPickupTimeRequired => 'Please select the pickup date & time';
 
   @override
-  String get kTerminalRequired => 'Terminal details are required';
+  String get kTerminalRequired => 'Terminal number is required';
 
   @override
   String get kFlightNumberRequired => 'Flight number is required';

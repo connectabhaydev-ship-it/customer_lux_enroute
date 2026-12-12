@@ -400,7 +400,7 @@ abstract class AppLocalizations {
   /// No description provided for @kEnterYourPassword.
   ///
   /// In en, this message translates to:
-  /// **'Enter your password'**
+  /// **'Password'**
   String get kEnterYourPassword;
 
   /// No description provided for @kShowPassword.
@@ -424,7 +424,7 @@ abstract class AppLocalizations {
   /// No description provided for @kEnterConfirmPassword.
   ///
   /// In en, this message translates to:
-  /// **'Re-enter your password'**
+  /// **'Confirm password'**
   String get kEnterConfirmPassword;
 
   /// No description provided for @kVerificationCode.
@@ -1102,7 +1102,7 @@ abstract class AppLocalizations {
   /// No description provided for @kTripDurationDistance.
   ///
   /// In en, this message translates to:
-  /// **'{minutes} min - {distance} km'**
+  /// **'{minutes} min - {distance} km'**
   String kTripDurationDistance(int minutes, String distance);
 
   /// No description provided for @kTripDateTime.
@@ -1489,6 +1489,12 @@ abstract class AppLocalizations {
   /// **'Where to?'**
   String get kWhereTo;
 
+  /// No description provided for @kBookByTheHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Book by the hour'**
+  String get kBookByTheHour;
+
   /// No description provided for @kEnterDropOffLocation.
   ///
   /// In en, this message translates to:
@@ -1510,13 +1516,13 @@ abstract class AppLocalizations {
   /// No description provided for @kDropOffHintMeeting.
   ///
   /// In en, this message translates to:
-  /// **'Off to a business meeting?'**
+  /// **'Off to a meeting?'**
   String get kDropOffHintMeeting;
 
   /// No description provided for @kDropOffHintDinner.
   ///
   /// In en, this message translates to:
-  /// **'Dinner reservation tonight?'**
+  /// **'Dinner tonight?'**
   String get kDropOffHintDinner;
 
   /// No description provided for @kPickupDropOff.
@@ -2014,7 +2020,7 @@ abstract class AppLocalizations {
   /// Where to?: airport pickup without terminal.
   ///
   /// In en, this message translates to:
-  /// **'Terminal details are required'**
+  /// **'Terminal number is required'**
   String get kTerminalRequired;
 
   /// Where to?: airport pickup without flight number.

@@ -303,6 +303,9 @@ class _Suggestions extends StatelessWidget {
     if (state.searchStatus.isLoading && state.suggestions.isEmpty) {
       return const AppLoadingIndicator();
     }
+    // Narrow screens: compact rows (one-line address, tighter padding), so
+    // several suggestions fit above the keyboard.
+    final compact = MediaQuery.sizeOf(context).width < AppBreakpoints.narrow;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -313,9 +316,14 @@ class _Suggestions extends StatelessWidget {
             leadingSize: AppSizes.iconSm,
             title: suggestion.title,
             subtitle: suggestion.subtitle,
+            subtitleMaxLines: compact ? 1 : 2,
+            minHeight: compact
+                ? AppSizes.minTouchTarget
+                : AppSizes.listTileHeight,
+            padding: compact ? AppSpacing.allSm : AppTile.defaultPadding,
             onTap: () => onTap(suggestion),
           ),
-          AppSpacing.vGapSmd,
+          if (compact) AppSpacing.vGapXs else AppSpacing.vGapSmd,
         ],
       ],
     );

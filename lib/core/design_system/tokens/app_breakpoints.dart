@@ -27,6 +27,10 @@ enum WindowSizeClass {
 abstract final class AppBreakpoints {
   const AppBreakpoints._();
 
+  /// Below this width (iPhone SE class) side-by-side fields stack and dense
+  /// rows collapse, so text isn't squeezed.
+  static const double narrow = 360;
+
   static const double medium = 600;
   static const double expanded = 840;
   static const double large = 1200;
