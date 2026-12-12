@@ -2,7 +2,7 @@ name: customer_lux_enroute
 description: "Lux Enroute customer app"
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 2.0.0+1
 
 environment:
   sdk: ^3.13.4
