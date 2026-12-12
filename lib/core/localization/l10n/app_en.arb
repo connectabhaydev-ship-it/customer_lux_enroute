@@ -486,6 +486,10 @@
   "@kRideCancelledMessage": {
     "description": "Cancel Ride: success toast when the server sends no message."
   },
+  "kBookingYourRide": "Booking your ride…",
+  "@kBookingYourRide": {
+    "description": "Ride Summary: blocking loader text while the booking (and payment hold) is created."
+  },
   "kRideSummary": "Ride Summary",
   "@kRideSummary": {
     "description": "Ride Summary: app bar title."

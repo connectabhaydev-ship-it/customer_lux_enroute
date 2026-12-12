@@ -2059,6 +2059,12 @@ abstract class AppLocalizations {
   /// **'Your ride has been cancelled.'**
   String get kRideCancelledMessage;
 
+  /// Ride Summary: blocking loader text while the booking (and payment hold) is created.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking your ride…'**
+  String get kBookingYourRide;
+
   /// Ride Summary: app bar title.
   ///
   /// In en, this message translates to:

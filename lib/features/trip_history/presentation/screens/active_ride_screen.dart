@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -112,72 +113,82 @@ class _ActiveRideScreenState extends State<ActiveRideScreen> {
     ],
     child: BlocListener<DriverLocationCubit, DriverLocationFix?>(
       listener: (_, _) => _track(),
-      child: Scaffold(
-        key: TripHistoryWidgetKeys.activePage,
-        body: Stack(
-          children: [
-            Positioned.fill(
-              child: _ActiveRideMap(trip: widget.trip, mapKey: _mapKey),
-            ),
-            SafeArea(
-              bottom: false,
-              child: LayoutBuilder(
-                builder: (context, constraints) => Stack(
-                  children: [
-                    // Back (left) and re-center (right) over the map, just above
-                    // the sheet; they slide away when it opens fully.
-                    ValueListenableBuilder<double>(
-                      valueListenable: _sheetExtent,
-                      builder: (context, extent, child) => Positioned(
-                        left: AppSpacing.screenHorizontal,
-                        right: AppSpacing.screenHorizontal,
-                        bottom: constraints.maxHeight * extent + AppSpacing.lg,
-                        child: child!,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          AppCircleButton.back(
-                            key: TripHistoryWidgetKeys.activeBackButton,
-                            onTap: () => context.pop(),
-                          ),
-                          Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (_canOpenMaps(widget.trip)) ...[
-                                AppCircleButton(
-                                  key: TripHistoryWidgetKeys
-                                      .activeOpenInMapsButton,
-                                  icon: UniversalImage(
-                                    path: Assets.svgs.directions.path,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        // Map behind the status bar: dark icons, set here so a
+        // previous screen's light style doesn't stick.
+        value: AppSystemUi.dark,
+        child: Scaffold(
+          key: TripHistoryWidgetKeys.activePage,
+          body: Stack(
+            children: [
+              Positioned.fill(
+                child: _ActiveRideMap(trip: widget.trip, mapKey: _mapKey),
+              ),
+              SafeArea(
+                bottom: false,
+                child: LayoutBuilder(
+                  builder: (context, constraints) => Stack(
+                    children: [
+                      // Back (left) and re-center (right) over the map, just above
+                      // the sheet; they slide away when it opens fully.
+                      ValueListenableBuilder<double>(
+                        valueListenable: _sheetExtent,
+                        builder: (context, extent, child) => Positioned(
+                          left: AppSpacing.screenHorizontal,
+                          right: AppSpacing.screenHorizontal,
+                          bottom:
+                              constraints.maxHeight * extent + AppSpacing.lg,
+                          child: child!,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            AppCircleButton.back(
+                              key: TripHistoryWidgetKeys.activeBackButton,
+                              onTap: () => context.pop(),
+                            ),
+                            Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (_canOpenMaps(widget.trip)) ...[
+                                  AppCircleButton(
+                                    key: TripHistoryWidgetKeys
+                                        .activeOpenInMapsButton,
+                                    icon: UniversalImage(
+                                      path: Assets.svgs.directions.path,
+                                    ),
+                                    semanticLabel:
+                                        context.l10n.kOpenInGoogleMaps,
+                                    onTap: () => unawaited(
+                                      _openInMaps(_mapsTarget(widget.trip)),
+                                    ),
                                   ),
-                                  semanticLabel: context.l10n.kOpenInGoogleMaps,
+                                  AppSpacing.vGapMd,
+                                ],
+                                MapFocusButton.recenter(
+                                  key: TripHistoryWidgetKeys
+                                      .activeRecenterButton,
                                   onTap: () => unawaited(
-                                    _openInMaps(_mapsTarget(widget.trip)),
+                                    _mapKey.currentState?.recenter(),
                                   ),
                                 ),
-                                AppSpacing.vGapMd,
                               ],
-                              MapFocusButton.recenter(
-                                key: TripHistoryWidgetKeys.activeRecenterButton,
-                                onTap: () =>
-                                    unawaited(_mapKey.currentState?.recenter()),
-                              ),
-                            ],
-                          ),
-                        ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    AppDraggableSheet(
-                      onExtentChanged: (extent) => _sheetExtent.value = extent,
-                      child: _TripSheet(trip: widget.trip),
-                    ),
-                  ],
+                      AppDraggableSheet(
+                        onExtentChanged: (extent) =>
+                            _sheetExtent.value = extent,
+                        child: _TripSheet(trip: widget.trip),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     ),

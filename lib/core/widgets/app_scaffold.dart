@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../design_system/design_system.dart';
@@ -26,6 +27,7 @@ class AppScaffold extends StatelessWidget {
     this.safeTop = true,
     this.safeBottom = true,
     this.extendBody = false,
+    this.systemUiStyle = AppSystemUi.dark,
     super.key,
   });
 
@@ -54,6 +56,12 @@ class AppScaffold extends StatelessWidget {
 
   /// Draws [body] behind [bottomNavigationBar] (floating nav).
   final bool extendBody;
+
+  /// Status and navigation bar icons for this screen. Always declared, so a
+  /// screen without its own style resets the bars instead of keeping the
+  /// last screen's (e.g. light icons after a dark screen is popped). A header
+  /// region inside the body (a dark profile header) still wins.
+  final SystemUiOverlayStyle systemUiStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -88,34 +96,37 @@ class AppScaffold extends StatelessWidget {
         },
       );
     }
-    return Scaffold(
-      extendBody: extendBody,
-      appBar: appBar,
-      bottomNavigationBar: bottomNavigationBar,
-      body: SafeArea(
-        top: safeTop,
-        // A scrollable body and a bottom action handle the inset themselves.
-        bottom: safeBottom && !scrollable && bottomAction == null,
-        child: Column(
-          // Full width: a scrollable body must not shrink-wrap and centre.
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: content),
-            if (bottomAction != null)
-              SafeArea(
-                top: false,
-                bottom: safeBottom,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.screenHorizontal,
-                    AppSpacing.md,
-                    AppSpacing.screenHorizontal,
-                    AppSpacing.md,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: systemUiStyle,
+      child: Scaffold(
+        extendBody: extendBody,
+        appBar: appBar,
+        bottomNavigationBar: bottomNavigationBar,
+        body: SafeArea(
+          top: safeTop,
+          // A scrollable body and a bottom action handle the inset themselves.
+          bottom: safeBottom && !scrollable && bottomAction == null,
+          child: Column(
+            // Full width: a scrollable body must not shrink-wrap and centre.
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: content),
+              if (bottomAction != null)
+                SafeArea(
+                  top: false,
+                  bottom: safeBottom,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.screenHorizontal,
+                      AppSpacing.md,
+                      AppSpacing.screenHorizontal,
+                      AppSpacing.md,
+                    ),
+                    child: bottomAction,
                   ),
-                  child: bottomAction,
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

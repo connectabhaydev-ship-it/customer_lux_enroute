@@ -15,7 +15,12 @@ void main() {
                 .copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
-          home: const Column(children: [ProfileHeader(title: 'Profile')]),
+          home: const Column(
+            children: [
+              ProfileHeader(title: 'Profile'),
+              ProfileAvatarBand(),
+            ],
+          ),
         ),
       );
 

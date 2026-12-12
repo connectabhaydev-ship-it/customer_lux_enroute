@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,14 +31,19 @@ class ChooseOnMapScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<ChooseOnMapCubit>()..start(args.initial),
-      child: Scaffold(
-        key: BookingWidgetKeys.chooseOnMapPage,
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Expanded(child: _PinMap()),
-            _PlacePanel(field: args.field),
-          ],
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        // Map behind the status bar: dark icons, set here so a
+        // previous screen's light style doesn't stick.
+        value: AppSystemUi.dark,
+        child: Scaffold(
+          key: BookingWidgetKeys.chooseOnMapPage,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Expanded(child: _PinMap()),
+              _PlacePanel(field: args.field),
+            ],
+          ),
         ),
       ),
     );

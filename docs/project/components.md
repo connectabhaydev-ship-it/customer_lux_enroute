@@ -57,7 +57,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `PaymentCardPicker` (`features/profile/presentation/widgets`) | Saved cards with a radio to pay with (`tileKey` per screen, skeleton while `loading`): Ride Summary, Retry Tip |
 | `AppOptionSheet.show<T>` + `AppOption` (`core/widgets/bottom_sheets`) | Short list of options in a modal sheet (handle and title stay pinned, options scroll; selected bold); returns the value. Used by the hours picker |
 | `CountryPickerSheet.show` (`core/widgets/bottom_sheets`) | Searchable country list from `CountryPhones` (`core/constants`); opened by `PhoneField` |
-| `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav; `safeBottom: false` for dashboard tabs (content scrolls behind the floating ride card) |
+| `AppScaffold` | Screen shell: padding, optional scroll, pinned bottom action, bottom nav; `safeBottom: false` for dashboard tabs (content scrolls behind the floating ride card); always sets the status-bar style (`systemUiStyle`, default dark) so a previous screen's style never sticks |
 | `AppBottomNavBar` | Bottom tabs (Home / Trip History / Profile), yellow active + indicator |
 | `AppAppBar` | Screen app bar: back circle, title, actions (⋮, +, "Edit"); `centerTitle` for tab screens (48 dp, others 64) |
 | `AppScreenHeader` | Screen title + gray subtitle ("Welcome back" / "Sign in to …"). The only place title/subtitle styles live: never restyle them per screen. `textAlign: center`, `gap`, `titleKey` / `subtitleKey` for success screens |

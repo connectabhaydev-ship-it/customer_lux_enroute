@@ -150,138 +150,146 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
           a.errorMessage != b.errorMessage ||
           a.bookingStatus != b.bookingStatus,
       listener: _onStatus,
-      child: AppScaffold(
-        key: BookingWidgetKeys.rideSummaryPage,
-        appBar: AppAppBar(title: l10n.kRideSummary),
-        scrollable: true,
-        body: BlocBuilder<RideSummaryCubit, RideSummaryState>(
-          builder: (context, state) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AppSectionCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    TripVehicleRow(
-                      key: BookingWidgetKeys.rideSummaryVehicleRow,
-                      trip: trip,
-                    ),
-                    AppSpacing.vGapSmd,
-                    Text(
-                      tripDateTime(context, trip),
-                      key: BookingWidgetKeys.rideSummaryDateTimeText,
-                      style: text.labelMedium,
-                    ),
-                    AppSpacing.vGapSm,
-                    TripRouteBox(
-                      key: BookingWidgetKeys.rideSummaryRouteBox,
-                      trip: trip,
-                      onCard: true,
-                    ),
-                    if (trip.hasExtras) ...[
-                      AppSpacing.vGapSmd,
-                      TripExtraDetails(
+      // Booking (with the payment hold) can take several seconds: block the
+      // screen with a message so it isn't tapped again or left mid-booking.
+      child: AppLoadingOverlayListener<RideSummaryCubit, RideSummaryState>(
+        isLoading: (state) => state.bookingStatus.isLoading,
+        message: l10n.kBookingYourRide,
+        child: AppScaffold(
+          key: BookingWidgetKeys.rideSummaryPage,
+          appBar: AppAppBar(title: l10n.kRideSummary),
+          scrollable: true,
+          body: BlocBuilder<RideSummaryCubit, RideSummaryState>(
+            builder: (context, state) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppSectionCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      TripVehicleRow(
+                        key: BookingWidgetKeys.rideSummaryVehicleRow,
                         trip: trip,
-                        hoursKey: BookingWidgetKeys.rideSummaryHoursRow,
-                        terminalKey: BookingWidgetKeys.rideSummaryTerminalRow,
-                        flightNumberKey:
-                            BookingWidgetKeys.rideSummaryFlightNumberRow,
-                        meetAndGreetKey:
-                            BookingWidgetKeys.rideSummaryMeetAndGreetRow,
-                        boosterSeatKey:
-                            BookingWidgetKeys.rideSummaryBoosterSeatRow,
                       ),
+                      AppSpacing.vGapSmd,
+                      Text(
+                        tripDateTime(context, trip),
+                        key: BookingWidgetKeys.rideSummaryDateTimeText,
+                        style: text.labelMedium,
+                      ),
+                      AppSpacing.vGapSm,
+                      TripRouteBox(
+                        key: BookingWidgetKeys.rideSummaryRouteBox,
+                        trip: trip,
+                        onCard: true,
+                      ),
+                      if (trip.hasExtras) ...[
+                        AppSpacing.vGapSmd,
+                        TripExtraDetails(
+                          trip: trip,
+                          hoursKey: BookingWidgetKeys.rideSummaryHoursRow,
+                          terminalKey: BookingWidgetKeys.rideSummaryTerminalRow,
+                          flightNumberKey:
+                              BookingWidgetKeys.rideSummaryFlightNumberRow,
+                          meetAndGreetKey:
+                              BookingWidgetKeys.rideSummaryMeetAndGreetRow,
+                          boosterSeatKey:
+                              BookingWidgetKeys.rideSummaryBoosterSeatRow,
+                        ),
+                      ],
                     ],
-                  ],
-                ),
-              ),
-              if (estimate != null) ...[
-                AppSpacing.vGapLg,
-                Text(l10n.kFareBreakdown, style: text.titleMedium),
-                AppSpacing.vGapMd,
-                FareBreakdownCard(
-                  fare: estimate,
-                  currencyCode: _args.vehicle.currencyCode,
-                  rowKey: BookingWidgetKeys.rideSummaryFareRow,
-                  subtotalKey: BookingWidgetKeys.rideSummaryFareSubtotalRow,
-                  totalKey: BookingWidgetKeys.rideSummaryFareTotalRow,
-                ),
-              ],
-              AppSpacing.vGapLg,
-              // Meet & greet sign name: only when the service was chosen.
-              if (_args.draft.meetAndGreet) ...[
-                Text(l10n.kCustomerDetails, style: text.titleMedium),
-                AppSpacing.vGapMd,
-                ValueListenableBuilder<bool>(
-                  valueListenable: _nameUnlocked,
-                  builder: (context, unlocked, _) => CustomFormField(
-                    key: BookingWidgetKeys.rideSummaryNameField,
-                    controller: _nameController,
-                    focusNode: _nameFocus,
-                    readOnly: !unlocked,
-                    hintText: l10n.kCustomerName,
-                    textCapitalization: TextCapitalization.words,
-                    textInputAction: TextInputAction.done,
-                    suffix: unlocked
-                        ? null
-                        : FieldSuffixLink(
-                            key: BookingWidgetKeys.rideSummaryNameEditLink,
-                            text: l10n.kEdit,
-                            color: context.colors.tertiary,
-                            onTap: () => _unlock(_nameUnlocked, _nameFocus),
-                          ),
                   ),
                 ),
-                AppSpacing.vGapLg,
-              ],
-              Text(l10n.kNotesTitle, style: text.titleMedium),
-              AppSpacing.vGapMd,
-              CustomFormField(
-                key: BookingWidgetKeys.rideSummaryNotesField,
-                controller: _notesController,
-                focusNode: _notesFocus,
-                hintText: l10n.kNotes,
-                maxLines: AppConstants.multilineFieldLines,
-                borderRadius: AppRadius.inputMultiline,
-                keyboardType: TextInputType.multiline,
-                textCapitalization: TextCapitalization.sentences,
-                textInputAction: TextInputAction.newline,
-                maxLength: AppConstants.bookingNoteMaxLength,
-              ),
-              AppSpacing.vGapLg,
-              Row(
-                children: [
-                  Expanded(child: Text(l10n.kPayment, style: text.titleMedium)),
-                  AppTextLink(
-                    key: BookingWidgetKeys.rideSummaryAddCardLink,
-                    text: l10n.kAddCard,
-                    underline: true,
-                    color: context.colors.tertiary,
-                    onTap: _addCard,
+                if (estimate != null) ...[
+                  AppSpacing.vGapLg,
+                  Text(l10n.kFareBreakdown, style: text.titleMedium),
+                  AppSpacing.vGapMd,
+                  FareBreakdownCard(
+                    fare: estimate,
+                    currencyCode: _args.vehicle.currencyCode,
+                    rowKey: BookingWidgetKeys.rideSummaryFareRow,
+                    subtotalKey: BookingWidgetKeys.rideSummaryFareSubtotalRow,
+                    totalKey: BookingWidgetKeys.rideSummaryFareTotalRow,
                   ),
                 ],
-              ),
-              AppSpacing.vGapMd,
-              PaymentCardPicker(
-                cards: state.cards,
-                selectedId: state.selectedCardId,
-                onSelect: cubit.selectCard,
-                tileKey: BookingWidgetKeys.rideSummaryCardTile,
-                loading: state.loadingCards,
-              ),
-              AppSpacing.vGapLg,
-            ],
+                AppSpacing.vGapLg,
+                // Meet & greet sign name: only when the service was chosen.
+                if (_args.draft.meetAndGreet) ...[
+                  Text(l10n.kCustomerDetails, style: text.titleMedium),
+                  AppSpacing.vGapMd,
+                  ValueListenableBuilder<bool>(
+                    valueListenable: _nameUnlocked,
+                    builder: (context, unlocked, _) => CustomFormField(
+                      key: BookingWidgetKeys.rideSummaryNameField,
+                      controller: _nameController,
+                      focusNode: _nameFocus,
+                      readOnly: !unlocked,
+                      hintText: l10n.kCustomerName,
+                      textCapitalization: TextCapitalization.words,
+                      textInputAction: TextInputAction.done,
+                      suffix: unlocked
+                          ? null
+                          : FieldSuffixLink(
+                              key: BookingWidgetKeys.rideSummaryNameEditLink,
+                              text: l10n.kEdit,
+                              color: context.colors.tertiary,
+                              onTap: () => _unlock(_nameUnlocked, _nameFocus),
+                            ),
+                    ),
+                  ),
+                  AppSpacing.vGapLg,
+                ],
+                Text(l10n.kNotesTitle, style: text.titleMedium),
+                AppSpacing.vGapMd,
+                CustomFormField(
+                  key: BookingWidgetKeys.rideSummaryNotesField,
+                  controller: _notesController,
+                  focusNode: _notesFocus,
+                  hintText: l10n.kNotes,
+                  maxLines: AppConstants.multilineFieldLines,
+                  borderRadius: AppRadius.inputMultiline,
+                  keyboardType: TextInputType.multiline,
+                  textCapitalization: TextCapitalization.sentences,
+                  textInputAction: TextInputAction.newline,
+                  maxLength: AppConstants.bookingNoteMaxLength,
+                ),
+                AppSpacing.vGapLg,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(l10n.kPayment, style: text.titleMedium),
+                    ),
+                    AppTextLink(
+                      key: BookingWidgetKeys.rideSummaryAddCardLink,
+                      text: l10n.kAddCard,
+                      underline: true,
+                      color: context.colors.tertiary,
+                      onTap: _addCard,
+                    ),
+                  ],
+                ),
+                AppSpacing.vGapMd,
+                PaymentCardPicker(
+                  cards: state.cards,
+                  selectedId: state.selectedCardId,
+                  onSelect: cubit.selectCard,
+                  tileKey: BookingWidgetKeys.rideSummaryCardTile,
+                  loading: state.loadingCards,
+                ),
+                AppSpacing.vGapLg,
+              ],
+            ),
           ),
-        ),
-        bottomAction: BlocBuilder<RideSummaryCubit, RideSummaryState>(
-          buildWhen: (a, b) =>
-              a.bookingStatus != b.bookingStatus ||
-              a.loadingCards != b.loadingCards,
-          builder: (context, state) => AppButton.primary(
-            key: BookingWidgetKeys.rideSummaryContinueButton,
-            label: l10n.kContinue,
-            isLoading: state.bookingStatus.isLoading,
-            onPressed: state.loadingCards ? null : _continue,
+          bottomAction: BlocBuilder<RideSummaryCubit, RideSummaryState>(
+            buildWhen: (a, b) =>
+                a.bookingStatus != b.bookingStatus ||
+                a.loadingCards != b.loadingCards,
+            builder: (context, state) => AppButton.primary(
+              key: BookingWidgetKeys.rideSummaryContinueButton,
+              label: l10n.kContinue,
+              isLoading: state.bookingStatus.isLoading,
+              onPressed: state.loadingCards ? null : _continue,
+            ),
           ),
         ),
       ),

@@ -154,14 +154,12 @@ class _ProfileView extends StatelessWidget {
                 value: AppSystemUi.light,
                 child: Scaffold(
                   key: ProfileWidgetKeys.page,
-                  // Header stays pinned; only the menu below scrolls.
+                  // The title bar stays pinned; the photo scrolls with the
+                  // menu and slides under the bar.
                   body: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ProfileHeader(
-                        title: l10n.kProfile,
-                        imageUrl: user?.profilePic,
-                      ),
+                      ProfileHeader(title: l10n.kProfile),
                       Expanded(
                         child:
                             SingleChildScrollView(
@@ -174,6 +172,7 @@ class _ProfileView extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
+                                  ProfileAvatarBand(imageUrl: user?.profilePic),
                                   Padding(
                                     padding: AppSpacing.screen,
                                     child: Column(

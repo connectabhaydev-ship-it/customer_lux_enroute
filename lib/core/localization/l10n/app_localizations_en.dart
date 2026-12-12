@@ -1070,6 +1070,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kRideCancelledMessage => 'Your ride has been cancelled.';
 
   @override
+  String get kBookingYourRide => 'Booking your ride…';
+
+  @override
   String get kRideSummary => 'Ride Summary';
 
   @override

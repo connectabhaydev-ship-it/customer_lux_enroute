@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -105,97 +106,103 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
     return BlocListener<BookingRequestCubit, BookingRequestState>(
       listenWhen: (a, b) => a.pickup != b.pickup || a.dropOff != b.dropOff,
       listener: _syncFields,
-      child: Scaffold(
-        key: BookingWidgetKeys.page,
-        body: Stack(
-          children: [
-            // Display only: the route with its pins (places are chosen on
-            // Choose Locations).
-            Positioned.fill(child: _RouteMap(mapKey: _mapKey)),
-            SafeArea(
-              bottom: false,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: AppSpacing.screenWithVertical,
-                    child:
-                        BlocSelector<
-                          BookingRequestCubit,
-                          BookingRequestState,
-                          BookingType
-                        >(
-                          selector: (state) => state.type,
-                          builder: (context, type) =>
-                              AppSegmentedControl<BookingType>(
-                                key: BookingWidgetKeys.typeControl,
-                                selected: type,
-                                onChanged: cubit.setType,
-                                segments: [
-                                  for (final option in BookingType.values)
-                                    AppSegment(
-                                      value: option,
-                                      label: option.label(l10n),
-                                      id: option.name,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        // Map behind the status bar: dark icons, set here so a
+        // previous screen's light style doesn't stick.
+        value: AppSystemUi.dark,
+        child: Scaffold(
+          key: BookingWidgetKeys.page,
+          body: Stack(
+            children: [
+              // Display only: the route with its pins (places are chosen on
+              // Choose Locations).
+              Positioned.fill(child: _RouteMap(mapKey: _mapKey)),
+              SafeArea(
+                bottom: false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: AppSpacing.screenWithVertical,
+                      child:
+                          BlocSelector<
+                            BookingRequestCubit,
+                            BookingRequestState,
+                            BookingType
+                          >(
+                            selector: (state) => state.type,
+                            builder: (context, type) =>
+                                AppSegmentedControl<BookingType>(
+                                  key: BookingWidgetKeys.typeControl,
+                                  selected: type,
+                                  onChanged: cubit.setType,
+                                  segments: [
+                                    for (final option in BookingType.values)
+                                      AppSegment(
+                                        value: option,
+                                        label: option.label(l10n),
+                                        id: option.name,
+                                      ),
+                                  ],
+                                ),
+                          ),
+                    ),
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) => Stack(
+                          children: [
+                            // Floating back (left) and re-center (right) buttons
+                            // over the map, just above the sheet (as on Choose
+                            // on map); they slide out of view when the sheet
+                            // opens fully. Re-center moves the camera back onto
+                            // the route / pins without changing them.
+                            ValueListenableBuilder<double>(
+                              valueListenable: _sheetExtent,
+                              builder: (context, extent, child) => Positioned(
+                                left: AppSpacing.screenHorizontal,
+                                right: AppSpacing.screenHorizontal,
+                                bottom:
+                                    constraints.maxHeight * extent +
+                                    AppSpacing.lg,
+                                child: child!,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  AppCircleButton.back(
+                                    key: BookingWidgetKeys.backButton,
+                                    onTap: () => context.pop(),
+                                  ),
+                                  MapFocusButton.recenter(
+                                    onTap: () => unawaited(
+                                      _mapKey.currentState?.recenter(),
                                     ),
+                                  ),
                                 ],
                               ),
+                            ),
+                            AppDraggableSheet(
+                              onExtentChanged: (extent) =>
+                                  _sheetExtent.value = extent,
+                              child: _FormSheet(
+                                pickupController: _pickupController,
+                                dropOffController: _dropOffController,
+                                terminalController: _terminalController,
+                                flightController: _flightController,
+                                flightFocus: _flightFocus,
+                                formKey: _formKey,
+                              ),
+                            ),
+                          ],
                         ),
-                  ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) => Stack(
-                        children: [
-                          // Floating back (left) and re-center (right) buttons
-                          // over the map, just above the sheet (as on Choose
-                          // on map); they slide out of view when the sheet
-                          // opens fully. Re-center moves the camera back onto
-                          // the route / pins without changing them.
-                          ValueListenableBuilder<double>(
-                            valueListenable: _sheetExtent,
-                            builder: (context, extent, child) => Positioned(
-                              left: AppSpacing.screenHorizontal,
-                              right: AppSpacing.screenHorizontal,
-                              bottom:
-                                  constraints.maxHeight * extent +
-                                  AppSpacing.lg,
-                              child: child!,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                AppCircleButton.back(
-                                  key: BookingWidgetKeys.backButton,
-                                  onTap: () => context.pop(),
-                                ),
-                                MapFocusButton.recenter(
-                                  onTap: () => unawaited(
-                                    _mapKey.currentState?.recenter(),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          AppDraggableSheet(
-                            onExtentChanged: (extent) =>
-                                _sheetExtent.value = extent,
-                            child: _FormSheet(
-                              pickupController: _pickupController,
-                              dropOffController: _dropOffController,
-                              terminalController: _terminalController,
-                              flightController: _flightController,
-                              flightFocus: _flightFocus,
-                              formKey: _formKey,
-                            ),
-                          ),
-                        ],
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
