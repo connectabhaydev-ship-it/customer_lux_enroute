@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-14 — Session end on 401: stop, cancel, explain
+A login on another device kills this device's token; there's no backend event, so a 401 with a failed refresh is the signal. `UnauthorizedInterceptor` now runs `onSessionEnding` (MQTT disconnect) **before** `clearSession`, then `onSessionExpired`: `AuthTokenInterceptor.cancelInFlight()` cancels every authenticated request (they share a session `CancelToken`), and a "Signed Out" dialog explains why, shown one frame later so the redirect to sign-in doesn't drop it. The failed request is rethrown as a cancel, so screens don't also toast. Driver app: done the same day; there `onSessionEnding` also stops location publishing.
+
 ## 2026-12-12 — Bloc observer logs types only (QA L12)
 `AppBlocObserver` logged each full state. That dumped user data, and free text with line breaks (a trip note) split the entry into untagged lines that looked like stray debug prints. It now logs `Bloc: OldState → NewState` types only.
 
