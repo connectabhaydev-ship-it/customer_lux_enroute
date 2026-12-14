@@ -1370,6 +1370,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kVehicleInfo => 'Vehicle details';
 
   @override
+  String get kRideInformation => 'Ride Information';
+
+  @override
+  String kInParentheses(String text) {
+    return '($text)';
+  }
+
+  @override
   String kMaxCount(int count) {
     return 'Max $count';
   }

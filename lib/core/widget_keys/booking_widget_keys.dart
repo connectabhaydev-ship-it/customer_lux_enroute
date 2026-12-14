@@ -204,9 +204,19 @@ abstract final class BookingWidgetKeys {
     'booking_vehicleInfo_dialog',
   );
 
-  /// Close ✕ | AppCircleButton (AppDialogFrame) | tap | added 2026-12-12
+  /// Close ✕ | AppCircleButton | tap | added 2026-12-12
   static const vehicleInfoCloseButton = ValueKey<String>(
     'booking_vehicleInfo_closeButton',
+  );
+
+  /// Vehicle name ("Sedan") | WordFitText | read | added 2026-12-14
+  static const vehicleInfoNameText = ValueKey<String>(
+    'booking_vehicleInfo_nameText',
+  );
+
+  /// Tagline ("(Most Popular)") | Text | read | added 2026-12-14
+  static const vehicleInfoTaglineText = ValueKey<String>(
+    'booking_vehicleInfo_taglineText',
   );
 
   /// "Max 3" passengers | Text | read | added 2026-12-12
@@ -219,7 +229,7 @@ abstract final class BookingWidgetKeys {
     'booking_vehicleInfo_luggageText',
   );
 
-  /// Perks list (star bullets) | Column | read | added 2026-12-12
+  /// Perks list (tick bullets) | Column | read | added 2026-12-12
   static const vehicleInfoPerksList = ValueKey<String>(
     'booking_vehicleInfo_perksList',
   );

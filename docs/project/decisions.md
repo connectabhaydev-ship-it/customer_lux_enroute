@@ -736,3 +736,6 @@ Production iOS ships as the existing App Store Connect app (Apple ID `6454791295
 
 ## 2026-12-14 — Display text style (36 / 600)
 The booking confirmation title (design 40 / 600, line 50px) is one step down like the other headings: 36 / 600, line 45px (125%). New `AppTextStyles.display` → `displaySmall`. Driver app: driver-fixes.md #4.
+
+## 2026-12-14 — Map fit waits until the map is uncovered
+A pin pick pops two screens at once, so the booking map got its markers while still hidden behind the closing screen and the camera fit was lost (pickup and drop-off overlapping, zoomed far out). `AppMap` now fits after the frame (new label padding applied) and, if a screen still covers its route, when that transition ends. Labels redraw only when their look changes. Driver app: mirrored in `app_map.dart`.

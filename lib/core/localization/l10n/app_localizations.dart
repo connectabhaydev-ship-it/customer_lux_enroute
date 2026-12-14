@@ -2599,19 +2599,31 @@ abstract class AppLocalizations {
   /// **'Vehicle details'**
   String get kVehicleInfo;
 
+  /// Title of the vehicle info dialog on Choose Ride.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride Information'**
+  String get kRideInformation;
+
+  /// Wraps a sub-label in parentheses, e.g. the vehicle tagline or '(Passengers)'.
+  ///
+  /// In en, this message translates to:
+  /// **'({text})'**
+  String kInParentheses(String text);
+
   /// Vehicle info: passenger or luggage capacity.
   ///
   /// In en, this message translates to:
   /// **'Max {count}'**
   String kMaxCount(int count);
 
-  /// Screen-reader label of the passenger capacity icon.
+  /// Vehicle info: label under the passenger capacity, and its icon's screen-reader label.
   ///
   /// In en, this message translates to:
   /// **'Passengers'**
   String get kMaxPassengers;
 
-  /// Screen-reader label of the luggage capacity icon.
+  /// Vehicle info: label under the luggage capacity, and its icon's screen-reader label.
   ///
   /// In en, this message translates to:
   /// **'Luggage'**

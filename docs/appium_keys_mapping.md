@@ -2,7 +2,7 @@
 
 Generated 2026-12-14 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**376 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**378 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 | added | `booking_vehicleInfo_nameText` | Booking | Vehicle info dialog | Vehicle name ("Sedan") | `WordFitText` | read | `BookingWidgetKeys.vehicleInfoNameText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-14 | added | `booking_vehicleInfo_taglineText` | Booking | Vehicle info dialog | Tagline ("(Most Popular)") | `Text` | read | `BookingWidgetKeys.vehicleInfoTaglineText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-14 | added | `tripHistory_tripHistory_overdueBadge_<id>` | Trip History | Trip History | "Overdue" chip on a card by trip id | `AppToneBadge` | read | `TripHistoryWidgetKeys.overdueBadge(String id)` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
 | 2026-12-14 | added | `tripHistory_tripDetails_overdueBadge` | Trip History | Trip Details | "Overdue" chip | `AppToneBadge` | read | `TripHistoryWidgetKeys.detailsOverdueBadge` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-12 | added | `auth_socialPhone_page` | Auth | Social phone | Page root | `Scaffold` | wait | `AuthWidgetKeys.socialPhonePage` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
@@ -24,10 +26,10 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-12 | added | `auth_socialPhone_sendButton` | Auth | Social phone | "Send Verification Code" | `AppButton` | tap | `AuthWidgetKeys.socialPhoneSendButton` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
 | 2026-12-12 | added | `booking_chooseVehicle_vehicleInfoButton_<id>` | Booking | Choose vehicle | ⓘ on a vehicle card by vehicle id (opens the info dialog) | `PressableContainer` | tap | `BookingWidgetKeys.vehicleInfoButton(String id)` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
 | 2026-12-12 | added | `booking_vehicleInfo_dialog` | Booking | Vehicle info dialog | Dialog root | `VehicleInfoDialog` | wait | `BookingWidgetKeys.vehicleInfoDialog` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
-| 2026-12-12 | added | `booking_vehicleInfo_closeButton` | Booking | Vehicle info dialog | Close ✕ | `AppCircleButton (AppDialogFrame)` | tap | `BookingWidgetKeys.vehicleInfoCloseButton` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-12 | added | `booking_vehicleInfo_closeButton` | Booking | Vehicle info dialog | Close ✕ | `AppCircleButton` | tap | `BookingWidgetKeys.vehicleInfoCloseButton` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-12 | added | `booking_vehicleInfo_passengersText` | Booking | Vehicle info dialog | "Max 3" passengers | `Text` | read | `BookingWidgetKeys.vehicleInfoPassengersText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-12 | added | `booking_vehicleInfo_luggageText` | Booking | Vehicle info dialog | "Max 2" luggage | `Text` | read | `BookingWidgetKeys.vehicleInfoLuggageText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
-| 2026-12-12 | added | `booking_vehicleInfo_perksList` | Booking | Vehicle info dialog | Perks list (star bullets) | `Column` | read | `BookingWidgetKeys.vehicleInfoPerksList` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-12 | added | `booking_vehicleInfo_perksList` | Booking | Vehicle info dialog | Perks list (tick bullets) | `Column` | read | `BookingWidgetKeys.vehicleInfoPerksList` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-12 | added | `profile_profile_disclaimerTile` | Profile | Profile | "Disclaimer" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.disclaimerTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-12 | added | `profile_profile_termsTile` | Profile | Profile | "Terms and Conditions" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.termsTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
 | 2026-12-12 | added | `profile_profile_privacyPolicyTile` | Profile | Profile | "Privacy Policy" row | `ProfileMenuTile` | tap | `ProfileWidgetKeys.privacyPolicyTile` | `lib/features/profile/presentation/screens/profile_screen.dart` |
@@ -739,10 +741,12 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Dialog root | `VehicleInfoDialog` | wait | `booking_vehicleInfo_dialog` | `BookingWidgetKeys.vehicleInfoDialog` |
-| Close ✕ | `AppCircleButton (AppDialogFrame)` | tap | `booking_vehicleInfo_closeButton` | `BookingWidgetKeys.vehicleInfoCloseButton` |
+| Close ✕ | `AppCircleButton` | tap | `booking_vehicleInfo_closeButton` | `BookingWidgetKeys.vehicleInfoCloseButton` |
+| Vehicle name ("Sedan") | `WordFitText` | read | `booking_vehicleInfo_nameText` | `BookingWidgetKeys.vehicleInfoNameText` |
+| Tagline ("(Most Popular)") | `Text` | read | `booking_vehicleInfo_taglineText` | `BookingWidgetKeys.vehicleInfoTaglineText` |
 | "Max 3" passengers | `Text` | read | `booking_vehicleInfo_passengersText` | `BookingWidgetKeys.vehicleInfoPassengersText` |
 | "Max 2" luggage | `Text` | read | `booking_vehicleInfo_luggageText` | `BookingWidgetKeys.vehicleInfoLuggageText` |
-| Perks list (star bullets) | `Column` | read | `booking_vehicleInfo_perksList` | `BookingWidgetKeys.vehicleInfoPerksList` |
+| Perks list (tick bullets) | `Column` | read | `booking_vehicleInfo_perksList` | `BookingWidgetKeys.vehicleInfoPerksList` |
 
 ### Pickup date
 

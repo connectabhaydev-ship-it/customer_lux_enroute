@@ -255,6 +255,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/terms_and_conditions.svg
   SvgGenImage get termsAndConditions => const SvgGenImage('assets/svgs/terms_and_conditions.svg');
 
+  /// File path: assets/svgs/tick.svg
+  SvgGenImage get tick => const SvgGenImage('assets/svgs/tick.svg');
+
   /// File path: assets/svgs/warning.svg
   SvgGenImage get warning => const SvgGenImage('assets/svgs/warning.svg');
 
@@ -317,6 +320,7 @@ class $AssetsSvgsGen {
     send,
     star,
     termsAndConditions,
+    tick,
     warning,
     welcomeIntro,
   ];

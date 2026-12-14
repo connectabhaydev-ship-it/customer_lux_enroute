@@ -7,8 +7,8 @@ import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 import '../../domain/entities/vehicle_option.dart';
 
-/// Choose Ride → info: the vehicle's image, name, tagline, passenger /
-/// luggage capacity and perks, in the app dialog.
+/// Choose Ride → info ("Ride Information"): the vehicle's image, name,
+/// tagline, passenger / luggage capacity cards and perks.
 class VehicleInfoDialog extends StatelessWidget {
   const VehicleInfoDialog({required this.option, super.key});
 
@@ -26,8 +26,10 @@ class VehicleInfoDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final text = context.text;
     final l10n = context.l10n;
     final imageUrl = option.imageUrl;
+    final tagline = option.tagline;
     final (passengers, luggage) = (
       option.passengerCapacity,
       option.luggageCapacity,
@@ -44,22 +46,62 @@ class VehicleInfoDialog extends StatelessWidget {
       // free internet, chauffeur, meet & greet, free cancellation) aren't in
       // the API; show them only once the API sends them (no static text).
     ];
-    return AppDialogFrame(
-      title: option.name,
-      message: option.tagline,
-      closeKey: BookingWidgetKeys.vehicleInfoCloseButton,
-      icon: imageUrl == null
-          ? null
-          : UniversalImage.network(imageUrl, fit: BoxFit.contain),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (passengers != null || luggage != null)
-            _InfoBox(
-              padding: AppSpacing.vMd,
-              child: IntrinsicHeight(
+    return Dialog(
+      key: CommonWidgetKeys.dialog,
+      child: SingleChildScrollView(
+        padding: AppSpacing.allLg,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.kRideInformation,
+                    key: CommonWidgetKeys.dialogTitle,
+                    style: text.headlineSmall,
+                  ),
+                ),
+                AppSpacing.hGapSm,
+                AppCircleButton.close(
+                  key: BookingWidgetKeys.vehicleInfoCloseButton,
+                  onTap: () => Navigator.of(context).pop(),
+                ),
+              ],
+            ),
+            if (imageUrl != null) ...[
+              AppSpacing.vGapLg,
+              _OutlinedBox(
+                padding: AppSpacing.allSm,
+                child: AspectRatio(
+                  aspectRatio: AppSizes.confirmationCarAspectRatio,
+                  child: UniversalImage.network(imageUrl, fit: BoxFit.contain),
+                ),
+              ),
+            ],
+            AppSpacing.vGapLg,
+            Center(
+              child: WordFitText(
+                option.name,
+                key: BookingWidgetKeys.vehicleInfoNameText,
+                style: text.headlineLarge,
+              ),
+            ),
+            if (tagline.isNotEmpty) ...[
+              AppSpacing.vGapXs,
+              Text(
+                l10n.kInParentheses(tagline),
+                key: BookingWidgetKeys.vehicleInfoTaglineText,
+                textAlign: TextAlign.center,
+                style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+              ),
+            ],
+            if (passengers != null || luggage != null) ...[
+              AppSpacing.vGapLg,
+              IntrinsicHeight(
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     if (passengers != null)
                       Expanded(
@@ -71,7 +113,7 @@ class VehicleInfoDialog extends StatelessWidget {
                         ),
                       ),
                     if (passengers != null && luggage != null)
-                      VerticalDivider(color: colors.outlineVariant),
+                      AppSpacing.hGapMd,
                     if (luggage != null)
                       Expanded(
                         child: _Capacity(
@@ -84,13 +126,11 @@ class VehicleInfoDialog extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-          if (perks.isNotEmpty) ...[
-            AppSpacing.vGapMd,
-            _InfoBox(
-              key: BookingWidgetKeys.vehicleInfoPerksList,
-              padding: AppSpacing.allMd,
-              child: Column(
+            ],
+            if (perks.isNotEmpty) ...[
+              AppSpacing.vGapLg,
+              Column(
+                key: BookingWidgetKeys.vehicleInfoPerksList,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final (i, perk) in perks.indexed) ...[
@@ -99,33 +139,36 @@ class VehicleInfoDialog extends StatelessWidget {
                   ],
                 ],
               ),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Tinted rounded panel; the capacity row and the perks share it so the
-/// dialog's two blocks line up edge to edge.
-class _InfoBox extends StatelessWidget {
-  const _InfoBox({required this.padding, required this.child, super.key});
+/// Rounded panel with a hairline border (image box and capacity cards).
+class _OutlinedBox extends StatelessWidget {
+  const _OutlinedBox({required this.padding, required this.child, this.color});
 
   final EdgeInsetsGeometry padding;
   final Widget child;
 
+  /// Fill colour; defaults to `surfaceContainerLowest` (white).
+  final Color? color;
+
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: context.colors.surfaceContainerHighest,
+      color: color ?? context.colors.surfaceContainerLowest,
       borderRadius: AppRadius.rLg,
+      border: Border.all(color: context.colors.outlineVariant),
     ),
     child: Padding(padding: padding, child: child),
   );
 }
 
-/// Icon over "Max N".
+/// "Max N" over "(Passengers)", with the gold icon on a raised white tile.
 class _Capacity extends StatelessWidget {
   const _Capacity({
     required this.icon,
@@ -139,22 +182,63 @@ class _Capacity extends StatelessWidget {
   final int count;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      UniversalImage(
-        path: icon,
-        width: AppSizes.iconLg,
-        height: AppSizes.iconLg,
-        color: context.colors.onSurface,
-        semanticLabel: label,
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return _OutlinedBox(
+      color: colors.surfaceContainer,
+      padding: AppSpacing.allMd,
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  context.l10n.kMaxCount(count),
+                  style: context.text.titleLarge,
+                ),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    context.l10n.kInParentheses(label),
+                    maxLines: 1,
+                    style: context.text.bodySmall?.copyWith(
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          AppSpacing.hGapSm,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerLowest,
+              borderRadius: AppRadius.rSm,
+              boxShadow: AppElevation.shadows(
+                AppElevation.level1,
+                colors.shadow,
+              ),
+            ),
+            child: Padding(
+              padding: AppSpacing.allXs,
+              child: UniversalImage(
+                path: icon,
+                width: AppSizes.iconSm,
+                height: AppSizes.iconSm,
+                semanticLabel: label,
+              ),
+            ),
+          ),
+        ],
       ),
-      AppSpacing.vGapXs,
-      Text(context.l10n.kMaxCount(count), style: context.text.titleMedium),
-    ],
-  );
+    );
+  }
 }
 
-/// Gold star + perk line.
+/// Gold tick badge + perk line.
 class _Perk extends StatelessWidget {
   const _Perk(this.label);
 
@@ -164,13 +248,12 @@ class _Perk extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       UniversalImage(
-        path: Assets.svgs.star.path,
+        path: Assets.svgs.tick.path,
         width: AppSizes.iconSm,
         height: AppSizes.iconSm,
-        color: context.colors.tertiary,
       ),
-      AppSpacing.hGapMd,
-      Expanded(child: Text(label, style: context.text.bodyMedium)),
+      AppSpacing.hGapSm,
+      Expanded(child: Text(label, style: context.text.bodyLarge)),
     ],
   );
 }
