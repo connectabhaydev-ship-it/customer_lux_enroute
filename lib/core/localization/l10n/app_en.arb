@@ -264,6 +264,15 @@
   "kCardSchemeDiscover": "Discover",
   "kCardSchemeOther": "Card",
   "kCardAdded": "Card added",
+  "kCardExpiry": "Exp {date}",
+  "@kCardExpiry": {
+    "description": "A saved card's expiry on its row: \"Exp 12/30\".",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "kCardRemoved": "Card removed",
   "kRemove": "Remove",
   "kRemoveCard": "Remove card",

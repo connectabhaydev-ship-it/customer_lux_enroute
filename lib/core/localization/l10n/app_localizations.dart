@@ -1369,6 +1369,12 @@ abstract class AppLocalizations {
   /// **'Card added'**
   String get kCardAdded;
 
+  /// A saved card's expiry on its row: "Exp 12/30".
+  ///
+  /// In en, this message translates to:
+  /// **'Exp {date}'**
+  String kCardExpiry(String date);
+
   /// No description provided for @kCardRemoved.
   ///
   /// In en, this message translates to:

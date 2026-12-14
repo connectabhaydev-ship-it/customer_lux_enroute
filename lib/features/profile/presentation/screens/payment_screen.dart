@@ -152,7 +152,7 @@ class _CardTile extends StatelessWidget {
       leadingSize: AppSizes.menuIconBox,
       leading: AppIconBox(child: UniversalImage(path: card.scheme.logoPath)),
       title: card.title(l10n),
-      subtitle: card.maskedLabel,
+      subtitle: card.rowSubtitle(l10n),
       trailing: PressableContainer(
         key: ProfileWidgetKeys.paymentCardMoreButton(card.id),
         tooltip: l10n.kMoreOptions,

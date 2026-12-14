@@ -53,7 +53,7 @@ class PaymentCardPicker extends StatelessWidget {
                 child: UniversalImage(path: card.scheme.logoPath),
               ),
               title: card.title(l10n),
-              subtitle: card.maskedLabel,
+              subtitle: card.rowSubtitle(l10n),
               trailing: AppRadio(selected: card.id == selectedId),
               onTap: () => onSelect(card.id),
             ),

@@ -691,6 +691,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kCardAdded => 'Card added';
 
   @override
+  String kCardExpiry(String date) {
+    return 'Exp $date';
+  }
+
+  @override
   String get kCardRemoved => 'Card removed';
 
   @override

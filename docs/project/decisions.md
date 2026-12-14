@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-14 — Saved cards show their expiry (QA M9)
+Card rows (Payment, Ride Summary picker) read "•••• 4242 · Exp 12/30" from the API's `expiryMonth`/`expiryYear` (`rowSubtitle`; number only when absent). A duplicate `POST /api/card` 400 ("This card is already saved…") already reaches the error toast as-is through `ApiErrorParser` (string `data`). Existing duplicates are deleted by the user in the app.
+
 ## 2026-12-14 — Overdue chip and automatic cancellation (QA M6)
 Bookings now send `isOverdue` (still `scheduled` 15+ min after pickup). Trip cards and Trip Details show an "Overdue" `AppToneBadge` (warning tone) beside the status while the ride hasn't started (`TripEntity.showsOverdue`). The backend also cancels rides not started within 2 h of pickup (`cancelledBy: system`), so `CancelledBy.system` now reads "Cancelled automatically" and the API's reason row explains why. Driver app: done the same day.
 
