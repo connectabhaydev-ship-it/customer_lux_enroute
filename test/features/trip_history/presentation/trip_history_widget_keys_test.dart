@@ -937,7 +937,7 @@ void main() {
         reason: '$key',
       );
     }
-    expect(find.text('This ride was cancelled'), findsOneWidget);
+    expect(find.text('This trip was cancelled'), findsOneWidget);
     expect(find.text('No cancellation charge'), findsOneWidget);
     expect(find.byKey(TripHistoryWidgetKeys.cancelConfirmButton), findsNothing);
     expect(

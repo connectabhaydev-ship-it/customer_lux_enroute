@@ -506,7 +506,7 @@ void main() {
     ]) {
       expect(find.byKey(key), findsOneWidget, reason: '$key');
     }
-    expect(find.text('Your SUV Ride is booked.'), findsOneWidget);
+    expect(find.text('Your SUV Trip is booked.'), findsOneWidget);
     expect(find.text('Tue,\u00A013\u00A0Oct · 9:00\u00A0AM'), findsOneWidget);
   });
 

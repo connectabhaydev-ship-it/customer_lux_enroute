@@ -754,3 +754,6 @@ Statuses use palette tones only: assigned `neutral`, on the way / arrived `inver
 
 ## 2026-12-14 — Ride Summary time and distance estimated in the app
 The booking APIs send no trip time or distance before booking, so `BaseMapsService.route` now returns a `DrivingRoute` (path, `distanceMeters`, `duration`, field mask extended) from the same `computeRoutes` call that draws the booking map: no extra request. `BookingRequestState.toDraft` copies its minutes and miles into `BookingDraft` (display only, never sent), and `bookingTrip` shows them on Ride Summary. Order: the fare estimate's `fareBreakdown.trip` (when sent, > 0) → the booking form's route → a route fetched once on Ride Summary (`RideEstimateCubit`, when the form's failed) → hidden. Hourly rides have no route, so the row stays hidden. Follow-up: the driver app's `BaseMapsService.route` can return `DrivingRoute` too (same shape).
+
+## 2026-12-14 — "Trip" in all user-facing text
+UI strings say "trip", never "ride" (Cancel Trip, Trip Summary, Trip fare …). Code names (`trip_history`, `Trip…` classes, ARB keys, widget keys) stay as they are. Some lines were reworded rather than swapped: "ready to go", "trip type", "smoother trip experience", and the vehicle-picker title is "Choose Vehicle".

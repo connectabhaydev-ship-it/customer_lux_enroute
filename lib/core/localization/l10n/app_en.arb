@@ -93,7 +93,7 @@
   "kResendCodeIn": "Resend code in",
   "kResendCode": "Resend code",
   "kEditPhoto": "Edit photo",
-  "kWelcomeTitleStart": "Your ride,",
+  "kWelcomeTitleStart": "Your trip,",
   "kWelcomeTitleAccent": "planned ahead",
   "kWelcomeSubtitle": "Schedule your pickup at least 2 hours in advance.",
   "kContinueWithEmail": "Continue with email",
@@ -114,7 +114,7 @@
   "kAddPhoneNumberSubtitle": "We'll send a verification code to finish creating your account.",
   "kCouldNotOpenLink": "Couldn't open the link",
   "kWelcomeBack": "Welcome back",
-  "kSignInSubtitle": "Sign in to plan your next ride.",
+  "kSignInSubtitle": "Sign in to plan your next trip.",
   "kForgotPassword": "Forgot password?",
   "kLogin": "Login",
   "kTermsAndConditions": "Terms and Conditions",
@@ -128,7 +128,7 @@
   "kPageNotFoundMessage": "This page doesn't exist or is no longer available.",
   "kGoBack": "Go Back",
   "kCreateYourAccount": "Create your account",
-  "kCreateAccountSubtitle": "A few details, then you're ready to ride.",
+  "kCreateAccountSubtitle": "A few details, then you're ready to go.",
   "kFullName": "Full name",
   "kEnterFullName": "Enter your full name",
   "kAgreeToTerms": "I agree to the Terms of Service and Privacy Policy.",
@@ -152,9 +152,9 @@
   "kTripHistory": "Trip History",
   "kUpcoming": "Upcoming",
   "kPast": "Past",
-  "kNoUpcomingRides": "No upcoming rides",
-  "kNoUpcomingRidesMessage": "Plan your next trip at least 2 hours ahead. Your scheduled rides will appear here.",
-  "kNoPastRides": "No past rides",
+  "kNoUpcomingRides": "No upcoming trips",
+  "kNoUpcomingRidesMessage": "Plan your next trip at least 2 hours ahead. Your scheduled trips will appear here.",
+  "kNoPastRides": "No past trips",
   "kNoPastRidesMessage": "Your completed trips will appear here.",
   "kPickupCaption": "PICKUP",
   "kDropOffCaption": "DROP-OFF",
@@ -187,33 +187,33 @@
   "@kAirportDetails": {
     "description": "Trip details: title above the airport card (customer name, terminal, flight)."
   },
-  "kCancelRide": "Cancel Ride",
-  "kCancelRideMessage": "Are you sure you want to cancel this ride?",
+  "kCancelRide": "Cancel Trip",
+  "kCancelRideMessage": "Are you sure you want to cancel this trip?",
   "kYesCancel": "Yes, Cancel",
-  "kCancelRideTitle": "Cancel this scheduled ride?",
+  "kCancelRideTitle": "Cancel this scheduled trip?",
   "kCancelRideSubtitle": "Review any cancellation fee before confirming.",
-  "kKeepMyRide": "Keep my ride",
+  "kKeepMyRide": "Keep my trip",
   "kConfirmCancellation": "Confirm Cancellation",
-  "kCancelledRide": "Cancelled Ride",
-  "kRideWasCancelled": "This ride was cancelled",
+  "kCancelledRide": "Cancelled Trip",
+  "kRideWasCancelled": "This trip was cancelled",
   "kNoCancellationCharge": "No cancellation charge",
   "kBackToHome": "Back to Home",
   "kBackToWelcome": "Back to Welcome",
-  "kBackToPastRides": "Back to past rides",
+  "kBackToPastRides": "Back to past trips",
   "kViewReceipt": "View Receipt",
   "kAmountPaid": "Amount paid",
   "kTripCaption": "TRIP",
-  "kRideFare": "Ride fare",
+  "kRideFare": "Trip fare",
   "kTotalPaid": "Total paid",
   "kReceiptHelp": "Need help with this charge? Contact support from your trip details.",
   "kBookRouteAgain": "Book this route again",
   "kDriverAssignmentPending": "Driver assignment pending",
   "kDriverAssignmentPendingMessage": "Your request is received. We will notify you when a driver is assigned.",
-  "kGetHelpWithRide": "Get help with this ride",
-  "kRideSupport": "Ride Support",
+  "kGetHelpWithRide": "Get help with this trip",
+  "kRideSupport": "Trip Support",
   "kHowCanWeHelp": "How can we help?",
   "kSupportPickupOrDriver": "Pickup or driver issue",
-  "kSupportPickupOrDriverHint": "Get help with your scheduled ride.",
+  "kSupportPickupOrDriverHint": "Get help with your scheduled trip.",
   "kSupportFarePayment": "Fare, payment or cancellation",
   "kSupportFarePaymentHint": "Include the booking reference with your support request.",
   "kBackToTripDetails": "Back to trip details",
@@ -291,7 +291,7 @@
   "kPayment": "Payment",
   "kAddCard": "Add card",
   "kNoSavedCards": "No Saved Cards",
-  "kNoSavedCardsMessage": "Add a card to pay for your rides faster",
+  "kNoSavedCardsMessage": "Add a card to pay for your trips faster",
   "kAddYourCard": "Add your card",
   "kCardSchemeVisa": "Visa",
   "kCardSchemeMastercard": "Mastercard",
@@ -353,10 +353,10 @@
   "kIncluded": "Included",
   "kContinue": "Continue",
   "kChooseLocations": "Choose Locations",
-  "kChooseRide": "Choose Ride",
+  "kChooseRide": "Choose Vehicle",
   "kEstimatedFare": "(Estimated Fare)",
   "kEstimatingFare": "Estimating fare…",
-  "kFareUnavailable": "We couldn't get a price for this ride. We're trying again. Please wait a moment or choose another vehicle.",
+  "kFareUnavailable": "We couldn't get a price for this trip. We're trying again. Please wait a moment or choose another vehicle.",
   "kFareBreakdown": "Fare Breakdown",
   "kCancellationChargesTitle": "Cancellation Charges",
   "kTotal": "Total",
@@ -370,7 +370,7 @@
   "kCouponDiscount": "Coupon discount",
   "kReferralDiscount": "Referral discount",
   "kCancellationCharges": "Cancellation charges",
-  "kRideBooked": "Your {vehicle} Ride is booked.",
+  "kRideBooked": "Your {vehicle} Trip is booked.",
   "@kRideBooked": {
     "placeholders": {
       "vehicle": {
@@ -380,7 +380,7 @@
   },
   "kPickupDate": "Pickup date",
   "kBookACar": "Book a Car",
-  "kScheduleYourRideNow": "Schedule your ride now",
+  "kScheduleYourRideNow": "Schedule your trip now",
   "kPickupLabel": "Pickup:",
   "kDateAtTime": "{date} at {time}",
   "@kDateAtTime": {
@@ -411,7 +411,7 @@
   "kChangePhoneHint": "We'll send a code to your new phone number to verify it.",
   "kSendCode": "Send Code",
   "kNewUpdateAvailable": "New Update Available",
-  "kNewUpdateAvailableMessage": "A new version of LUX Enroute is here! Update now for improved performance, new features, and a smoother ride experience.",
+  "kNewUpdateAvailableMessage": "A new version of LUX Enroute is here! Update now for improved performance, new features, and a smoother trip experience.",
   "kUpdateNow": "Update Now",
   "kUpdateLater": "Update Later",
   "kEditNumber": "Edit number",
@@ -443,7 +443,7 @@
       }
     }
   },
-  "kNotificationChannelBookings": "Ride updates",
+  "kNotificationChannelBookings": "Trip updates",
   "@kNotificationChannelBookings": {
     "description": "System notification settings: name of the channel for ride updates."
   },
@@ -481,7 +481,7 @@
   "@kHourlyChargeTitle": {
     "description": "Where to? (hourly): warning title."
   },
-  "kHourlyChargeMessage": "Ending the ride early doesn't lower the price.",
+  "kHourlyChargeMessage": "Ending the trip early doesn't lower the price.",
   "@kHourlyChargeMessage": {
     "description": "Where to? (hourly): warning message."
   },
@@ -509,11 +509,11 @@
   "@kFlightNumberRequired": {
     "description": "Where to?: airport pickup without flight number."
   },
-  "kNoVehiclesTitle": "No rides available",
+  "kNoVehiclesTitle": "No trips available",
   "@kNoVehiclesTitle": {
     "description": "Choose your Ride: no vehicle for the trip."
   },
-  "kNoVehiclesMessage": "No vehicles are available for this trip. Try another time or ride type.",
+  "kNoVehiclesMessage": "No vehicles are available for this trip. Try another time or trip type.",
   "@kNoVehiclesMessage": {
     "description": "Choose your Ride: empty message."
   },
@@ -521,7 +521,7 @@
   "@kRetry": {
     "description": "Retry button."
   },
-  "kAddCardToBook": "Add a payment card to book your ride.",
+  "kAddCardToBook": "Add a payment card to book your trip.",
   "@kAddCardToBook": {
     "description": "Book Now without a default card."
   },
@@ -529,15 +529,15 @@
   "@kCardHoldFailed": {
     "description": "Book Now: the card hold failed."
   },
-  "kRideCancelledMessage": "Your ride has been cancelled.",
+  "kRideCancelledMessage": "Your trip has been cancelled.",
   "@kRideCancelledMessage": {
     "description": "Cancel Ride: success toast when the server sends no message."
   },
-  "kBookingYourRide": "Booking your ride…",
+  "kBookingYourRide": "Booking your trip…",
   "@kBookingYourRide": {
     "description": "Ride Summary: blocking loader text while the booking (and payment hold) is created."
   },
-  "kRideSummary": "Ride Summary",
+  "kRideSummary": "Trip Summary",
   "@kRideSummary": {
     "description": "Ride Summary: app bar title."
   },
@@ -602,7 +602,7 @@
   "@kOverdue": {
     "description": "Chip on an upcoming ride still not started 15+ minutes after pickup."
   },
-  "kGoToRide": "Go to Ride",
+  "kGoToRide": "Go to Trip",
   "@kGoToRide": {
     "description": "Trip Details: opens Active Ride once a driver is assigned."
   },
@@ -703,7 +703,7 @@
   "@kChatWithDriver": {
     "description": "Screen-reader label and tooltip of the chat button on Active Ride."
   },
-  "kRideComplete": "Your ride is complete!",
+  "kRideComplete": "Your trip is complete!",
   "@kRideComplete": {
     "description": "Rate Driver: card title."
   },
@@ -778,11 +778,11 @@
       }
     }
   },
-  "kRideStarted": "Ride started",
+  "kRideStarted": "Trip started",
   "@kRideStarted": {
     "description": "Trip Details: when the ride started."
   },
-  "kRideEnded": "Ride ended",
+  "kRideEnded": "Trip ended",
   "@kRideEnded": {
     "description": "Trip Details: when the ride ended."
   },
@@ -822,13 +822,13 @@
   "@kPayTip": {
     "description": "Retry Tip sheet: sends the chosen amount and card."
   },
-  "kTipUsesRideCard": "The card used for this ride will be charged.",
+  "kTipUsesRideCard": "The card used for this trip will be charged.",
   "@kTipUsesRideCard": {
     "description": "Retry Tip sheet: shown when no saved card can be listed."
   },
   "kVehicleInfo": "Vehicle details",
   "@kVehicleInfo": {"description": "Tooltip of the ⓘ on a Choose Ride card; opens the vehicle info dialog."},
-  "kRideInformation": "Ride Information",
+  "kRideInformation": "Trip Information",
   "@kRideInformation": {"description": "Title of the vehicle info dialog on Choose Ride."},
   "kInParentheses": "({text})",
   "@kInParentheses": {"description": "Wraps a sub-label in parentheses, e.g. the vehicle tagline or '(Passengers)'.", "placeholders": {"text": {"type": "String"}}},

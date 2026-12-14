@@ -484,7 +484,7 @@ abstract class AppLocalizations {
   /// No description provided for @kWelcomeTitleStart.
   ///
   /// In en, this message translates to:
-  /// **'Your ride,'**
+  /// **'Your trip,'**
   String get kWelcomeTitleStart;
 
   /// No description provided for @kWelcomeTitleAccent.
@@ -610,7 +610,7 @@ abstract class AppLocalizations {
   /// No description provided for @kSignInSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to plan your next ride.'**
+  /// **'Sign in to plan your next trip.'**
   String get kSignInSubtitle;
 
   /// No description provided for @kForgotPassword.
@@ -694,7 +694,7 @@ abstract class AppLocalizations {
   /// No description provided for @kCreateAccountSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'A few details, then you\'re ready to ride.'**
+  /// **'A few details, then you\'re ready to go.'**
   String get kCreateAccountSubtitle;
 
   /// No description provided for @kFullName.
@@ -838,19 +838,19 @@ abstract class AppLocalizations {
   /// No description provided for @kNoUpcomingRides.
   ///
   /// In en, this message translates to:
-  /// **'No upcoming rides'**
+  /// **'No upcoming trips'**
   String get kNoUpcomingRides;
 
   /// No description provided for @kNoUpcomingRidesMessage.
   ///
   /// In en, this message translates to:
-  /// **'Plan your next trip at least 2 hours ahead. Your scheduled rides will appear here.'**
+  /// **'Plan your next trip at least 2 hours ahead. Your scheduled trips will appear here.'**
   String get kNoUpcomingRidesMessage;
 
   /// No description provided for @kNoPastRides.
   ///
   /// In en, this message translates to:
-  /// **'No past rides'**
+  /// **'No past trips'**
   String get kNoPastRides;
 
   /// No description provided for @kNoPastRidesMessage.
@@ -958,13 +958,13 @@ abstract class AppLocalizations {
   /// No description provided for @kCancelRide.
   ///
   /// In en, this message translates to:
-  /// **'Cancel Ride'**
+  /// **'Cancel Trip'**
   String get kCancelRide;
 
   /// No description provided for @kCancelRideMessage.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to cancel this ride?'**
+  /// **'Are you sure you want to cancel this trip?'**
   String get kCancelRideMessage;
 
   /// No description provided for @kYesCancel.
@@ -976,7 +976,7 @@ abstract class AppLocalizations {
   /// No description provided for @kCancelRideTitle.
   ///
   /// In en, this message translates to:
-  /// **'Cancel this scheduled ride?'**
+  /// **'Cancel this scheduled trip?'**
   String get kCancelRideTitle;
 
   /// No description provided for @kCancelRideSubtitle.
@@ -988,7 +988,7 @@ abstract class AppLocalizations {
   /// No description provided for @kKeepMyRide.
   ///
   /// In en, this message translates to:
-  /// **'Keep my ride'**
+  /// **'Keep my trip'**
   String get kKeepMyRide;
 
   /// No description provided for @kConfirmCancellation.
@@ -1000,13 +1000,13 @@ abstract class AppLocalizations {
   /// No description provided for @kCancelledRide.
   ///
   /// In en, this message translates to:
-  /// **'Cancelled Ride'**
+  /// **'Cancelled Trip'**
   String get kCancelledRide;
 
   /// No description provided for @kRideWasCancelled.
   ///
   /// In en, this message translates to:
-  /// **'This ride was cancelled'**
+  /// **'This trip was cancelled'**
   String get kRideWasCancelled;
 
   /// No description provided for @kNoCancellationCharge.
@@ -1030,7 +1030,7 @@ abstract class AppLocalizations {
   /// No description provided for @kBackToPastRides.
   ///
   /// In en, this message translates to:
-  /// **'Back to past rides'**
+  /// **'Back to past trips'**
   String get kBackToPastRides;
 
   /// No description provided for @kViewReceipt.
@@ -1054,7 +1054,7 @@ abstract class AppLocalizations {
   /// No description provided for @kRideFare.
   ///
   /// In en, this message translates to:
-  /// **'Ride fare'**
+  /// **'Trip fare'**
   String get kRideFare;
 
   /// No description provided for @kTotalPaid.
@@ -1090,13 +1090,13 @@ abstract class AppLocalizations {
   /// No description provided for @kGetHelpWithRide.
   ///
   /// In en, this message translates to:
-  /// **'Get help with this ride'**
+  /// **'Get help with this trip'**
   String get kGetHelpWithRide;
 
   /// No description provided for @kRideSupport.
   ///
   /// In en, this message translates to:
-  /// **'Ride Support'**
+  /// **'Trip Support'**
   String get kRideSupport;
 
   /// No description provided for @kHowCanWeHelp.
@@ -1114,7 +1114,7 @@ abstract class AppLocalizations {
   /// No description provided for @kSupportPickupOrDriverHint.
   ///
   /// In en, this message translates to:
-  /// **'Get help with your scheduled ride.'**
+  /// **'Get help with your scheduled trip.'**
   String get kSupportPickupOrDriverHint;
 
   /// No description provided for @kSupportFarePayment.
@@ -1372,7 +1372,7 @@ abstract class AppLocalizations {
   /// No description provided for @kNoSavedCardsMessage.
   ///
   /// In en, this message translates to:
-  /// **'Add a card to pay for your rides faster'**
+  /// **'Add a card to pay for your trips faster'**
   String get kNoSavedCardsMessage;
 
   /// No description provided for @kAddYourCard.
@@ -1696,7 +1696,7 @@ abstract class AppLocalizations {
   /// No description provided for @kChooseRide.
   ///
   /// In en, this message translates to:
-  /// **'Choose Ride'**
+  /// **'Choose Vehicle'**
   String get kChooseRide;
 
   /// No description provided for @kEstimatedFare.
@@ -1714,7 +1714,7 @@ abstract class AppLocalizations {
   /// No description provided for @kFareUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'We couldn\'t get a price for this ride. We\'re trying again. Please wait a moment or choose another vehicle.'**
+  /// **'We couldn\'t get a price for this trip. We\'re trying again. Please wait a moment or choose another vehicle.'**
   String get kFareUnavailable;
 
   /// No description provided for @kFareBreakdown.
@@ -1798,7 +1798,7 @@ abstract class AppLocalizations {
   /// No description provided for @kRideBooked.
   ///
   /// In en, this message translates to:
-  /// **'Your {vehicle} Ride is booked.'**
+  /// **'Your {vehicle} Trip is booked.'**
   String kRideBooked(String vehicle);
 
   /// No description provided for @kPickupDate.
@@ -1816,7 +1816,7 @@ abstract class AppLocalizations {
   /// No description provided for @kScheduleYourRideNow.
   ///
   /// In en, this message translates to:
-  /// **'Schedule your ride now'**
+  /// **'Schedule your trip now'**
   String get kScheduleYourRideNow;
 
   /// No description provided for @kPickupLabel.
@@ -1942,7 +1942,7 @@ abstract class AppLocalizations {
   /// No description provided for @kNewUpdateAvailableMessage.
   ///
   /// In en, this message translates to:
-  /// **'A new version of LUX Enroute is here! Update now for improved performance, new features, and a smoother ride experience.'**
+  /// **'A new version of LUX Enroute is here! Update now for improved performance, new features, and a smoother trip experience.'**
   String get kNewUpdateAvailableMessage;
 
   /// No description provided for @kUpdateNow.
@@ -2014,7 +2014,7 @@ abstract class AppLocalizations {
   /// System notification settings: name of the channel for ride updates.
   ///
   /// In en, this message translates to:
-  /// **'Ride updates'**
+  /// **'Trip updates'**
   String get kNotificationChannelBookings;
 
   /// System notification settings: description of the ride updates channel.
@@ -2056,7 +2056,7 @@ abstract class AppLocalizations {
   /// Where to? (hourly): warning message.
   ///
   /// In en, this message translates to:
-  /// **'Ending the ride early doesn\'t lower the price.'**
+  /// **'Ending the trip early doesn\'t lower the price.'**
   String get kHourlyChargeMessage;
 
   /// Where to?: pickup missing.
@@ -2098,13 +2098,13 @@ abstract class AppLocalizations {
   /// Choose your Ride: no vehicle for the trip.
   ///
   /// In en, this message translates to:
-  /// **'No rides available'**
+  /// **'No trips available'**
   String get kNoVehiclesTitle;
 
   /// Choose your Ride: empty message.
   ///
   /// In en, this message translates to:
-  /// **'No vehicles are available for this trip. Try another time or ride type.'**
+  /// **'No vehicles are available for this trip. Try another time or trip type.'**
   String get kNoVehiclesMessage;
 
   /// Retry button.
@@ -2116,7 +2116,7 @@ abstract class AppLocalizations {
   /// Book Now without a default card.
   ///
   /// In en, this message translates to:
-  /// **'Add a payment card to book your ride.'**
+  /// **'Add a payment card to book your trip.'**
   String get kAddCardToBook;
 
   /// Book Now: the card hold failed.
@@ -2128,19 +2128,19 @@ abstract class AppLocalizations {
   /// Cancel Ride: success toast when the server sends no message.
   ///
   /// In en, this message translates to:
-  /// **'Your ride has been cancelled.'**
+  /// **'Your trip has been cancelled.'**
   String get kRideCancelledMessage;
 
   /// Ride Summary: blocking loader text while the booking (and payment hold) is created.
   ///
   /// In en, this message translates to:
-  /// **'Booking your ride…'**
+  /// **'Booking your trip…'**
   String get kBookingYourRide;
 
   /// Ride Summary: app bar title.
   ///
   /// In en, this message translates to:
-  /// **'Ride Summary'**
+  /// **'Trip Summary'**
   String get kRideSummary;
 
   /// Ride Summary: section title.
@@ -2332,7 +2332,7 @@ abstract class AppLocalizations {
   /// Trip Details: opens Active Ride once a driver is assigned.
   ///
   /// In en, this message translates to:
-  /// **'Go to Ride'**
+  /// **'Go to Trip'**
   String get kGoToRide;
 
   /// Active Ride: label of the date the ride was booked.
@@ -2476,7 +2476,7 @@ abstract class AppLocalizations {
   /// Rate Driver: card title.
   ///
   /// In en, this message translates to:
-  /// **'Your ride is complete!'**
+  /// **'Your trip is complete!'**
   String get kRideComplete;
 
   /// Rate Driver: card message.
@@ -2566,13 +2566,13 @@ abstract class AppLocalizations {
   /// Trip Details: when the ride started.
   ///
   /// In en, this message translates to:
-  /// **'Ride started'**
+  /// **'Trip started'**
   String get kRideStarted;
 
   /// Trip Details: when the ride ended.
   ///
   /// In en, this message translates to:
-  /// **'Ride ended'**
+  /// **'Trip ended'**
   String get kRideEnded;
 
   /// Trip Details: title of the rider's rating section.
@@ -2632,7 +2632,7 @@ abstract class AppLocalizations {
   /// Retry Tip sheet: shown when no saved card can be listed.
   ///
   /// In en, this message translates to:
-  /// **'The card used for this ride will be charged.'**
+  /// **'The card used for this trip will be charged.'**
   String get kTipUsesRideCard;
 
   /// Tooltip of the ⓘ on a Choose Ride card; opens the vehicle info dialog.
@@ -2644,7 +2644,7 @@ abstract class AppLocalizations {
   /// Title of the vehicle info dialog on Choose Ride.
   ///
   /// In en, this message translates to:
-  /// **'Ride Information'**
+  /// **'Trip Information'**
   String get kRideInformation;
 
   /// Wraps a sub-label in parentheses, e.g. the vehicle tagline or '(Passengers)'.
