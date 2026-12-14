@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
+import '../../../../core/services/maps_service/driving_route.dart';
 import '../../../../core/services/maps_service/place_address.dart';
 
 /// The trip filled in on Where to?: what Choose your Ride prices and Book
@@ -57,23 +58,35 @@ class BookingDraft extends Equatable {
   final int durationMinutes;
   final double distanceMiles;
 
-  BookingDraft copyWith({String? note, String? meetAndGreetName}) =>
-      BookingDraft(
-        type: type,
-        pickup: pickup,
-        dropOff: dropOff,
-        bookedHours: bookedHours,
-        scheduledAt: scheduledAt,
-        boosterSeat: boosterSeat,
-        airportPickup: airportPickup,
-        airportTerminal: airportTerminal,
-        flightNumber: flightNumber,
-        meetAndGreet: meetAndGreet,
-        note: note ?? this.note,
-        meetAndGreetName: meetAndGreetName ?? this.meetAndGreetName,
-        durationMinutes: durationMinutes,
-        distanceMiles: distanceMiles,
-      );
+  BookingDraft copyWith({
+    String? note,
+    String? meetAndGreetName,
+    int? durationMinutes,
+    double? distanceMiles,
+  }) => BookingDraft(
+    type: type,
+    pickup: pickup,
+    dropOff: dropOff,
+    bookedHours: bookedHours,
+    scheduledAt: scheduledAt,
+    boosterSeat: boosterSeat,
+    airportPickup: airportPickup,
+    airportTerminal: airportTerminal,
+    flightNumber: flightNumber,
+    meetAndGreet: meetAndGreet,
+    note: note ?? this.note,
+    meetAndGreetName: meetAndGreetName ?? this.meetAndGreetName,
+    durationMinutes: durationMinutes ?? this.durationMinutes,
+    distanceMiles: distanceMiles ?? this.distanceMiles,
+  );
+
+  /// Fills a missing (0) drive time or distance from [route].
+  BookingDraft withRoute(DrivingRoute route) => route.isEmpty
+      ? this
+      : copyWith(
+          durationMinutes: durationMinutes > 0 ? null : route.minutes,
+          distanceMiles: distanceMiles > 0 ? null : route.miles,
+        );
 
   @override
   List<Object?> get props => [

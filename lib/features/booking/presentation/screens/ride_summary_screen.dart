@@ -8,6 +8,7 @@ import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/extensions.dart';
 import '../../../../core/network/network.dart';
+import '../../../../core/services/maps_service/driving_route.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
@@ -21,6 +22,7 @@ import '../../../trip_history/presentation/widgets/trip_overview_card.dart';
 import '../args/booking_confirmation_args.dart';
 import '../args/booking_trip.dart';
 import '../args/ride_summary_args.dart';
+import '../bloc/ride_estimate_cubit.dart';
 import '../bloc/ride_summary_cubit.dart';
 import '../bloc/ride_summary_state.dart';
 import '../widgets/fare_breakdown_card.dart';
@@ -41,8 +43,17 @@ class RideSummaryScreen extends StatelessWidget {
   static const String routeName = '${ChooseVehicleScreen.routeName}/$path';
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<RideSummaryCubit>()..loadCards(),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => getIt<RideSummaryCubit>()..loadCards()),
+      // Drive time and distance when neither the estimate nor the booking
+      // form's route gave them; hidden if this fails too.
+      BlocProvider(
+        create: (_) =>
+            getIt<RideEstimateCubit>()
+              ..fillIn(bookingTrip(draft: args.draft, vehicle: args.vehicle)),
+      ),
+    ],
     child: _RideSummaryView(args: args),
   );
 }
@@ -129,10 +140,12 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
         extra: BookingConfirmationArgs(
           bookingId: booking.id,
           vehicle: _args.vehicle,
-          draft: _args.draft.copyWith(
-            note: _notesController.text,
-            meetAndGreetName: _nameController.text,
-          ),
+          draft: _args.draft
+              .withRoute(context.read<RideEstimateCubit>().state)
+              .copyWith(
+                note: _notesController.text,
+                meetAndGreetName: _nameController.text,
+              ),
         ),
       ),
     );
@@ -166,9 +179,14 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
               children: [
                 // Same cards as Trip Details: the vehicle, then the time
                 // above the stops with the booking ticks below them.
-                TripOverviewCard(
-                  trip: trip,
-                  vehicleKey: BookingWidgetKeys.rideSummaryVehicleRow,
+                BlocBuilder<RideEstimateCubit, DrivingRoute>(
+                  builder: (context, route) => TripOverviewCard(
+                    trip: bookingTrip(
+                      draft: _args.draft.withRoute(route),
+                      vehicle: _args.vehicle,
+                    ),
+                    vehicleKey: BookingWidgetKeys.rideSummaryVehicleRow,
+                  ),
                 ),
                 AppSpacing.vGapMd,
                 TripInfoCard(

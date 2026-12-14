@@ -16,6 +16,7 @@ import 'presentation/bloc/choose_location_cubit.dart';
 import 'presentation/bloc/choose_on_map_cubit.dart';
 import 'presentation/bloc/choose_vehicle_cubit.dart';
 import 'presentation/bloc/pickup_date_time_cubit.dart';
+import 'presentation/bloc/ride_estimate_cubit.dart';
 import 'presentation/bloc/ride_summary_cubit.dart';
 
 /// Registers the booking feature.
@@ -63,5 +64,6 @@ void injectBooking() {
         authUseCase: getIt(),
       ),
     )
+    ..registerFactory(() => RideEstimateCubit(mapsService: getIt()))
     ..registerFactory(() => PickupDateTimeCubit(bookingUseCase: getIt()));
 }
