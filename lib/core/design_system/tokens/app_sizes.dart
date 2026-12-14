@@ -39,9 +39,6 @@ abstract final class AppSizes {
   /// Profile header photo (design: 124, white ring of [borderThick]).
   static const double avatarProfile = 124;
 
-  /// Part of the profile photo that sits over the dark header.
-  static const double profileAvatarOverlap = 76;
-
   /// White rounded box around a menu row's leading icon (design: profile menu).
   /// Icon inside a [menuIconBox] (profile menu rows).
   static const double menuIcon = 26;
@@ -127,6 +124,9 @@ abstract final class AppSizes {
   /// Empty-state illustration box.
   static const double emptyStateImage = 240;
 
+  /// Dialog artwork width (e.g. the signed-out-elsewhere illustration).
+  static const double dialogIllustration = 160;
+
   /// Soft yellow circle behind badge artwork (chat empty state).
   static const double softCircle = 116;
 
@@ -151,9 +151,8 @@ abstract final class AppSizes {
   static const double vehicleCardImageWidthFactor =
       0.55; // design: Choose your Ride car image
 
-  /// Booking confirmation: the car's share of the content width, so it fits
-  /// under the cards without scrolling on a regular phone.
-  static const double confirmationCarWidthFactor = 0.8;
+  /// Booking confirmation car image box (design: 265 × 170).
+  static const double confirmationCarAspectRatio = 265 / 170;
 
   /// Trip details route map (design: 362 × 193).
   static const double tripMapAspectRatio = 362 / 193;

@@ -11,8 +11,14 @@ Card rows (Payment, Ride Summary picker) read "•••• 4242 · Exp 12/30" f
 ## 2026-12-14 — Overdue chip and automatic cancellation (QA M6)
 Bookings now send `isOverdue` (still `scheduled` 15+ min after pickup). Trip cards and Trip Details show an "Overdue" `AppToneBadge` (warning tone) beside the status while the ride hasn't started (`TripEntity.showsOverdue`). The backend also cancels rides not started within 2 h of pickup (`cancelledBy: system`), so `CancelledBy.system` now reads "Cancelled automatically" and the API's reason row explains why. Driver app: done the same day.
 
+## 2026-12-14 — Profile menu as cards
+Profile rows follow the new design (cards, centred header). Disclaimer/terms/policy/help rows kept, though the design shows only five. Driver app: driver-fixes.md #3.
+
+## 2026-12-14 — Signed-out dialog uses the design's illustration
+The session-end dialog now matches the design: artwork via the new `AppDialog(illustration:)` (shown as-is, no badge), button "Log In Again". Text is generic ("You've Been Logged Out") instead of the design's "Logged In Elsewhere": a 401 can also be a plain expiry, so the app can't know another device was used. Driver app: driver-fixes.md #5.
+
 ## 2026-12-14 — Session end on 401: stop, cancel, explain
-A login on another device kills this device's token; there's no backend event, so a 401 with a failed refresh is the signal. `UnauthorizedInterceptor` now runs `onSessionEnding` (MQTT disconnect) **before** `clearSession`, then `onSessionExpired`: `AuthTokenInterceptor.cancelInFlight()` cancels every authenticated request (they share a session `CancelToken`), and a "Signed Out" dialog explains why, shown one frame later so the redirect to sign-in doesn't drop it. The failed request is rethrown as a cancel, so screens don't also toast. Driver app: done the same day; there `onSessionEnding` also stops location publishing.
+A login on another device kills this device's token; there's no backend event, so a 401 with a failed refresh is the signal. `UnauthorizedInterceptor` now runs `onSessionEnding` (MQTT disconnect) **before** `clearSession`, then `onSessionExpired`: `AuthTokenInterceptor.cancelInFlight()` cancels every authenticated request (they share a session `CancelToken`), and a signed-out dialog explains why, shown one frame later so the redirect to sign-in doesn't drop it. The failed request is rethrown as a cancel, so screens don't also toast. Driver app: done the same day; there `onSessionEnding` also stops location publishing.
 
 ## 2026-12-12 — Bloc observer logs types only (QA L12)
 `AppBlocObserver` logged each full state. That dumped user data, and free text with line breaks (a trip note) split the entry into untagged lines that looked like stray debug prints. It now logs `Bloc: OldState → NewState` types only.
@@ -727,3 +733,6 @@ Production iOS ships as the existing App Store Connect app (Apple ID `6454791295
 - Driver: permission explanations before the system prompts (`PermissionService.explain`; location inside `DeviceLocationService`, so it shows whoever asks first); sign-up marks the photo and terms inline in one pass; earnings weeks are a vertical list.
 - Customer: past trips reuse the cached route (no request); the booking sheet opens to fit its form (`AppDraggableSheet.openToContent`); the plate stays on finished rides.
 - Open (backend): the "You will be charged" capital Y is the server's cancellation text (L6); older bookings keep their saved "Sector 70, Sector 70" address.
+
+## 2026-12-14 — Display text style (36 / 600)
+The booking confirmation title (design 40 / 600, line 50px) is one step down like the other headings: 36 / 600, line 45px (125%). New `AppTextStyles.display` → `displaySmall`. Driver app: driver-fixes.md #4.

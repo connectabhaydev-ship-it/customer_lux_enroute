@@ -12,6 +12,7 @@ class AppIconBox extends StatelessWidget {
     this.height,
     this.elevated = true,
     this.circle = false,
+    this.color,
     super.key,
   });
 
@@ -27,6 +28,10 @@ class AppIconBox extends StatelessWidget {
   /// True = round box (Pickup date "Book a Car" icon).
   final bool circle;
 
+  /// Fill (and border) colour; null = white surface with a hairline border.
+  /// Logout uses the error colour.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -36,11 +41,11 @@ class AppIconBox extends StatelessWidget {
       alignment: Alignment.center,
       padding: AppSpacing.allXs,
       decoration: BoxDecoration(
-        color: colors.surface,
+        color: color ?? colors.surface,
         shape: circle ? BoxShape.circle : BoxShape.rectangle,
         borderRadius: circle ? null : AppRadius.card,
         border: Border.all(
-          color: colors.outlineVariant,
+          color: color ?? colors.outlineVariant,
           width: AppSizes.borderHairline,
         ),
         boxShadow: elevated

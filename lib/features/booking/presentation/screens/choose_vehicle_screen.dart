@@ -235,9 +235,29 @@ class _VehicleCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    WordFitText(
-                      option.name,
-                      style: text.headlineSmall?.copyWith(color: onCard),
+                    // ⓘ right after the name; opens the vehicle's details.
+                    Row(
+                      children: [
+                        Flexible(
+                          child: WordFitText(
+                            option.name,
+                            style: text.headlineSmall?.copyWith(color: onCard),
+                          ),
+                        ),
+                        PressableContainer(
+                          key: BookingWidgetKeys.vehicleInfoButton(option.id),
+                          tooltip: context.l10n.kVehicleInfo,
+                          onTap: () => unawaited(
+                            VehicleInfoDialog.show(context, option),
+                          ),
+                          child: UniversalImage(
+                            path: Assets.svgs.info.path,
+                            width: AppSizes.iconXs,
+                            height: AppSizes.iconXs,
+                            color: selected ? onCard : colors.onSurfaceVariant,
+                          ).withPadding(AppSpacing.allSm),
+                        ),
+                      ],
                     ),
                     Text(
                       option.tagline,
@@ -273,23 +293,6 @@ class _VehicleCard extends StatelessWidget {
                     ),
                   ],
                 ),
-              ),
-            ),
-            // ⓘ in the top-end corner, clear of the car (bottom-end) and
-            // the text (start); opens the vehicle's details.
-            PositionedDirectional(
-              top: AppSpacing.none,
-              end: AppSpacing.none,
-              child: PressableContainer(
-                key: BookingWidgetKeys.vehicleInfoButton(option.id),
-                tooltip: context.l10n.kVehicleInfo,
-                onTap: () => unawaited(VehicleInfoDialog.show(context, option)),
-                child: UniversalImage(
-                  path: Assets.svgs.info.path,
-                  width: AppSizes.iconSm,
-                  height: AppSizes.iconSm,
-                  color: selected ? onCard : colors.onSurfaceVariant,
-                ).withPadding(AppSpacing.allMd),
               ),
             ),
           ],

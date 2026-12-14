@@ -5,8 +5,9 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 
-/// Profile menu row (design: icon in a white rounded box, title, optional
-/// chevron in a gray square). [destructive] paints the title red (Logout).
+/// Profile menu card (design: grey rounded card, icon in a white box, title,
+/// chevron). [destructive] tints the card and title red and fills the icon box red
+/// with a white glyph (Logout).
 class ProfileMenuTile extends StatelessWidget {
   const ProfileMenuTile({
     required this.iconPath,
@@ -31,18 +32,39 @@ class ProfileMenuTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final accent = destructive ? colors.error : null;
     return PressableContainer(
       onTap: onTap,
-      pressedScale: PressableContainer.noScale,
-      child: Padding(
-        padding: AppSpacing.vMd,
+      child: Container(
+        // 48 icon box + 2 × 8 = 64 tall (design).
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
+        decoration: BoxDecoration(
+          color:
+              accent?.withValues(alpha: AppOpacity.badgeTint) ??
+              colors.surfaceContainerHighest,
+          borderRadius: AppRadius.rLg,
+          border: Border.all(
+            color:
+                accent?.withValues(alpha: AppOpacity.toneBorder) ??
+                colors.outlineVariant,
+            width: AppSizes.borderHairline,
+          ),
+        ),
         child: Row(
           children: [
             AppIconBox(
+              color: accent,
               child: UniversalImage(
                 path: iconPath,
-                width: AppSizes.menuIcon,
-                height: AppSizes.menuIcon,
+                // The logout glyph fills its whole viewBox (others have inner
+                // padding), so it's drawn smaller to match the design.
+                width: accent == null ? AppSizes.menuIcon : AppSizes.iconSm,
+                height: accent == null ? AppSizes.menuIcon : AppSizes.iconSm,
+                // White glyph on the red box (Logout).
+                color: accent == null ? null : colors.onError,
               ),
             ),
             AppSpacing.hGapMd,
@@ -52,25 +74,20 @@ class ProfileMenuTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: context.text.bodyLarge?.copyWith(
-                  color: destructive ? colors.error : colors.onSurface,
+                  color: accent ?? colors.onSurface,
                 ),
               ),
             ),
             if (trailing case final widget?) ...[widget, AppSpacing.hGapSm],
             if (showChevron)
-              Container(
-                width: AppSizes.menuChevronBox,
-                height: AppSizes.menuChevronBox,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerHighest,
-                  borderRadius: AppRadius.rXs,
-                  border: Border.all(
-                    color: colors.outlineVariant,
-                    width: AppSizes.borderThin,
-                  ),
-                ),
-                child: UniversalImage(path: Assets.svgs.arrowRight.path),
+              UniversalImage(
+                path: Assets.svgs.arrowRight.path,
+                // Design: #0F0F0F at 50%.
+                color:
+                    accent ??
+                    colors.inverseSurface.withValues(
+                      alpha: AppOpacity.halfEmphasis,
+                    ),
               ),
           ],
         ),

@@ -28,7 +28,7 @@ void main() {
     await pumpHeader(tester, 1);
     expect(
       tester.getTopLeft(find.byKey(ProfileWidgetKeys.avatarImage)).dy,
-      AppSizes.tabAppBarHeight,
+      AppSizes.tabAppBarHeight + AppSpacing.lg,
     );
   });
 

@@ -164,7 +164,11 @@ class _ProfileView extends StatelessWidget {
                         child:
                             SingleChildScrollView(
                               key: ProfileWidgetKeys.scrollView,
-                              physics: const AlwaysScrollableScrollPhysics(),
+                              // Clamped: an iOS bounce would pull the dark band down and
+                              // open a white gap under the title bar.
+                              physics: const AlwaysScrollableScrollPhysics(
+                                parent: ClampingScrollPhysics(),
+                              ),
                               // Clears the dashboard's floating ride card.
                               padding: EdgeInsets.only(
                                 bottom: context.bottomInset,
@@ -179,12 +183,12 @@ class _ProfileView extends StatelessWidget {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.stretch,
                                       children: [
-                                        AppSpacing.vGapLg,
+                                        AppSpacing.vGapSm,
                                         _UserInfo(user: user),
-                                        AppSpacing.vGapMd,
+                                        AppSpacing.vGapLg,
                                         if (_showMessages) ...[
                                           const _MessagesTile(),
-                                          const CommonDivider(),
+                                          AppSpacing.vGapSm,
                                         ],
                                         for (final (key, icon, title, onTap)
                                             in items) ...[
@@ -194,7 +198,7 @@ class _ProfileView extends StatelessWidget {
                                             title: title,
                                             onTap: onTap,
                                           ),
-                                          const CommonDivider(),
+                                          AppSpacing.vGapSm,
                                         ],
                                         ProfileMenuTile(
                                           key: ProfileWidgetKeys
@@ -205,7 +209,7 @@ class _ProfileView extends StatelessWidget {
                                           onTap: () =>
                                               _confirmDeleteAccount(context),
                                         ),
-                                        const CommonDivider(),
+                                        AppSpacing.vGapSm,
                                         ProfileMenuTile(
                                           key: ProfileWidgetKeys.logoutButton,
                                           iconPath: Assets.svgs.logout.path,
@@ -288,11 +292,11 @@ class _UserInfo extends StatelessWidget {
     final name = user?.fullName.trim() ?? '';
     final email = user?.email.trim() ?? '';
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           name.isEmpty ? AppStrings.emptyValue : name,
           key: ProfileWidgetKeys.nameText,
+          textAlign: TextAlign.center,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: context.text.headlineSmall?.copyWith(color: colors.onSurface),
@@ -302,6 +306,7 @@ class _UserInfo extends StatelessWidget {
           Text(
             email,
             key: ProfileWidgetKeys.emailText,
+            textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: context.text.bodyLarge?.copyWith(

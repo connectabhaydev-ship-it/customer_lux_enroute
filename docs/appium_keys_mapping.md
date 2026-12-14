@@ -117,7 +117,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-09 | added | `tripHistory_activeRide_bookingIdText` | Trip History | Active Ride | Booking code | `Text` | read | `TripHistoryWidgetKeys.activeBookingIdText` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-09 | added | `tripHistory_activeRide_bookedOnText` | Trip History | Active Ride | Booked-on date | `Text` | read | `TripHistoryWidgetKeys.activeBookedOnText` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-09 | added | `tripHistory_activeRide_pickupTimeRow` | Trip History | Active Ride | Pickup time line | `AppDetailRow` | read | `TripHistoryWidgetKeys.activePickupTimeRow` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
-| 2026-12-09 | added | `tripHistory_activeRide_routeBox` | Trip History | Active Ride | Pickup / drop-off | `RouteStops` | read | `TripHistoryWidgetKeys.activeRouteBox` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_routeBox` | Trip History | Active Ride | Pickup / drop-off | `RouteCard` | read | `TripHistoryWidgetKeys.activeRouteBox` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-09 | added | `tripHistory_activeRide_cancelLink` | Trip History | Active Ride | "Cancel" (until the trip starts) | `AppTextLink` | tap | `TripHistoryWidgetKeys.activeCancelLink` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-04 | added | `common_map_recenterButton` | Common | Map focus button | Re-centre the map on its route / pins (default) | `MapFocusButton.recenter` | tap | `CommonWidgetKeys.mapRecenterButton` | `lib/core/widgets/maps/map_focus_button.dart` |
 | 2026-12-04 | added | `booking_rideSummary_fareRow_<fareType>` | Booking | Ride Summary | Fare breakdown line, by its charge key | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareRow(String fareType)` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
@@ -241,7 +241,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `booking_pickupDateTime_scheduleButton` | Booking | Pickup date | "Schedule" | `AppButton` | tap | `BookingWidgetKeys.pickupDateTimeScheduleButton` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_page` | Booking | Booking confirmation | Page root | `Scaffold` | wait | `BookingWidgetKeys.confirmationPage` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_titleText` | Booking | Booking confirmation | "Your SUV Ride is booked." | `Text` | read | `BookingWidgetKeys.confirmationTitleText` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
-| 2026-12-02 | added | `booking_confirmation_route` | Booking | Booking confirmation | Pickup → drop-off | `RouteStops` | read | `BookingWidgetKeys.confirmationRoute` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
+| 2026-12-02 | added | `booking_confirmation_route` | Booking | Booking confirmation | Pickup → drop-off | `RouteCard` | read | `BookingWidgetKeys.confirmationRoute` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_dateTimeText` | Booking | Booking confirmation | "Tue, 13 Oct · 9:00 AM" pickup time | `Text` | read | `BookingWidgetKeys.confirmationDateTimeText` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_status` | Booking | Booking confirmation | "Driver pending" status | `AppStatusLabel` | read | `BookingWidgetKeys.confirmationStatus` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_cancelButton` | Booking | Booking confirmation | "Cancel" | `AppTextLink` | tap | `BookingWidgetKeys.confirmationCancelButton` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
@@ -790,7 +790,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `booking_confirmation_page` | `BookingWidgetKeys.confirmationPage` |
 | "Your SUV Ride is booked." | `Text` | read | `booking_confirmation_titleText` | `BookingWidgetKeys.confirmationTitleText` |
-| Pickup → drop-off | `RouteStops` | read | `booking_confirmation_route` | `BookingWidgetKeys.confirmationRoute` |
+| Pickup → drop-off | `RouteCard` | read | `booking_confirmation_route` | `BookingWidgetKeys.confirmationRoute` |
 | "Tue, 13 Oct · 9:00 AM" pickup time | `Text` | read | `booking_confirmation_dateTimeText` | `BookingWidgetKeys.confirmationDateTimeText` |
 | "Driver pending" status | `AppStatusLabel` | read | `booking_confirmation_status` | `BookingWidgetKeys.confirmationStatus` |
 | "Back to Home" | `AppButton` | tap | `booking_confirmation_homeButton` | `BookingWidgetKeys.confirmationHomeButton` |
@@ -1146,7 +1146,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Booking code | `Text` | read | `tripHistory_activeRide_bookingIdText` | `TripHistoryWidgetKeys.activeBookingIdText` |
 | Booked-on date | `Text` | read | `tripHistory_activeRide_bookedOnText` | `TripHistoryWidgetKeys.activeBookedOnText` |
 | Pickup time line | `AppDetailRow` | read | `tripHistory_activeRide_pickupTimeRow` | `TripHistoryWidgetKeys.activePickupTimeRow` |
-| Pickup / drop-off | `RouteStops` | read | `tripHistory_activeRide_routeBox` | `TripHistoryWidgetKeys.activeRouteBox` |
+| Pickup / drop-off | `RouteCard` | read | `tripHistory_activeRide_routeBox` | `TripHistoryWidgetKeys.activeRouteBox` |
 | "Cancel" (until the trip starts) | `AppTextLink` | tap | `tripHistory_activeRide_cancelLink` | `TripHistoryWidgetKeys.activeCancelLink` |
 
 ### Trip Loading

@@ -46,7 +46,7 @@ class ProfileHeader extends StatelessWidget {
   }
 }
 
-/// The end of the dark header, with the profile photo overlapping its rounded
+/// The end of the dark header, with the profile photo centred over its
 /// bottom edge. First item of the Profile tab's scroll view, right under
 /// [ProfileHeader].
 class ProfileAvatarBand extends StatelessWidget {
@@ -57,9 +57,12 @@ class ProfileAvatarBand extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    // Dark space above the photo, then the header edge cuts it in half.
+    const gap = AppSpacing.lg;
+    // Photo plus its white ring, which sits outside the photo.
     const ringed = AppSizes.avatarProfile + AppSizes.borderThick * 2;
     return SizedBox(
-      height: ringed,
+      height: gap + ringed,
       child: Stack(
         children: [
           // The dark area ends behind the photo.
@@ -67,19 +70,13 @@ class ProfileAvatarBand extends StatelessWidget {
             top: AppSpacing.none,
             start: AppSpacing.none,
             end: AppSpacing.none,
-            bottom: ringed - AppSizes.profileAvatarOverlap,
+            bottom: ringed / 2,
             child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.inverseSurface,
-                borderRadius: const BorderRadius.vertical(
-                  bottom: AppRadius.radiusXl,
-                ),
-              ),
+              decoration: BoxDecoration(color: colors.inverseSurface),
             ),
           ),
-          PositionedDirectional(
-            top: AppSpacing.none,
-            start: AppSpacing.screenHorizontal,
+          Align(
+            alignment: Alignment.bottomCenter,
             child: DecoratedBox(
               key: ProfileWidgetKeys.avatarImage,
               decoration: BoxDecoration(
@@ -89,9 +86,13 @@ class ProfileAvatarBand extends StatelessWidget {
                   width: AppSizes.borderThick,
                 ),
               ),
-              child: AppAvatar(
-                imageUrl: imageUrl,
-                size: AppSizes.avatarProfile,
+              // A border paints behind the child: pad so the ring shows.
+              child: Padding(
+                padding: const EdgeInsets.all(AppSizes.borderThick),
+                child: AppAvatar(
+                  imageUrl: imageUrl,
+                  size: AppSizes.avatarProfile,
+                ),
               ),
             ),
           ),

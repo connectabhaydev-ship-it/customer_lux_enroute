@@ -173,7 +173,7 @@ class _OnTripCarouselState extends State<_OnTripCarousel> {
 
 /// Dark "live ride" card, the same height for every booking type: car
 /// image (when the trip has one), then status, where the ride goes (pickup for hourly rides) and
-/// vehicle · type, and a yellow arrow.
+/// vehicle · type, and an elevated dark arrow box.
 class _OnTripCard extends StatelessWidget {
   const _OnTripCard({required this.trip, this.keyed = true});
 
@@ -256,15 +256,20 @@ class _OnTripCard extends StatelessWidget {
               ),
             ),
             AppSpacing.hGapSm,
+            // Dark rounded box lifted off the card by its shadow, white chevron.
             DecoratedBox(
               decoration: BoxDecoration(
-                color: colors.tertiary,
-                shape: BoxShape.circle,
+                color: colors.inverseSurface,
+                borderRadius: AppRadius.card,
+                boxShadow: AppElevation.shadows(
+                  AppElevation.level3,
+                  colors.shadow,
+                ),
               ),
               child: UniversalImage(
                 path: Assets.svgs.arrowRight.path,
                 height: AppSizes.iconXs,
-                color: colors.onTertiary,
+                color: onCard,
               ).withPadding(AppSpacing.allSm),
             ),
           ],

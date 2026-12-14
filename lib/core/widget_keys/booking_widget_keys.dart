@@ -352,7 +352,7 @@ abstract final class BookingWidgetKeys {
     'booking_confirmation_titleText',
   );
 
-  /// Pickup → drop-off | RouteStops | read | added 2026-12-02
+  /// Pickup → drop-off | RouteCard | read | added 2026-12-02
   static const confirmationRoute = ValueKey<String>(
     'booking_confirmation_route',
   );

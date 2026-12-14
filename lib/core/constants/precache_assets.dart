@@ -29,5 +29,7 @@ abstract final class PrecacheAssets {
     Assets.images.noHistory.path,
     Assets.images.noSavedCards.path,
     Assets.images.selectLocation.path,
+    // Signed-out-elsewhere dialog (shown without warning on a 401)
+    Assets.images.accountLoggedOut.path,
   ];
 }

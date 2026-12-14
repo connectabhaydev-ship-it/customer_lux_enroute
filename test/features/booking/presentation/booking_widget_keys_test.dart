@@ -543,6 +543,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // The buttons scroll with the content.
+    await tester.ensureVisible(
+      find.byKey(BookingWidgetKeys.confirmationCancelButton),
+    );
     await tester.tap(find.byKey(BookingWidgetKeys.confirmationCancelButton));
     await tester.pumpAndSettle();
     expect(find.byKey(TripHistoryWidgetKeys.cancelPage), findsOneWidget);
