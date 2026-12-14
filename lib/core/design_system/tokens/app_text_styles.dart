@@ -36,6 +36,13 @@ abstract final class AppTextStyles {
   /// line is cropped wherever it is clipped (ellipsis, scrolling, rotating hint).
   static const double inputLineHeight = AppSizes.inputTextLine / 14;
 
+  /// Drops the extra line-height space above the first line and below the
+  /// last, so a gap token between stacked texts is the real visible gap.
+  static const TextHeightBehavior trimOuterLeading = TextHeightBehavior(
+    applyHeightToFirstAscent: false,
+    applyHeightToLastDescent: false,
+  );
+
   /// Caption line height 18px at 12px (design "line-height: 18px").
   static const double captionRelaxedLineHeight = 18 / 12;
 

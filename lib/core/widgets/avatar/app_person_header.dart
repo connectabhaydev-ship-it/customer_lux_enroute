@@ -47,11 +47,14 @@ class AppPersonHeader extends StatelessWidget {
               Text(
                 name ?? AppStrings.emptyValue,
                 style: text.labelLarge?.copyWith(fontWeight: AppFonts.semiBold),
+                textHeightBehavior: AppTextStyles.trimOuterLeading,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
               if (details != null && details.isNotEmpty) ...[
-                AppSpacing.vGapXs,
+                // The name's font keeps descender room below it, so a smaller
+                // gap here reads the same as the gap above the rating.
+                AppSpacing.vGapXxs,
                 Text(
                   details,
                   style: text.bodySmall?.copyWith(
@@ -59,6 +62,7 @@ class AppPersonHeader extends StatelessWidget {
                     height: AppTextStyles.captionMediumLineHeight,
                     color: context.colors.onSurfaceVariant,
                   ),
+                  textHeightBehavior: AppTextStyles.trimOuterLeading,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

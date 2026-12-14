@@ -763,3 +763,9 @@ The payment card tile uses `AppRadius.tripCard` like the other Trip Details card
 
 ## 2026-12-14 — Bordered vehicle photos: clip + border on top
 Boxes with a border around a vehicle photo (`AppIconBox`, the vehicle info dialog box) clip their content and draw the border in front, with inner padding wider than the corner curve so the clip never cuts the image. Driver app: driver-fixes.md #7.
+
+## 2026-12-14 — Person header: trim outer line-height space
+The details line's 140% line height added space above and below it, so the gaps in `AppPersonHeader` looked uneven. Its texts use `AppTextStyles.trimOuterLeading`, and the gap under the name is `xxs` (the font keeps descender room below the name), so the gaps above and below the details line look the same. Driver app: driver-fixes.md #8.
+
+## 2026-12-14 — Map: Google logo kept in its corner
+The label chips' side room was map padding, which also moves the Google logo (bottom-left of the padded area). Only the top room stays map padding; the sides go into the fit padding. Driver app: driver-fixes.md #9.
