@@ -45,6 +45,7 @@ class TripPaymentDetails extends StatelessWidget {
           AppTile(
             key: TripHistoryWidgetKeys.detailsPaymentCardTile,
             shape: AppTileShape.card,
+            borderRadius: AppRadius.tripCard,
             leadingSize: AppSizes.menuIconBox,
             leading: AppIconBox(child: UniversalImage(path: scheme.logoPath)),
             title: scheme.label(l10n),

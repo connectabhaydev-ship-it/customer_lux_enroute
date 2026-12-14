@@ -37,6 +37,7 @@ class AppTile extends StatelessWidget {
     this.minHeight = AppSizes.listTileHeight,
     this.pressedScale = PressableContainer.defaultScale,
     this.padding = defaultPadding,
+    this.borderRadius,
     super.key,
   });
 
@@ -83,6 +84,10 @@ class AppTile extends StatelessWidget {
   );
   final AppTileShape shape;
 
+  /// Overrides the [shape]'s corner radius (e.g. [AppRadius.tripCard] to
+  /// match the section cards around it).
+  final BorderRadius? borderRadius;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -92,7 +97,8 @@ class AppTile extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest,
-        borderRadius: isPill ? AppRadius.rFull : AppRadius.card,
+        borderRadius:
+            borderRadius ?? (isPill ? AppRadius.rFull : AppRadius.card),
         border: Border.all(
           color: colors.outlineVariant,
           width: AppSizes.borderThin,

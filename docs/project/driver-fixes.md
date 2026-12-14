@@ -6,7 +6,10 @@ Each item: **what** is wrong, **where** (driver file / feature), the **fix** (wi
 
 ## Open
 
-_None._
+| # | Found | What | Where (driver) | Fix / customer reference | Status |
+|---|---|---|---|---|---|
+| 6 | 2026-12-14 | `AppTile` gains an optional `borderRadius:` override (default unchanged), so a card tile can match the section cards beside it (`AppRadius.tripCard`) | `core/widgets/tiles/app_tile.dart`; trip details payment card tile, if the driver shows one | Add the param. Ref: customer `app_tile.dart`, `trip_payment_details.dart` | open |
+| 7 | 2026-12-14 | `AppIconBox` clips its content to its shape and draws the border as a foreground decoration, so a vehicle photo never covers the border; the `allXs` padding keeps contained images clear of the rounded corners | `core/widgets/app_icon_box.dart`; trip rows / on-trip card car images, profile menu icons, card logos | Same change. Ref: customer `app_icon_box.dart` | open |
 
 ## Done
 

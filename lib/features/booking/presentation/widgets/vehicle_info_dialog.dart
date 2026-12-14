@@ -73,6 +73,7 @@ class VehicleInfoDialog extends StatelessWidget {
             if (imageUrl != null) ...[
               AppSpacing.vGapLg,
               _OutlinedBox(
+                // Inset past the corner curve so the clip never cuts the car.
                 padding: AppSpacing.allSm,
                 child: AspectRatio(
                   aspectRatio: AppSizes.confirmationCarAspectRatio,
@@ -158,13 +159,20 @@ class _OutlinedBox extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
+  // The content is clipped to the rounded shape and the border is drawn on
+  // top, so an image never covers the border or pokes out of the corners.
+  Widget build(BuildContext context) => Container(
+    padding: padding,
+    clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
       color: color ?? context.colors.surfaceContainerLowest,
       borderRadius: AppRadius.rLg,
+    ),
+    foregroundDecoration: BoxDecoration(
+      borderRadius: AppRadius.rLg,
       border: Border.all(color: context.colors.outlineVariant),
     ),
-    child: Padding(padding: padding, child: child),
+    child: child,
   );
 }
 

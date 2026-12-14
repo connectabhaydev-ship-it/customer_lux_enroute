@@ -17,9 +17,14 @@ import '../../domain/entities/trip_entity.dart';
 /// app's `RideVehicleRow`). The fare is the breakdown's total when sent,
 /// else the booked fare.
 class TripVehicleRow extends StatelessWidget {
-  const TripVehicleRow({required this.trip, super.key});
+  const TripVehicleRow({
+    required this.trip,
+    this.farePosition = TripFarePosition.end,
+    super.key,
+  });
 
   final TripEntity trip;
+  final TripFarePosition farePosition;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +36,7 @@ class TripVehicleRow extends StatelessWidget {
       currencyCode: trip.currencyCode,
     );
     final titleStyle = text.headlineSmall;
+    final fareBelow = farePosition == TripFarePosition.belowName;
     return LayoutBuilder(
       builder: (context, constraints) {
         // Narrow screens: the image shrinks (same ratio) and the fare scales
@@ -59,6 +65,15 @@ class TripVehicleRow extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  if (fareBelow) ...[
+                    AppSpacing.vGapXxs,
+                    // Scales down on narrow screens, never wraps or cuts.
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(fare, style: titleStyle, maxLines: 1),
+                    ),
+                  ],
                   // Hidden while unknown (a booking before the API sends them).
                   if (trip.durationMinutes > 0 || trip.distanceMiles > 0) ...[
                     AppSpacing.vGapXxs,
@@ -93,16 +108,18 @@ class TripVehicleRow extends StatelessWidget {
                 ],
               ),
             ),
-            AppSpacing.hGapSm,
-            // Natural width up to its share; shrinks to fit, never wraps or cuts.
-            ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: sideMax),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(fare, style: titleStyle, maxLines: 1),
+            if (!fareBelow) ...[
+              AppSpacing.hGapSm,
+              // Natural width up to its share; shrinks to fit, never wraps or cuts.
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: sideMax),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(fare, style: titleStyle, maxLines: 1),
+                ),
               ),
-            ),
+            ],
           ],
         );
       },

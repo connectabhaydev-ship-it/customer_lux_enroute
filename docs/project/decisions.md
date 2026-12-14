@@ -757,3 +757,9 @@ The booking APIs send no trip time or distance before booking, so `BaseMapsServi
 
 ## 2026-12-14 — "Trip" in all user-facing text
 UI strings say "trip", never "ride" (Cancel Trip, Trip Summary, Trip fare …). Code names (`trip_history`, `Trip…` classes, ARB keys, widget keys) stay as they are. Some lines were reworded rather than swapped: "ready to go", "trip type", "smoother trip experience", and the vehicle-picker title is "Choose Vehicle".
+
+## 2026-12-14 — Trip Details payment card tile radius
+The payment card tile uses `AppRadius.tripCard` like the other Trip Details cards, via a new optional `AppTile.borderRadius` override. Driver app: driver-fixes.md #6.
+
+## 2026-12-14 — Bordered vehicle photos: clip + border on top
+Boxes with a border around a vehicle photo (`AppIconBox`, the vehicle info dialog box) clip their content and draw the border in front, with inner padding wider than the corner curve so the clip never cuts the image. Driver app: driver-fixes.md #7.

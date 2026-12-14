@@ -87,6 +87,7 @@ class TripDetailsScreen extends StatelessWidget {
             vehicleKey: TripHistoryWidgetKeys.detailsVehicleRow,
             bookingIdKey: TripHistoryWidgetKeys.detailsBookingIdRow,
             bookedOnKey: TripHistoryWidgetKeys.detailsBookedOnRow,
+            farePosition: TripFarePosition.belowName,
           ),
           AppSpacing.vGapMd,
           TripInfoCard(
@@ -187,6 +188,9 @@ class TripDetailsScreen extends StatelessWidget {
               rowKey: TripHistoryWidgetKeys.detailsFareRow,
               subtotalKey: TripHistoryWidgetKeys.detailsFareSubtotalRow,
               totalKey: TripHistoryWidgetKeys.detailsFareTotalRow,
+              totalLabel: trip.status == TripStatus.completed
+                  ? l10n.kTotalPaid
+                  : null,
             ),
           ],
           if (trip.status == TripStatus.cancelled)

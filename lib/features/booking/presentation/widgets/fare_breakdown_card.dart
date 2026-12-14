@@ -8,7 +8,8 @@ import '../../domain/entities/fare_breakdown_mixin.dart';
 import '../../domain/entities/fare_details.dart';
 
 /// A fare's lines: charges (with notes), then any discounts under a
-/// subtotal, then the total (Ride Summary, Trip Details). Keys are per screen (Appium).
+/// subtotal, then the total under a divider, bold and large (Ride Summary,
+/// Trip Details). Keys are per screen (Appium).
 class FareBreakdownCard extends StatelessWidget {
   const FareBreakdownCard({
     required this.fare,
@@ -16,6 +17,7 @@ class FareBreakdownCard extends StatelessWidget {
     required this.rowKey,
     this.subtotalKey,
     this.totalKey,
+    this.totalLabel,
     super.key,
   });
 
@@ -27,9 +29,13 @@ class FareBreakdownCard extends StatelessWidget {
   final Key? subtotalKey;
   final Key? totalKey;
 
+  /// The total's label; "Total" when null.
+  final String? totalLabel;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final text = context.text;
     String money(num amount) =>
         CurrencyUtils.format(amount, currencyCode: currencyCode);
     final discounts = fare.fareDiscounts;
@@ -59,10 +65,18 @@ class FareBreakdownCard extends StatelessWidget {
               AppSpacing.vGapSmd,
             ],
           ],
-          AppDetailRow(
+          AppSpacing.vGapXs,
+          const CommonDivider(),
+          AppSpacing.vGapMd,
+          Row(
             key: totalKey,
-            label: l10n.kTotal,
-            value: money(fare.fareTotal),
+            children: [
+              Expanded(
+                child: Text(totalLabel ?? l10n.kTotal, style: text.titleMedium),
+              ),
+              AppSpacing.hGapMd,
+              Text(money(fare.fareTotal), style: text.headlineSmall),
+            ],
           ),
         ],
       ),

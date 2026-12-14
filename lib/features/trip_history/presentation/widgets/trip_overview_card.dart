@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -10,7 +11,7 @@ import 'trip_vehicle_row.dart';
 
 /// One card with the driver (when assigned, with chat and call while the
 /// ride is live), the vehicle in a white inner
-/// card (fare at the end of the row), then the booking ID with the booked-on date below it (Trip Details; same
+/// card (fare at the end of the row, or under the name), then the booking ID with the booked-on date below it (Trip Details; same
 /// layout as the driver app's Ride Details overview card). Ride Summary
 /// shows it with the vehicle only.
 class TripOverviewCard extends StatelessWidget {
@@ -20,6 +21,7 @@ class TripOverviewCard extends StatelessWidget {
     this.vehicleKey,
     this.bookingIdKey,
     this.bookedOnKey,
+    this.farePosition = TripFarePosition.end,
     super.key,
   });
 
@@ -32,6 +34,9 @@ class TripOverviewCard extends StatelessWidget {
   final Key? bookingIdKey;
   final Key? bookedOnKey;
 
+  /// Where the vehicle row shows the fare.
+  final TripFarePosition farePosition;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -40,7 +45,11 @@ class TripOverviewCard extends StatelessWidget {
     final bookedAt = trip.createdAt;
     if (trip.driver == null && !hasTicket && bookedAt == null) {
       return AppSectionCard(
-        child: TripVehicleRow(key: vehicleKey, trip: trip),
+        child: TripVehicleRow(
+          key: vehicleKey,
+          trip: trip,
+          farePosition: farePosition,
+        ),
       );
     }
     final parts = <Widget>[
@@ -56,7 +65,11 @@ class TripOverviewCard extends StatelessWidget {
         ),
       AppSectionCard(
         color: context.colors.surface,
-        child: TripVehicleRow(key: vehicleKey, trip: trip),
+        child: TripVehicleRow(
+          key: vehicleKey,
+          trip: trip,
+          farePosition: farePosition,
+        ),
       ),
       if (hasTicket || bookedAt != null)
         Column(

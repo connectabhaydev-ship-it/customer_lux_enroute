@@ -43,6 +43,7 @@ export 'static_page_doc_type.dart';
 export 'tip_option.dart';
 export 'tip_status.dart';
 export 'transaction_status.dart';
+export 'trip_fare_position.dart';
 export 'trip_history_tab.dart';
 export 'trip_status.dart';
 export 'vehicle_type.dart';
