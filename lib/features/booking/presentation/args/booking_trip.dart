@@ -16,7 +16,7 @@ TripEntity bookingTrip({
   vehicleType: vehicle.name,
   vehicleImageUrl: vehicle.imageUrl,
   durationMinutes: 0,
-  distanceKm: 0,
+  distanceMiles: 0,
   fare: vehicle.fare ?? 0,
   currencyCode: vehicle.currencyCode,
   pickupAddress: draft.pickup.label,

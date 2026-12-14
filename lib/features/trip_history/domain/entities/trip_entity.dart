@@ -17,7 +17,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     required this.id,
     required this.vehicleType,
     required this.durationMinutes,
-    required this.distanceKm,
+    required this.distanceMiles,
     required this.fare,
     required this.currencyCode,
     required this.pickupAddress,
@@ -74,7 +74,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   final String vehicleType;
   final String? vehicleImageUrl;
   final int durationMinutes;
-  final double distanceKm;
+  final double distanceMiles;
   final num fare;
 
   /// ISO 4217 code, e.g. `USD`.
@@ -233,7 +233,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     vehicleType: vehicleType,
     vehicleImageUrl: vehicleImageUrl,
     durationMinutes: durationMinutes,
-    distanceKm: distanceKm,
+    distanceMiles: distanceMiles,
     fare: fare,
     currencyCode: currencyCode,
     pickupAddress: pickupAddress,
@@ -289,7 +289,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     vehicleType,
     vehicleImageUrl,
     durationMinutes,
-    distanceKm,
+    distanceMiles,
     fare,
     currencyCode,
     pickupAddress,

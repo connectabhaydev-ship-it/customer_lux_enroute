@@ -1144,8 +1144,20 @@ abstract class AppLocalizations {
   /// No description provided for @kTripDurationDistance.
   ///
   /// In en, this message translates to:
-  /// **'{minutes} min - {distance} km'**
-  String kTripDurationDistance(int minutes, String distance);
+  /// **'{minutes} min - {distance} {unit}'**
+  String kTripDurationDistance(int minutes, String distance, String unit);
+
+  /// No description provided for @kDistanceUnitMiles.
+  ///
+  /// In en, this message translates to:
+  /// **'mi'**
+  String get kDistanceUnitMiles;
+
+  /// No description provided for @kDistanceUnitKilometres.
+  ///
+  /// In en, this message translates to:
+  /// **'Km'**
+  String get kDistanceUnitKilometres;
 
   /// Hourly ride: pickup date and time, then the booked hours, e.g. "Tue, 13 Oct · 9:00 AM · 3 hours".
   ///

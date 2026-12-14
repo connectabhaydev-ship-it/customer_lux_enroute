@@ -50,7 +50,7 @@ TripEntity _trip(TripStatus status, {int? hours}) => TripEntity(
   id: 't1',
   vehicleType: 'Sedan',
   durationMinutes: 10,
-  distanceKm: 5,
+  distanceMiles: 5,
   fare: 20,
   currencyCode: 'USD',
   pickupAddress: 'A',

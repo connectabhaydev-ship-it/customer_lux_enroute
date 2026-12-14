@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../enums/distance_unit.dart';
 import '../services/location_service/geo_point.dart';
 
 /// Fixed, non-design values. App name comes from env (`EnvironmentConfig`).
@@ -139,6 +140,10 @@ abstract final class AppConstants {
   /// Decimal places every money amount is rounded to and shown with.
   static const int currencyDecimals = 2;
 
-  /// Kilometres in a mile (the API meters trips in miles; the app shows km).
-  static const double kmPerMile = 1.609344;
+  /// Unit trip distances are shown in. The API sends miles; switch to
+  /// [DistanceUnit.kilometres] to show km instead.
+  static const DistanceUnit distanceUnit = DistanceUnit.miles;
+
+  /// `intl` pattern of a trip distance (`1,204.32`, `2.3`).
+  static const String distancePattern = '#,##0.##';
 }

@@ -745,3 +745,6 @@ Look only; same fields and actions. One overview card (driver, white vehicle car
 
 ## 2026-12-14 — Ride Summary uses the Trip Details cards
 Look only; same fields. Ride Summary now shows `TripOverviewCard` (vehicle only), `TripInfoCard` (time with booked hours above the stops, booster seat / meet & greet ticks) and `TripAirportCard` (terminal, flight) under "Airport Details". `TripInfoCard` / `TripAirportCard` take their widget keys as parameters. Key `booking_rideSummary_hoursRow` removed (hours are in the date line); `booking_rideSummary_airportCard` added.
+
+## 2026-12-14 — Trip status colours and distance in miles (driver customer-fixes #3, #4)
+Statuses use palette tones only: assigned `neutral`, on the way / arrived `inverse`, on trip / completed `success`. Trip time and distance take the actual value only when above 0 (the API sends 0 until the ride ends), else the estimate. Distance is kept in the API's miles (`TripEntity.distanceMiles`, cache key `distanceMiles`) and shown through `AppConstants.distanceUnit` + `DistanceUnit` (`kmPerMile` removed). Same as the driver app: no driver-fixes row.

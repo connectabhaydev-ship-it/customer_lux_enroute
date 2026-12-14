@@ -63,10 +63,8 @@ extension TripStatusX on TripStatus {
   AppTone get tone => switch (this) {
     TripStatus.driverPending => AppTone.warning,
     TripStatus.driverAssigned => AppTone.neutral,
-    TripStatus.driverEnRoute ||
-    TripStatus.driverArrived ||
-    TripStatus.onTrip => AppTone.info,
-    TripStatus.completed => AppTone.success,
+    TripStatus.driverEnRoute || TripStatus.driverArrived => AppTone.inverse,
+    TripStatus.onTrip || TripStatus.completed => AppTone.success,
     TripStatus.cancelled => AppTone.error,
   };
 

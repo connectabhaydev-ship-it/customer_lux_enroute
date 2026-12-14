@@ -54,7 +54,7 @@ TripEntity trip(
   id: id,
   vehicleType: 'Sedan',
   durationMinutes: 12,
-  distanceKm: 4.6,
+  distanceMiles: 4.6,
   fare: 80,
   currencyCode: 'USD',
   pickupAddress: 'Pickup address',
@@ -253,7 +253,7 @@ void main() {
       expect(done.status, TripStatus.completed);
       expect(done.amountPaid, 55);
       expect(done.durationMinutes, 10);
-      expect(done.distanceKm, closeTo(16.09, 0.01));
+      expect(done.distanceMiles, 10);
       expect(cubit.state.past.last.status, TripStatus.cancelled);
     });
 
@@ -348,7 +348,7 @@ void main() {
         id: 't1',
         vehicleType: 'Sedan',
         durationMinutes: 12,
-        distanceKm: 4.6,
+        distanceMiles: 4.6,
         fare: 80,
         currencyCode: 'USD',
         pickupAddress: 'Pickup address',
@@ -419,7 +419,7 @@ void main() {
           id: 't2',
           vehicleType: 'Sedan',
           durationMinutes: 12,
-          distanceKm: 4.6,
+          distanceMiles: 4.6,
           fare: 80,
           currencyCode: 'USD',
           pickupAddress: 'Pickup address',
@@ -439,7 +439,7 @@ void main() {
           id: 't2',
           vehicleType: 'Sedan',
           durationMinutes: 12,
-          distanceKm: 4.6,
+          distanceMiles: 4.6,
           fare: 80,
           currencyCode: 'USD',
           pickupAddress: 'Pickup address',
@@ -479,7 +479,7 @@ void main() {
           id: 't3',
           vehicleType: 'Sedan',
           durationMinutes: 12,
-          distanceKm: 4.6,
+          distanceMiles: 4.6,
           fare: 80,
           currencyCode: 'USD',
           pickupAddress: 'Pickup address',
@@ -506,7 +506,7 @@ void main() {
         id: 't4',
         vehicleType: 'Premium SUV',
         durationMinutes: 0,
-        distanceKm: 0,
+        distanceMiles: 0,
         fare: 180,
         currencyCode: 'USD',
         pickupAddress: 'Pickup address',
@@ -573,7 +573,7 @@ void main() {
         id: 't5',
         vehicleType: 'Sedan',
         durationMinutes: 12,
-        distanceKm: 4.6,
+        distanceMiles: 4.6,
         fare: 80,
         currencyCode: 'USD',
         pickupAddress: 'Pickup address',
@@ -704,7 +704,7 @@ void main() {
       id: 't1',
       vehicleType: 'Sedan',
       durationMinutes: 12,
-      distanceKm: 4.6,
+      distanceMiles: 4.6,
       fare: 80,
       currencyCode: 'USD',
       pickupAddress: 'Pickup address',
@@ -767,7 +767,7 @@ void main() {
           id: 't1',
           vehicleType: 'Sedan',
           durationMinutes: 12,
-          distanceKm: 4.6,
+          distanceMiles: 4.6,
           fare: 80,
           currencyCode: 'USD',
           pickupAddress: 'Pickup address',
@@ -898,7 +898,7 @@ void main() {
             id: 't1',
             vehicleType: 'Sedan',
             durationMinutes: 12,
-            distanceKm: 4.6,
+            distanceMiles: 4.6,
             fare: 80,
             currencyCode: 'USD',
             pickupAddress: 'Pickup address',

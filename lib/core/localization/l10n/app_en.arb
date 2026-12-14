@@ -218,7 +218,7 @@
   "kSupportFarePaymentHint": "Include the booking reference with your support request.",
   "kBackToTripDetails": "Back to trip details",
   "kMoreOptions": "More options",
-  "kTripDurationDistance": "{minutes}\u00A0min - {distance}\u00A0km",
+  "kTripDurationDistance": "{minutes}\u00A0min - {distance}\u00A0{unit}",
   "@kTripDurationDistance": {
     "placeholders": {
       "minutes": {
@@ -226,9 +226,15 @@
       },
       "distance": {
         "type": "String"
+      },
+      "unit": {
+        "type": "String"
       }
     }
   },
+  "kDistanceUnitMiles": "mi",
+  "kDistanceUnitKilometres": "Km",
+
   "kTripDateTimeHours": "{dateTime} · {hours}",
   "@kTripDateTimeHours": {
     "description": "Hourly ride: pickup date and time, then the booked hours, e.g. \"Tue, 13 Oct · 9:00 AM · 3 hours\".",

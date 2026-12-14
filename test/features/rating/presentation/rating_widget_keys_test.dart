@@ -82,7 +82,7 @@ void main() {
     id: 'b1',
     vehicleType: 'Sedan',
     durationMinutes: 12,
-    distanceKm: 4.6,
+    distanceMiles: 4.6,
     fare: 80,
     currencyCode: 'USD',
     pickupAddress: 'Pickup address',

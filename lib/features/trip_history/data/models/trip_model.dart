@@ -21,7 +21,7 @@ class TripModel extends TripEntity {
     required super.id,
     required super.vehicleType,
     required super.durationMinutes,
-    required super.distanceKm,
+    required super.distanceMiles,
     required super.fare,
     required super.currencyCode,
     required super.pickupAddress,
@@ -78,7 +78,7 @@ class TripModel extends TripEntity {
     vehicleType: json['vehicleType'] as String? ?? '',
     vehicleImageUrl: json['vehicleImageUrl'] as String?,
     durationMinutes: (json['durationMinutes'] as num?)?.toInt() ?? 0,
-    distanceKm: (json['distanceKm'] as num?)?.toDouble() ?? 0,
+    distanceMiles: (json['distanceMiles'] as num?)?.toDouble() ?? 0,
     fare: json['fare'] as num? ?? 0,
     currencyCode: json['currencyCode'] as String? ?? '',
     pickupAddress: json['pickupAddress'] as String? ?? '',
@@ -139,25 +139,26 @@ class TripModel extends TripEntity {
   static GeoPoint? _point(Object? json) =>
       json is Map ? GeoPoint.fromJson(Map<String, dynamic>.from(json)) : null;
 
+  /// [actual] when the API has set it (above 0), else [estimate], else 0.
+  static num _known(num? actual, num? estimate) =>
+      (actual != null && actual > 0) ? actual : (estimate ?? 0);
+
   /// A booking from `GET /api/booking` as a trip, or null without any date.
-  /// Times are seconds and distances miles (shown in km). A completed ride
-  /// shows what was charged; until then the estimate.
+  /// Times are seconds and distances miles. The actual time/distance wins
+  /// only once the API sets it (above 0; it sends 0 until the ride ends),
+  /// else the estimate.
   static TripModel? fromBooking(BookingEntity b) {
     final at = b.scheduledAt ?? b.createdAt ?? b.insertedAt;
     if (at == null) return null;
     final completed = b.status == BookingStatus.completed;
-    final seconds = completed
-        ? b.fare.timeTaken ?? b.fare.estimatedTimeTakenSecs
-        : b.fare.estimatedTimeTakenSecs;
-    final miles = completed
-        ? b.fare.milesCovered ?? b.fare.estimatedMilesCovered
-        : b.fare.estimatedMilesCovered;
+    final seconds = _known(b.fare.timeTaken, b.fare.estimatedTimeTakenSecs);
+    final miles = _known(b.fare.milesCovered, b.fare.estimatedMilesCovered);
     return TripModel(
       id: b.id,
       vehicleType: b.vehicle?.name ?? '',
       vehicleImageUrl: b.vehicle?.imageUrl,
-      durationMinutes: ((seconds ?? 0) / Duration.secondsPerMinute).round(),
-      distanceKm: (miles ?? 0) * AppConstants.kmPerMile,
+      durationMinutes: (seconds / Duration.secondsPerMinute).round(),
+      distanceMiles: miles.toDouble(),
       fare: b.fare.estimatedAmount ?? b.fare.payableAmount ?? 0,
       currencyCode: b.vehicle?.currencyCode ?? AppConstants.currencyCode,
       pickupAddress: b.sourceName ?? '',
@@ -282,7 +283,7 @@ class TripModel extends TripEntity {
     vehicleType: e.vehicleType,
     vehicleImageUrl: e.vehicleImageUrl,
     durationMinutes: e.durationMinutes,
-    distanceKm: e.distanceKm,
+    distanceMiles: e.distanceMiles,
     fare: e.fare,
     currencyCode: e.currencyCode,
     pickupAddress: e.pickupAddress,
@@ -337,7 +338,7 @@ class TripModel extends TripEntity {
     'vehicleType': vehicleType,
     'vehicleImageUrl': vehicleImageUrl,
     'durationMinutes': durationMinutes,
-    'distanceKm': distanceKm,
+    'distanceMiles': distanceMiles,
     'fare': fare,
     'currencyCode': currencyCode,
     'pickupAddress': pickupAddress,

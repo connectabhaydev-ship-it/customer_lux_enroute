@@ -573,9 +573,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kMoreOptions => 'More options';
 
   @override
-  String kTripDurationDistance(int minutes, String distance) {
-    return '$minutes min - $distance km';
+  String kTripDurationDistance(int minutes, String distance, String unit) {
+    return '$minutes min - $distance $unit';
   }
+
+  @override
+  String get kDistanceUnitMiles => 'mi';
+
+  @override
+  String get kDistanceUnitKilometres => 'Km';
 
   @override
   String kTripDateTimeHours(String dateTime, String hours) {

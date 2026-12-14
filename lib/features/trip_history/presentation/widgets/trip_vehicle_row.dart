@@ -3,7 +3,9 @@ import 'dart:math' as math;
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
+import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -73,7 +75,7 @@ class TripVehicleRow extends StatelessWidget {
                     ),
                   ],
                   // Hidden while unknown (a booking before the API sends them).
-                  if (trip.durationMinutes > 0 || trip.distanceKm > 0) ...[
+                  if (trip.durationMinutes > 0 || trip.distanceMiles > 0) ...[
                     AppSpacing.vGapXxs,
                     Row(
                       children: [
@@ -88,7 +90,12 @@ class TripVehicleRow extends StatelessWidget {
                           child: Text(
                             context.l10n.kTripDurationDistance(
                               trip.durationMinutes,
-                              NumberFormat('#,##0.#').format(trip.distanceKm),
+                              NumberFormat(AppConstants.distancePattern).format(
+                                AppConstants.distanceUnit.fromMiles(
+                                  trip.distanceMiles,
+                                ),
+                              ),
+                              AppConstants.distanceUnit.label(context.l10n),
                             ),
                             style: text.bodyMedium?.copyWith(color: muted),
                             maxLines: 2,

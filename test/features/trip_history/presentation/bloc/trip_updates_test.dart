@@ -23,7 +23,7 @@ TripEntity _trip(String id, TripStatus status) => TripEntity(
   id: id,
   vehicleType: 'Sedan',
   durationMinutes: 10,
-  distanceKm: 5,
+  distanceMiles: 5,
   fare: 20,
   currencyCode: 'USD',
   pickupAddress: 'A',

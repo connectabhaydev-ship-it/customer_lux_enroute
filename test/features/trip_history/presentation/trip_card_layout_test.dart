@@ -12,7 +12,7 @@ final _trip = TripEntity(
   id: 't1',
   vehicleType: 'Business SUV with a very long vehicle class name',
   durationMinutes: 1301,
-  distanceKm: 1357.06,
+  distanceMiles: 1357.06,
   fare: 8482.4,
   currencyCode: 'USD',
   pickupAddress:

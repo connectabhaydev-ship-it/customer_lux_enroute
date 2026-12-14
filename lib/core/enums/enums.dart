@@ -17,6 +17,7 @@ export 'chat_message_type.dart';
 export 'chat_user_type.dart';
 export 'contact_change_step.dart';
 export 'dispatch_status.dart';
+export 'distance_unit.dart';
 export 'driver_app_state.dart';
 export 'driver_status.dart';
 export 'fare_component_type.dart';

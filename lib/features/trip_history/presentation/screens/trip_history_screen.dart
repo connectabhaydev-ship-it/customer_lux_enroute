@@ -171,7 +171,7 @@ class _TripList extends StatefulWidget {
         id: '$i',
         vehicleType: AppStrings.emptyValue,
         durationMinutes: 0,
-        distanceKm: 0,
+        distanceMiles: 0,
         fare: 0,
         currencyCode: AppConstants.currencyCode,
         pickupAddress: AppStrings.emptyValue,
