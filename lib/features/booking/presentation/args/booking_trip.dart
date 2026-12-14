@@ -5,8 +5,8 @@ import '../../domain/entities/vehicle_option.dart';
 
 /// The booking flow's trip as a [TripEntity], for the shared trip widgets
 /// (Ride Summary) and the Cancel Ride page. [id] is empty before booking.
-// TODO(booking): estimated duration and distance come from the Google Maps
-// APIs (Directions / Distance Matrix) for pickup → drop-off; 0 until wired.
+/// Time and distance are the app's driving-route estimate
+/// ([BookingDraft.durationMinutes] / [BookingDraft.distanceMiles]).
 TripEntity bookingTrip({
   required BookingDraft draft,
   required VehicleOption vehicle,
@@ -15,8 +15,8 @@ TripEntity bookingTrip({
   id: id,
   vehicleType: vehicle.name,
   vehicleImageUrl: vehicle.imageUrl,
-  durationMinutes: 0,
-  distanceMiles: 0,
+  durationMinutes: draft.durationMinutes,
+  distanceMiles: draft.distanceMiles,
   fare: vehicle.fare ?? 0,
   currencyCode: vehicle.currencyCode,
   pickupAddress: draft.pickup.label,

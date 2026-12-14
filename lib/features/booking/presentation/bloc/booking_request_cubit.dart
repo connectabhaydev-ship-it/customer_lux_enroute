@@ -5,6 +5,7 @@ import '../../../../core/services/location_service/base_location_service.dart';
 import '../../../../core/services/location_service/geo_point.dart';
 import '../../../../core/services/logger_service/logger_service.dart';
 import '../../../../core/services/maps_service/base_maps_service.dart';
+import '../../../../core/services/maps_service/driving_route.dart';
 import '../../../../core/services/maps_service/place_address.dart';
 import 'booking_request_state.dart';
 
@@ -82,8 +83,8 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
     );
     final changed =
         next.pickup != state.pickup || next.dropOff != state.dropOff;
-    if (!changed && state.route.isNotEmpty) return;
-    emit(next.copyWith(route: const []));
+    if (!changed && !state.route.isEmpty) return;
+    emit(next.copyWith(route: DrivingRoute.none));
     await _loadRoute();
   }
 
@@ -118,7 +119,7 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
   Future<void> _loadRoute() async {
     final (pickup, dropOff) = (state.pickup, state.dropOff);
     if (state.type.isHourly || pickup == null || dropOff == null) {
-      emit(state.copyWith(route: const []));
+      emit(state.copyWith(route: DrivingRoute.none));
       return;
     }
     // A late answer (or failure) for a trip that changed meanwhile is ignored.
@@ -132,7 +133,7 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
       if (!outdated()) emit(state.copyWith(route: route));
     } on Object catch (e, s) {
       AppLogger.warning('Route failed', tag: _tag, error: e, stackTrace: s);
-      if (!outdated()) emit(state.copyWith(route: const []));
+      if (!outdated()) emit(state.copyWith(route: DrivingRoute.none));
     }
   }
 }

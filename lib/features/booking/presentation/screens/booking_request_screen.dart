@@ -285,7 +285,7 @@ class _RouteMap extends StatelessWidget {
                       ),
                     ],
                   ],
-                  route: state.route,
+                  route: state.route.points,
                   padding: _padding(context, constraints),
                 ),
               );

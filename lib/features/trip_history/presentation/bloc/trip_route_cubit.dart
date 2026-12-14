@@ -109,7 +109,7 @@ class TripRouteCubit extends HydratedCubit<TripRouteState> {
     }
     _fetching.add(leg);
     try {
-      final points = await _maps.route(from, to);
+      final points = (await _maps.route(from, to)).points;
       if (isClosed || points.isEmpty) return;
       emit(state.withLeg(leg, RouteProgress.start(points, to: to)));
     } on Object catch (e, s) {

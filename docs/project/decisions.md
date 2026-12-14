@@ -748,3 +748,9 @@ Look only; same fields. Ride Summary now shows `TripOverviewCard` (vehicle only)
 
 ## 2026-12-14 — Trip status colours and distance in miles (driver customer-fixes #3, #4)
 Statuses use palette tones only: assigned `neutral`, on the way / arrived `inverse`, on trip / completed `success`. Trip time and distance take the actual value only when above 0 (the API sends 0 until the ride ends), else the estimate. Distance is kept in the API's miles (`TripEntity.distanceMiles`, cache key `distanceMiles`) and shown through `AppConstants.distanceUnit` + `DistanceUnit` (`kmPerMile` removed). Same as the driver app: no driver-fixes row.
+
+## 2026-12-14 — Trip fare shown like the driver app
+`TripVehicleRow` always puts the fare at the end of the row in `headlineSmall` (the `fareBelowName` variant was removed) and shows `fareDetails.total` when sent, else the booked fare, the same as the driver's `RideVehicleRow` (`Ride.fareTotal`). The driver already does this, so there is no driver-fixes row.
+
+## 2026-12-14 — Ride Summary time and distance estimated in the app
+The booking APIs send no trip time or distance before booking, so `BaseMapsService.route` now returns a `DrivingRoute` (path, `distanceMeters`, `duration`, field mask extended) from the same `computeRoutes` call that draws the booking map: no extra request. `BookingRequestState.toDraft` copies its minutes and miles into `BookingDraft` (display only, never sent), and `bookingTrip` shows them on Ride Summary. Hourly rides have no route, so the row stays hidden. Follow-up: the driver app's `BaseMapsService.route` can return `DrivingRoute` too (same shape).

@@ -10,7 +10,7 @@ import 'trip_vehicle_row.dart';
 
 /// One card with the driver (when assigned, with chat and call while the
 /// ride is live), the vehicle in a white inner
-/// card (fare under the name), then the booking ID with the booked-on date below it (Trip Details; same
+/// card (fare at the end of the row), then the booking ID with the booked-on date below it (Trip Details; same
 /// layout as the driver app's Ride Details overview card). Ride Summary
 /// shows it with the vehicle only.
 class TripOverviewCard extends StatelessWidget {
@@ -38,6 +38,11 @@ class TripOverviewCard extends StatelessWidget {
     final ticketId = trip.ticketId;
     final hasTicket = ticketId != null && ticketId.isNotEmpty;
     final bookedAt = trip.createdAt;
+    if (trip.driver == null && !hasTicket && bookedAt == null) {
+      return AppSectionCard(
+        child: TripVehicleRow(key: vehicleKey, trip: trip),
+      );
+    }
     final parts = <Widget>[
       if (trip.driver case final driver?)
         TripDriverHeader(
@@ -51,7 +56,7 @@ class TripOverviewCard extends StatelessWidget {
         ),
       AppSectionCard(
         color: context.colors.surface,
-        child: TripVehicleRow(key: vehicleKey, trip: trip, fareBelowName: true),
+        child: TripVehicleRow(key: vehicleKey, trip: trip),
       ),
       if (hasTicket || bookedAt != null)
         Column(

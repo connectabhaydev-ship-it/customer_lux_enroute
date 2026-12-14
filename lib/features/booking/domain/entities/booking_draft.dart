@@ -21,6 +21,8 @@ class BookingDraft extends Equatable {
     this.meetAndGreet = false,
     this.note = '',
     this.meetAndGreetName = '',
+    this.durationMinutes = 0,
+    this.distanceMiles = 0,
   });
 
   final BookingType type;
@@ -49,6 +51,12 @@ class BookingDraft extends Equatable {
   final String meetAndGreetName;
 
   /// The Ride Summary edits: note and customer name.
+  /// Estimated drive time and distance of pickup → drop-off, from the
+  /// driving route (app side: the booking API doesn't send them). 0 when
+  /// unknown or hourly. Shown only, never sent to the API.
+  final int durationMinutes;
+  final double distanceMiles;
+
   BookingDraft copyWith({String? note, String? meetAndGreetName}) =>
       BookingDraft(
         type: type,
@@ -63,6 +71,8 @@ class BookingDraft extends Equatable {
         meetAndGreet: meetAndGreet,
         note: note ?? this.note,
         meetAndGreetName: meetAndGreetName ?? this.meetAndGreetName,
+        durationMinutes: durationMinutes,
+        distanceMiles: distanceMiles,
       );
 
   @override
@@ -79,5 +89,7 @@ class BookingDraft extends Equatable {
     meetAndGreet,
     note,
     meetAndGreetName,
+    durationMinutes,
+    distanceMiles,
   ];
 }

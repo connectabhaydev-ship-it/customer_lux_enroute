@@ -1,6 +1,7 @@
 import 'package:customer_lux_enroute/core/services/location_service/base_location_service.dart';
 import 'package:customer_lux_enroute/core/services/location_service/geo_point.dart';
 import 'package:customer_lux_enroute/core/services/maps_service/base_maps_service.dart';
+import 'package:customer_lux_enroute/core/services/maps_service/driving_route.dart';
 import 'package:customer_lux_enroute/core/services/maps_service/place_address.dart';
 import 'package:customer_lux_enroute/core/services/maps_service/place_suggestion.dart';
 
@@ -56,5 +57,9 @@ class FakeMapsService implements BaseMapsService {
   );
 
   @override
-  Future<List<GeoPoint>> route(GeoPoint from, GeoPoint to) async => [from, to];
+  Future<DrivingRoute> route(GeoPoint from, GeoPoint to) async => DrivingRoute(
+    points: [from, to],
+    distanceMeters: 3218.688,
+    durationSeconds: 720,
+  );
 }

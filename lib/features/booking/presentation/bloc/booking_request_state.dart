@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../../../core/enums/enums.dart';
-import '../../../../core/services/location_service/geo_point.dart';
+import '../../../../core/services/maps_service/driving_route.dart';
 import '../../../../core/services/maps_service/place_address.dart';
 import '../../domain/entities/booking_draft.dart';
 
@@ -14,7 +14,7 @@ class BookingRequestState extends Equatable {
     this.pickup,
     this.dropOff,
     this.bookedHours,
-    this.route = const [],
+    this.route = DrivingRoute.none,
     this.boosterSeat = false,
     this.airportPickup = false,
     this.airportTerminal = '',
@@ -36,8 +36,9 @@ class BookingRequestState extends Equatable {
   /// Hourly only: hours booked (null until chosen).
   final int? bookedHours;
 
-  /// Driving path from pickup to drop-off (empty until both are set).
-  final List<GeoPoint> route;
+  /// Driving route from pickup to drop-off (none until both are set): the
+  /// map line, and the drive time and distance Ride Summary shows.
+  final DrivingRoute route;
   final bool boosterSeat;
   final bool airportPickup;
 
@@ -74,6 +75,8 @@ class BookingRequestState extends Equatable {
       airportTerminal: airportPickup ? airportTerminal : '',
       flightNumber: airportPickup ? flightNumber : '',
       meetAndGreet: airportPickup && meetAndGreet,
+      durationMinutes: type.isHourly ? 0 : route.minutes,
+      distanceMiles: type.isHourly ? 0 : route.miles,
     );
   }
 
@@ -82,7 +85,7 @@ class BookingRequestState extends Equatable {
     PlaceAddress? pickup,
     PlaceAddress? dropOff,
     int? bookedHours,
-    List<GeoPoint>? route,
+    DrivingRoute? route,
     bool? boosterSeat,
     bool? airportPickup,
     String? airportTerminal,

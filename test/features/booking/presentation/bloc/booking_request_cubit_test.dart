@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/services/location_service/geo_point.dart';
+import 'package:customer_lux_enroute/core/services/maps_service/driving_route.dart';
 import 'package:customer_lux_enroute/core/services/maps_service/place_address.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/booking_request_cubit.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,11 +11,11 @@ import '../../../../support/fake_map_services.dart';
 
 /// Routes answer only when the test completes them, in request order.
 class _PendingRoutes extends FakeMapsService {
-  final List<Completer<List<GeoPoint>>> requests = [];
+  final List<Completer<DrivingRoute>> requests = [];
 
   @override
-  Future<List<GeoPoint>> route(GeoPoint from, GeoPoint to) {
-    final request = Completer<List<GeoPoint>>();
+  Future<DrivingRoute> route(GeoPoint from, GeoPoint to) {
+    final request = Completer<DrivingRoute>();
     requests.add(request);
     return request.future;
   }
@@ -40,9 +41,19 @@ void main() {
   test('route is drawn once pickup and drop-off are both set', () async {
     final c = cubit();
     await c.setLocations(pickup, null);
-    expect(c.state.route, isEmpty);
+    expect(c.state.route.points, isEmpty);
     await c.setLocations(pickup, dropOff);
-    expect(c.state.route, [pickup.point, dropOff.point]);
+    expect(c.state.route.points, [pickup.point, dropOff.point]);
+    await c.close();
+  });
+
+  test('the draft carries the route\'s drive time and distance', () async {
+    final c = cubit();
+    await c.setLocations(pickup, dropOff);
+    c.setScheduledAt(DateTime(2027));
+    final draft = c.state.toDraft()!;
+    expect(draft.durationMinutes, 12);
+    expect(draft.distanceMiles, closeTo(2, 0.001));
     await c.close();
   });
 
@@ -51,7 +62,7 @@ void main() {
     await c.locatePickup();
     expect(c.state.locatingPickup, isFalse);
     await c.setLocations(c.state.pickup!, dropOff);
-    expect(c.state.route, hasLength(2));
+    expect(c.state.route.points, hasLength(2));
     await c.close();
   });
 
@@ -60,7 +71,7 @@ void main() {
     await c.start(dropOff: dropOff);
     expect(c.state.dropOff, dropOff);
     expect(c.state.pickup, isNotNull);
-    expect(c.state.route, [c.state.pickup!.point, dropOff.point]);
+    expect(c.state.route.points, [c.state.pickup!.point, dropOff.point]);
     await c.close();
   });
 
@@ -83,7 +94,7 @@ void main() {
     final c = cubit();
     await c.setLocations(pickup, dropOff);
     await c.setType(BookingType.hourly);
-    expect(c.state.route, isEmpty);
+    expect(c.state.route.points, isEmpty);
     await c.close();
   });
 
@@ -105,13 +116,15 @@ void main() {
           mapsService: maps,
         );
         final first = c.setLocations(pickup, dropOff);
-        maps.requests[0].complete([pickup.point, dropOff.point]);
+        maps.requests[0].complete(
+          DrivingRoute(points: [pickup.point, dropOff.point]),
+        );
         await first;
         final second = c.setLocations(from, to);
-        expect(c.state.route, isEmpty);
-        maps.requests[1].complete([from.point, to.point]);
+        expect(c.state.route.points, isEmpty);
+        maps.requests[1].complete(DrivingRoute(points: [from.point, to.point]));
         await second;
-        expect(c.state.route, [from.point, to.point]);
+        expect(c.state.route.points, [from.point, to.point]);
         await c.close();
       });
     }
@@ -124,11 +137,13 @@ void main() {
       );
       final first = c.setLocations(pickup, dropOff);
       final second = c.setLocations(other, dropOff);
-      maps.requests[1].complete([other.point, dropOff.point]);
+      maps.requests[1].complete(
+        DrivingRoute(points: [other.point, dropOff.point]),
+      );
       await second;
       maps.requests[0].completeError(Exception('timeout'));
       await first;
-      expect(c.state.route, [other.point, dropOff.point]);
+      expect(c.state.route.points, [other.point, dropOff.point]);
       await c.close();
     });
   });

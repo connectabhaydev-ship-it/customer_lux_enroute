@@ -7,6 +7,7 @@ import '../../utils/polyline_utils.dart';
 import '../app_info_service/base_app_info_service.dart';
 import '../location_service/geo_point.dart';
 import 'base_maps_service.dart';
+import 'driving_route.dart';
 import 'models/models.dart';
 import 'place_address.dart';
 import 'place_suggestion.dart';
@@ -122,18 +123,25 @@ class GoogleMapsService implements BaseMapsService {
   }
 
   @override
-  Future<List<GeoPoint>> route(GeoPoint from, GeoPoint to) async {
+  Future<DrivingRoute> route(GeoPoint from, GeoPoint to) async {
     final json = await _api.postApiService(
       url: GoogleMapsEndpoints.computeRoutes,
       headers: _headers(GoogleMapsEndpoints.routeFields),
       body: ComputeRouteRequestModel(origin: from, destination: to).toJson(),
     );
     final routes = (json as Map<String, dynamic>)['routes'] as List? ?? [];
-    if (routes.isEmpty) return const [];
-    final polyline =
-        (routes.first as Map<String, dynamic>)['polyline']
-            as Map<String, dynamic>?;
+    if (routes.isEmpty) return DrivingRoute.none;
+    final first = routes.first as Map<String, dynamic>;
+    final polyline = first['polyline'] as Map<String, dynamic>?;
     final encoded = polyline?['encodedPolyline'] as String?;
-    return encoded == null ? const [] : PolylineUtils.decode(encoded);
+    if (encoded == null) return DrivingRoute.none;
+    // `duration` is a protobuf Duration string, e.g. "1234s".
+    final duration = first['duration'] as String?;
+    return DrivingRoute(
+      points: PolylineUtils.decode(encoded),
+      distanceMeters: first['distanceMeters'] as num? ?? 0,
+      durationSeconds:
+          double.tryParse(duration?.replaceAll('s', '') ?? '')?.round() ?? 0,
+    );
   }
 }

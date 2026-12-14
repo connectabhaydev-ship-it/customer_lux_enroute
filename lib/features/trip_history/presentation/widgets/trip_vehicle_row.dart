@@ -13,19 +13,13 @@ import '../../../../generated/assets.gen.dart';
 import '../../domain/entities/trip_entity.dart';
 
 /// Car image, vehicle type, "12 min - 4.6 km" and fare (design: top row of
-/// the trip card and the vehicle box of trip details).
+/// the trip card and the vehicle box of trip details; same as the driver
+/// app's `RideVehicleRow`). The fare is the breakdown's total when sent,
+/// else the booked fare.
 class TripVehicleRow extends StatelessWidget {
-  const TripVehicleRow({
-    required this.trip,
-    this.fareBelowName = false,
-    super.key,
-  });
+  const TripVehicleRow({required this.trip, super.key});
 
   final TripEntity trip;
-
-  /// The fare sits under the name instead of at the end, with a smaller
-  /// name (Trip Details overview card).
-  final bool fareBelowName;
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +27,10 @@ class TripVehicleRow extends StatelessWidget {
     final muted = context.colors.onSurfaceVariant;
     final imageUrl = trip.vehicleImageUrl;
     final fare = CurrencyUtils.format(
-      trip.fare,
+      trip.fareDetails?.total ?? trip.fare,
       currencyCode: trip.currencyCode,
     );
-    final titleStyle = fareBelowName ? text.titleMedium : text.headlineSmall;
+    final titleStyle = text.headlineSmall;
     return LayoutBuilder(
       builder: (context, constraints) {
         // Narrow screens: the image shrinks (same ratio) and the fare scales
@@ -65,15 +59,6 @@ class TripVehicleRow extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  if (fareBelowName) ...[
-                    AppSpacing.vGapXxs,
-                    Text(
-                      fare,
-                      style: text.titleSmall?.copyWith(
-                        fontWeight: AppFonts.semiBold,
-                      ),
-                    ),
-                  ],
                   // Hidden while unknown (a booking before the API sends them).
                   if (trip.durationMinutes > 0 || trip.distanceMiles > 0) ...[
                     AppSpacing.vGapXxs,
@@ -108,18 +93,16 @@ class TripVehicleRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (!fareBelowName) ...[
-              AppSpacing.hGapSm,
-              // Natural width up to its share; shrinks to fit, never wraps or cuts.
-              ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: sideMax),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Text(fare, style: titleStyle, maxLines: 1),
-                ),
+            AppSpacing.hGapSm,
+            // Natural width up to its share; shrinks to fit, never wraps or cuts.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: sideMax),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerEnd,
+                child: Text(fare, style: titleStyle, maxLines: 1),
               ),
-            ],
+            ),
           ],
         );
       },
