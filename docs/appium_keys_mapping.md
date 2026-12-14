@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-12 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-14 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**374 keys** · 36 of them are key builders that end with an id (shown as `<id>`).
+**376 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 | added | `tripHistory_tripHistory_overdueBadge_<id>` | Trip History | Trip History | "Overdue" chip on a card by trip id | `AppToneBadge` | read | `TripHistoryWidgetKeys.overdueBadge(String id)` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
+| 2026-12-14 | added | `tripHistory_tripDetails_overdueBadge` | Trip History | Trip Details | "Overdue" chip | `AppToneBadge` | read | `TripHistoryWidgetKeys.detailsOverdueBadge` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-12 | added | `auth_socialPhone_page` | Auth | Social phone | Page root | `Scaffold` | wait | `AuthWidgetKeys.socialPhonePage` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
 | 2026-12-12 | added | `auth_socialPhone_phoneField` | Auth | Social phone | Phone number | `PhoneField` | type | `AuthWidgetKeys.socialPhonePhoneField` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
 | 2026-12-12 | added | `auth_socialPhone_sendButton` | Auth | Social phone | "Send Verification Code" | `AppButton` | tap | `AuthWidgetKeys.socialPhoneSendButton` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
@@ -115,7 +117,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-09 | added | `tripHistory_activeRide_bookingIdText` | Trip History | Active Ride | Booking code | `Text` | read | `TripHistoryWidgetKeys.activeBookingIdText` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-09 | added | `tripHistory_activeRide_bookedOnText` | Trip History | Active Ride | Booked-on date | `Text` | read | `TripHistoryWidgetKeys.activeBookedOnText` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-09 | added | `tripHistory_activeRide_pickupTimeRow` | Trip History | Active Ride | Pickup time line | `AppDetailRow` | read | `TripHistoryWidgetKeys.activePickupTimeRow` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
-| 2026-12-09 | added | `tripHistory_activeRide_routeBox` | Trip History | Active Ride | Pickup / drop-off | `RouteCard` | read | `TripHistoryWidgetKeys.activeRouteBox` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
+| 2026-12-09 | added | `tripHistory_activeRide_routeBox` | Trip History | Active Ride | Pickup / drop-off | `RouteStops` | read | `TripHistoryWidgetKeys.activeRouteBox` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-09 | added | `tripHistory_activeRide_cancelLink` | Trip History | Active Ride | "Cancel" (until the trip starts) | `AppTextLink` | tap | `TripHistoryWidgetKeys.activeCancelLink` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-04 | added | `common_map_recenterButton` | Common | Map focus button | Re-centre the map on its route / pins (default) | `MapFocusButton.recenter` | tap | `CommonWidgetKeys.mapRecenterButton` | `lib/core/widgets/maps/map_focus_button.dart` |
 | 2026-12-04 | added | `booking_rideSummary_fareRow_<fareType>` | Booking | Ride Summary | Fare breakdown line, by its charge key | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareRow(String fareType)` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
@@ -1036,6 +1038,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Past trips list | `ListView` | scroll | `tripHistory_tripHistory_pastList` | `TripHistoryWidgetKeys.pastList` |
 | Trip card by trip id | `TripCard` | tap | `tripHistory_tripHistory_tripCard_<id>` | `TripHistoryWidgetKeys.tripCard(String id)` |
 | "View trip details ›" on a card by trip id | `AppTextLink` | tap | `tripHistory_tripHistory_viewDetailsLink_<id>` | `TripHistoryWidgetKeys.viewDetailsLink(String id)` |
+| "Overdue" chip on a card by trip id | `AppToneBadge` | read | `tripHistory_tripHistory_overdueBadge_<id>` | `TripHistoryWidgetKeys.overdueBadge(String id)` |
 
 ### Trip Details
 
@@ -1050,6 +1053,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Route map | `TripRouteMap` | read | `tripHistory_tripDetails_map` | `TripHistoryWidgetKeys.detailsMap` |
 | "Tue, 13 Oct · 9:00 AM" | `Text` | read | `tripHistory_tripDetails_dateTimeText` | `TripHistoryWidgetKeys.detailsDateTimeText` |
 | Trip status ("Driver assigned") | `TripStatusLabel` | read | `tripHistory_tripDetails_statusLabel` | `TripHistoryWidgetKeys.detailsStatusLabel` |
+| "Overdue" chip | `AppToneBadge` | read | `tripHistory_tripDetails_overdueBadge` | `TripHistoryWidgetKeys.detailsOverdueBadge` |
 | Vehicle type, time, distance and fare | `TripVehicleRow` | read | `tripHistory_tripDetails_vehicleRow` | `TripHistoryWidgetKeys.detailsVehicleRow` |
 | Pickup / drop-off | `TripRouteBox` | read | `tripHistory_tripDetails_routeBox` | `TripHistoryWidgetKeys.detailsRouteBox` |
 | Booking code line | `AppDetailRow` | read | `tripHistory_tripDetails_bookingIdRow` | `TripHistoryWidgetKeys.detailsBookingIdRow` |
@@ -1142,7 +1146,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Booking code | `Text` | read | `tripHistory_activeRide_bookingIdText` | `TripHistoryWidgetKeys.activeBookingIdText` |
 | Booked-on date | `Text` | read | `tripHistory_activeRide_bookedOnText` | `TripHistoryWidgetKeys.activeBookedOnText` |
 | Pickup time line | `AppDetailRow` | read | `tripHistory_activeRide_pickupTimeRow` | `TripHistoryWidgetKeys.activePickupTimeRow` |
-| Pickup / drop-off | `RouteCard` | read | `tripHistory_activeRide_routeBox` | `TripHistoryWidgetKeys.activeRouteBox` |
+| Pickup / drop-off | `RouteStops` | read | `tripHistory_activeRide_routeBox` | `TripHistoryWidgetKeys.activeRouteBox` |
 | "Cancel" (until the trip starts) | `AppTextLink` | tap | `tripHistory_activeRide_cancelLink` | `TripHistoryWidgetKeys.activeCancelLink` |
 
 ### Trip Loading

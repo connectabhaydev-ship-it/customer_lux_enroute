@@ -48,6 +48,10 @@ abstract final class TripHistoryWidgetKeys {
   static ValueKey<String> viewDetailsLink(String id) =>
       ValueKey<String>('tripHistory_tripHistory_viewDetailsLink_$id');
 
+  /// "Overdue" chip on a card by trip id | AppToneBadge | read | added 2026-12-14
+  static ValueKey<String> overdueBadge(String id) =>
+      ValueKey<String>('tripHistory_tripHistory_overdueBadge_$id');
+
   // ── Screen: Trip Details | lib/features/trip_history/presentation/screens/trip_details_screen.dart
   /// Page root | Scaffold | wait | added 2026-12-02
   static const detailsPage = ValueKey<String>('tripHistory_tripDetails_page');
@@ -78,6 +82,11 @@ abstract final class TripHistoryWidgetKeys {
   /// Trip status ("Driver assigned") | TripStatusLabel | read | added 2026-12-02
   static const detailsStatusLabel = ValueKey<String>(
     'tripHistory_tripDetails_statusLabel',
+  );
+
+  /// "Overdue" chip | AppToneBadge | read | added 2026-12-14
+  static const detailsOverdueBadge = ValueKey<String>(
+    'tripHistory_tripDetails_overdueBadge',
   );
 
   /// Vehicle type, time, distance and fare | TripVehicleRow | read | added 2026-12-02

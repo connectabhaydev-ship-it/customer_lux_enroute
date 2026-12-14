@@ -58,6 +58,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     this.driver,
     this.userRatingId,
     this.isRatingSkippedByUser = false,
+    this.isOverdue = false,
     this.tipAmount,
     this.canRetryTip = false,
     this.tipFailureReason,
@@ -174,6 +175,9 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   /// The rider skipped rating the driver.
   final bool isRatingSkippedByUser;
 
+  /// The API's `isOverdue`: still scheduled 15+ minutes after pickup.
+  final bool isOverdue;
+
   /// The tip the rider chose (`tipForDriver`); [tipStatus] says whether it
   /// was charged.
   final num? tipAmount;
@@ -196,6 +200,13 @@ class TripEntity extends Equatable with FareBreakdownMixin {
       status == TripStatus.completed &&
       (userRatingId ?? '').isEmpty &&
       !isRatingSkippedByUser;
+
+  /// Shows the "Overdue" chip: overdue and the ride hasn't started (a live
+  /// update may have moved it on since the API said so).
+  bool get showsOverdue =>
+      isOverdue &&
+      (status == TripStatus.driverPending ||
+          status == TripStatus.driverAssigned);
 
   /// Booked by the hour: the driver can go anywhere after the pickup.
   bool get isHourly => bookedHours != null;
@@ -262,6 +273,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     driver: driver,
     userRatingId: userRatingId,
     isRatingSkippedByUser: isRatingSkippedByUser,
+    isOverdue: isOverdue,
     tipAmount: tipAmount,
     canRetryTip: canRetryTip,
     tipFailureReason: tipFailureReason,
@@ -317,6 +329,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     driver,
     userRatingId,
     isRatingSkippedByUser,
+    isOverdue,
     tipAmount,
     canRetryTip,
     tipFailureReason,

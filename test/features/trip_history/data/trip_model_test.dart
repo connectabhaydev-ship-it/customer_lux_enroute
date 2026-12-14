@@ -78,6 +78,16 @@ void main() {
     expect(trip.fareTotal, 45);
   });
 
+  test('isOverdue maps, round-trips and shows only before the ride starts', () {
+    final trip = TripModel.fromBooking(
+      BookingModel.fromJson({..._booking, 'isOverdue': true}),
+    )!;
+    expect(trip.isOverdue, isTrue);
+    expect(trip.showsOverdue, isTrue);
+    expect(TripModel.fromJson(trip.toJson()), trip);
+    expect(trip.copyWith(status: TripStatus.onTrip).showsOverdue, isFalse);
+  });
+
   test('the cache round-trips every trip field', () {
     final trip = TripModel.fromBooking(BookingModel.fromJson(_booking))!;
     expect(TripModel.fromJson(trip.toJson()), trip);

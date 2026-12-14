@@ -9,8 +9,8 @@ enum CancelledBy {
   driver,
   admin,
 
-  /// Cancelled automatically: the scheduled time passed and no driver had
-  /// accepted.
+  /// Cancelled automatically: no driver accepted in time, or the driver
+  /// didn't start the ride within 2 hours of pickup (no charge).
   system;
 
   /// The API value, or null when empty, missing or unknown.
@@ -20,8 +20,8 @@ enum CancelledBy {
 
 /// UI text for [CancelledBy].
 extension CancelledByX on CancelledBy {
-  /// "You", "Driver", "Lux Enroute support", "Automatically (no driver
-  /// available)".
+  /// "You", "Driver", "Lux Enroute support", "Cancelled automatically"
+  /// (the API's reason row says why).
   String label(AppLocalizations l10n) => switch (this) {
     CancelledBy.user => l10n.kCancelledByYou,
     CancelledBy.driver => l10n.kCancelledByDriver,

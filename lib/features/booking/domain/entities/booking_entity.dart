@@ -52,6 +52,7 @@ class BookingEntity extends Equatable {
     this.driverRatingId,
     this.userRatingId,
     this.isRatingSkippedByUser = false,
+    this.isOverdue = false,
     this.isRatingSkippedByDriver = false,
     this.isDefaultBooking = false,
     this.useReferralCode = false,
@@ -123,6 +124,9 @@ class BookingEntity extends Equatable {
   final String? driverRatingId;
   final String? userRatingId;
   final bool isRatingSkippedByUser;
+
+  /// Still `scheduled` 15+ minutes after pickup: the ride hasn't started.
+  final bool isOverdue;
   final bool isRatingSkippedByDriver;
   final bool isDefaultBooking;
 
@@ -194,6 +198,7 @@ class BookingEntity extends Equatable {
     driverRatingId,
     userRatingId,
     isRatingSkippedByUser,
+    isOverdue,
     isRatingSkippedByDriver,
     isDefaultBooking,
     useReferralCode,

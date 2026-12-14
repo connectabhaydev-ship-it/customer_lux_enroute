@@ -100,6 +100,8 @@ class TripDetailsScreen extends StatelessWidget {
                   key: TripHistoryWidgetKeys.detailsStatusLabel,
                   status: trip.status,
                   style: text.titleMedium,
+                  overdue: trip.showsOverdue,
+                  overdueKey: TripHistoryWidgetKeys.detailsOverdueBadge,
                 ),
                 if (trip.driverArrivedAt case final at?) ...[
                   AppSpacing.vGapSmd,

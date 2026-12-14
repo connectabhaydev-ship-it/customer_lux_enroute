@@ -54,7 +54,11 @@ class TripCard extends StatelessWidget {
                       style: text.labelMedium?.copyWith(color: colors.outline),
                     ),
                     AppSpacing.vGapXxs,
-                    TripStatusLabel(status: trip.status),
+                    TripStatusLabel(
+                      status: trip.status,
+                      overdue: trip.showsOverdue,
+                      overdueKey: TripHistoryWidgetKeys.overdueBadge(trip.id),
+                    ),
                   ],
                 ),
                 AppTextLink(

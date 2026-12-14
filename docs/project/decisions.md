@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-14 — Overdue chip and automatic cancellation (QA M6)
+Bookings now send `isOverdue` (still `scheduled` 15+ min after pickup). Trip cards and Trip Details show an "Overdue" `AppToneBadge` (warning tone) beside the status while the ride hasn't started (`TripEntity.showsOverdue`). The backend also cancels rides not started within 2 h of pickup (`cancelledBy: system`), so `CancelledBy.system` now reads "Cancelled automatically" and the API's reason row explains why. Driver app: done the same day.
+
 ## 2026-12-14 — Session end on 401: stop, cancel, explain
 A login on another device kills this device's token; there's no backend event, so a 401 with a failed refresh is the signal. `UnauthorizedInterceptor` now runs `onSessionEnding` (MQTT disconnect) **before** `clearSession`, then `onSessionExpired`: `AuthTokenInterceptor.cancelInFlight()` cancels every authenticated request (they share a session `CancelToken`), and a "Signed Out" dialog explains why, shown one frame later so the redirect to sign-in doesn't drop it. The failed request is rethrown as a cancel, so screens don't also toast. Driver app: done the same day; there `onSessionEnding` also stops location publishing.
 

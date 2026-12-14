@@ -553,7 +553,11 @@
   "kCancelledByYou": "You",
   "kCancelledByDriver": "Driver",
   "kCancelledBySupport": "Lux Enroute support",
-  "kCancelledBySystem": "Automatically (no driver available)",
+  "kCancelledBySystem": "Cancelled automatically",
+  "kOverdue": "Overdue",
+  "@kOverdue": {
+    "description": "Chip on an upcoming ride still not started 15+ minutes after pickup."
+  },
   "kGoToRide": "Go to Ride",
   "@kGoToRide": {
     "description": "Trip Details: opens Active Ride once a driver is assigned."

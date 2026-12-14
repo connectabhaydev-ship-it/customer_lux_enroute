@@ -1183,7 +1183,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kCancelledBySupport => 'Lux Enroute support';
 
   @override
-  String get kCancelledBySystem => 'Automatically (no driver available)';
+  String get kCancelledBySystem => 'Cancelled automatically';
+
+  @override
+  String get kOverdue => 'Overdue';
 
   @override
   String get kGoToRide => 'Go to Ride';

@@ -45,7 +45,12 @@ import '../../../support/fake_map_services.dart';
 import '../../../support/fake_ride_tracking_repository.dart';
 import '../../../support/in_memory_hydrated_storage.dart';
 
-TripEntity trip(String id, TripStatus status, {num? amountPaid}) => TripEntity(
+TripEntity trip(
+  String id,
+  TripStatus status, {
+  num? amountPaid,
+  bool isOverdue = false,
+}) => TripEntity(
   id: id,
   vehicleType: 'Sedan',
   durationMinutes: 12,
@@ -57,6 +62,7 @@ TripEntity trip(String id, TripStatus status, {num? amountPaid}) => TripEntity(
   scheduledAt: DateTime(2026, 10, 13, 9),
   status: status,
   amountPaid: amountPaid,
+  isOverdue: isOverdue,
 );
 
 /// A cubit showing [state]; its refresh is cancelled, so [state] stays.
@@ -123,11 +129,16 @@ void main() {
       TripHistoryState(
         upcoming: [
           trip('u1', TripStatus.driverPending),
-          trip('u2', TripStatus.driverAssigned),
+          trip('u2', TripStatus.driverAssigned, isOverdue: true),
         ],
         past: [trip('p1', TripStatus.cancelled)],
       ),
     );
+    expect(
+      find.byKey(TripHistoryWidgetKeys.overdueBadge('u2')),
+      findsOneWidget,
+    );
+    expect(find.byKey(TripHistoryWidgetKeys.overdueBadge('u1')), findsNothing);
     expect(find.byKey(TripHistoryWidgetKeys.upcomingList), findsOneWidget);
     expect(find.byKey(TripHistoryWidgetKeys.tripCard('u1')), findsOneWidget);
     expect(
@@ -297,6 +308,22 @@ void main() {
       expect(find.text('Tue,\u00A013\u00A0Oct · 9:00\u00A0AM'), findsOneWidget);
       // The more menu is hidden for now.
       expect(find.byKey(TripHistoryWidgetKeys.detailsMoreButton), findsNothing);
+    });
+
+    testWidgets('an overdue trip shows the Overdue chip', (tester) async {
+      await tester.pumpWidget(
+        authApp(
+          TripDetailsScreen(
+            trip: trip('t1', TripStatus.driverAssigned, isOverdue: true),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(TripHistoryWidgetKeys.detailsOverdueBadge),
+        findsOneWidget,
+      );
+      expect(find.text('Overdue'), findsOneWidget);
     });
 
     testWidgets('pending trips show the notice and Cancel Ride', (

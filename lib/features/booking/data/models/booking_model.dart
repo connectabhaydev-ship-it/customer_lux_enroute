@@ -56,6 +56,7 @@ class BookingModel extends BookingEntity {
     super.driverRatingId,
     super.userRatingId,
     super.isRatingSkippedByUser,
+    super.isOverdue,
     super.isRatingSkippedByDriver,
     super.isDefaultBooking,
     super.useReferralCode,
@@ -111,6 +112,7 @@ class BookingModel extends BookingEntity {
       driverRatingId: JsonUtils.toText(json['driverRatingId']),
       userRatingId: JsonUtils.toText(json['userRatingId']),
       isRatingSkippedByUser: JsonUtils.toBool(json['isRatingSkippedByUser']),
+      isOverdue: JsonUtils.toBool(json['isOverdue']),
       isRatingSkippedByDriver: JsonUtils.toBool(
         json['isRatingSkippedByDriver'],
       ),
