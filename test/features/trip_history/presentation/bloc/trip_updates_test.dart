@@ -283,10 +283,8 @@ void main() {
     test('past reloads only past', () async {
       await cubit.refresh(TripHistoryTab.past);
       expect(bookings.bookingCalls, [BookingTimeFilter.past]);
-      expect(bookings.bookingSorts[BookingTimeFilter.past], (
-        BookingSortBy.updatedDate,
-        SortOrder.desc,
-      ));
+      // No sortBy: the server lists the most recently finished first.
+      expect(bookings.bookingSorts[BookingTimeFilter.past], (null, null));
       expect(cubit.state.past.map((t) => t.id), ['p9']);
       expect(cubit.state.upcoming, upcoming);
     });

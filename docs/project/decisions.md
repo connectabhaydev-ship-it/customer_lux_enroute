@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-14 — Past trips in the server's order (QA M12)
+The backend now lists `time=past` most recently finished first (completion or cancellation time), and any `sortBy` overrides that. The Past tab no longer sends `sortBy`/`sortOrder`; Upcoming keeps `updatedDate desc`. Live updates still put a just-finished trip on top, which matches. Driver app: done the same day.
+
 ## 2026-12-14 — Saved cards show their expiry (QA M9)
 Card rows (Payment, Ride Summary picker) read "•••• 4242 · Exp 12/30" from the API's `expiryMonth`/`expiryYear` (`rowSubtitle`; number only when absent). A duplicate `POST /api/card` 400 ("This card is already saved…") already reaches the error toast as-is through `ApiErrorParser` (string `data`). Existing duplicates are deleted by the user in the app.
 

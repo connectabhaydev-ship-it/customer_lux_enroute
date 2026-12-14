@@ -196,7 +196,8 @@ class TripHistoryCubit extends HydratedCubit<TripHistoryState> {
   }
 
   /// Puts the changed trip at the top of the list its status belongs to
-  /// (both tabs are sorted latest updated first), removing it from the other.
+  /// (Upcoming is latest updated first, Past most recently finished first),
+  /// removing it from the other.
   void _onBookingUpdated(BookingEntity booking) {
     final trip = TripModel.fromBooking(booking);
     if (trip == null || isClosed) return;

@@ -17,11 +17,19 @@ enum TripHistoryTab {
     TripHistoryTab.past => BookingTimeFilter.past,
   };
 
-  /// `sortBy`: both tabs show new and just updated bookings on top.
-  BookingSortBy get sortBy => BookingSortBy.updatedDate;
+  /// `sortBy`: Upcoming shows new and just updated bookings on top. Past
+  /// sends none: the server lists the most recently finished ride first
+  /// (completion or cancellation time), which a `sortBy` would override.
+  BookingSortBy? get sortBy => switch (this) {
+    TripHistoryTab.upcoming => BookingSortBy.updatedDate,
+    TripHistoryTab.past => null,
+  };
 
-  /// `sortOrder`: latest updated first.
-  SortOrder get sortOrder => SortOrder.desc;
+  /// `sortOrder`: Upcoming latest updated first; Past the server's order.
+  SortOrder? get sortOrder => switch (this) {
+    TripHistoryTab.upcoming => SortOrder.desc,
+    TripHistoryTab.past => null,
+  };
 }
 
 /// UI text for [TripHistoryTab].
