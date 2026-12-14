@@ -14,10 +14,10 @@ import '../../../../injection_container.dart';
 import '../../../profile/domain/entities/add_card_result.dart';
 import '../../../profile/presentation/screens/card_details_screen.dart';
 import '../../../profile/presentation/widgets/payment_card_picker.dart';
+import '../../../trip_history/presentation/widgets/trip_airport_card.dart';
 import '../../../trip_history/presentation/widgets/trip_date_time.dart';
-import '../../../trip_history/presentation/widgets/trip_extra_details.dart';
-import '../../../trip_history/presentation/widgets/trip_route_box.dart';
-import '../../../trip_history/presentation/widgets/trip_vehicle_row.dart';
+import '../../../trip_history/presentation/widgets/trip_info_card.dart';
+import '../../../trip_history/presentation/widgets/trip_overview_card.dart';
 import '../args/booking_confirmation_args.dart';
 import '../args/booking_trip.dart';
 import '../args/ride_summary_args.dart';
@@ -27,8 +27,9 @@ import '../widgets/fare_breakdown_card.dart';
 import 'booking_confirmation_screen.dart';
 import 'choose_vehicle_screen.dart';
 
-/// Ride Summary: the vehicle, time and route plus the Where to? choices
-/// (hours, airport details, extras) as read-only lines; the fare breakdown;
+/// Ride Summary (same cards as Trip Details): the vehicle card; the trip
+/// card (time with booked hours, the stops, booster seat / meet & greet
+/// ticks); airport details (terminal, flight); the fare breakdown;
 /// customer name and
 /// notes, locked until "Edit"; the payment card (radio) with Add card; Continue books.
 class RideSummaryScreen extends StatelessWidget {
@@ -163,43 +164,36 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
             builder: (context, state) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AppSectionCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      TripVehicleRow(
-                        key: BookingWidgetKeys.rideSummaryVehicleRow,
-                        trip: trip,
-                      ),
-                      AppSpacing.vGapSmd,
-                      Text(
-                        tripDateTime(context, trip),
-                        key: BookingWidgetKeys.rideSummaryDateTimeText,
-                        style: text.labelMedium,
-                      ),
-                      AppSpacing.vGapSm,
-                      TripRouteBox(
-                        key: BookingWidgetKeys.rideSummaryRouteBox,
-                        trip: trip,
-                        onCard: true,
-                      ),
-                      if (trip.hasExtras) ...[
-                        AppSpacing.vGapSmd,
-                        TripExtraDetails(
-                          trip: trip,
-                          hoursKey: BookingWidgetKeys.rideSummaryHoursRow,
-                          terminalKey: BookingWidgetKeys.rideSummaryTerminalRow,
-                          flightNumberKey:
-                              BookingWidgetKeys.rideSummaryFlightNumberRow,
-                          meetAndGreetKey:
-                              BookingWidgetKeys.rideSummaryMeetAndGreetRow,
-                          boosterSeatKey:
-                              BookingWidgetKeys.rideSummaryBoosterSeatRow,
-                        ),
-                      ],
-                    ],
+                // Same cards as Trip Details: the vehicle, then the time
+                // above the stops with the booking ticks below them.
+                TripOverviewCard(
+                  trip: trip,
+                  vehicleKey: BookingWidgetKeys.rideSummaryVehicleRow,
+                ),
+                AppSpacing.vGapMd,
+                TripInfoCard(
+                  trip: trip,
+                  routeKey: BookingWidgetKeys.rideSummaryRouteBox,
+                  boosterSeatKey: BookingWidgetKeys.rideSummaryBoosterSeatRow,
+                  meetAndGreetKey: BookingWidgetKeys.rideSummaryMeetAndGreetRow,
+                  header: Text(
+                    tripDateTimeWithHours(context, trip),
+                    key: BookingWidgetKeys.rideSummaryDateTimeText,
+                    style: text.titleMedium,
                   ),
                 ),
+                if (TripAirportCard.hasAny(trip)) ...[
+                  AppSpacing.vGapLg,
+                  Text(l10n.kAirportDetails, style: text.titleMedium),
+                  AppSpacing.vGapMd,
+                  TripAirportCard(
+                    key: BookingWidgetKeys.rideSummaryAirportCard,
+                    trip: trip,
+                    terminalKey: BookingWidgetKeys.rideSummaryTerminalRow,
+                    flightNumberKey:
+                        BookingWidgetKeys.rideSummaryFlightNumberRow,
+                  ),
+                ],
                 if (estimate != null) ...[
                   AppSpacing.vGapLg,
                   Text(l10n.kFareBreakdown, style: text.titleMedium),

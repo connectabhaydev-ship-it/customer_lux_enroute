@@ -464,6 +464,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kBookingId => 'Booking ID';
 
   @override
+  String get kBookingIdLabel => 'Booking ID: ';
+
+  @override
+  String get kBookedOnLabel => 'Booked On: ';
+
+  @override
+  String get kNoteLabel => 'Note:';
+
+  @override
+  String get kAirportDetails => 'Airport Details';
+
+  @override
   String get kCancelRide => 'Cancel Ride';
 
   @override
@@ -563,6 +575,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String kTripDurationDistance(int minutes, String distance) {
     return '$minutes min - $distance km';
+  }
+
+  @override
+  String kTripDateTimeHours(String dateTime, String hours) {
+    return '$dateTime · $hours';
   }
 
   @override

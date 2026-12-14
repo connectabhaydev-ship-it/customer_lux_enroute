@@ -13,15 +13,28 @@ import '../../domain/entities/trip_entity.dart';
 /// Car image, vehicle type, "12 min - 4.6 km" and fare (design: top row of
 /// the trip card and the vehicle box of trip details).
 class TripVehicleRow extends StatelessWidget {
-  const TripVehicleRow({required this.trip, super.key});
+  const TripVehicleRow({
+    required this.trip,
+    this.fareBelowName = false,
+    super.key,
+  });
 
   final TripEntity trip;
+
+  /// The fare sits under the name instead of at the end, with a smaller
+  /// name (Trip Details overview card).
+  final bool fareBelowName;
 
   @override
   Widget build(BuildContext context) {
     final text = context.text;
     final muted = context.colors.onSurfaceVariant;
     final imageUrl = trip.vehicleImageUrl;
+    final fare = CurrencyUtils.format(
+      trip.fare,
+      currencyCode: trip.currencyCode,
+    );
+    final titleStyle = fareBelowName ? text.titleMedium : text.headlineSmall;
     return LayoutBuilder(
       builder: (context, constraints) {
         // Narrow screens: the image shrinks (same ratio) and the fare scales
@@ -46,10 +59,19 @@ class TripVehicleRow extends StatelessWidget {
                 children: [
                   WordFitText(
                     trip.vehicleType,
-                    style: text.headlineSmall,
+                    style: titleStyle,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  if (fareBelowName) ...[
+                    AppSpacing.vGapXxs,
+                    Text(
+                      fare,
+                      style: text.titleSmall?.copyWith(
+                        fontWeight: AppFonts.semiBold,
+                      ),
+                    ),
+                  ],
                   // Hidden while unknown (a booking before the API sends them).
                   if (trip.durationMinutes > 0 || trip.distanceKm > 0) ...[
                     AppSpacing.vGapXxs,
@@ -79,23 +101,18 @@ class TripVehicleRow extends StatelessWidget {
                 ],
               ),
             ),
-            AppSpacing.hGapSm,
-            // Natural width up to its share; shrinks to fit, never wraps or cuts.
-            ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: sideMax),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(
-                  CurrencyUtils.format(
-                    trip.fare,
-                    currencyCode: trip.currencyCode,
-                  ),
-                  style: text.headlineSmall,
-                  maxLines: 1,
+            if (!fareBelowName) ...[
+              AppSpacing.hGapSm,
+              // Natural width up to its share; shrinks to fit, never wraps or cuts.
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: sideMax),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(fare, style: titleStyle, maxLines: 1),
                 ),
               ),
-            ),
+            ],
           ],
         );
       },

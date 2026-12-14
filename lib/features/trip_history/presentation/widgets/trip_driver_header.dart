@@ -16,14 +16,16 @@ import '../../../chat/presentation/args/chat_args.dart';
 import '../../../chat/presentation/screens/chat_screen.dart';
 
 /// The driver: photo, name, vehicle and plate, rating (Active Ride, Trip
-/// Details). With [showActions] also the chat and call buttons (Active Ride).
-/// Once the ride is over ([status] not live) the driver can't be contacted;
+/// Details). With [showActions] also the chat and call buttons, keyed per
+/// screen by [chatKey] / [callKey]. Once the ride is over ([status] not live) the driver can't be contacted;
 /// the vehicle and plate stay, so the rider can still identify the car.
 class TripDriverHeader extends StatelessWidget {
   const TripDriverHeader({
     required this.driver,
     required this.status,
     this.showActions = false,
+    this.chatKey = TripHistoryWidgetKeys.activeChatButton,
+    this.callKey = TripHistoryWidgetKeys.activeCallButton,
     super.key,
   });
 
@@ -32,6 +34,11 @@ class TripDriverHeader extends StatelessWidget {
   /// Where the trip stands.
   final TripStatus status;
   final bool showActions;
+
+  /// Widget keys of the chat and call buttons (Appium); Active Ride's by
+  /// default.
+  final Key chatKey;
+  final Key callKey;
 
   Future<void> _call(BuildContext context, String mobile) async {
     final message = context.l10n.kCouldNotCall;
@@ -56,7 +63,7 @@ class TripDriverHeader extends StatelessWidget {
       actions: [
         if (driver.id case final driverId? when canContact)
           AppCircleButton(
-            key: TripHistoryWidgetKeys.activeChatButton,
+            key: chatKey,
             icon: UniversalImage(path: Assets.svgs.message.path),
             semanticLabel: context.l10n.kChatWithDriver,
             onTap: () => context.push(
@@ -72,7 +79,7 @@ class TripDriverHeader extends StatelessWidget {
         if (driver.mobile case final mobile?
             when canContact && mobile.isNotEmpty)
           AppCircleButton(
-            key: TripHistoryWidgetKeys.activeCallButton,
+            key: callKey,
             icon: UniversalImage(path: Assets.svgs.call.path),
             semanticLabel: context.l10n.kCallDriver,
             onTap: () => unawaited(_call(context, mobile)),

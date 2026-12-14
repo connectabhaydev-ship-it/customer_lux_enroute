@@ -315,7 +315,7 @@ class _TripSheet extends StatelessWidget {
             Center(
               child: AppTextLink(
                 key: TripHistoryWidgetKeys.activeCancelLink,
-                text: l10n.kCancel,
+                text: l10n.kCancelRide,
                 color: context.colors.error,
                 style: AppTextStyles.button,
                 onTap: () =>

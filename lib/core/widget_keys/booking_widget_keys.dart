@@ -263,7 +263,7 @@ abstract final class BookingWidgetKeys {
   /// Page root | Scaffold | wait | added 2026-12-03
   static const rideSummaryPage = ValueKey<String>('booking_rideSummary_page');
 
-  /// Car, vehicle name, time · distance and fare | TripVehicleRow | read | added 2026-12-03
+  /// Car, vehicle name and fare below it | TripVehicleRow | read | added 2026-12-03
   static const rideSummaryVehicleRow = ValueKey<String>(
     'booking_rideSummary_vehicleRow',
   );
@@ -273,7 +273,7 @@ abstract final class BookingWidgetKeys {
     'booking_rideSummary_dateTimeText',
   );
 
-  /// Pickup / drop-off | TripRouteBox | read | added 2026-12-03
+  /// Pickup / drop-off with the time above | RouteCard | read | added 2026-12-03
   static const rideSummaryRouteBox = ValueKey<String>(
     'booking_rideSummary_routeBox',
   );
@@ -298,10 +298,7 @@ abstract final class BookingWidgetKeys {
     'booking_rideSummary_notesEditLink',
   );
 
-  /// Booked hours line (hourly) | AppDetailRow | read | added 2026-12-03
-  static const rideSummaryHoursRow = ValueKey<String>(
-    'booking_rideSummary_hoursRow',
-  );
+  // removed 2026-12-14: booking_rideSummary_hoursRow (booked hours moved into the date line, as on Trip Details)
 
   /// Airport terminal line (airport pickup) | AppDetailRow | read | added 2026-12-03
   static const rideSummaryTerminalRow = ValueKey<String>(
@@ -313,14 +310,19 @@ abstract final class BookingWidgetKeys {
     'booking_rideSummary_flightNumberRow',
   );
 
-  /// "Meet & Greet Service" line (when chosen) | AppDetailRow | read | added 2026-12-03
+  /// "Meet & Greet Service" tick (when chosen) | AppCheckbox | read | added 2026-12-03
   static const rideSummaryMeetAndGreetRow = ValueKey<String>(
     'booking_rideSummary_meetAndGreetRow',
   );
 
-  /// "Kids Booster Seat" line (when chosen) | AppDetailRow | read | added 2026-12-03
+  /// "Kids Booster Seat" tick (when chosen) | AppCheckbox | read | added 2026-12-03
   static const rideSummaryBoosterSeatRow = ValueKey<String>(
     'booking_rideSummary_boosterSeatRow',
+  );
+
+  /// Airport details card (terminal, flight) | AppSectionCard | read | added 2026-12-14
+  static const rideSummaryAirportCard = ValueKey<String>(
+    'booking_rideSummary_airportCard',
   );
 
   /// Fare breakdown line, by its charge key | AppDetailRow | read | added 2026-12-04
@@ -375,6 +377,11 @@ abstract final class BookingWidgetKeys {
   /// "Driver pending" status | AppStatusLabel | read | added 2026-12-02
   static const confirmationStatus = ValueKey<String>(
     'booking_confirmation_status',
+  );
+
+  /// "$120.00" booked fare | Text | read | added 2026-12-14
+  static const confirmationAmountText = ValueKey<String>(
+    'booking_confirmation_amountText',
   );
 
   // removed 2026-12-03: booking_confirmation_shareButton (Share Ride hidden for now)

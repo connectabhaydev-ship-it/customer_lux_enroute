@@ -7,6 +7,7 @@ import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_draft.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/fare_estimate.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/booking_confirmation_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/args/choose_location_args.dart';
@@ -356,6 +357,7 @@ void main() {
       BookingWidgetKeys.rideSummaryNotesField,
       BookingWidgetKeys.rideSummaryTerminalRow,
       BookingWidgetKeys.rideSummaryFlightNumberRow,
+      BookingWidgetKeys.rideSummaryAirportCard,
       BookingWidgetKeys.rideSummaryMeetAndGreetRow,
       BookingWidgetKeys.rideSummaryBoosterSeatRow,
       BookingWidgetKeys.rideSummaryFareRow('baseFare'),
@@ -445,8 +447,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.byKey(BookingWidgetKeys.rideSummaryHoursRow), findsOneWidget);
-    expect(find.text('3 hours'), findsOneWidget);
+    // Booked hours join the date line, as on Trip Details.
+    expect(
+      tester
+          .widget<Text>(find.byKey(BookingWidgetKeys.rideSummaryDateTimeText))
+          .data,
+      contains('3 hours'),
+    );
     expect(
       find.byKey(BookingWidgetKeys.rideSummaryBoosterSeatRow),
       findsNothing,
@@ -464,7 +471,9 @@ void main() {
         BookingConfirmationScreen(
           args: BookingConfirmationArgs(
             bookingId: 'fake-booking',
-            vehicle: FakeVehicleOptions.options.last,
+            vehicle: FakeVehicleOptions.options.last.withEstimate(
+              const FareEstimate(amount: 120),
+            ),
             draft: BookingDraft(
               type: BookingType.pointToPoint,
               pickup: const PlaceAddress(
@@ -491,6 +500,7 @@ void main() {
       BookingWidgetKeys.confirmationRoute,
       BookingWidgetKeys.confirmationDateTimeText,
       BookingWidgetKeys.confirmationStatus,
+      BookingWidgetKeys.confirmationAmountText,
       BookingWidgetKeys.confirmationHomeButton,
       BookingWidgetKeys.confirmationCancelButton,
     ]) {

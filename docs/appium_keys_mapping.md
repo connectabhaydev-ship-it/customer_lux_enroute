@@ -2,7 +2,7 @@
 
 Generated 2026-12-14 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**378 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**381 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -19,8 +19,15 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-14 | added | `booking_vehicleInfo_nameText` | Booking | Vehicle info dialog | Vehicle name ("Sedan") | `WordFitText` | read | `BookingWidgetKeys.vehicleInfoNameText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-14 | added | `booking_vehicleInfo_taglineText` | Booking | Vehicle info dialog | Tagline ("(Most Popular)") | `Text` | read | `BookingWidgetKeys.vehicleInfoTaglineText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-14 | added | `booking_rideSummary_airportCard` | Booking | Ride Summary | Airport details card (terminal, flight) | `AppSectionCard` | read | `BookingWidgetKeys.rideSummaryAirportCard` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-14 | added | `booking_confirmation_amountText` | Booking | Booking confirmation | "$120.00" booked fare | `Text` | read | `BookingWidgetKeys.confirmationAmountText` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-14 | added | `tripHistory_tripHistory_overdueBadge_<id>` | Trip History | Trip History | "Overdue" chip on a card by trip id | `AppToneBadge` | read | `TripHistoryWidgetKeys.overdueBadge(String id)` | `lib/features/trip_history/presentation/screens/trip_history_screen.dart` |
 | 2026-12-14 | added | `tripHistory_tripDetails_overdueBadge` | Trip History | Trip Details | "Overdue" chip | `AppToneBadge` | read | `TripHistoryWidgetKeys.detailsOverdueBadge` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-14 | added | `tripHistory_tripDetails_airportCard` | Trip History | Trip Details | Airport details card (customer name, terminal, flight) | `AppSectionCard` | read | `TripHistoryWidgetKeys.detailsAirportCard` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-14 | added | `tripHistory_tripDetails_chatButton` | Trip History | Trip Details | Chat with the assigned driver | `AppCircleButton` | tap | `TripHistoryWidgetKeys.detailsChatButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-14 | added | `tripHistory_tripDetails_callButton` | Trip History | Trip Details | Call the assigned driver | `AppCircleButton` | tap | `TripHistoryWidgetKeys.detailsCallButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-14 | removed (booked hours moved into the date line, as on Trip Details) | `booking_rideSummary_hoursRow` | Booking | Ride Summary |  |  |  |  | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-14 | removed (booked hours moved into the date line) | `tripHistory_tripDetails_hoursRow` | Trip History | Trip Details |  |  |  |  | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-12 | added | `auth_socialPhone_page` | Auth | Social phone | Page root | `Scaffold` | wait | `AuthWidgetKeys.socialPhonePage` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
 | 2026-12-12 | added | `auth_socialPhone_phoneField` | Auth | Social phone | Phone number | `PhoneField` | type | `AuthWidgetKeys.socialPhonePhoneField` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
 | 2026-12-12 | added | `auth_socialPhone_sendButton` | Auth | Social phone | "Send Verification Code" | `AppButton` | tap | `AuthWidgetKeys.socialPhoneSendButton` | `lib/features/auth/presentation/screens/social_phone_screen.dart` |
@@ -50,7 +57,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-11 | added | `rating_retryTip_rideCardText` | Rating | Retry Tip | "The card used for this ride will be charged" (no saved cards) | `Text` | read | `RatingWidgetKeys.retryTipRideCardText` | `lib/features/rating/presentation/widgets/retry_tip_sheet.dart` |
 | 2026-12-11 | added | `rating_retryTip_payButton` | Rating | Retry Tip | "Pay Tip" | `AppButton` | tap | `RatingWidgetKeys.retryTipPayButton` | `lib/features/rating/presentation/widgets/retry_tip_sheet.dart` |
 | 2026-12-11 | added | `tripHistory_tripDetails_driverHeader` | Trip History | Trip Details | Assigned driver (name, vehicle, plate, rating) | `AppPersonHeader` | read | `TripHistoryWidgetKeys.detailsDriverHeader` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
-| 2026-12-11 | added | `tripHistory_tripDetails_bookedOnRow` | Trip History | Trip Details | When the ride was booked | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsBookedOnRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-11 | added | `tripHistory_tripDetails_bookedOnRow` | Trip History | Trip Details | "Booked On: …" below the booking ID | `Text.rich` | read | `TripHistoryWidgetKeys.detailsBookedOnRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-11 | added | `tripHistory_tripDetails_driverArrivedRow` | Trip History | Trip Details | When the driver reached the pickup | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsDriverArrivedRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-11 | added | `tripHistory_tripDetails_rideStartedRow` | Trip History | Trip Details | When the ride started | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsRideStartedRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-11 | added | `tripHistory_tripDetails_rideEndedRow` | Trip History | Trip Details | When the ride ended | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsRideEndedRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
@@ -125,13 +132,12 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-04 | added | `booking_rideSummary_fareRow_<fareType>` | Booking | Ride Summary | Fare breakdown line, by its charge key | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareRow(String fareType)` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-04 | added | `booking_rideSummary_fareSubtotalRow` | Booking | Ride Summary | Subtotal (only when there are discounts) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareSubtotalRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-04 | added | `booking_rideSummary_fareTotalRow` | Booking | Ride Summary | Fare total | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFareTotalRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-04 | added | `tripHistory_tripDetails_bookingIdRow` | Trip History | Trip Details | Booking code line | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsBookingIdRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
-| 2026-12-04 | added | `tripHistory_tripDetails_hoursRow` | Trip History | Trip Details | Booked hours line (hourly rides) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsHoursRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_bookingIdRow` | Trip History | Trip Details | Booking code line | `Text.rich` | read | `TripHistoryWidgetKeys.detailsBookingIdRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-04 | added | `tripHistory_tripDetails_terminalRow` | Trip History | Trip Details | Airport terminal line (airport pickup) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsTerminalRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-04 | added | `tripHistory_tripDetails_flightNumberRow` | Trip History | Trip Details | Flight number line (airport pickup) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsFlightNumberRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
-| 2026-12-04 | added | `tripHistory_tripDetails_meetAndGreetRow` | Trip History | Trip Details | Meet & greet line (when chosen) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsMeetAndGreetRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_meetAndGreetRow` | Trip History | Trip Details | Meet & greet line (when chosen) | `AppCheckbox` | read | `TripHistoryWidgetKeys.detailsMeetAndGreetRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-04 | added | `tripHistory_tripDetails_meetAndGreetNameRow` | Trip History | Trip Details | Meet & greet sign name line | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsMeetAndGreetNameRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
-| 2026-12-04 | added | `tripHistory_tripDetails_boosterSeatRow` | Trip History | Trip Details | Kids booster seat line (when chosen) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsBoosterSeatRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-04 | added | `tripHistory_tripDetails_boosterSeatRow` | Trip History | Trip Details | Kids booster seat line (when chosen) | `AppCheckbox` | read | `TripHistoryWidgetKeys.detailsBoosterSeatRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-04 | added | `tripHistory_tripDetails_notesText` | Trip History | Trip Details | Rider notes (when sent) | `Text` | read | `TripHistoryWidgetKeys.detailsNotesText` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-04 | added | `tripHistory_tripDetails_fareRow_<fareType>` | Trip History | Trip Details | Fare line by fare type | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsFareRow(String fareType)` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-04 | added | `tripHistory_tripDetails_fareSubtotalRow` | Trip History | Trip Details | Fare subtotal (only with discounts) | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsFareSubtotalRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
@@ -165,18 +171,17 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-03 | added | `booking_chooseVehicle_emptyState` | Booking | Choose vehicle | "No rides available" (no vehicle for the trip, or loading failed) | `AppEmptyState` | read | `BookingWidgetKeys.chooseVehicleEmptyState` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
 | 2026-12-03 | added | `booking_chooseVehicle_retryButton` | Booking | Choose vehicle | Retry under the empty state | `AppButton` | tap | `BookingWidgetKeys.chooseVehicleRetryButton` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_page` | Booking | Ride Summary | Page root | `Scaffold` | wait | `BookingWidgetKeys.rideSummaryPage` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_rideSummary_vehicleRow` | Booking | Ride Summary | Car, vehicle name, time · distance and fare | `TripVehicleRow` | read | `BookingWidgetKeys.rideSummaryVehicleRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-03 | added | `booking_rideSummary_vehicleRow` | Booking | Ride Summary | Car, vehicle name and fare below it | `TripVehicleRow` | read | `BookingWidgetKeys.rideSummaryVehicleRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_dateTimeText` | Booking | Ride Summary | Pickup date and time | `Text` | read | `BookingWidgetKeys.rideSummaryDateTimeText` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_rideSummary_routeBox` | Booking | Ride Summary | Pickup / drop-off | `TripRouteBox` | read | `BookingWidgetKeys.rideSummaryRouteBox` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-03 | added | `booking_rideSummary_routeBox` | Booking | Ride Summary | Pickup / drop-off with the time above | `RouteCard` | read | `BookingWidgetKeys.rideSummaryRouteBox` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_nameField` | Booking | Ride Summary | Customer name (prefilled with the rider's name) | `CustomFormField` | type | `BookingWidgetKeys.rideSummaryNameField` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_nameEditLink` | Booking | Ride Summary | "Edit" on the customer name (unlocks and focuses the field) | `FieldSuffixLink` | tap | `BookingWidgetKeys.rideSummaryNameEditLink` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_notesField` | Booking | Ride Summary | Notes for the driver | `CustomFormField` | type | `BookingWidgetKeys.rideSummaryNotesField` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_notesEditLink` | Booking | Ride Summary | "Edit" on the notes (unlocks and focuses the field) | `FieldSuffixLink` | tap | `BookingWidgetKeys.rideSummaryNotesEditLink` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_rideSummary_hoursRow` | Booking | Ride Summary | Booked hours line (hourly) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryHoursRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_terminalRow` | Booking | Ride Summary | Airport terminal line (airport pickup) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryTerminalRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_flightNumberRow` | Booking | Ride Summary | Flight number line (airport pickup) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFlightNumberRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_rideSummary_meetAndGreetRow` | Booking | Ride Summary | "Meet & Greet Service" line (when chosen) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_rideSummary_boosterSeatRow` | Booking | Ride Summary | "Kids Booster Seat" line (when chosen) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryBoosterSeatRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-03 | added | `booking_rideSummary_meetAndGreetRow` | Booking | Ride Summary | "Meet & Greet Service" tick (when chosen) | `AppCheckbox` | read | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-03 | added | `booking_rideSummary_boosterSeatRow` | Booking | Ride Summary | "Kids Booster Seat" tick (when chosen) | `AppCheckbox` | read | `BookingWidgetKeys.rideSummaryBoosterSeatRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_addCardLink` | Booking | Ride Summary | "Add card" (opens Add Card) | `AppTextLink` | tap | `BookingWidgetKeys.rideSummaryAddCardLink` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_cardTile_<cardId>` | Booking | Ride Summary | Saved card row (tap selects it; radio on the end) | `AppTile` | tap | `BookingWidgetKeys.rideSummaryCardTile(String cardId)` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_continueButton` | Booking | Ride Summary | Continue (creates the booking) | `AppButton` | tap | `BookingWidgetKeys.rideSummaryContinueButton` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
@@ -767,18 +772,18 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Widget (element) | Type | Action | Key | Dart |
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `booking_rideSummary_page` | `BookingWidgetKeys.rideSummaryPage` |
-| Car, vehicle name, time · distance and fare | `TripVehicleRow` | read | `booking_rideSummary_vehicleRow` | `BookingWidgetKeys.rideSummaryVehicleRow` |
+| Car, vehicle name and fare below it | `TripVehicleRow` | read | `booking_rideSummary_vehicleRow` | `BookingWidgetKeys.rideSummaryVehicleRow` |
 | Pickup date and time | `Text` | read | `booking_rideSummary_dateTimeText` | `BookingWidgetKeys.rideSummaryDateTimeText` |
-| Pickup / drop-off | `TripRouteBox` | read | `booking_rideSummary_routeBox` | `BookingWidgetKeys.rideSummaryRouteBox` |
+| Pickup / drop-off with the time above | `RouteCard` | read | `booking_rideSummary_routeBox` | `BookingWidgetKeys.rideSummaryRouteBox` |
 | Customer name (prefilled with the rider's name) | `CustomFormField` | type | `booking_rideSummary_nameField` | `BookingWidgetKeys.rideSummaryNameField` |
 | "Edit" on the customer name (unlocks and focuses the field) | `FieldSuffixLink` | tap | `booking_rideSummary_nameEditLink` | `BookingWidgetKeys.rideSummaryNameEditLink` |
 | Notes for the driver | `CustomFormField` | type | `booking_rideSummary_notesField` | `BookingWidgetKeys.rideSummaryNotesField` |
 | "Edit" on the notes (unlocks and focuses the field) | `FieldSuffixLink` | tap | `booking_rideSummary_notesEditLink` | `BookingWidgetKeys.rideSummaryNotesEditLink` |
-| Booked hours line (hourly) | `AppDetailRow` | read | `booking_rideSummary_hoursRow` | `BookingWidgetKeys.rideSummaryHoursRow` |
 | Airport terminal line (airport pickup) | `AppDetailRow` | read | `booking_rideSummary_terminalRow` | `BookingWidgetKeys.rideSummaryTerminalRow` |
 | Flight number line (airport pickup) | `AppDetailRow` | read | `booking_rideSummary_flightNumberRow` | `BookingWidgetKeys.rideSummaryFlightNumberRow` |
-| "Meet & Greet Service" line (when chosen) | `AppDetailRow` | read | `booking_rideSummary_meetAndGreetRow` | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` |
-| "Kids Booster Seat" line (when chosen) | `AppDetailRow` | read | `booking_rideSummary_boosterSeatRow` | `BookingWidgetKeys.rideSummaryBoosterSeatRow` |
+| "Meet & Greet Service" tick (when chosen) | `AppCheckbox` | read | `booking_rideSummary_meetAndGreetRow` | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` |
+| "Kids Booster Seat" tick (when chosen) | `AppCheckbox` | read | `booking_rideSummary_boosterSeatRow` | `BookingWidgetKeys.rideSummaryBoosterSeatRow` |
+| Airport details card (terminal, flight) | `AppSectionCard` | read | `booking_rideSummary_airportCard` | `BookingWidgetKeys.rideSummaryAirportCard` |
 | Fare breakdown line, by its charge key | `AppDetailRow` | read | `booking_rideSummary_fareRow_<fareType>` | `BookingWidgetKeys.rideSummaryFareRow(String fareType)` |
 | Subtotal (only when there are discounts) | `AppDetailRow` | read | `booking_rideSummary_fareSubtotalRow` | `BookingWidgetKeys.rideSummaryFareSubtotalRow` |
 | Fare total | `AppDetailRow` | read | `booking_rideSummary_fareTotalRow` | `BookingWidgetKeys.rideSummaryFareTotalRow` |
@@ -797,6 +802,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Pickup → drop-off | `RouteCard` | read | `booking_confirmation_route` | `BookingWidgetKeys.confirmationRoute` |
 | "Tue, 13 Oct · 9:00 AM" pickup time | `Text` | read | `booking_confirmation_dateTimeText` | `BookingWidgetKeys.confirmationDateTimeText` |
 | "Driver pending" status | `AppStatusLabel` | read | `booking_confirmation_status` | `BookingWidgetKeys.confirmationStatus` |
+| "$120.00" booked fare | `Text` | read | `booking_confirmation_amountText` | `BookingWidgetKeys.confirmationAmountText` |
 | "Back to Home" | `AppButton` | tap | `booking_confirmation_homeButton` | `BookingWidgetKeys.confirmationHomeButton` |
 | "Cancel" | `AppTextLink` | tap | `booking_confirmation_cancelButton` | `BookingWidgetKeys.confirmationCancelButton` |
 
@@ -1060,14 +1066,14 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Overdue" chip | `AppToneBadge` | read | `tripHistory_tripDetails_overdueBadge` | `TripHistoryWidgetKeys.detailsOverdueBadge` |
 | Vehicle type, time, distance and fare | `TripVehicleRow` | read | `tripHistory_tripDetails_vehicleRow` | `TripHistoryWidgetKeys.detailsVehicleRow` |
 | Pickup / drop-off | `TripRouteBox` | read | `tripHistory_tripDetails_routeBox` | `TripHistoryWidgetKeys.detailsRouteBox` |
-| Booking code line | `AppDetailRow` | read | `tripHistory_tripDetails_bookingIdRow` | `TripHistoryWidgetKeys.detailsBookingIdRow` |
-| Booked hours line (hourly rides) | `AppDetailRow` | read | `tripHistory_tripDetails_hoursRow` | `TripHistoryWidgetKeys.detailsHoursRow` |
+| Booking code line | `Text.rich` | read | `tripHistory_tripDetails_bookingIdRow` | `TripHistoryWidgetKeys.detailsBookingIdRow` |
 | Airport terminal line (airport pickup) | `AppDetailRow` | read | `tripHistory_tripDetails_terminalRow` | `TripHistoryWidgetKeys.detailsTerminalRow` |
 | Flight number line (airport pickup) | `AppDetailRow` | read | `tripHistory_tripDetails_flightNumberRow` | `TripHistoryWidgetKeys.detailsFlightNumberRow` |
-| Meet & greet line (when chosen) | `AppDetailRow` | read | `tripHistory_tripDetails_meetAndGreetRow` | `TripHistoryWidgetKeys.detailsMeetAndGreetRow` |
+| Meet & greet line (when chosen) | `AppCheckbox` | read | `tripHistory_tripDetails_meetAndGreetRow` | `TripHistoryWidgetKeys.detailsMeetAndGreetRow` |
 | Meet & greet sign name line | `AppDetailRow` | read | `tripHistory_tripDetails_meetAndGreetNameRow` | `TripHistoryWidgetKeys.detailsMeetAndGreetNameRow` |
-| Kids booster seat line (when chosen) | `AppDetailRow` | read | `tripHistory_tripDetails_boosterSeatRow` | `TripHistoryWidgetKeys.detailsBoosterSeatRow` |
+| Kids booster seat line (when chosen) | `AppCheckbox` | read | `tripHistory_tripDetails_boosterSeatRow` | `TripHistoryWidgetKeys.detailsBoosterSeatRow` |
 | Rider notes (when sent) | `Text` | read | `tripHistory_tripDetails_notesText` | `TripHistoryWidgetKeys.detailsNotesText` |
+| Airport details card (customer name, terminal, flight) | `AppSectionCard` | read | `tripHistory_tripDetails_airportCard` | `TripHistoryWidgetKeys.detailsAirportCard` |
 | Fare line by fare type | `AppDetailRow` | read | `tripHistory_tripDetails_fareRow_<fareType>` | `TripHistoryWidgetKeys.detailsFareRow(String fareType)` |
 | Fare subtotal (only with discounts) | `AppDetailRow` | read | `tripHistory_tripDetails_fareSubtotalRow` | `TripHistoryWidgetKeys.detailsFareSubtotalRow` |
 | Fare total | `AppDetailRow` | read | `tripHistory_tripDetails_fareTotalRow` | `TripHistoryWidgetKeys.detailsFareTotalRow` |
@@ -1090,7 +1096,9 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Rate your driver" (completed, not rated or skipped) | `AppButton` | tap | `tripHistory_tripDetails_rateButton` | `TripHistoryWidgetKeys.detailsRateButton` |
 | "Go to Ride" (driver assigned → on trip) | `AppButton` | tap | `tripHistory_tripDetails_goToRideButton` | `TripHistoryWidgetKeys.detailsGoToRideButton` |
 | Assigned driver (name, vehicle, plate, rating) | `AppPersonHeader` | read | `tripHistory_tripDetails_driverHeader` | `TripHistoryWidgetKeys.detailsDriverHeader` |
-| When the ride was booked | `AppDetailRow` | read | `tripHistory_tripDetails_bookedOnRow` | `TripHistoryWidgetKeys.detailsBookedOnRow` |
+| Chat with the assigned driver | `AppCircleButton` | tap | `tripHistory_tripDetails_chatButton` | `TripHistoryWidgetKeys.detailsChatButton` |
+| Call the assigned driver | `AppCircleButton` | tap | `tripHistory_tripDetails_callButton` | `TripHistoryWidgetKeys.detailsCallButton` |
+| "Booked On: …" below the booking ID | `Text.rich` | read | `tripHistory_tripDetails_bookedOnRow` | `TripHistoryWidgetKeys.detailsBookedOnRow` |
 | When the driver reached the pickup | `AppDetailRow` | read | `tripHistory_tripDetails_driverArrivedRow` | `TripHistoryWidgetKeys.detailsDriverArrivedRow` |
 | When the ride started | `AppDetailRow` | read | `tripHistory_tripDetails_rideStartedRow` | `TripHistoryWidgetKeys.detailsRideStartedRow` |
 | When the ride ended | `AppDetailRow` | read | `tripHistory_tripDetails_rideEndedRow` | `TripHistoryWidgetKeys.detailsRideEndedRow` |

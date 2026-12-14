@@ -931,6 +931,30 @@ abstract class AppLocalizations {
   /// **'Booking ID'**
   String get kBookingId;
 
+  /// Trip details: label before the booking code in the overview card (the code follows in bold).
+  ///
+  /// In en, this message translates to:
+  /// **'Booking ID: '**
+  String get kBookingIdLabel;
+
+  /// Trip details: label before the booking date in the overview card, below the booking ID (the date follows in bold).
+  ///
+  /// In en, this message translates to:
+  /// **'Booked On: '**
+  String get kBookedOnLabel;
+
+  /// Trip details: label above the rider's note in the trip card.
+  ///
+  /// In en, this message translates to:
+  /// **'Note:'**
+  String get kNoteLabel;
+
+  /// Trip details: title above the airport card (customer name, terminal, flight).
+  ///
+  /// In en, this message translates to:
+  /// **'Airport Details'**
+  String get kAirportDetails;
+
   /// No description provided for @kCancelRide.
   ///
   /// In en, this message translates to:
@@ -1122,6 +1146,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{minutes} min - {distance} km'**
   String kTripDurationDistance(int minutes, String distance);
+
+  /// Hourly ride: pickup date and time, then the booked hours, e.g. "Tue, 13 Oct · 9:00 AM · 3 hours".
+  ///
+  /// In en, this message translates to:
+  /// **'{dateTime} · {hours}'**
+  String kTripDateTimeHours(String dateTime, String hours);
 
   /// No description provided for @kTripDateTime.
   ///

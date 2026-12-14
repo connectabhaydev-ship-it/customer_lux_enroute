@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
+import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
@@ -18,7 +19,8 @@ import '../args/booking_confirmation_args.dart';
 import 'choose_vehicle_screen.dart';
 
 /// Booking confirmation: back button, "Your SUV Ride is booked." and a gray
-/// card with the car, pickup time + status and the route; Back to Home and a
+/// card with the car, pickup time, status below it and the fare at the
+/// end, and the route; Back to Home and a
 /// red Cancel link below. Back (button or system) goes Home: the ride is
 /// booked, so returning to Ride Summary would only allow booking it twice. The
 /// status updates live when a push about the booking arrives (driver
@@ -39,10 +41,11 @@ class BookingConfirmationScreen extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final text = context.text;
-    final (dropOff, scheduledAt, imageUrl) = (
+    final (dropOff, scheduledAt, imageUrl, fare) = (
       args.draft.dropOff,
       args.draft.scheduledAt,
       args.vehicle.imageUrl,
+      args.vehicle.fare,
     );
     void goHome() => context.go(HomeScreen.routeName);
     return BlocProvider(
@@ -95,34 +98,59 @@ class BookingConfirmationScreen extends StatelessWidget {
                         ),
                       ),
                       AppSpacing.vGapMd,
-                      // Wraps the status under the date on narrow
-                      // screens / large text instead of squeezing it.
-                      Wrap(
-                        alignment: WrapAlignment.spaceBetween,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        spacing: AppSpacing.sm,
-                        runSpacing: AppSpacing.xs,
+                      // Date with the status below it; the booked fare
+                      // is pinned to the end, scaling down instead of wrapping.
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            context.pickupDateTime(scheduledAt),
-                            key: BookingWidgetKeys.confirmationDateTimeText,
-                            style: text.titleMedium,
-                          ),
-                          BlocSelector<
-                            TripDetailsCubit,
-                            TripDetailsState,
-                            TripStatus
-                          >(
-                            // A new booking waits for a driver.
-                            selector: (state) =>
-                                state.trip?.status ?? TripStatus.driverPending,
-                            builder: (_, status) => AppStatusLabel(
-                              key: BookingWidgetKeys.confirmationStatus,
-                              text: status.label(l10n),
-                              tone: status.tone,
-                              style: text.bodyLarge,
+                          Flexible(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  context.pickupDateTime(scheduledAt),
+                                  key: BookingWidgetKeys
+                                      .confirmationDateTimeText,
+                                  style: text.titleMedium,
+                                ),
+                                AppSpacing.vGapXs,
+                                BlocSelector<
+                                  TripDetailsCubit,
+                                  TripDetailsState,
+                                  TripStatus
+                                >(
+                                  // A new booking waits for a driver.
+                                  selector: (state) =>
+                                      state.trip?.status ??
+                                      TripStatus.driverPending,
+                                  builder: (_, status) => AppStatusLabel(
+                                    key: BookingWidgetKeys.confirmationStatus,
+                                    text: status.label(l10n),
+                                    tone: status.tone,
+                                    style: text.bodyLarge,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
+                          if (fare != null) ...[
+                            AppSpacing.hGapSm,
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Text(
+                                  CurrencyUtils.format(
+                                    fare,
+                                    currencyCode: args.vehicle.currencyCode,
+                                  ),
+                                  key: BookingWidgetKeys.confirmationAmountText,
+                                  style: text.headlineSmall,
+                                  maxLines: 1,
+                                ),
+                              ),
+                            ),
+                          ],
                         ],
                       ),
                       AppSpacing.vGapMd,
@@ -147,7 +175,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                 Center(
                   child: AppTextLink(
                     key: BookingWidgetKeys.confirmationCancelButton,
-                    text: l10n.kCancel,
+                    text: l10n.kCancelRide,
                     color: colors.error,
                     style: AppTextStyles.button,
                     onTap: () => unawaited(

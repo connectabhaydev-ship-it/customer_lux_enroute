@@ -9,13 +9,13 @@ import '../../../../core/widgets/widgets.dart';
 import '../../../booking/presentation/widgets/fare_breakdown_card.dart';
 import '../../../rating/presentation/screens/rate_driver_screen.dart';
 import '../../domain/entities/trip_entity.dart';
+import '../widgets/trip_airport_card.dart';
 import '../widgets/trip_cancellation_charges.dart';
 import '../widgets/trip_date_time.dart';
-import '../widgets/trip_driver_header.dart';
-import '../widgets/trip_extra_details.dart';
+import '../widgets/trip_info_card.dart';
+import '../widgets/trip_overview_card.dart';
 import '../widgets/trip_payment_details.dart';
 import '../widgets/trip_rating_details.dart';
-import '../widgets/trip_ride_summary.dart';
 import '../widgets/trip_route_map.dart';
 import '../widgets/trip_status_label.dart';
 import 'active_ride_screen.dart';
@@ -24,9 +24,10 @@ import 'ride_support_screen.dart';
 import 'trip_history_screen.dart';
 import 'trip_receipt_screen.dart';
 
-/// Trip details: route map, pickup time, status and ride times (arrived,
-/// started, ended), the driver, vehicle, route, the booking code, date and
-/// choices, notes, fare breakdown (cancelled: the booked fare,
+/// Trip details (layout of the driver app's Ride Details): route map, one
+/// card with the driver, vehicle and booking code, the trip card (pickup
+/// time, status and ride times (arrived, started, ended), route, booked-on
+/// date, booking choices and note), airport details, fare breakdown (cancelled: the booked fare,
 /// then the fee in its own section), payment card and payment /
 /// refund statuses (who cancelled, under the status), the tip and the
 /// rider's rating, and the actions for
@@ -43,12 +44,6 @@ class TripDetailsScreen extends StatelessWidget {
   // TODO(trip-details-menu): the more menu (receipt, get help) is hidden
   // for now; set to true to show it again.
   static const bool _showMoreMenu = false;
-
-  /// Booking code, date or any booking choice to list.
-  bool get _hasDetails =>
-      (trip.ticketId?.isNotEmpty ?? false) ||
-      trip.createdAt != null ||
-      trip.hasExtras;
 
   @override
   Widget build(BuildContext context) {
@@ -86,12 +81,25 @@ class TripDetailsScreen extends StatelessWidget {
         children: [
           TripRouteMap(key: TripHistoryWidgetKeys.detailsMap, trip: trip),
           AppSpacing.vGapMd,
-          AppSectionCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          TripOverviewCard(
+            trip: trip,
+            driverKey: TripHistoryWidgetKeys.detailsDriverHeader,
+            vehicleKey: TripHistoryWidgetKeys.detailsVehicleRow,
+            bookingIdKey: TripHistoryWidgetKeys.detailsBookingIdRow,
+            bookedOnKey: TripHistoryWidgetKeys.detailsBookedOnRow,
+          ),
+          AppSpacing.vGapMd,
+          TripInfoCard(
+            trip: trip,
+            routeKey: TripHistoryWidgetKeys.detailsRouteBox,
+            boosterSeatKey: TripHistoryWidgetKeys.detailsBoosterSeatRow,
+            meetAndGreetKey: TripHistoryWidgetKeys.detailsMeetAndGreetRow,
+            noteKey: TripHistoryWidgetKeys.detailsNotesText,
+            header: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  tripDateTime(context, trip),
+                  tripDateTimeWithHours(context, trip),
                   key: TripHistoryWidgetKeys.detailsDateTimeText,
                   style: text.titleMedium,
                 ),
@@ -157,49 +165,16 @@ class TripDetailsScreen extends StatelessWidget {
               ],
             ),
           ),
-          AppSpacing.vGapMd,
-          if (trip.driver case final driver?) ...[
-            AppSectionCard(
-              child: TripDriverHeader(
-                key: TripHistoryWidgetKeys.detailsDriverHeader,
-                driver: driver,
-                status: trip.status,
-              ),
-            ),
-            AppSpacing.vGapMd,
-          ],
-          TripRideSummary(
-            trip: trip,
-            vehicleKey: TripHistoryWidgetKeys.detailsVehicleRow,
-            routeKey: TripHistoryWidgetKeys.detailsRouteBox,
-          ),
-          if (_hasDetails) ...[
-            AppSpacing.vGapMd,
-            AppSectionCard(
-              child: TripExtraDetails(
-                trip: trip,
-                bookingIdKey: TripHistoryWidgetKeys.detailsBookingIdRow,
-                bookedOnKey: TripHistoryWidgetKeys.detailsBookedOnRow,
-                hoursKey: TripHistoryWidgetKeys.detailsHoursRow,
-                terminalKey: TripHistoryWidgetKeys.detailsTerminalRow,
-                flightNumberKey: TripHistoryWidgetKeys.detailsFlightNumberRow,
-                meetAndGreetKey: TripHistoryWidgetKeys.detailsMeetAndGreetRow,
-                meetAndGreetNameKey:
-                    TripHistoryWidgetKeys.detailsMeetAndGreetNameRow,
-                boosterSeatKey: TripHistoryWidgetKeys.detailsBoosterSeatRow,
-              ),
-            ),
-          ],
-          if (trip.note case final note? when note.isNotEmpty) ...[
+          if (TripAirportCard.hasAny(trip)) ...[
             AppSpacing.vGapLg,
-            Text(l10n.kNotesTitle, style: text.titleMedium),
+            Text(l10n.kAirportDetails, style: text.titleMedium),
             AppSpacing.vGapMd,
-            AppSectionCard(
-              child: Text(
-                note,
-                key: TripHistoryWidgetKeys.detailsNotesText,
-                style: text.bodyMedium,
-              ),
+            TripAirportCard(
+              key: TripHistoryWidgetKeys.detailsAirportCard,
+              trip: trip,
+              nameKey: TripHistoryWidgetKeys.detailsMeetAndGreetNameRow,
+              terminalKey: TripHistoryWidgetKeys.detailsTerminalRow,
+              flightNumberKey: TripHistoryWidgetKeys.detailsFlightNumberRow,
             ),
           ],
           if (trip.hasFareBreakdown) ...[

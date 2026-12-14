@@ -171,6 +171,22 @@
   "@kBookingId": {
     "description": "Trip details: label of the booking's short code line."
   },
+  "kBookingIdLabel": "Booking ID: ",
+  "@kBookingIdLabel": {
+    "description": "Trip details: label before the booking code in the overview card (the code follows in bold)."
+  },
+  "kBookedOnLabel": "Booked On: ",
+  "@kBookedOnLabel": {
+    "description": "Trip details: label before the booking date in the overview card, below the booking ID (the date follows in bold)."
+  },
+  "kNoteLabel": "Note:",
+  "@kNoteLabel": {
+    "description": "Trip details: label above the rider's note in the trip card."
+  },
+  "kAirportDetails": "Airport Details",
+  "@kAirportDetails": {
+    "description": "Trip details: title above the airport card (customer name, terminal, flight)."
+  },
   "kCancelRide": "Cancel Ride",
   "kCancelRideMessage": "Are you sure you want to cancel this ride?",
   "kYesCancel": "Yes, Cancel",
@@ -209,6 +225,18 @@
         "type": "int"
       },
       "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "kTripDateTimeHours": "{dateTime} · {hours}",
+  "@kTripDateTimeHours": {
+    "description": "Hourly ride: pickup date and time, then the booked hours, e.g. \"Tue, 13 Oct · 9:00 AM · 3 hours\".",
+    "placeholders": {
+      "dateTime": {
+        "type": "String"
+      },
+      "hours": {
         "type": "String"
       }
     }

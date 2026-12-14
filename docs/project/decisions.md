@@ -739,3 +739,9 @@ The booking confirmation title (design 40 / 600, line 50px) is one step down lik
 
 ## 2026-12-14 — Map fit waits until the map is uncovered
 A pin pick pops two screens at once, so the booking map got its markers while still hidden behind the closing screen and the camera fit was lost (pickup and drop-off overlapping, zoomed far out). `AppMap` now fits after the frame (new label padding applied) and, if a screen still covers its route, when that transition ends. Labels redraw only when their look changes. Driver app: mirrored in `app_map.dart`.
+
+## 2026-12-14 — Trip Details uses the driver's Ride Details layout
+Look only; same fields and actions. One overview card (driver, white vehicle card with the fare under the name, "Booking ID: …"), then the route card with the time, status and ride/cancellation rows above the stops and booked-on, hours, booster seat / meet & greet ticks and the note below; airport details in their own titled card. `RouteCard` gains `header` / `footer` (already in the driver app: no driver-fixes row). Empty terminal / flight lines are now hidden, as in the driver app.
+
+## 2026-12-14 — Ride Summary uses the Trip Details cards
+Look only; same fields. Ride Summary now shows `TripOverviewCard` (vehicle only), `TripInfoCard` (time with booked hours above the stops, booster seat / meet & greet ticks) and `TripAirportCard` (terminal, flight) under "Airport Details". `TripInfoCard` / `TripAirportCard` take their widget keys as parameters. Key `booking_rideSummary_hoursRow` removed (hours are in the date line); `booking_rideSummary_airportCard` added.

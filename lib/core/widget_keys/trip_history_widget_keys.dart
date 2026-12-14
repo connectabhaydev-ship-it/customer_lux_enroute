@@ -99,15 +99,12 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_routeBox',
   );
 
-  /// Booking code line | AppDetailRow | read | added 2026-12-04
+  /// Booking code line | Text.rich | read | added 2026-12-04
   static const detailsBookingIdRow = ValueKey<String>(
     'tripHistory_tripDetails_bookingIdRow',
   );
 
-  /// Booked hours line (hourly rides) | AppDetailRow | read | added 2026-12-04
-  static const detailsHoursRow = ValueKey<String>(
-    'tripHistory_tripDetails_hoursRow',
-  );
+  // removed 2026-12-14: tripHistory_tripDetails_hoursRow (booked hours moved into the date line)
 
   /// Airport terminal line (airport pickup) | AppDetailRow | read | added 2026-12-04
   static const detailsTerminalRow = ValueKey<String>(
@@ -119,7 +116,7 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_flightNumberRow',
   );
 
-  /// Meet & greet line (when chosen) | AppDetailRow | read | added 2026-12-04
+  /// Meet & greet line (when chosen) | AppCheckbox | read | added 2026-12-04
   static const detailsMeetAndGreetRow = ValueKey<String>(
     'tripHistory_tripDetails_meetAndGreetRow',
   );
@@ -129,7 +126,7 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_meetAndGreetNameRow',
   );
 
-  /// Kids booster seat line (when chosen) | AppDetailRow | read | added 2026-12-04
+  /// Kids booster seat line (when chosen) | AppCheckbox | read | added 2026-12-04
   static const detailsBoosterSeatRow = ValueKey<String>(
     'tripHistory_tripDetails_boosterSeatRow',
   );
@@ -137,6 +134,11 @@ abstract final class TripHistoryWidgetKeys {
   /// Rider notes (when sent) | Text | read | added 2026-12-04
   static const detailsNotesText = ValueKey<String>(
     'tripHistory_tripDetails_notesText',
+  );
+
+  /// Airport details card (customer name, terminal, flight) | AppSectionCard | read | added 2026-12-14
+  static const detailsAirportCard = ValueKey<String>(
+    'tripHistory_tripDetails_airportCard',
   );
 
   /// Fare line by fare type | AppDetailRow | read | added 2026-12-04
@@ -248,7 +250,17 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_driverHeader',
   );
 
-  /// When the ride was booked | AppDetailRow | read | added 2026-12-11
+  /// Chat with the assigned driver | AppCircleButton | tap | added 2026-12-14
+  static const detailsChatButton = ValueKey<String>(
+    'tripHistory_tripDetails_chatButton',
+  );
+
+  /// Call the assigned driver | AppCircleButton | tap | added 2026-12-14
+  static const detailsCallButton = ValueKey<String>(
+    'tripHistory_tripDetails_callButton',
+  );
+
+  /// "Booked On: …" below the booking ID | Text.rich | read | added 2026-12-11
   static const detailsBookedOnRow = ValueKey<String>(
     'tripHistory_tripDetails_bookedOnRow',
   );

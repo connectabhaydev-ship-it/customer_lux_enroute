@@ -379,9 +379,9 @@ void main() {
       await tester.pumpAndSettle();
       for (final key in [
         TripHistoryWidgetKeys.detailsBookingIdRow,
-        TripHistoryWidgetKeys.detailsHoursRow,
         TripHistoryWidgetKeys.detailsTerminalRow,
         TripHistoryWidgetKeys.detailsFlightNumberRow,
+        TripHistoryWidgetKeys.detailsAirportCard,
         TripHistoryWidgetKeys.detailsMeetAndGreetRow,
         TripHistoryWidgetKeys.detailsMeetAndGreetNameRow,
         TripHistoryWidgetKeys.detailsBoosterSeatRow,
@@ -562,8 +562,43 @@ void main() {
         find.textContaining('8ABC123', skipOffstage: false),
         findsOneWidget,
       );
-      expect(find.byKey(TripHistoryWidgetKeys.activeCallButton), findsNothing);
-      expect(find.byKey(TripHistoryWidgetKeys.activeChatButton), findsNothing);
+      expect(find.byKey(TripHistoryWidgetKeys.detailsCallButton), findsNothing);
+      expect(find.byKey(TripHistoryWidgetKeys.detailsChatButton), findsNothing);
+    });
+
+    testWidgets('TripHistoryWidgetKeys are wired (details, driver assigned)', (
+      tester,
+    ) async {
+      final assigned = TripEntity(
+        id: 't5',
+        vehicleType: 'Sedan',
+        durationMinutes: 12,
+        distanceKm: 4.6,
+        fare: 80,
+        currencyCode: 'USD',
+        pickupAddress: 'Pickup address',
+        dropOffAddress: 'Drop-off address',
+        scheduledAt: DateTime(2026, 10, 13, 9),
+        status: TripStatus.driverEnRoute,
+        driver: const BookingDriver(
+          id: 'd1',
+          fullName: 'Jane Driver',
+          mobile: '+15551234567',
+          vehiclePlateNumber: 'AB12 CDE',
+        ),
+      );
+      await tester.pumpWidget(authApp(TripDetailsScreen(trip: assigned)));
+      await tester.pumpAndSettle();
+      for (final key in [
+        TripHistoryWidgetKeys.detailsChatButton,
+        TripHistoryWidgetKeys.detailsCallButton,
+      ]) {
+        expect(
+          find.byKey(key, skipOffstage: false),
+          findsOneWidget,
+          reason: '$key',
+        );
+      }
     });
 
     testWidgets(
