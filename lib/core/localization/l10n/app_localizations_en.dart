@@ -914,7 +914,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String kRideBooked(String vehicle) {
-    return 'Your $vehicle Trip is booked.';
+    return 'Your $vehicle Ride is booked.';
   }
 
   @override
@@ -1111,7 +1111,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kRideCancelledMessage => 'Your trip has been cancelled.';
 
   @override
-  String get kBookingYourRide => 'Booking your trip…';
+  String get kBookingYourRide => 'Booking your ride…';
 
   @override
   String get kRideSummary => 'Trip Summary';

@@ -1798,7 +1798,7 @@ abstract class AppLocalizations {
   /// No description provided for @kRideBooked.
   ///
   /// In en, this message translates to:
-  /// **'Your {vehicle} Trip is booked.'**
+  /// **'Your {vehicle} Ride is booked.'**
   String kRideBooked(String vehicle);
 
   /// No description provided for @kPickupDate.
@@ -2134,7 +2134,7 @@ abstract class AppLocalizations {
   /// Ride Summary: blocking loader text while the booking (and payment hold) is created.
   ///
   /// In en, this message translates to:
-  /// **'Booking your trip…'**
+  /// **'Booking your ride…'**
   String get kBookingYourRide;
 
   /// Ride Summary: app bar title.

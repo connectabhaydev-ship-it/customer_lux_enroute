@@ -370,7 +370,7 @@
   "kCouponDiscount": "Coupon discount",
   "kReferralDiscount": "Referral discount",
   "kCancellationCharges": "Cancellation charges",
-  "kRideBooked": "Your {vehicle} Trip is booked.",
+  "kRideBooked": "Your {vehicle} Ride is booked.",
   "@kRideBooked": {
     "placeholders": {
       "vehicle": {
@@ -533,7 +533,7 @@
   "@kRideCancelledMessage": {
     "description": "Cancel Ride: success toast when the server sends no message."
   },
-  "kBookingYourRide": "Booking your trip…",
+  "kBookingYourRide": "Booking your ride…",
   "@kBookingYourRide": {
     "description": "Ride Summary: blocking loader text while the booking (and payment hold) is created."
   },
