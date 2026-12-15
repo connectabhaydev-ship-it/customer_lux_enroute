@@ -1,3 +1,4 @@
 #include "Generated.xcconfig"
+FLUTTER_TARGET = lib/main_staging.dart
 APP_NAME = Lux Enroute
 #include? "DartDefines.xcconfig"

@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-15 — iOS entry point set per flavor xcconfig
+Each `ios/Flutter/<Mode>-<flavor>.xcconfig` sets `FLUTTER_TARGET = lib/main_<flavor>.dart`, so Product → Archive in Xcode works after any Flutter command. Without it Xcode used `lib/main.dart` from `Generated.xcconfig`, which doesn't exist. Same fix as the driver app.
+
+## 2026-12-15 — No non-exempt encryption declared
+`ITSAppUsesNonExemptEncryption` is `false` in `Info.plist`, so App Store Connect stops asking on every upload. The app uses only standard encryption (HTTPS, Keychain). Revisit if custom encryption is added. The driver app already has the key.
+
 ## 2026-12-15 — Staging uses the production IDs
 One App Store app, so no new bundle ID: the shared test build is the `staging` flavor with the production IDs (iOS `com.cluxapp.ios`, Android `com.luxenroute.customer`) and a copy of the production Firebase files. `env/.env.staging` points at the dev server; `production` is kept for live values. TestFlight only. Follow-up: driver app staging still uses `.staging`; decide there.
 

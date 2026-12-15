@@ -64,9 +64,12 @@ env/.env.<flavor>
 - One xcconfig per configuration in `ios/Flutter/` (e.g. `Debug-staging.xcconfig`):
   ```
   #include "Generated.xcconfig"
+  FLUTTER_TARGET = lib/main_staging.dart   // this flavor's entry point
   APP_NAME = Lux Enroute          // fallback
   #include? "DartDefines.xcconfig"
   ```
+- `FLUTTER_TARGET` must stay after the `Generated.xcconfig` include: Flutter resets that file to `lib/main.dart` (which doesn't exist) whenever it runs without `-t`, e.g. `flutter pub get`, and Product → Archive would then fail.
+- Xcode doesn't regenerate the env classes. After changing `env/.env.<flavor>`, run `dart run build_runner build --delete-conflicting-outputs` before archiving.
 - `PRODUCT_BUNDLE_IDENTIFIER` is set per configuration (Runner + `RunnerTests`).
 - Shared schemes `development`, `staging`, `production` (`ios/Runner.xcodeproj/xcshareddata/xcschemes/`). Each has a Build pre-action that runs `ios/scripts/write_dart_defines_xcconfig.sh` (Provide build settings from: Runner).
 - No CocoaPods: plugins build through Swift Package Manager; there is no Podfile and no Pods include in the xcconfigs. If a plugin ever forces CocoaPods back, add the Pods includes and the nine `'<Mode>-<flavor>' => :debug/:release` entries to the generated Podfile's `project 'Runner', {…}` block.
