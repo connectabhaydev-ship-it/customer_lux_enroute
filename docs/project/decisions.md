@@ -2,6 +2,15 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-15 — Ride-completed push opens Trip details
+The receipt page is hidden, so tapping `rideCompletedPaymentSuccess` opens Trip details (it showed the receipt). The receipt screen and route stay, unused, until the more menu returns.
+
+## 2026-12-15 — Profile header like the driver app, smaller menu rows
+Developer request. `ProfileHeader` is pinned and shows the photo (56) with name and email beside it on the dark area, as the driver's Settings tab does; the centred photo band (`ProfileAvatarBand`) is gone. Menu rows are 56 tall instead of 64 (`AppSizes.menuIconBoxSm` 40, 24 glyph); `AppSizes.menuIcon` is removed. Driver app: driver-fixes.md #29.
+
+## 2026-12-15 — Counter at the field's edge, slimmer payment cards
+A field's character counter sits 2 px from the end edge (developer request). Every payment card row (Payment, Ride Summary, Retry Tip, Trip Details) is the shared `PaymentCardTile`: 40 logo box and compact padding, about 58 tall instead of 82. Driver app: driver-fixes.md #28.
+
 ## 2026-12-15 — Maps refit by themselves after 20 s
 A map the user panned or zoomed fits its content again after `AppMotion.mapAutoRefitDelay` without a touch (every `AppMap` except pin pickers; `AppConstants.mapAutoRefit = false` turns it off). It only moves the camera over data already in memory: no route or API call. A touch restarts the wait; it stops while the app is hidden and starts again in full on return. The maps package doesn't say who moved the camera, so `AppMap` counts a move after a touch as the user's. Driver app: already done there, except that a camera stop or finger lift while hidden starts no wait here (`framesEnabled` check in `_scheduleAutoRefit`; driver-fixes.md #27).
 

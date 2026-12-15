@@ -15,12 +15,7 @@ void main() {
                 .copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
-          home: const Column(
-            children: [
-              ProfileHeader(title: 'Profile'),
-              ProfileAvatarBand(),
-            ],
-          ),
+          home: const Column(children: [ProfileHeader(title: 'Profile')]),
         ),
       );
 
@@ -28,7 +23,7 @@ void main() {
     await pumpHeader(tester, 1);
     expect(
       tester.getTopLeft(find.byKey(ProfileWidgetKeys.avatarImage)).dy,
-      AppSizes.tabAppBarHeight + AppSpacing.lg,
+      AppSizes.tabAppBarHeight,
     );
   });
 

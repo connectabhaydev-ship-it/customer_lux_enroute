@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
@@ -28,7 +27,7 @@ import 'change_password_screen.dart';
 import 'payment_screen.dart';
 import 'personal_details_screen.dart';
 
-/// Profile tab: dark header with the photo, name, email and the menu.
+/// Profile tab: dark header with the photo, name and email, then the menu.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -69,7 +68,6 @@ class _ProfileView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
-    final user = context.watch<ProfileCubit>().state.user;
     final items = <(Key, String, String, VoidCallback?)>[
       (
         ProfileWidgetKeys.personalDetailsTile,
@@ -154,73 +152,56 @@ class _ProfileView extends StatelessWidget {
                 value: AppSystemUi.light,
                 child: Scaffold(
                   key: ProfileWidgetKeys.page,
-                  // The title bar stays pinned; the photo scrolls with the
-                  // menu and slides under the bar.
+                  // The header stays pinned; only the menu scrolls.
                   body: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ProfileHeader(title: l10n.kProfile),
+                      BlocSelector<ProfileCubit, ProfileState, UserEntity?>(
+                        selector: (state) => state.user,
+                        builder: (_, user) =>
+                            ProfileHeader(title: l10n.kProfile, user: user),
+                      ),
                       Expanded(
                         child:
                             SingleChildScrollView(
                               key: ProfileWidgetKeys.scrollView,
-                              // Clamped: an iOS bounce would pull the dark band down and
-                              // open a white gap under the title bar.
-                              physics: const AlwaysScrollableScrollPhysics(
-                                parent: ClampingScrollPhysics(),
-                              ),
+                              physics: const AlwaysScrollableScrollPhysics(),
                               // Clears the dashboard's floating ride card.
-                              padding: EdgeInsets.only(
-                                bottom: context.bottomInset,
+                              padding: AppSpacing.screenWithVertical.add(
+                                EdgeInsets.only(bottom: context.bottomInset),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  ProfileAvatarBand(imageUrl: user?.profilePic),
-                                  Padding(
-                                    padding: AppSpacing.screen,
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        AppSpacing.vGapSm,
-                                        _UserInfo(user: user),
-                                        AppSpacing.vGapLg,
-                                        if (_showMessages) ...[
-                                          const _MessagesTile(),
-                                          AppSpacing.vGapSm,
-                                        ],
-                                        for (final (key, icon, title, onTap)
-                                            in items) ...[
-                                          ProfileMenuTile(
-                                            key: key,
-                                            iconPath: icon,
-                                            title: title,
-                                            onTap: onTap,
-                                          ),
-                                          AppSpacing.vGapSm,
-                                        ],
-                                        ProfileMenuTile(
-                                          key: ProfileWidgetKeys
-                                              .deleteAccountTile,
-                                          iconPath: Assets.svgs.bin.path,
-                                          title: l10n.kDeleteAccount,
-                                          showChevron: false,
-                                          onTap: () =>
-                                              _confirmDeleteAccount(context),
-                                        ),
-                                        AppSpacing.vGapSm,
-                                        ProfileMenuTile(
-                                          key: ProfileWidgetKeys.logoutButton,
-                                          iconPath: Assets.svgs.logout.path,
-                                          title: l10n.kLogout,
-                                          showChevron: false,
-                                          destructive: true,
-                                          onTap: () => _confirmLogout(context),
-                                        ),
-                                        AppSpacing.vGapLg,
-                                      ],
+                                  if (_showMessages) ...[
+                                    const _MessagesTile(),
+                                    AppSpacing.vGapSm,
+                                  ],
+                                  for (final (key, icon, title, onTap)
+                                      in items) ...[
+                                    ProfileMenuTile(
+                                      key: key,
+                                      iconPath: icon,
+                                      title: title,
+                                      onTap: onTap,
                                     ),
+                                    AppSpacing.vGapSm,
+                                  ],
+                                  ProfileMenuTile(
+                                    key: ProfileWidgetKeys.deleteAccountTile,
+                                    iconPath: Assets.svgs.bin.path,
+                                    title: l10n.kDeleteAccount,
+                                    showChevron: false,
+                                    onTap: () => _confirmDeleteAccount(context),
+                                  ),
+                                  AppSpacing.vGapSm,
+                                  ProfileMenuTile(
+                                    key: ProfileWidgetKeys.logoutButton,
+                                    iconPath: Assets.svgs.logout.path,
+                                    title: l10n.kLogout,
+                                    showChevron: false,
+                                    destructive: true,
+                                    onTap: () => _confirmLogout(context),
                                   ),
                                 ],
                               ),
@@ -279,44 +260,6 @@ Future<void> _confirmLogout(BuildContext context) async {
     ringedIcon: false,
   );
   if (confirmed) await logout.logout();
-}
-
-class _UserInfo extends StatelessWidget {
-  const _UserInfo({required this.user});
-
-  final UserEntity? user;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final name = user?.fullName.trim() ?? '';
-    final email = user?.email.trim() ?? '';
-    return Column(
-      children: [
-        Text(
-          name.isEmpty ? AppStrings.emptyValue : name,
-          key: ProfileWidgetKeys.nameText,
-          textAlign: TextAlign.center,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: context.text.headlineSmall?.copyWith(color: colors.onSurface),
-        ),
-        if (email.isNotEmpty) ...[
-          AppSpacing.vGapXs,
-          Text(
-            email,
-            key: ProfileWidgetKeys.emailText,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: context.text.bodyLarge?.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ],
-    );
-  }
 }
 
 /// Messages, with the count of chats holding unread messages. The count is

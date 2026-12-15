@@ -36,7 +36,7 @@ class ProfileMenuTile extends StatelessWidget {
     return PressableContainer(
       onTap: onTap,
       child: Container(
-        // 48 icon box + 2 × 8 = 64 tall (design).
+        // 40 icon box + 2 × 8 = 56 tall.
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.md,
           vertical: AppSpacing.sm,
@@ -56,13 +56,14 @@ class ProfileMenuTile extends StatelessWidget {
         child: Row(
           children: [
             AppIconBox(
+              size: AppSizes.menuIconBoxSm,
               color: accent,
               child: UniversalImage(
                 path: iconPath,
                 // The logout glyph fills its whole viewBox (others have inner
                 // padding), so it's drawn smaller to match the design.
-                width: accent == null ? AppSizes.menuIcon : AppSizes.iconSm,
-                height: accent == null ? AppSizes.menuIcon : AppSizes.iconSm,
+                width: accent == null ? AppSizes.iconMd : AppSizes.iconXs,
+                height: accent == null ? AppSizes.iconMd : AppSizes.iconXs,
                 // White glyph on the red box (Logout).
                 color: accent == null ? null : colors.onError,
               ),

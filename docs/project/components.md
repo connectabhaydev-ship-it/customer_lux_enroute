@@ -55,6 +55,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `AppDraggableSheet` (`core/widgets/bottom_sheets`) | Sheet over a map: large handle (`AppSheetHandle`, 134 × 4), snaps to `AppSizes.draggableSheetInitial`, opens only to its content, `onExtentChanged` to float buttons above it. The handle stays pinned while the content scrolls. Pass the content below the handle |
 | `AppSheetHandle` (`core/widgets/bottom_sheets`) | The large handle of `AppDraggableSheet` only. Modal sheets use the theme's small handle (32 × 4) |
 | `AppRadio` (`core/widgets/radio_buttons`) | Display-only radio circle (black dot when selected) for a selectable row's trailing; the row handles the tap |
+| `PaymentCardTile` (`features/profile/presentation/widgets`) | One payment card row (scheme logo, title, number, `trailing:`): Payment, `PaymentCardPicker`, Trip Details |
 | `PaymentCardPicker` (`features/profile/presentation/widgets`) | Saved cards with a radio to pay with (`tileKey` per screen, skeleton while `loading`): Ride Summary, Retry Tip |
 | `AppOptionSheet.show<T>` + `AppOption` (`core/widgets/bottom_sheets`) | Short list of options in a modal sheet (handle and title stay pinned, options scroll; selected bold); returns the value. Used by the hours picker |
 | `CountryPickerSheet.show` (`core/widgets/bottom_sheets`) | Searchable country list from `CountryPhones` (`core/constants`); opened by `PhoneField` |

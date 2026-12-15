@@ -136,7 +136,7 @@ abstract final class AppConstants {
   static const int ratingMaxStars = 5;
 
   /// Lines of a multi-line text box (rating remarks, booking notes).
-  static const int multilineFieldLines = 4;
+  static const int multilineFieldLines = 3;
 
   /// Currency of every fare (the API sends amounts without one).
   static const String currencyCode = 'USD';

@@ -4,7 +4,6 @@ import '../../../../features/home/presentation/screens/home_screen.dart';
 import '../../../../features/trip_history/presentation/screens/active_ride_screen.dart';
 import '../../../../features/trip_history/presentation/screens/cancel_trip_screen.dart';
 import '../../../../features/trip_history/presentation/screens/trip_details_screen.dart';
-import '../../../../features/trip_history/presentation/screens/trip_receipt_screen.dart';
 import '../../../../features/trip_history/presentation/trip_history_routes.dart';
 import '../../../constants/route_paths.dart';
 import '../../../enums/notification_navigation_readiness.dart';
@@ -85,9 +84,10 @@ NotificationRoute resolveNotificationRoute(PushNotificationModel push) {
     return TripRoute(bookingId, TripDetailsScreen.routeName);
   }
   return switch (type) {
+    // Not the receipt: it's hidden in the app (TODO(trip-details-menu)).
     PushNotificationType.rideCompletedPaymentSuccess => TripRoute(
       bookingId,
-      TripReceiptScreen.routeName,
+      TripDetailsScreen.routeName,
     ),
     PushNotificationType.rideCancelledToUser => TripRoute(
       bookingId,

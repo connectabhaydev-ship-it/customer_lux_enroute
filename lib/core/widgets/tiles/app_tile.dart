@@ -57,7 +57,7 @@ class AppTile extends StatelessWidget {
   /// A provided asset widget or image, in a [leadingSize] box.
   final Widget? leading;
 
-  /// Box size for [leading] (e.g. [AppSizes.menuIconBox] for a card logo).
+  /// Box size for [leading] (e.g. [AppSizes.menuIconBoxSm] for a card logo).
   final double leadingSize;
 
   /// Minimum tile height; content plus padding can still grow it (large text).

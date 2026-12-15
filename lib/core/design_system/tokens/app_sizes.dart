@@ -39,11 +39,11 @@ abstract final class AppSizes {
   /// Profile header photo (design: 124, white ring of [borderThick]).
   static const double avatarProfile = 124;
 
-  /// White rounded box around a menu row's leading icon (design: profile menu).
-  /// Icon inside a [menuIconBox] (profile menu rows).
-  static const double menuIcon = 26;
-
+  /// White rounded box around a tile's leading icon or logo ([AppIconBox]'s default).
   static const double menuIconBox = 48;
+
+  /// Smaller [menuIconBox]: profile menu rows (glyph: [iconMd]), payment card logos.
+  static const double menuIconBoxSm = 40;
 
   /// Gray square around a menu row's trailing chevron.
   static const double menuChevronBox = 28;

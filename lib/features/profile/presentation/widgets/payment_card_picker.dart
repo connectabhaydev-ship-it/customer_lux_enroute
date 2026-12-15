@@ -2,11 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
-import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/payment_method_entity.dart';
 import 'payment_card_text.dart';
+import 'payment_card_tile.dart';
 
 /// Saved cards to pay with; tapping a row selects it (radio on the end).
 /// Skeleton rows while [loading]. Used by Ride Summary and Retry Tip.
@@ -45,13 +45,9 @@ class PaymentCardPicker extends StatelessWidget {
         for (final card in rows) ...[
           Semantics(
             selected: card.id == selectedId,
-            child: AppTile(
+            child: PaymentCardTile(
               key: tileKey(card.id),
-              shape: AppTileShape.card,
-              leadingSize: AppSizes.menuIconBox,
-              leading: AppIconBox(
-                child: UniversalImage(path: card.scheme.logoPath),
-              ),
+              scheme: card.scheme,
               title: card.title(l10n),
               subtitle: card.rowSubtitle(l10n),
               trailing: AppRadio(selected: card.id == selectedId),

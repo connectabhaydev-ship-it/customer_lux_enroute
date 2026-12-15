@@ -23,7 +23,7 @@ Handle all 15 customer push types. When a booking push arrives, update only the 
   - `BookingConfirmationScreen`: a driver assignment or cancellation for its booking updates the status label.
 - Tap routing (`notification_route.dart`):
   - ride types → Trip details (`bookingId`);
-  - `rideCompletedPaymentSuccess` → Trip receipt;
+  - `rideCompletedPaymentSuccess` → Trip details (the receipt is hidden);
   - `rideCancelledToUser` → the cancelled-ride view;
   - payment retry, referrals and chat → `TODO(screen)` → Home (those screens don't exist).
 

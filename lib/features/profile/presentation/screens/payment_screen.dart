@@ -16,6 +16,7 @@ import '../../domain/entities/add_card_result.dart';
 import '../../domain/entities/payment_method_entity.dart';
 import '../bloc/payment_methods/payment_methods_cubit.dart';
 import '../widgets/payment_card_text.dart';
+import '../widgets/payment_card_tile.dart';
 import 'card_details_screen.dart';
 
 /// Payment: saved cards (network · funding, masked number, "Default"
@@ -146,11 +147,9 @@ class _CardTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return AppTile(
+    return PaymentCardTile(
       key: ProfileWidgetKeys.paymentCardTile(card.id),
-      shape: AppTileShape.card,
-      leadingSize: AppSizes.menuIconBox,
-      leading: AppIconBox(child: UniversalImage(path: card.scheme.logoPath)),
+      scheme: card.scheme,
       title: card.title(l10n),
       subtitle: card.rowSubtitle(l10n),
       trailing: PressableContainer(

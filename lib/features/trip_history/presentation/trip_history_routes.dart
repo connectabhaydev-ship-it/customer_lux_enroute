@@ -15,7 +15,7 @@ import 'widgets/trip_scope.dart';
 
 /// Trip History sub-screens, nested under the Trip History tab. They open on
 /// the root navigator so they cover the bottom nav. The trip is passed as
-/// `extra`; a notification opens details / receipt / cancelled with only
+/// `extra`; a notification opens details / cancelled with only
 /// `?tripId=` ([location]), and [TripScope] loads it.
 @immutable
 abstract final class TripHistoryRoutes {
@@ -82,7 +82,7 @@ abstract final class TripHistoryRoutes {
   /// Query parameter carrying the trip (booking) id.
   static const String tripIdParam = 'tripId';
 
-  /// [routeName] (Trip details, its receipt, or the cancelled ride) for a
+  /// [routeName] (Trip details or the cancelled ride) for a
   /// trip known only by id.
   static String location(String routeName, String tripId) =>
       Uri(path: routeName, queryParameters: {tripIdParam: tripId}).toString();

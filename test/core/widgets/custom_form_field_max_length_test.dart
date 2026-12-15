@@ -35,6 +35,15 @@ void main() {
     expect(find.text('0/500'), findsOneWidget);
   });
 
+  testWidgets('the counter ends 2 px from the field edge', (tester) async {
+    await pump(tester, const CustomFormField(maxLength: 500));
+    expect(
+      tester.getRect(find.byType(TextField)).right -
+          tester.getRect(find.text('0/500')).right,
+      moreOrLessEquals(AppSpacing.xxs),
+    );
+  });
+
   testWidgets('showCounter: false keeps the limit, hides the counter', (
     tester,
   ) async {

@@ -6,7 +6,6 @@ import 'package:customer_lux_enroute/features/home/presentation/screens/home_scr
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/active_ride_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/cancel_trip_screen.dart';
 import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_details_screen.dart';
-import 'package:customer_lux_enroute/features/trip_history/presentation/screens/trip_receipt_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -152,7 +151,7 @@ void main() {
       }
       expect(
         where(PushNotificationType.rideCompletedPaymentSuccess),
-        trip(TripReceiptScreen.routeName),
+        trip(TripDetailsScreen.routeName),
       );
       expect(
         where(PushNotificationType.rideCancelledToUser),

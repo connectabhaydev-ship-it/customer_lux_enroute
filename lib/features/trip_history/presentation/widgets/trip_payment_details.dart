@@ -7,6 +7,7 @@ import '../../../../core/localization/l10n/app_localizations.dart';
 import '../../../../core/utils/utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../profile/presentation/widgets/payment_card_tile.dart';
 import '../../domain/entities/trip_entity.dart';
 import 'trip_retry_tip_button.dart';
 
@@ -42,12 +43,10 @@ class TripPaymentDetails extends StatelessWidget {
         Text(l10n.kPayment, style: text.titleMedium),
         if (card != null && card.isNotEmpty) ...[
           AppSpacing.vGapMd,
-          AppTile(
+          PaymentCardTile(
             key: TripHistoryWidgetKeys.detailsPaymentCardTile,
-            shape: AppTileShape.card,
+            scheme: scheme,
             borderRadius: AppRadius.tripCard,
-            leadingSize: AppSizes.menuIconBox,
-            leading: AppIconBox(child: UniversalImage(path: scheme.logoPath)),
             title: scheme.label(l10n),
             subtitle: card,
           ),
