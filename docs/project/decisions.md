@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-15 — Maps refit by themselves after 20 s
+A map the user panned or zoomed fits its content again after `AppMotion.mapAutoRefitDelay` without a touch (every `AppMap` except pin pickers; `AppConstants.mapAutoRefit = false` turns it off). It only moves the camera over data already in memory: no route or API call. A touch restarts the wait; it stops while the app is hidden and starts again in full on return. The maps package doesn't say who moved the camera, so `AppMap` counts a move after a touch as the user's. Driver app: already done there, except that a camera stop or finger lift while hidden starts no wait here (`framesEnabled` check in `_scheduleAutoRefit`; driver-fixes.md #27).
+
 ## 2026-12-15 — The line to the pickup goes once the driver is there
 Within 100 m of the pickup (`TrackingConstants.reachedMeters`), by any road, the whole driver → pickup line is removed and stays gone (`RouteProgress.reached`, not cached). Before, a driver stopping over 50 m from the line left it on the map. Kept while the car is on the line with over 300 m still to drive (passing the pickup before a U-turn). No route call. Driver app: already done there.
 

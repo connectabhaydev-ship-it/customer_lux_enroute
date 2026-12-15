@@ -10,6 +10,7 @@ Each item: **what** is wrong, **where** (driver file / feature), the **fix** (wi
 |---|---|---|---|---|---|
 | 6 | 2026-12-14 | `AppTile` gains an optional `borderRadius:` override (default unchanged), so a card tile can match the section cards beside it (`AppRadius.tripCard`) | `core/widgets/tiles/app_tile.dart`; trip details payment card tile, if the driver shows one | Add the param. Ref: customer `app_tile.dart`, `trip_payment_details.dart` | open |
 | 7 | 2026-12-14 | `AppIconBox` clips its content to its shape and draws the border as a foreground decoration, so a vehicle photo never covers the border; the `allXs` padding keeps contained images clear of the rounded corners | `core/widgets/app_icon_box.dart`; trip rows / on-trip card car images, profile menu icons, card logos | Same change. Ref: customer `app_icon_box.dart` | open |
+| 27 | 2026-12-15 | Auto refit: a fling or finger lift that ends while the app is hidden starts the 20 s wait there, so the map can refit right on return instead of after the full wait | `core/widgets/maps/app_map.dart` (`_scheduleAutoRefit`); every map except pin pickers | Return early when `!WidgetsBinding.instance.framesEnabled`. Ref: customer `app_map.dart`, test 'waits for the app to be back on screen' | open |
 
 ## Done
 

@@ -145,8 +145,10 @@ class _MarkerGlide {
 /// markers (`settle` / `follow`, e.g. the driver's car) glide at about
 /// 10 FPS ([AppMotion.mapMarkerFrame]) without moving the camera; the camera
 /// fits again only when the fixed pins or the route's end change (a route
-/// shrinking behind the car doesn't). Takes and
-/// returns [GeoPoint]s, so features never touch the maps package.
+/// shrinking behind the car doesn't), or when the user moved the map away and
+/// left it alone for [AppMotion.mapAutoRefitDelay] (switch:
+/// [AppConstants.mapAutoRefit]). Takes and returns [GeoPoint]s, so features
+/// never touch the maps package.
 ///
 /// ```dart
 /// AppMap(markers: [AppMapMarker(point: p, type: AppMapMarkerType.pickup)], route: path)
@@ -178,7 +180,8 @@ class AppMap extends StatefulWidget {
 
   final VoidCallback? onCameraMoveStarted;
 
-  /// Camera stopped: the point now under the map centre.
+  /// Camera stopped: the point now under the map centre. A map with this
+  /// (a pin picker) never refits by itself: that would undo the user's pick.
   final ValueChanged<GeoPoint>? onCameraIdle;
 
   /// Shows the [MapFocusButton]; a tap asks for the customer's position
@@ -216,6 +219,23 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
 
   /// A fit is already scheduled for after the next frame.
   bool _fitQueued = false;
+
+  /// Fingers on the map now.
+  int _fingers = 0;
+
+  /// The map was touched since the app last moved the camera, so a camera
+  /// move now is the user's (a fling or double-tap zoom outlives the touch).
+  bool _touched = false;
+
+  /// The user moved the camera away from the fitted content.
+  bool _offPosition = false;
+
+  /// Fits the content again once the moved map is left alone.
+  Timer? _autoRefit;
+
+  /// Camera moves are lost while the app is hidden, so the wait starts again
+  /// when it is back.
+  late final AppLifecycleListener _lifecycle;
 
   /// What the label chips were drawn with; they redraw only when it changes.
   Object? _labelLook;
@@ -304,6 +324,15 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   /// goes into the map padding; the sides widen the fit padding instead, so
   /// the Google logo (bottom-left of the padded area) stays in its corner.
   EdgeInsets _labelRoom = EdgeInsets.zero;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onHide: () => _autoRefit?.cancel(),
+      onShow: _scheduleAutoRefit,
+    );
+  }
 
   @override
   void didChangeDependencies() {
@@ -429,6 +458,47 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
       if (_coveredBy != null) return;
       _coveredBy = covered..addStatusListener(_onCoverChanged);
     });
+    // An idle screen (the auto refit's timer) has no frame coming.
+    WidgetsBinding.instance.ensureVisualUpdate();
+  }
+
+  void _onFingerDown(PointerDownEvent _) {
+    _fingers++;
+    _touched = true;
+    _autoRefit?.cancel();
+  }
+
+  void _onFingerUp(PointerEvent _) {
+    _fingers = math.max(0, _fingers - 1);
+    _scheduleAutoRefit();
+  }
+
+  void _onCameraMove(CameraPosition position) {
+    _center = position.target;
+    if (_touched || _fingers > 0) _offPosition = true;
+  }
+
+  void _onCameraIdle() {
+    widget.onCameraIdle?.call(GeoPoint(_center.latitude, _center.longitude));
+    _scheduleAutoRefit();
+  }
+
+  /// (Re)starts the wait for the automatic refit, if the user moved the map
+  /// away and no finger is on it. Local only: no request is made.
+  void _scheduleAutoRefit() {
+    if (!AppConstants.mapAutoRefit || widget.onCameraIdle != null) return;
+    if (!_offPosition || _fingers > 0) return;
+    // Hidden (a fling can end there): the wait starts when the app is back.
+    if (!WidgetsBinding.instance.framesEnabled) return;
+    _autoRefit?.cancel();
+    _autoRefit = Timer(AppMotion.mapAutoRefitDelay, _queueFit);
+  }
+
+  /// The app is moving the camera itself: no automatic refit is due.
+  void _onAppCameraMove() {
+    _autoRefit?.cancel();
+    _touched = false;
+    _offPosition = false;
   }
 
   void _onCoverChanged(AnimationStatus status) {
@@ -532,6 +602,8 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   @override
   void dispose() {
     _stopWaitingForCover();
+    _autoRefit?.cancel();
+    _lifecycle.dispose();
     _controller?.dispose();
     _labels.dispose();
     _ticker.dispose();
@@ -543,6 +615,7 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   /// map is laid out (e.g. bounds on a zero-size map), so a failure is logged
   /// and the map keeps its initial position instead of crashing.
   Future<void> _fitContent({bool animate = true}) async {
+    _onAppCameraMove();
     try {
       await _moveToContent(animate: animate);
     } on PlatformException catch (e, s) {
@@ -566,6 +639,7 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
     final point = await locate();
     final controller = _controller;
     if (point == null || controller == null || !mounted) return;
+    _onAppCameraMove();
     try {
       await controller.animateCamera(
         CameraUpdate.newLatLngZoom(_latLng(point), AppConstants.mapStreetZoom),
@@ -675,11 +749,18 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   }
 
   Widget _map(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: _labels,
-      builder: (context, labels, _) => ValueListenableBuilder(
-        valueListenable: _poses,
-        builder: (context, poses, _) => _googleMap(context, labels, poses),
+    // Only watches touches; the map still handles every gesture.
+    return Listener(
+      behavior: HitTestBehavior.opaque,
+      onPointerDown: _onFingerDown,
+      onPointerUp: _onFingerUp,
+      onPointerCancel: _onFingerUp,
+      child: ValueListenableBuilder(
+        valueListenable: _labels,
+        builder: (context, labels, _) => ValueListenableBuilder(
+          valueListenable: _poses,
+          builder: (context, poses, _) => _googleMap(context, labels, poses),
+        ),
       ),
     );
   }
@@ -756,10 +837,8 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
         unawaited(_fitContent(animate: false));
       },
       onCameraMoveStarted: widget.onCameraMoveStarted,
-      onCameraMove: (position) => _center = position.target,
-      onCameraIdle: () => widget.onCameraIdle?.call(
-        GeoPoint(_center.latitude, _center.longitude),
-      ),
+      onCameraMove: _onCameraMove,
+      onCameraIdle: _onCameraIdle,
     );
   }
 }
