@@ -52,6 +52,6 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |
 | Auth service implementation | Pending — comes with the authentication feature |
 | Realtime (MQTT) | Transport done (from the driver app); Active Ride follows the booking topic and the driver's live location. Chat pending (customer-fixes #25) |
-| Firebase / push notifications | FCM done (Android + iOS development configs); iOS Push capability and APNs key done; staging/production configs pending |
+| Firebase / push notifications | FCM done (Android + iOS development and production configs); iOS Push capability and APNs key done; staging configs pending |
 | Launcher icons / native splash | Done: logo on black (all flavors); Flutter splash matches |
 | Release signing (Android) | Pending — release still uses the debug key |
