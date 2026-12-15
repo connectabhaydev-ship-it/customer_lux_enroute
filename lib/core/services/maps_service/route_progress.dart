@@ -16,12 +16,16 @@ import '../location_service/geo_point.dart';
 @immutable
 class RouteProgress {
   /// The start of [points]: nothing travelled yet.
-  RouteProgress.start(List<GeoPoint> points, {required GeoPoint to})
-    : this._(points: List.unmodifiable(points), to: to);
+  RouteProgress.start(
+    List<GeoPoint> points, {
+    required GeoPoint to,
+    GeoPoint? from,
+  }) : this._(points: List.unmodifiable(points), to: to, from: from);
 
   RouteProgress._({
     required this.points,
     required this.to,
+    this.from,
     this.segment = 0,
     this.fraction = 0,
     this.offRouteFixes = 0,
@@ -33,6 +37,11 @@ class RouteProgress {
   /// The end the route was fetched for (pickup or drop-off); a new end
   /// needs a new route.
   final GeoPoint to;
+
+  /// The fixed start the route was fetched for (the pickup); null when it
+  /// starts where the driver was (way to the pickup, reroute) or when an
+  /// older cache didn't store it.
+  final GeoPoint? from;
 
   /// Index in [points] where the segment the car is on starts.
   final int segment;
@@ -73,6 +82,7 @@ class RouteProgress {
       return RouteProgress._(
         points: points,
         to: to,
+        from: from,
         segment: segment,
         fraction: fraction,
         offRouteFixes: offRouteFixes + 1,
@@ -86,6 +96,7 @@ class RouteProgress {
     return RouteProgress._(
       points: points,
       to: to,
+      from: from,
       segment: index,
       fraction: at,
     );
@@ -125,23 +136,30 @@ class RouteProgress {
     return best;
   }
 
-  /// The route and the end it was fetched for (progress is not stored:
+  /// The route and the ends it was fetched for (progress is not stored:
   /// the next fix finds it again).
   Map<String, dynamic> toJson() => {
     'points': [for (final p in points) p.toJson()],
     'to': to.toJson(),
+    'from': from?.toJson(),
   };
 
-  /// Null on bad data.
+  /// Null on bad data; a cache without `from` still loads.
   static RouteProgress? fromJson(Object? json) {
     if (json is! Map) return null;
-    final (points, to) = (json['points'], json['to']);
+    final (points, to, from) = (json['points'], json['to'], json['from']);
     if (points is! List || to is! Map) return null;
     try {
-      return RouteProgress.start([
-        for (final p in points)
-          GeoPoint.fromJson(Map<String, dynamic>.from(p as Map)),
-      ], to: GeoPoint.fromJson(Map<String, dynamic>.from(to)));
+      return RouteProgress.start(
+        [
+          for (final p in points)
+            GeoPoint.fromJson(Map<String, dynamic>.from(p as Map)),
+        ],
+        to: GeoPoint.fromJson(Map<String, dynamic>.from(to)),
+        from: from is Map
+            ? GeoPoint.fromJson(Map<String, dynamic>.from(from))
+            : null,
+      );
     } on Object {
       return null;
     }

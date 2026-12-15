@@ -26,6 +26,22 @@ class TripRouteState extends Equatable {
   /// The whole pickup → drop-off line (trip details, cancel ride).
   List<GeoPoint> get fullRoute => toDropOff?.points ?? const [];
 
+  /// A past trip's line: the route cached for these ends, else a straight
+  /// one between the pins (none with only one end known). A rerouted route
+  /// starts where the car was, so it is joined to the pickup.
+  List<GeoPoint> pastRoute(GeoPoint? pickup, GeoPoint? dropOff) {
+    if (pickup == null || dropOff == null) return const [];
+    final route = toDropOff;
+    if (route == null || route.points.isEmpty || route.to != dropOff) {
+      return [pickup, dropOff];
+    }
+    return switch (route.from) {
+      null => [pickup, ...route.points],
+      final from when from == pickup => route.points,
+      _ => [pickup, dropOff],
+    };
+  }
+
   /// What is still ahead on the shown leg (Active Ride).
   List<GeoPoint> get remaining => switch (leg) {
     final leg? => of(leg)?.remaining ?? const [],

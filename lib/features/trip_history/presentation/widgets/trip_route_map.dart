@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,8 +16,8 @@ import '../bloc/trip_route_state.dart';
 /// pins as the booking map (pickup ring and drop-off dot with the route, or
 /// the location pin when only one end is known), each with a small label chip.
 /// Past trips (completed / cancelled) never fetch: they reuse the driving
-/// route cached for the trip when there is one, else a straight line between
-/// the pins.
+/// route cached for the trip's ends when there is one, else a straight line
+/// between the pins ([TripRouteState.pastRoute]).
 class TripRouteMap extends StatelessWidget {
   const TripRouteMap({required this.trip, super.key});
 
@@ -24,48 +26,25 @@ class TripRouteMap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (pickup, dropOff) = (trip.pickupPoint, trip.dropOffPoint);
+    final upcoming = trip.status.isUpcoming;
     return AspectRatio(
       aspectRatio: AppSizes.tripMapAspectRatio,
       child: ClipRRect(
         borderRadius: AppRadius.tripCard,
-        child: !trip.status.isUpcoming
-            ? BlocProvider(
-                // Restores the cached route only: no `load`, so no request.
-                create: (_) => getIt<TripRouteCubit>(param1: trip.id),
-                child:
-                    BlocSelector<
-                      TripRouteCubit,
-                      TripRouteState,
-                      List<GeoPoint>
-                    >(
-                      selector: (state) => state.fullRoute,
-                      builder: (context, cached) => AppMap(
-                        markers: tripMarkers(context, trip),
-                        route: cached.isNotEmpty
-                            ? cached
-                            : pickup != null && dropOff != null
-                            ? [pickup, dropOff]
-                            : const [],
-                      ),
-                    ),
-              )
-            : BlocProvider(
-                create: (_) =>
-                    getIt<TripRouteCubit>(param1: trip.id)
-                      ..load(pickup, dropOff),
-                child:
-                    BlocSelector<
-                      TripRouteCubit,
-                      TripRouteState,
-                      List<GeoPoint>
-                    >(
-                      selector: (state) => state.fullRoute,
-                      builder: (context, route) => AppMap(
-                        markers: tripMarkers(context, trip),
-                        route: route,
-                      ),
-                    ),
-              ),
+        child: BlocProvider(
+          create: (_) {
+            final route = getIt<TripRouteCubit>(param1: trip.id);
+            // Past: restores the cached route only, no request.
+            if (upcoming) unawaited(route.load(pickup, dropOff));
+            return route;
+          },
+          child: BlocSelector<TripRouteCubit, TripRouteState, List<GeoPoint>>(
+            selector: (state) =>
+                upcoming ? state.fullRoute : state.pastRoute(pickup, dropOff),
+            builder: (context, route) =>
+                AppMap(markers: tripMarkers(context, trip), route: route),
+          ),
+        ),
       ),
     );
   }

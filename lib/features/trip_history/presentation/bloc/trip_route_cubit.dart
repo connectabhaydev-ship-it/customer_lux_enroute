@@ -111,7 +111,11 @@ class TripRouteCubit extends HydratedCubit<TripRouteState> {
     try {
       final points = (await _maps.route(from, to)).points;
       if (isClosed || points.isEmpty) return;
-      emit(state.withLeg(leg, RouteProgress.start(points, to: to)));
+      // Only a route from the pickup has a fixed start.
+      final start = reroute || leg.startsAtDriver ? null : from;
+      emit(
+        state.withLeg(leg, RouteProgress.start(points, to: to, from: start)),
+      );
     } on Object catch (e, s) {
       AppLogger.warning('Route failed', tag: _tag, error: e, stackTrace: s);
     } finally {

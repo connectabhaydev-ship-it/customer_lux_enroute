@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-15 — Past trips never call the route API
+Completed / cancelled trips draw the cached pickup → drop-off route only when it was fetched for the trip's ends, else a straight line (`TripRouteState.pastRoute`). `RouteProgress.from` stores the pickup; it is null after a reroute (and in older caches), and then the line is joined to the pickup. Driver app: already done there (`RideRouteState.finishedRoute`).
+
 ## 2026-12-14 — Past trips in the server's order (QA M12)
 The backend now lists `time=past` most recently finished first (completion or cancellation time), and any `sortBy` overrides that. The Past tab no longer sends `sortBy`/`sortOrder`; Upcoming keeps `updatedDate desc`. Live updates still put a just-finished trip on top, which matches. Driver app: done the same day.
 

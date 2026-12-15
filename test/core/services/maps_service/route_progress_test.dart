@@ -82,4 +82,18 @@ void main() {
     expect(back.segment, 0);
     expect(RouteProgress.fromJson({'points': 'x'}), isNull);
   });
+
+  test('the fixed start survives progress and json', () {
+    final p = RouteProgress.start(points, to: points.last, from: points.first);
+    expect(p.advance(const GeoPoint(30.003, 76)).from, points.first);
+    expect(p.advance(const GeoPoint(30.003, 77)).from, points.first);
+    expect(RouteProgress.fromJson(p.toJson())!.from, points.first);
+  });
+
+  test('an old cache without a start still loads', () {
+    final old = start().toJson()..remove('from');
+    final back = RouteProgress.fromJson(old)!;
+    expect(back.points, points);
+    expect(back.from, isNull);
+  });
 }
