@@ -1,6 +1,6 @@
 # Social login — developer setup
 
-The code is in place; each provider stays off until its env keys are set (Apple on iOS needs none). For now both buttons only show "Coming soon": restore the `cubit.signIn(...)` calls in `social_sign_in_buttons.dart` (`TODO(auth)`) at launch. Steps to do by hand:
+The code is in place; each provider stays off until its env keys are set (Apple on iOS needs none). Every button shows "Coming soon" while `AppConstants.socialLoginEnabled` is `false` (now). At launch set it to `true`: each button then goes live where its provider is configured. Steps to do by hand:
 
 ## Google (Google Cloud Console → APIs & Services → Credentials)
 1. **OAuth consent screen:** app name, support email, logo; publish it.

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:customer_lux_enroute/config/env/env.dart';
+import 'package:customer_lux_enroute/core/constants/app_constants.dart';
 import 'package:customer_lux_enroute/core/enums/enums.dart';
 import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
@@ -477,6 +478,17 @@ void main() {
       expect(await local.readSession(), isNull);
     },
   );
+
+  test('repository: the launch switch gates configured social providers', () {
+    final repo = AuthRepositoryImpl(
+      remote: _FakeRemote(),
+      authService: service(FakeHttpAdapter.fixed(200, {})),
+      socialAuth: _FakeSocialAuth(),
+    );
+    for (final provider in SocialProvider.values) {
+      expect(repo.isSocialAvailable(provider), AppConstants.socialLoginEnabled);
+    }
+  });
 
   test('repository: deleteAccount clears the session on success', () async {
     final auth = service(FakeHttpAdapter.fixed(200, {}));

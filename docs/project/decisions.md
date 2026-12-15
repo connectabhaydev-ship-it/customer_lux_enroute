@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-15 — Social login stays "Coming soon" behind one switch
+`AppConstants.socialLoginEnabled` is `false`: both buttons show "Coming soon" on every platform and flavor (developer request). Set to `true`, each button signs in where its provider is configured (`isSocialAvailable`). Before that: the backend must verify the ID token. Driver app: no social login, nothing to mirror.
+
 ## 2026-12-15 — Ride-completed push opens Trip details
 The receipt page is hidden, so tapping `rideCompletedPaymentSuccess` opens Trip details (it showed the receipt). The receipt screen and route stay, unused, until the more menu returns.
 

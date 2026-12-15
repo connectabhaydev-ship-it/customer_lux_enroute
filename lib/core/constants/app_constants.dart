@@ -38,6 +38,10 @@ abstract final class AppConstants {
   /// `AppMotion.mapAutoRefitDelay`; false leaves that to the refit button.
   static const bool mapAutoRefit = true;
 
+  /// Social login on every platform; false keeps all its buttons on
+  /// "Coming soon", whatever is configured.
+  static const bool socialLoginEnabled = false;
+
   /// Lines the address under a map marker's label may take (1 or 2).
   static const int mapLabelAddressMaxLines = 1;
 

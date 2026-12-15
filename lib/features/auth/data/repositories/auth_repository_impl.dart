@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/services/services.dart';
@@ -28,6 +29,10 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remote;
   final AuthService _authService;
   final BaseSocialAuthService _socialAuth;
+
+  @override
+  bool isSocialAvailable(SocialProvider provider) =>
+      AppConstants.socialLoginEnabled && _socialAuth.isConfigured(provider);
 
   @override
   Future<Either<Exception, SocialLoginParams?>> socialAccount(

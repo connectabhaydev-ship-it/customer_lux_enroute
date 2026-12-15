@@ -20,6 +20,9 @@ class AuthUseCase {
   Future<Either<Exception, SessionEntity>> login(LoginParams params) =>
       _repository.login(params);
 
+  bool isSocialAvailable(SocialProvider provider) =>
+      _repository.isSocialAvailable(provider);
+
   Future<Either<Exception, SocialLoginParams?>> socialAccount(
     SocialProvider provider,
   ) => _repository.socialAccount(provider);

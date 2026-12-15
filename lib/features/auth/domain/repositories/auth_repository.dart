@@ -15,6 +15,10 @@ abstract class AuthRepository {
   /// Signs in and starts the session.
   Future<Either<Exception, SessionEntity>> login(LoginParams params);
 
+  /// Whether social login is launched and [provider] is set up for the
+  /// running platform.
+  bool isSocialAvailable(SocialProvider provider);
+
   /// Shows [provider]'s sign-in; null when the user cancels.
   Future<Either<Exception, SocialLoginParams?>> socialAccount(
     SocialProvider provider,

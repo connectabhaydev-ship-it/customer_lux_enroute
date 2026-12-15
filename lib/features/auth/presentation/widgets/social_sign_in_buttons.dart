@@ -40,6 +40,17 @@ class SocialSignInButtons extends StatelessWidget {
     }
   }
 
+  /// Until social login launches, or while the provider's setup is missing on
+  /// this platform, the button shows "Coming soon".
+  void _signIn(BuildContext context, SocialProvider provider) {
+    final cubit = context.read<SocialSignInCubit>();
+    if (cubit.isAvailable(provider)) {
+      cubit.signIn(provider);
+    } else {
+      alertService.showAlert(context.l10n.kComingSoon);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -59,8 +70,7 @@ class SocialSignInButtons extends StatelessWidget {
               icon: UniversalImage(path: Assets.svgs.apple.path),
               expand: !compact,
               isLoading: loading(SocialProvider.apple),
-              // TODO(auth): restore cubit.signIn(SocialProvider.apple) when social login launches.
-              onPressed: () => alertService.showAlert(l10n.kComingSoon),
+              onPressed: () => _signIn(context, SocialProvider.apple),
             );
             final google = AppButton.secondary(
               key: googleKey,
@@ -68,8 +78,7 @@ class SocialSignInButtons extends StatelessWidget {
               icon: UniversalImage(path: Assets.svgs.google.path),
               expand: !compact,
               isLoading: loading(SocialProvider.google),
-              // TODO(auth): restore cubit.signIn(SocialProvider.google) when social login launches.
-              onPressed: () => alertService.showAlert(l10n.kComingSoon),
+              onPressed: () => _signIn(context, SocialProvider.google),
             );
             return compact
                 ? Row(

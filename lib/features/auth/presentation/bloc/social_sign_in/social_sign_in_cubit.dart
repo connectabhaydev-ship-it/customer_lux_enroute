@@ -16,6 +16,11 @@ class SocialSignInCubit extends Cubit<SocialSignInState> {
 
   final AuthUseCase _authUseCase;
 
+  /// Whether social login is launched and [provider] is set up for the
+  /// running platform.
+  bool isAvailable(SocialProvider provider) =>
+      _authUseCase.isSocialAvailable(provider);
+
   /// Provider sign-in, then `social/login`. A signed-in rider is routed by
   /// the auth redirect; a new rider gets [SocialSignInState.newUser].
   Future<void> signIn(SocialProvider provider) async {
