@@ -16,6 +16,8 @@ class _FakeApiService implements ApiService {
 
   final Map<String, dynamic> response;
   Map<String, dynamic>? headers;
+  int posts = 0;
+  Exception? failure;
 
   @override
   Future<dynamic> postApiService({
@@ -24,7 +26,10 @@ class _FakeApiService implements ApiService {
     Map<String, dynamic>? headers,
     CancelToken? cancelToken,
   }) async {
+    posts++;
     this.headers = headers;
+    await Future<void>.value();
+    if (failure case final failure?) throw failure;
     return response;
   }
 
@@ -113,6 +118,31 @@ void main() {
     expect(route.minutes, 12);
     expect(route.miles, closeTo(2, 0.01));
   });
+
+  test('the same route asked for twice at once is one call', () async {
+    final api = _FakeApiService();
+    final maps = GoogleMapsService(api, const _FakeAppInfo(null));
+    await Future.wait([maps.route(a, b), maps.route(a, b)]);
+    expect(api.posts, 1);
+    await Future.wait([maps.route(a, b), maps.route(b, a)]);
+    expect(api.posts, 3, reason: 'nothing kept once answered');
+  });
+
+  test(
+    'a shared call that fails fails for both, then can be retried',
+    () async {
+      final api = _FakeApiService()..failure = const FetchDataException('x');
+      final maps = GoogleMapsService(api, const _FakeAppInfo(null));
+      await Future.wait([
+        for (var i = 0; i < 2; i++)
+          expectLater(maps.route(a, b), throwsA(isA<FetchDataException>())),
+      ]);
+      expect(api.posts, 1);
+      api.failure = null;
+      expect(await maps.route(a, b), DrivingRoute.none);
+      expect(api.posts, 2);
+    },
+  );
 
   test('route without routes is none', () async {
     final route = await GoogleMapsService(

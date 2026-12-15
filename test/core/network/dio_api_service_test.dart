@@ -45,6 +45,19 @@ void main() {
     });
   });
 
+  test('no connection keeps its message and is a FetchDataException', () {
+    final dio = Dio()
+      ..interceptors.add(ConnectivityInterceptor(isConnected: () => false));
+    expect(
+      DioApiService(dio: dio).getApiService(url: '/a'),
+      throwsA(
+        isA<NoConnectionException>()
+            .having((e) => e, 'type', isA<FetchDataException>())
+            .having((e) => '$e', 'message', appL10n.kYouAreOffline),
+      ),
+    );
+  });
+
   group('401 message', () {
     Future<String> messageFor(String url) async {
       try {

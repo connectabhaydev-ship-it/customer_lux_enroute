@@ -20,14 +20,15 @@ The car glides smoothly between MQTT fixes (one about every 4–5 s) and turns t
 - **`core/utils/geo_utils.dart`** (new, pure). Distance (haversine), bearing, and nearest point on a segment.
 - **`core/utils/route_progress.dart`** (new, pure). Holds one leg's points and the index plus fraction travelled so far.
   - `advance(fix)` searches **forward only**, within a window (`RealtimeConstants.routeMatchAheadMeters`, ~300 m). Far-ahead loops and backtracking therefore never cut future segments.
-  - A fix more than `offRouteMeters` (~50 m) away counts as off-route. `needsReroute` is set after 3 off-route fixes in a row.
+  - A fix more than `offRouteMeters` (~50 m) away is off the route: nothing changes.
   - `remaining` returns the snapped point plus the rest of the line.
   - It runs once per accepted fix, never per animation frame.
 - **`TripRouteCubit`** is extended rather than duplicated. Its state gets the leg's ends, as the driver app's `RideRouteState` already has.
   - Leg by status: `driverAssigned`, `driverEnRoute` and `driverArrived` use driver → pickup, with the origin taken from the first fix. `onTrip` uses pickup → drop-off, or no route for hourly trips.
   - The route is fetched once per leg.
   - Before the pickup, Active Ride draws driver → pickup **and** pickup → drop-off as one line (both fetched once), so the whole trip is in view even when the driver is already at the pickup.
-  - `reroute(from)` runs only when `needsReroute` is set, with a 60 s cooldown and at most 5 times per leg.
+  - Within 100 m of the pickup, by any road, the whole driver → pickup line goes (added 2026-12-15).
+  - A drawn route is never fetched again (rerouting removed 2026-12-15). A failed call is retried at most 3 times, 60 s apart.
   - Trip details and cancel ride keep pickup → drop-off and behave as now.
 - **`DriverLocationCubit`** gets a fix filter:
   - drop invalid fixes (`0,0`, NaN);
@@ -48,8 +49,8 @@ The car glides smoothly between MQTT fixes (one about every 4–5 s) and turns t
 ## Test plan
 - Unit tests:
   - `GeoUtils`: distance, bearing, and the 0/360 turn.
-  - `RouteProgress`: forward match, GPS noise, backtracking, a loop that passes near a later segment, off-route then reroute.
-  - `TripRouteCubit`: legs, one call per leg, cooldown, hourly.
+  - `RouteProgress`: forward match, GPS noise, backtracking, a loop that passes near a later segment, off the route and back on it.
+  - `TripRouteCubit`: legs, one call per leg, failed-call retries, hourly.
   - `DriverLocationCubit` filter.
 - Widget test: `AppMap` does not move the camera when only the car moves, and stops the ticker when idle.
 - `flutter analyze` and `flutter test`.

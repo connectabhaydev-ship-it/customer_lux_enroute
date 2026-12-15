@@ -122,8 +122,19 @@ class GoogleMapsService implements BaseMapsService {
     );
   }
 
+  /// Routes being fetched: two screens asking for the same one at the same
+  /// time (Trip Details, then Active Ride) share one billed call.
+  final Map<(GeoPoint, GeoPoint), Future<DrivingRoute>> _routes = {};
+
   @override
-  Future<DrivingRoute> route(GeoPoint from, GeoPoint to) async {
+  Future<DrivingRoute> route(GeoPoint from, GeoPoint to) {
+    final key = (from, to);
+    return _routes[key] ??= _computeRoute(from, to).whenComplete(() {
+      _routes.remove(key);
+    });
+  }
+
+  Future<DrivingRoute> _computeRoute(GeoPoint from, GeoPoint to) async {
     final json = await _api.postApiService(
       url: GoogleMapsEndpoints.computeRoutes,
       headers: _headers(GoogleMapsEndpoints.routeFields),

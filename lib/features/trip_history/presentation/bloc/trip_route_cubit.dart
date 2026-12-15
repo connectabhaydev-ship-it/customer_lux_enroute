@@ -2,18 +2,27 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 
 import '../../../../core/constants/constants.dart';
 import '../../../../core/enums/enums.dart';
+import '../../../../core/network/network.dart';
 import '../../../../core/services/location_service/geo_point.dart';
 import '../../../../core/services/logger_service/logger_service.dart';
 import '../../../../core/services/maps_service/maps_service.dart';
 import '../../domain/entities/trip_entity.dart';
 import 'trip_route_state.dart';
 
+/// The ends a leg is fetched for; `from` only when it is fixed (the pickup),
+/// else the leg starts at [driverId]'s position.
+typedef _Ends = ({GeoPoint? from, String? driverId, GeoPoint to});
+
 /// A trip's driving routes, cached per trip ([id]) and fetched once per
 /// leg: pickup → drop-off ([load]: trip details, cancel ride) and, on
 /// Active Ride ([track]), the driver's way to the pickup. As the car moves
-/// the travelled part is cut off locally; the route API is called again
-/// only for a new leg or end, or when the car stays off the route
-/// (cooldown and a cap per leg, [TrackingConstants]).
+/// the travelled part is cut off locally; the way to the pickup goes as a
+/// whole once the driver reaches it, by any road. A drawn route is never fetched
+/// again, also when the car leaves it (each call is billed); only a new leg,
+/// a changed pickup / drop-off or another driver on the way to the pickup
+/// calls the route API. A failed call is
+/// retried [TrackingConstants.maxRouteRetries] times at most,
+/// [TrackingConstants.routeRetryDelay] apart.
 class TripRouteCubit extends HydratedCubit<TripRouteState> {
   TripRouteCubit({
     required this.tripId,
@@ -29,12 +38,11 @@ class TripRouteCubit extends HydratedCubit<TripRouteState> {
 
   static const _tag = 'TripRoute';
 
-  /// Legs being fetched (one request per leg at a time).
-  final Set<RouteLeg> _fetching = {};
+  /// The ends each leg is being fetched for (one request per leg and ends).
+  final Map<RouteLeg, _Ends> _fetching = {};
 
-  /// Reroutes per leg since its route was first fetched.
-  final Map<RouteLeg, int> _reroutes = {};
-  DateTime? _reroutedAt;
+  /// Failed calls in a row per leg, for its ends, and when the last failed.
+  final Map<RouteLeg, ({_Ends ends, int count, DateTime at})> _failures = {};
 
   /// The routes last written to the cache: progress alone is not stored,
   /// so a moving car doesn't rewrite the route every fix.
@@ -43,7 +51,7 @@ class TripRouteCubit extends HydratedCubit<TripRouteState> {
   @override
   String get id => tripId;
 
-  /// Fetches pickup → drop-off unless it is cached for that drop-off; a
+  /// Fetches pickup → drop-off unless it is cached for those ends; a
   /// failure keeps the pins only.
   Future<void> load(GeoPoint? pickup, GeoPoint? dropOff) =>
       _fetch(RouteLeg.toDropOff, pickup, dropOff);
@@ -69,57 +77,91 @@ class TripRouteCubit extends HydratedCubit<TripRouteState> {
     GeoPoint? driverAt,
   ) async {
     final to = leg.startsAtDriver ? trip.pickupPoint : trip.dropOffPoint;
+    final from = leg.startsAtDriver ? null : trip.pickupPoint;
+    if (to == null) return;
     final route = state.of(leg);
-    if (route == null || route.to != to) {
-      final from = leg.startsAtDriver ? driverAt : trip.pickupPoint;
-      return _fetch(leg, from, to);
+    final driverId = leg.startsAtDriver ? trip.driver?.id : null;
+    if (route == null ||
+        !route.fetchedFor(to, from: from, driverId: driverId)) {
+      return _fetch(leg, from ?? driverAt, to, driverId: driverId);
     }
     if (driverAt == null) return;
-    final next = route.advance(driverAt);
+    final next = route.advance(driverAt, clearAtEnd: leg.startsAtDriver);
     if (!identical(next, route)) emit(state.withLeg(leg, next));
-    if (next.needsReroute && _mayReroute(leg)) {
-      _reroutes[leg] = (_reroutes[leg] ?? 0) + 1;
-      _reroutedAt = _now();
-      AppLogger.info('Off route: rerouting ${leg.name}', tag: _tag);
-      await _fetch(leg, driverAt, to, reroute: true);
+  }
+
+  /// [leg] may be fetched for [ends]: no failed call yet, or a retry is left
+  /// and due. New ends start a new count.
+  bool _mayFetch(RouteLeg leg, _Ends ends) {
+    final failed = _failures[leg];
+    if (failed == null) return true;
+    if (failed.ends != ends) {
+      _failures.remove(leg);
+      return true;
     }
+    return failed.count <= TrackingConstants.maxRouteRetries &&
+        _now().difference(failed.at) >= TrackingConstants.routeRetryDelay;
   }
 
-  bool _mayReroute(RouteLeg leg) {
-    final last = _reroutedAt;
-    return (_reroutes[leg] ?? 0) < TrackingConstants.maxReroutesPerLeg &&
-        (last == null ||
-            _now().difference(last) >= TrackingConstants.rerouteCooldown);
-  }
+  void _countFailure(RouteLeg leg, _Ends ends) => _failures[leg] = (
+    ends: ends,
+    count: (_failures[leg]?.count ?? 0) + 1,
+    at: _now(),
+  );
 
-  /// Fetches [leg] from [from] to [to] unless it is cached for [to] (or
-  /// [reroute]). A new end drops the old line first.
+  /// Fetches [leg] from [from] to [to] unless it is cached or being fetched
+  /// for those ends. New ends drop the old line first, and an answer for
+  /// the old ones is ignored. Without [from] (a new driver's position isn't
+  /// known yet) only that happens.
   Future<void> _fetch(
     RouteLeg leg,
     GeoPoint? from,
     GeoPoint? to, {
-    bool reroute = false,
+    String? driverId,
   }) async {
-    if (from == null || to == null || _fetching.contains(leg)) return;
+    if (to == null) return;
+    final _Ends ends = (
+      from: leg.startsAtDriver ? null : from,
+      driverId: driverId,
+      to: to,
+    );
+    if (_fetching[leg] == ends) return;
     final cached = state.of(leg);
-    if (!reroute && cached != null && cached.to == to) return;
-    if (!reroute) {
-      _reroutes.remove(leg);
-      if (cached != null) emit(state.withLeg(leg, null));
+    if (cached != null) {
+      if (cached.fetchedFor(to, from: ends.from, driverId: driverId)) return;
+      emit(state.withLeg(leg, null));
     }
-    _fetching.add(leg);
+    _fetching.remove(leg);
+    if (from == null || !_mayFetch(leg, ends)) return;
+    _fetching[leg] = ends;
     try {
       final points = (await _maps.route(from, to)).points;
-      if (isClosed || points.isEmpty) return;
-      // Only a route from the pickup has a fixed start.
-      final start = reroute || leg.startsAtDriver ? null : from;
+      if (isClosed || _fetching[leg] != ends) return;
+      if (points.isEmpty) {
+        AppLogger.warning('No route for ${leg.name}', tag: _tag);
+        _countFailure(leg, ends);
+        return;
+      }
+      _failures.remove(leg);
       emit(
-        state.withLeg(leg, RouteProgress.start(points, to: to, from: start)),
+        state.withLeg(
+          leg,
+          RouteProgress.start(
+            points,
+            to: to,
+            from: ends.from,
+            driverId: driverId,
+          ),
+        ),
       );
+    } on NoConnectionException {
+      // Never reached the API: the next fix tries again.
+      AppLogger.debug('No connection: route not fetched', tag: _tag);
     } on Object catch (e, s) {
       AppLogger.warning('Route failed', tag: _tag, error: e, stackTrace: s);
+      if (_fetching[leg] == ends) _countFailure(leg, ends);
     } finally {
-      _fetching.remove(leg);
+      if (_fetching[leg] == ends) _fetching.remove(leg);
     }
   }
 
