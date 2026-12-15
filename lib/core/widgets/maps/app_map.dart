@@ -152,6 +152,7 @@ class _MarkerGlide {
 /// AppMap(markers: [AppMapMarker(point: p, type: AppMapMarkerType.pickup)], route: path)
 /// AppMap(initialTarget: here, onCameraIdle: cubit.cameraIdle) // pin picker
 /// AppMap(markers: …, onFocus: cubit.focus) // with the focus button
+/// AppMap(key: mapKey, showRecenter: false, …) // screen places its own refit
 /// ```
 class AppMap extends StatefulWidget {
   const AppMap({
@@ -162,6 +163,7 @@ class AppMap extends StatefulWidget {
     this.onCameraMoveStarted,
     this.onCameraIdle,
     this.onFocus,
+    this.showRecenter = true,
     super.key,
   });
 
@@ -182,6 +184,12 @@ class AppMap extends StatefulWidget {
   /// Shows the [MapFocusButton]; a tap asks for the customer's position
   /// (null when unavailable) and centres the map on it.
   final Future<GeoPoint?> Function()? onFocus;
+
+  /// Shows the refit button ([MapFocusButton.recenter], above the focus
+  /// button): fits the route and every marker again, or returns to
+  /// [initialTarget] when there are none. Off only where the screen places
+  /// its own (e.g. above a moving sheet) and calls [AppMapState.recenter].
+  final bool showRecenter;
 
   /// Every point a fitted camera keeps in view: the whole route and all
   /// markers (a car or a pin can be off the route line).
@@ -548,7 +556,9 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   }
 
   /// Moves the camera back so the whole route and every marker (driver,
-  /// pickup, drop-off) are in view, e.g. after the user panned away. Markers and route are left as they are.
+  /// pickup, drop-off) are in view, e.g. after the user panned away; with
+  /// none, back to [AppMap.initialTarget]. Markers and route are left as
+  /// they are.
   Future<void> recenter() => _fitContent();
 
   /// Centres the map on the point [locate] returns (null: stays put).
@@ -576,8 +586,21 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
   Future<void> _moveToContent({required bool animate}) async {
     final controller = _controller;
     final points = AppMap.fitPoints(widget.markers, widget.route);
-    if (controller == null || points.isEmpty) return;
+    if (controller == null) return;
     final move = animate ? controller.animateCamera : controller.moveCamera;
+    if (points.isEmpty) {
+      // Nothing to fit (a pin picker): back to where the map started.
+      final start = widget.initialTarget;
+      if (start != null) {
+        await move(
+          CameraUpdate.newLatLngZoom(
+            _latLng(start),
+            AppConstants.mapStreetZoom,
+          ),
+        );
+      }
+      return;
+    }
     final lats = points.map((p) => p.latitude);
     final lngs = points.map((p) => p.longitude);
     final southwest = GeoPoint(lats.reduce(math.min), lngs.reduce(math.min));
@@ -598,15 +621,36 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
           southwest: _latLng(southwest),
           northeast: _latLng(northeast),
         ),
-        _fitPadding + _labelRoom.left,
+        _boundsPadding(),
       ),
     );
   }
 
+  /// The fit padding with the chips' side room, applied on every side by
+  /// the maps SDK. Capped so the padded map keeps at least half its short
+  /// side for the content: too much padding on a small map (a trip card, a
+  /// map above a sheet) makes the fit fail (Android) or zoom out (iOS).
+  double _boundsPadding() {
+    final wanted = _fitPadding + _labelRoom.left;
+    final size = context.size;
+    if (size == null || size.isEmpty) return _fitPadding;
+    final viewport = widget.padding + EdgeInsets.only(top: _labelRoom.top);
+    final shortSide = math.min(
+      size.width - viewport.horizontal,
+      size.height - viewport.vertical,
+    );
+    final cap = shortSide * _maxPaddingShare;
+    return math.max(math.min(wanted, cap), 0);
+  }
+
+  /// Most of the padded map's short side one padding edge may take.
+  static const double _maxPaddingShare = 0.25;
+
   @override
   Widget build(BuildContext context) {
     final map = _map(context);
-    if (widget.onFocus == null) return map;
+    final onFocus = widget.onFocus;
+    if (onFocus == null && !widget.showRecenter) return map;
     // Kept clear of the overlays the map is padded for.
     return Stack(
       children: [
@@ -615,8 +659,15 @@ class AppMapState extends State<AppMap> with SingleTickerProviderStateMixin {
           // Same inset as the floating back buttons.
           right: widget.padding.right + AppSpacing.screenHorizontal,
           bottom: widget.padding.bottom + AppSpacing.lg,
-          child: MapFocusButton(
-            onTap: () => unawaited(focusOn(widget.onFocus!)),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (widget.showRecenter)
+                MapFocusButton.recenter(onTap: () => unawaited(recenter())),
+              if (widget.showRecenter && onFocus != null) AppSpacing.vGapMd,
+              if (onFocus != null)
+                MapFocusButton(onTap: () => unawaited(focusOn(onFocus))),
+            ],
           ),
         ),
       ],

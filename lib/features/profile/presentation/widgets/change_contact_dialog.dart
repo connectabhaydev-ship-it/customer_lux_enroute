@@ -200,7 +200,8 @@ class _ChangeContactDialogState extends State<ChangeContactDialog> {
           child: AppTextLink(
             key: ProfileWidgetKeys.changeContactEditNumberLink,
             text: widget.channel.editLabel(l10n),
-            onTap: _editValue,
+            // Locked (dimmed) while the code is being verified.
+            onTap: state.apiStatus.isLoading ? null : _editValue,
           ),
         ),
       ],

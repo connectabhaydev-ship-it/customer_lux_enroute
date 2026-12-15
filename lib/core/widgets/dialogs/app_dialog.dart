@@ -270,23 +270,28 @@ class _AppDialogState extends State<AppDialog> {
               key: secondaryKey,
               label: secondary,
               variant: AppButtonVariant.secondary,
-              onPressed: () => close(AppDialogResult.secondary),
+              // Locked (dimmed) while the confirm action runs.
+              onPressed: busy ? null : () => close(AppDialogResult.secondary),
             ),
           ],
           if (cancelLabel case final cancel?) ...[
             AppSpacing.vGapSm,
+            // Locked and dimmed (like AppTextLink) while the confirm runs.
             Center(
-              child: PressableContainer(
-                key: cancelKey,
-                onTap: close,
-                child: Padding(
-                  padding: AppSpacing.vSm,
-                  child: Text(
-                    cancel,
-                    style: context.text.labelLarge?.copyWith(
-                      color: tone == AppDialogTone.accent
-                          ? colors.tertiary
-                          : colors.error,
+              child: Opacity(
+                opacity: busy ? AppOpacity.disabledContent : 1,
+                child: PressableContainer(
+                  key: cancelKey,
+                  onTap: busy ? null : close,
+                  child: Padding(
+                    padding: AppSpacing.vSm,
+                    child: Text(
+                      cancel,
+                      style: context.text.labelLarge?.copyWith(
+                        color: tone == AppDialogTone.accent
+                            ? colors.tertiary
+                            : colors.error,
+                      ),
                     ),
                   ),
                 ),

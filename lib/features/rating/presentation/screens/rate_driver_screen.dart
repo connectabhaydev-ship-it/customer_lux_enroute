@@ -119,13 +119,14 @@ class _RateDriverViewState extends State<_RateDriverView> {
           ],
         ),
         scrollable: true,
+        // Locked (dimmed) while Skip is being sent.
         bottomAction: BlocSelector<RateDriverCubit, RateDriverState, bool>(
-          selector: (state) => state.apiStatus.isLoading && !state.skipped,
-          builder: (context, submitting) => AppButton.primary(
+          selector: (state) => state.apiStatus.isLoading,
+          builder: (context, sending) => AppButton.primary(
             key: RatingWidgetKeys.submitButton,
             label: l10n.kSubmit,
-            isLoading: submitting,
-            onPressed: () => _submit(cubit),
+            isLoading: sending && !cubit.state.skipped,
+            onPressed: sending ? null : () => _submit(cubit),
           ),
         ),
         body: Form(

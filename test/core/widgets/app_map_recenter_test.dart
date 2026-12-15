@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:customer_lux_enroute/core/constants/constants.dart';
 import 'package:customer_lux_enroute/core/design_system/design_system.dart';
+import 'package:customer_lux_enroute/core/localization/localization.dart';
 import 'package:customer_lux_enroute/core/services/location_service/geo_point.dart';
+import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -172,6 +174,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppLightTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         home: Scaffold(
           body: AppMap(key: key, markers: markers, route: route),
         ),
@@ -224,5 +227,107 @@ void main() {
         AppConstants.mapStreetZoom,
       );
     }
+  });
+
+  testWidgets('refit button shows by default and fits the content on tap', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppLightTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: const Scaffold(
+          body: AppMap(
+            markers: [
+              AppMapMarker(point: _pickup, type: AppMapMarkerType.pickup),
+            ],
+            route: [_pickup, _dropOff],
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    maps.lastMove = null;
+    await tester.tap(find.byKey(CommonWidgetKeys.mapRecenterButton));
+    await tester.pump();
+    expect(maps.lastMove, isA<CameraUpdateNewLatLngBounds>());
+  });
+
+  testWidgets('showRecenter: false hides the refit button', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppLightTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: const Scaffold(body: AppMap(showRecenter: false)),
+      ),
+    );
+    expect(find.byKey(CommonWidgetKeys.mapRecenterButton), findsNothing);
+  });
+
+  testWidgets('recenter with nothing to fit returns to the start', (
+    tester,
+  ) async {
+    final key = GlobalKey<AppMapState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppLightTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: Scaffold(
+          body: AppMap(key: key, initialTarget: _dropOff),
+        ),
+      ),
+    );
+    await tester.pump();
+    maps.lastMove = null;
+    await key.currentState!.recenter();
+    final move = maps.lastMove! as CameraUpdateNewLatLngZoom;
+    expect(move.latLng, const LatLng(30.03, 76));
+    expect(move.zoom, AppConstants.mapStreetZoom);
+  });
+
+  testWidgets('a small map with labelled pins keeps a padding it can hold', (
+    tester,
+  ) async {
+    final key = GlobalKey<AppMapState>();
+    const width = 320.0;
+    const height = 160.0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppLightTheme.theme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: width,
+              height: height,
+              child: AppMap(
+                key: key,
+                markers: const [
+                  AppMapMarker(
+                    point: _pickup,
+                    type: AppMapMarkerType.pickup,
+                    label: 'Pickup',
+                    detail: 'A long street address that makes a wide chip',
+                  ),
+                  AppMapMarker(
+                    point: _dropOff,
+                    type: AppMapMarkerType.dropOff,
+                    label: 'Drop-off',
+                    detail: 'Another long street address for the chip',
+                  ),
+                ],
+                route: const [_pickup, _dropOff],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    maps.lastMove = null;
+    await key.currentState!.recenter();
+    final move = maps.lastMove! as CameraUpdateNewLatLngBounds;
+    // Both sides together leave at least half the short side for content.
+    expect(move.padding * 2, lessThanOrEqualTo(height / 2));
   });
 }

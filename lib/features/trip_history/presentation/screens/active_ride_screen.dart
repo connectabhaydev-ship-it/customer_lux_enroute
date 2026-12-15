@@ -236,6 +236,8 @@ class _ActiveRideMap extends StatelessWidget {
                 key: TripHistoryWidgetKeys.activeMap,
                 child: AppMap(
                   key: mapKey,
+                  // Its refit button sits above the sheet instead.
+                  showRecenter: false,
                   initialTarget: driverAt ?? trip.pickupPoint,
                   markers: [
                     ...tripMarkers(context, trip),

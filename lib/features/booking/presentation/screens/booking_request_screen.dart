@@ -257,6 +257,8 @@ class _RouteMap extends StatelessWidget {
                 key: BookingWidgetKeys.map,
                 child: AppMap(
                   key: mapKey,
+                  // Its refit button sits above the sheet instead.
+                  showRecenter: false,
                   initialTarget: context.read<BookingRequestCubit>().mapStart,
                   markers: [
                     if (single != null)

@@ -150,10 +150,14 @@ class CancelTripScreen extends StatelessWidget {
             AppSpacing.vGapLg,
           ],
           if (!_cancelled) ...[
-            AppButton.primary(
-              key: TripHistoryWidgetKeys.cancelKeepRideButton,
-              label: l10n.kKeepMyRide,
-              onPressed: () => context.pop(),
+            // Locked (dimmed) while the cancellation is being sent.
+            BlocSelector<CancelTripCubit, CancelTripState, bool>(
+              selector: (state) => state.cancelStatus.isLoading,
+              builder: (context, cancelling) => AppButton.primary(
+                key: TripHistoryWidgetKeys.cancelKeepRideButton,
+                label: l10n.kKeepMyRide,
+                onPressed: cancelling ? null : () => context.pop(),
+              ),
             ),
             AppSpacing.vGapMd,
             BlocBuilder<CancelTripCubit, CancelTripState>(

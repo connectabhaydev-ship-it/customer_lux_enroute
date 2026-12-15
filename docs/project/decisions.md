@@ -769,3 +769,12 @@ The details line's 140% line height added space above and below it, so the gaps 
 
 ## 2026-12-14 — Map: Google logo kept in its corner
 The label chips' side room was map padding, which also moves the Google logo (bottom-left of the padded area). Only the top room stays map padding; the sides go into the fit padding. Driver app: driver-fixes.md #9.
+
+## 2026-12-14 — Disabled links dim; opposite actions lock each other
+`AppTextLink` fades to `AppOpacity.disabledContent` when `onTap` is null, like `AppButton` (same as the driver app). While one of two opposite actions sends a request, the other is disabled: Rate Driver (Skip ↔ Submit), Cancel Trip (Keep My Ride ↔ Confirm Cancellation), `AppDialog` (Cancel / secondary ↔ confirm), Change Contact (Edit number ↔ Verify). Driver app: driver-fixes.md #10.
+
+## 2026-12-14 — Refit button on every map
+`AppMap` shows `MapFocusButton.recenter` by default (`showRecenter`), above the focus button, so trip details / cancel trip and Choose on Map can refit too. Booking Request and Active Ride turn it off and keep their own button above the sheet; Home turns it off (one pin, the focus button covers it). With no pins (pin picker) refit returns to `initialTarget`. Driver app: driver-fixes.md #10.
+
+## 2026-12-14 — Map: cap the bounds-fit padding
+The maps SDK applies the bounds padding on all four sides, so the chips' side room (#9) made it larger than a small map (trip card, map above a sheet) could hold: the fit failed on Android (only logged) and zoomed out on iOS, so pins weren't fitted and refit did nothing. The padding is now capped at a quarter of the padded map's short side. Driver app: driver-fixes.md #11.

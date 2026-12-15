@@ -31,6 +31,8 @@ class HomeMap extends StatelessWidget {
         child: AppMap(
           initialTarget: point,
           onFocus: onFocus,
+          // One pin: the focus button already centres on it.
+          showRecenter: false,
           markers: [
             if (point != null)
               AppMapMarker(
