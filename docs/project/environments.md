@@ -5,14 +5,16 @@
 | Flavor | Android applicationId / iOS bundle ID | App name (from env) | Entry point | Env file |
 |---|---|---|---|---|
 | development | `com.luxenroute.customer.dev` | `Lux Enroute Dev` | `lib/main_development.dart` | `env/.env.development` |
-| staging | `com.luxenroute.customer.staging` | `Lux Enroute Stg` | `lib/main_staging.dart` | `env/.env.staging` |
+| staging | Same as production (one store app) | `Lux Enroute Stg` | `lib/main_staging.dart` | `env/.env.staging` |
 | production | Android `com.luxenroute.customer` · iOS `com.cluxapp.ios` | `Lux Enroute` | `lib/main_production.dart` | `env/.env.production` |
 
 Development and staging show a corner **banner** (`DEV` / `STAGING`, yellow, bottom-right; `AppEnvironment.bannerLabel`, `lib/app/flavor_banner.dart`). Production shows none, and Flutter's DEBUG banner is disabled.
 
 Run and build with `tool/run.sh` / `tool/build_flavor.sh` (they check the env file and regenerate env classes first). See README §4–5.
 
-All IDs start with the `com.luxenroute.customer` prefix, except the production iOS bundle ID `com.cluxapp.ios` (the existing App Store app: Apple ID `6454791295`, SKU `LuxEnroute`). The driver app uses `com.luxenroute.driver` with the same suffixes. All three flavors can be installed side by side.
+All IDs start with the `com.luxenroute.customer` prefix, except the staging and production iOS bundle ID `com.cluxapp.ios` (the existing App Store app: Apple ID `6454791295`, SKU `LuxEnroute`). The driver app uses `com.luxenroute.driver`.
+
+**Staging shares the production IDs**: it is the test build for TestFlight, on the dev server for now. Installing one replaces the other (development installs beside them), and uploads of both need a build number not used before. Never submit a staging build for App Store review.
 
 ## How values flow
 
@@ -43,18 +45,18 @@ env/.env.<flavor>
 | `APP_STORE_ID` | `EnvironmentConfig.appStoreId` → `AppUpdateGate`: iOS "Update Now" opens `apps.apple.com/app/id<ID>` (Android uses the package name). Empty = no iOS link | — | — |
 | `GOOGLE_SERVER_CLIENT_ID` | `EnvironmentConfig.googleServerClientId` → `NativeSocialAuthService` (Google sign-in on Android; web OAuth client). Empty = Google off on Android | — | — |
 | `GOOGLE_IOS_CLIENT_ID` | `EnvironmentConfig.googleIosClientId` → `NativeSocialAuthService`. Empty = Google off on iOS | — | `NATIVE_KEYS` → `GIDClientID` in Info.plist |
-| `GOOGLE_IOS_REVERSED_CLIENT_ID` | — | — | `NATIVE_KEYS` → `CFBundleURLSchemes` in Info.plist (Google callback) |
+| `GOOGLE_IOS_REVERSED_CLIENT_ID` | — | — | `NATIVE_KEYS` only. Not in Info.plist while social login is off; restore `CFBundleURLTypes` at launch (`social-login-setup.md`) |
 | `APPLE_SERVICE_ID` / `APPLE_REDIRECT_URI` | `EnvironmentConfig.appleServiceId` / `appleRedirectUri` → Apple sign-in web flow on Android. Empty = Apple off on Android (iOS needs neither) | `SignInWithAppleCallback` activity in the manifest | — |
 
 ## Android
 
 `android/app/build.gradle.kts`:
-- `appFlavors` maps flavor → `applicationIdSuffix` (`.dev`, `.staging`, none).
+- `appFlavors` maps flavor → `applicationIdSuffix` (`.dev` for development, none for staging and production).
 - `readEnvFile(flavor)` parses `../env/.env.<flavor>`; dart-defines override it when their `FLAVOR` matches.
 - `resValue("string", "app_name", …)`. `AndroidManifest.xml` uses `android:label="@string/app_name"`.
 - `manifestPlaceholders["googleMapsApiKey"]` from `GOOGLE_MAPS_API_KEY_ANDROID` (Maps SDK meta-data in `AndroidManifest.xml`).
 - Namespace and `MainActivity` package: `com.luxenroute.customer`.
-- Firebase: one `google-services.json` per flavor in `android/app/src/<flavor>/` (read by the Google services Gradle plugin). `development` and `production` have one (same Firebase project, `lux-enroute-d4397`); staging builds fail until its file is added.
+- Firebase: one `google-services.json` per flavor in `android/app/src/<flavor>/` (read by the Google services Gradle plugin). All are in one Firebase project (`lux-enroute-d4397`); staging holds a copy of the production file (same ID): replace both together.
 
 ## iOS
 
@@ -68,7 +70,7 @@ env/.env.<flavor>
 - `PRODUCT_BUNDLE_IDENTIFIER` is set per configuration (Runner + `RunnerTests`).
 - Shared schemes `development`, `staging`, `production` (`ios/Runner.xcodeproj/xcshareddata/xcschemes/`). Each has a Build pre-action that runs `ios/scripts/write_dart_defines_xcconfig.sh` (Provide build settings from: Runner).
 - No CocoaPods: plugins build through Swift Package Manager; there is no Podfile and no Pods include in the xcconfigs. If a plugin ever forces CocoaPods back, add the Pods includes and the nine `'<Mode>-<flavor>' => :debug/:release` entries to the generated Podfile's `project 'Runner', {…}` block.
-- Firebase: one `GoogleService-Info.plist` per flavor in `ios/config/<flavor>/`, copied into the app by the Runner build phase "Copy GoogleService-Info.plist" (`ios/scripts/copy_google_service_info.sh`, flavor from `${CONFIGURATION#*-}`). A missing file is a build warning and push stays off. `development` and `production` have one; staging is pending. The Push Notifications capability is on for every flavor (`aps-environment` in `ios/Runner/Runner.entitlements`; `development` there, Xcode switches it to `production` when exporting for TestFlight / App Store). The APNs key is uploaded to the Firebase project.
+- Firebase: one `GoogleService-Info.plist` per flavor in `ios/config/<flavor>/`, copied into the app by the Runner build phase "Copy GoogleService-Info.plist" (`ios/scripts/copy_google_service_info.sh`, flavor from `${CONFIGURATION#*-}`). A missing file is a build warning and push stays off. Staging holds a copy of the production file (same ID): replace both together. The Push Notifications capability is on for every flavor (`aps-environment` in `ios/Runner/Runner.entitlements`; `development` there, Xcode switches it to `production` when exporting for TestFlight / App Store). The APNs key is uploaded to the Firebase project.
 
 ## Adding a new env key (checklist)
 

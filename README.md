@@ -53,10 +53,10 @@ Re-run `build_runner` whenever you change an env file or add assets/fonts.
 | Flavor | App ID (Android & iOS) | Entry point | Env file |
 |---|---|---|---|
 | development | `com.luxenroute.customer.dev` | `lib/main_development.dart` | `env/.env.development` |
-| staging | `com.luxenroute.customer.staging` | `lib/main_staging.dart` | `env/.env.staging` |
+| staging | `com.luxenroute.customer` (iOS `com.cluxapp.ios`), same as production | `lib/main_staging.dart` | `env/.env.staging` |
 | production | `com.luxenroute.customer` (iOS `com.cluxapp.ios`) | `lib/main_production.dart` | `env/.env.production` |
 
-All three can be installed side by side.
+Staging and production share one ID, so one replaces the other on a device; development installs beside them.
 
 **Always pass all three flags for the same flavor:**
 
@@ -144,7 +144,7 @@ Upload: drag the `.ipa` into **Transporter**, or open the `.xcarchive` in Xcode 
 
 ### Version and build number
 
-The version comes from `pubspec.yaml` (`version: 1.0.0+1` → name `1.0.0`, build `1`). Override per build without editing the file:
+The version comes from `pubspec.yaml` (`version: 2.0.0+1` → name `2.0.0`, build `1`). Override per build without editing the file:
 
 ```bash
 flutter build appbundle --release --build-name 1.2.0 --build-number 42 "${ARGS[@]}"

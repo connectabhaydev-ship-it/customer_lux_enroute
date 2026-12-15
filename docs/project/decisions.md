@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-15 — Staging uses the production IDs
+One App Store app, so no new bundle ID: the shared test build is the `staging` flavor with the production IDs (iOS `com.cluxapp.ios`, Android `com.luxenroute.customer`) and a copy of the production Firebase files. `env/.env.staging` points at the dev server; `production` is kept for live values. TestFlight only. Follow-up: driver app staging still uses `.staging`; decide there.
+
+## 2026-12-15 — Blank Google URL scheme removed
+Social login is not in this release, and an empty scheme may be rejected on upload, so `CFBundleURLTypes` is out of `Info.plist`. Restore steps: `social-login-setup.md`.
+
 ## 2026-12-15 — Social login stays "Coming soon" behind one switch
 `AppConstants.socialLoginEnabled` is `false`: both buttons show "Coming soon" on every platform and flavor (developer request). Set to `true`, each button signs in where its provider is configured (`isSocialAvailable`). Before that: the backend must verify the ID token. Driver app: no social login, nothing to mirror.
 
