@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -63,6 +65,20 @@ class AppScaffold extends StatelessWidget {
   /// region inside the body (a dark profile header) still wins.
   final SystemUiOverlayStyle systemUiStyle;
 
+  /// Space under a form while the keyboard is up: [AppSpacing.keyboardGap] in
+  /// all. It follows the keyboard's height, so the form comes down evenly with
+  /// it; a gap that switches off at the end makes the form stall, then snap.
+  static double _keyboardGap(BuildContext context) {
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    final safeArea = MediaQuery.viewPaddingOf(context).bottom;
+    // The keyboard covers the home indicator, which drops that inset from the
+    // scroll view's own padding; give it back so the total stays steady.
+    final coveredInset = math.min(safeArea, keyboard);
+    final progress = math.min(keyboard / AppSizes.keyboardGapFullAt, 1.0);
+    return coveredInset +
+        math.max(AppSpacing.keyboardGap - safeArea, AppSpacing.none) * progress;
+  }
+
   @override
   Widget build(BuildContext context) {
     Widget content = padded
@@ -74,8 +90,8 @@ class AppScaffold extends StatelessWidget {
       // [bottomAction] already keeps the body above it. Never null: that would
       // rebuild the form and drop its focus. Read here, not in the
       // LayoutBuilder: the Scaffold hides the keyboard inset from its body.
-      final keyboardPadding = bottomAction == null && context.isKeyboardOpen
-          ? const EdgeInsets.only(bottom: AppSpacing.keyboardGap)
+      final keyboardPadding = bottomAction == null
+          ? EdgeInsets.only(bottom: _keyboardGap(context))
           : EdgeInsets.zero;
       content = LayoutBuilder(
         builder: (context, constraints) {
@@ -89,7 +105,6 @@ class AppScaffold extends StatelessWidget {
                 : context.bottomInset,
           );
           return SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: keyboardPadding + inset,
             child: child,
           );

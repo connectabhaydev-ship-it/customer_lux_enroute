@@ -2,6 +2,15 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-16 — Forms come down evenly with the keyboard
+`AppScaffold`'s space under a form (`keyboardGap`) was removed in one frame when the keyboard finished closing, so the form stalled, then snapped 64 px. It now shrinks with the keyboard's height (`AppSizes.keyboardGapFullAt`) and makes up for the covered home-indicator inset. Driver app: `driver-fixes.md` #32.
+
+## 2026-12-16 — Scrolling a form keeps the keyboard open
+The keyboard closed on finger down, so the screen resized mid-scroll and jumped. `OutsideTapUnfocus` (used by `CustomFormField` and `OtpField`) closes it only on a real tap outside, and form scroll views (`AppScaffold`, `AppDraggableSheet`, Retry Tip) no longer dismiss on drag. Search result lists (country picker, conversations) still do, to show more results. Driver app: `driver-fixes.md` #31.
+
+## 2026-12-16 — Text size and weight locked, phone text settings ignored
+`TextSettingsLock` (`lib/app/`) keeps the text scale at 1 and ignores the phone's bold text setting (developer request, for now), so layouts match the design on every phone. Trade-off: people who rely on larger or bold text don't get it; raise `AppFonts.maxTextScale` (e.g. 1.15) or drop `boldText: false` to allow it. It wraps all of `App`, because toasts sit above `MaterialApp`. Display size / zoom still follows the phone. Driver app: `driver-fixes.md` #30.
+
 ## 2026-12-16 — Cleanup: unused assets and dead code
 No behaviour change. Unused SVGs (`arrow_1`, `phone`), tokens, getters, validators and ARB strings removed; `lock_1` → `change_password`, `profile_1` → `personal_details` (different artwork from `lock` / `profile`, so not merged). The splash logo is now precached. Kept though unused: API enum values and parsed fields, token scales, documented core contracts (storage, API service, theme/locale cubits). Four Appium keys that were never wired are removed (developer approved), and so are the packages `lottie` (no animation files) and `bloc` (`flutter_bloc` re-exports it). `driver-fixes.md` was cleared (developer request); `#N` references below point to its git history. Driver app follow-up: the same unused tokens and helpers can go there.
 

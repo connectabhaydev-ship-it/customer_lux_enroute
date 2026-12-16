@@ -19,6 +19,7 @@ Every shared UI component in `lib/core/widgets/` (import `core/widgets/widgets.d
 | `CurrencyUtils.format` (`core/utils`) | Fares: `80, USD` → `$80` (decimals only when needed) |
 | `AppSelectField` | Tap-to-choose field (date/time, hours, lists); `autovalidateMode: always` after a submit so the error clears on pick |
 | `OtpField` | One-time code boxes |
+| `OutsideTapUnfocus` | Closes the keyboard on a tap outside a field, not on a scroll; built into `CustomFormField` and `OtpField` |
 | `ResendCodeTimer` | "Resend code in 00:30" countdown → "Resend code" link |
 | `AppSegmentedControl<T>` | Equal-width options, one selected (Upcoming/Past, Pickup ↔ Hourly) |
 | `AppChip` | Selectable small option (time slots); selected = yellow |

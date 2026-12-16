@@ -123,8 +123,6 @@ class _RetryTipSheetState extends State<RetryTipSheet> {
             Flexible(
               child: SingleChildScrollView(
                 padding: AppSpacing.screen,
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
