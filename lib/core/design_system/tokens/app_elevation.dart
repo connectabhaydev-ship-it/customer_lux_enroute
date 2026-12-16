@@ -20,12 +20,9 @@ abstract final class AppElevation {
 
   // ── Semantic (M3 component defaults) ──
   static const double card = level1;
-  static const double appBarScrolled = level2;
-  static const double navigationBar = level2;
   static const double menu = level2;
   static const double fab = level3;
   static const double dialog = level3;
-  static const double bottomSheet = level1;
 
   /// Soft two-layer shadow (key + ambient) approximating [elevation] dp.
   /// [color] comes from the theme (`colorScheme.shadow`); no colour is

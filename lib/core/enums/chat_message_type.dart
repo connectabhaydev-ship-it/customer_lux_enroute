@@ -12,8 +12,6 @@ enum ChatMessageType {
   event,
   missedCall;
 
-  bool get isText => this == text;
-
   /// The API value, or null when unknown.
   static ChatMessageType? fromApi(String? value) =>
       EnumUtils.fromBackendKey(values, value, (t) => t.name);

@@ -34,9 +34,6 @@ abstract final class AppSpacing {
   /// Space between items in a list or grid (M3 gutter on compact screens).
   static const double gutter = md;
 
-  /// Space between items inside a group (label and field, icon and text).
-  static const double inline = sm;
-
   /// Padding inside cards and tiles.
   static const double cardPadding = md;
 

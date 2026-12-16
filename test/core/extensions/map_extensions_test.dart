@@ -14,11 +14,4 @@ void main() {
     }.removeNullOrEmpty();
     expect(body, {'a': 1, 'f': false, 'g': 'x'});
   });
-
-  test('toStringMap drops nulls and stringifies values', () {
-    expect(<String, dynamic>{'a': 1, 'b': null, 'c': true}.toStringMap(), {
-      'a': '1',
-      'c': 'true',
-    });
-  });
 }

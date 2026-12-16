@@ -23,9 +23,6 @@ abstract final class AppMotion {
   /// Full-screen / emphasized transitions.
   static const Duration slower = Durations.long2; // 500 ms
 
-  /// Shimmer / skeleton loop.
-  static const Duration shimmer = Durations.extralong4; // 1000 ms
-
   /// Debounce for search-as-you-type.
   static const Duration searchDebounce = Duration(milliseconds: 400);
 

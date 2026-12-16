@@ -211,9 +211,6 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   /// Booked by the hour: the driver can go anywhere after the pickup.
   bool get isHourly => bookedHours != null;
 
-  /// Whether any booking choice (hours, airport, extras) applies.
-  bool get hasExtras => bookedHours != null || airportPickup || boosterSeat;
-
   /// The refund of a cancelled trip: from [cancellationBreakdown] (the
   /// booking's own fields are wrong on older bookings), else the booking's
   /// (a trip cached before the bill existed).

@@ -231,8 +231,7 @@ class TripDetailsScreen extends StatelessWidget {
           ],
           if (trip.status == TripStatus.completed) ...[
             // TODO(trips): the "Amount paid" line is hidden for now. Restore
-            // it with TripHistoryWidgetKeys.detailsAmountPaidText and
-            // l10n.kAmountPaid.
+            // it with l10n.kAmountPaid and a new widget key.
             if (trip.canRateDriver) ...[
               AppSpacing.vGapLg,
               AppButton.primary(
@@ -243,9 +242,8 @@ class TripDetailsScreen extends StatelessWidget {
               ),
             ],
             // TODO(trips): "Book this route again" button is hidden until
-            // rebooking is supported. Restore it with
-            // TripHistoryWidgetKeys.detailsBookAgainButton and
-            // l10n.kBookRouteAgain.
+            // rebooking is supported. Restore it with l10n.kBookRouteAgain
+            // and a new widget key.
           ],
           AppSpacing.vGapLg,
         ],

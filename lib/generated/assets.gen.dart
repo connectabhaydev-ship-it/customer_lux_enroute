@@ -80,16 +80,6 @@ class $AssetsImagesGen {
   ];
 }
 
-class $AssetsLottieGen {
-  const $AssetsLottieGen();
-
-  /// File path: assets/lottie/.gitkeep
-  String get aGitkeep => 'assets/lottie/.gitkeep';
-
-  /// List of all assets
-  List<String> get values => [aGitkeep];
-}
-
 class $AssetsSvgsGen {
   const $AssetsSvgsGen();
 
@@ -101,9 +91,6 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/apple.svg
   SvgGenImage get apple => const SvgGenImage('assets/svgs/apple.svg');
-
-  /// File path: assets/svgs/arrow_1.svg
-  SvgGenImage get arrow1 => const SvgGenImage('assets/svgs/arrow_1.svg');
 
   /// File path: assets/svgs/arrow_back.svg
   SvgGenImage get arrowBack => const SvgGenImage('assets/svgs/arrow_back.svg');
@@ -131,6 +118,9 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/card.svg
   SvgGenImage get card => const SvgGenImage('assets/svgs/card.svg');
+
+  /// File path: assets/svgs/change_password.svg
+  SvgGenImage get changePassword => const SvgGenImage('assets/svgs/change_password.svg');
 
   /// File path: assets/svgs/check.svg
   SvgGenImage get check => const SvgGenImage('assets/svgs/check.svg');
@@ -189,9 +179,6 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/lock.svg
   SvgGenImage get lock => const SvgGenImage('assets/svgs/lock.svg');
 
-  /// File path: assets/svgs/lock_1.svg
-  SvgGenImage get lock1 => const SvgGenImage('assets/svgs/lock_1.svg');
-
   /// File path: assets/svgs/logout.svg
   SvgGenImage get logout => const SvgGenImage('assets/svgs/logout.svg');
 
@@ -222,8 +209,8 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/person.svg
   SvgGenImage get person => const SvgGenImage('assets/svgs/person.svg');
 
-  /// File path: assets/svgs/phone.svg
-  SvgGenImage get phone => const SvgGenImage('assets/svgs/phone.svg');
+  /// File path: assets/svgs/personal_details.svg
+  SvgGenImage get personalDetails => const SvgGenImage('assets/svgs/personal_details.svg');
 
   /// File path: assets/svgs/phone_change.svg
   SvgGenImage get phoneChange => const SvgGenImage('assets/svgs/phone_change.svg');
@@ -233,9 +220,6 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/profile.svg
   SvgGenImage get profile => const SvgGenImage('assets/svgs/profile.svg');
-
-  /// File path: assets/svgs/profile_1.svg
-  SvgGenImage get profile1 => const SvgGenImage('assets/svgs/profile_1.svg');
 
   /// File path: assets/svgs/profile_image_edit.svg
   SvgGenImage get profileImageEdit => const SvgGenImage('assets/svgs/profile_image_edit.svg');
@@ -269,7 +253,6 @@ class $AssetsSvgsGen {
     add,
     amexCard,
     apple,
-    arrow1,
     arrowBack,
     arrowDown,
     arrowRight,
@@ -279,6 +262,7 @@ class $AssetsSvgsGen {
     call,
     carPlaceholder,
     card,
+    changePassword,
     check,
     clock,
     copyright,
@@ -298,7 +282,6 @@ class $AssetsSvgsGen {
     info,
     locationPin,
     lock,
-    lock1,
     logout,
     luggage,
     mapCameraRefit,
@@ -309,11 +292,10 @@ class $AssetsSvgsGen {
     pageNotFound,
     passengers,
     person,
-    phone,
+    personalDetails,
     phoneChange,
     privacyPolicy,
     profile,
-    profile1,
     profileImageEdit,
     ratingStar,
     refundPolicy,
@@ -329,7 +311,6 @@ class $AssetsSvgsGen {
 abstract final class Assets {
   static const $AssetsIcLauncherGen icLauncher = $AssetsIcLauncherGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
-  static const $AssetsLottieGen lottie = $AssetsLottieGen();
   static const $AssetsSvgsGen svgs = $AssetsSvgsGen();
 }
 

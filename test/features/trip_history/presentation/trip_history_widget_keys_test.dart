@@ -621,10 +621,7 @@ void main() {
           findsNothing,
         );
         expect(find.text(r'$70.99'), findsNothing);
-        expect(
-          find.byKey(TripHistoryWidgetKeys.detailsBookAgainButton),
-          findsNothing,
-        );
+        expect(find.text('Book this route again'), findsNothing);
 
         expect(
           find.byKey(TripHistoryWidgetKeys.detailsMoreButton),

@@ -12,8 +12,6 @@ class ChatUseCase {
 
   final ChatRepository _repository;
 
-  String? get myId => _repository.myId;
-
   /// The page of history from [offset] (counted from the newest message).
   Future<Either<Exception, ChatPage>> getMessages(
     String peerId, {

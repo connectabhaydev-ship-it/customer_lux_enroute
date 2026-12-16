@@ -8,8 +8,6 @@ class CountryPhoneMetadata {
     required this.name,
     required this.dialCode,
     required this.nationalNumberLengths,
-    required this.formatGroups,
-    this.nationalPrefix,
     this.leadingDigitsPattern,
   });
 
@@ -24,12 +22,6 @@ class CountryPhoneMetadata {
 
   /// Valid mobile lengths without the dial code.
   final List<int> nationalNumberLengths;
-
-  /// Digit groups for display (`[3, 3, 4]` → `555 123 4567`).
-  final List<int> formatGroups;
-
-  /// Trunk prefix dialled at home (`0` in the UK), not part of the number.
-  final String? nationalPrefix;
 
   /// First digits a mobile number must start with, when known.
   final RegExp? leadingDigitsPattern;

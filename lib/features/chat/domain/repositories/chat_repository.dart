@@ -8,9 +8,6 @@ import '../entities/chat_page.dart';
 /// Chat with one person ([peerId] = the other person's id): history over
 /// REST, live messages and receipts over the realtime connection.
 abstract class ChatRepository {
-  /// The signed-in user's id; null when signed out.
-  String? get myId;
-
   /// One page of history from [offset] (0 = newest page, oldest first).
   /// Opening it marks everything received there as read.
   Future<Either<Exception, ChatPage>> getMessages({

@@ -10,7 +10,6 @@ abstract final class AppSizes {
 
   /// Minimum tappable size (M3 / Android accessibility: 48 dp; iOS HIG: 44 pt).
   static const double minTouchTarget = 48;
-  static const Size minTouchTargetSize = Size.square(minTouchTarget);
 
   // ── Icons ──
   /// Glyph inside a small badge (design: rating star, 12).
@@ -44,9 +43,6 @@ abstract final class AppSizes {
 
   /// Smaller [menuIconBox]: profile menu rows (glyph: [iconMd]), payment card logos.
   static const double menuIconBoxSm = 40;
-
-  /// Gray square around a menu row's trailing chevron.
-  static const double menuChevronBox = 28;
 
   // ── Components (M3 defaults) ──
   /// The one button height used app-wide (`AppButton` + Material buttons).
@@ -88,7 +84,6 @@ abstract final class AppSizes {
 
   /// Calendar day cell (selected = black rounded square).
   static const double calendarDay = 40;
-  static const double fabSize = 56;
 
   /// Route timeline: stop dot diameter and connector width.
   static const double routeDot = 10;
@@ -221,7 +216,6 @@ abstract final class AppSizes {
 
   /// Max width of readable content (forms, text) on tablets / large screens.
   static const double maxContentWidth = 600;
-  static const double maxDialogWidth = 560;
 
   /// Blur sigma behind blocking overlays ([AppLoadingOverlay]).
   static const double backdropBlur = 6;

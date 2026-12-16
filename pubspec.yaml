@@ -14,7 +14,6 @@ dependencies:
     sdk: flutter
 
   # State management
-  bloc: ^9.2.2
   flutter_bloc: ^9.1.2
   hydrated_bloc: ^11.0.1
   equatable: ^3.0.0
@@ -38,7 +37,6 @@ dependencies:
   # UI
   toastification: ^3.2.2
   skeletonizer: ^3.0.0
-  lottie: ^3.8.2
   flutter_svg: ^2.5.1
 
   # Logging
@@ -86,7 +84,6 @@ flutter:
   assets:
     - assets/images/
     - assets/svgs/
-    - assets/lottie/
     - assets/ic_launcher/
 
   # Poppins (SIL OFL 1.1 — licence in assets/fonts/poppins/OFL.txt)
@@ -107,4 +104,3 @@ flutter_gen:
   line_length: 100
   integrations:
     flutter_svg: true
-    lottie: true

@@ -92,9 +92,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get kFieldRequired => 'This field is required';
-
-  @override
   String get kEmailRequired => 'Email is required';
 
   @override
@@ -131,34 +128,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kInvalidName => 'Please enter a valid name';
 
   @override
-  String get kFirstNameRequired => 'First name is required';
-
-  @override
-  String get kInvalidFirstName => 'Please enter a valid first name';
-
-  @override
-  String get kLastNameRequired => 'Last name is required';
-
-  @override
-  String get kInvalidLastName => 'Please enter a valid last name';
-
-  @override
-  String get kUsernameEmpty => 'Username cannot be empty';
-
-  @override
-  String get kUsernameLengthError =>
-      'Username must be between 3 and 16 characters';
-
-  @override
-  String get kUsernameInvalidChars =>
-      'Username can contain only letters, numbers, _ and -';
-
-  @override
   String get kMobileNumberRequired => 'Phone number is required';
-
-  @override
-  String get kInvalidMobileNumber =>
-      'Phone number must contain only digits and be 7 to 15 digits long';
 
   @override
   String kInvalidMobileForCountry(String country) {
@@ -618,9 +588,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kProfilePhotoUpdated => 'Your profile photo has been updated.';
 
   @override
-  String get kAddAccount => 'Add Account';
-
-  @override
   String get kCardNumber => 'Card Number';
 
   @override
@@ -840,19 +807,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kMeetAndGreetService => 'Meet & Greet Service';
 
   @override
-  String get kBookedHours => 'Booked Hours';
-
-  @override
   String get kTerminalNumber => 'Terminal Number';
 
   @override
   String get kFlightNumber => 'Flight Number';
-
-  @override
-  String get kKidsBoosterSeat => 'Kids Booster Seat';
-
-  @override
-  String get kIncluded => 'Included';
 
   @override
   String get kContinue => 'Continue';

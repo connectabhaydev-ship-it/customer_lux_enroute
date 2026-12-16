@@ -6,7 +6,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 
 | Concern | Package | Version |
 |---|---|---|
-| State | `bloc`, `flutter_bloc`, `hydrated_bloc`, `equatable` | 9.2.2, 9.1.2, 11.0.1, 3.0.0 |
+| State | `flutter_bloc` (re-exports `bloc`), `hydrated_bloc`, `equatable` | 9.1.2, 11.0.1, 3.0.0 |
 | DI | `get_it` | 9.3.0 |
 | Networking | `dio` | 5.11.1 |
 | Functional errors | `dartz` | 0.10.1 |
@@ -22,7 +22,7 @@ Policy: use the **latest** versions. Add packages with `flutter pub add <pkg>` (
 | Maps | `google_maps_flutter` | 2.20.0 (only in `AppMap`, `core/widgets/maps/`; keys: `GOOGLE_MAPS_API_KEY_ANDROID` / `_IOS`) |
 | Location | `location` | 10.2.0 (only in `DeviceLocationService`; foreground only, `FOREGROUND_SERVICE_LOCATION` removed in the manifest) |
 | Alerts | `toastification` | 3.2.2 |
-| Loading UI | `skeletonizer`, `lottie` | 3.0.0, 3.8.2 |
+| Loading UI | `skeletonizer` | 3.0.0 |
 | SVG | `flutter_svg` | 2.5.1 |
 | Card network detection | `credit_card_type_detector` (pure Dart; imported only in `core/utils/card_utils.dart`) | 3.0.0 |
 | Network image disk cache | `cached_network_image` (brings `flutter_cache_manager`, `sqflite`) | 4.1.1 |

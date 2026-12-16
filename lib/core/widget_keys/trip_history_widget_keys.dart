@@ -220,15 +220,9 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_pendingBanner',
   );
 
-  /// "$70.99" amount paid (completed trips) | Text | read | added 2026-12-02
-  static const detailsAmountPaidText = ValueKey<String>(
-    'tripHistory_tripDetails_amountPaidText',
-  );
+  // removed 2026-12-16: tripHistory_tripDetails_amountPaidText (never wired; line is hidden)
 
-  /// "Book this route again" (completed trips) | AppButton | tap | added 2026-12-02
-  static const detailsBookAgainButton = ValueKey<String>(
-    'tripHistory_tripDetails_bookAgainButton',
-  );
+  // removed 2026-12-16: tripHistory_tripDetails_bookAgainButton (never wired; button is hidden)
 
   /// "Cancel Ride" | AppTextLink | tap | added 2026-12-02
   static const detailsCancelRideButton = ValueKey<String>(

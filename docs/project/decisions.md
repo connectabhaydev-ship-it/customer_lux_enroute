@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-16 — Cleanup: unused assets and dead code
+No behaviour change. Unused SVGs (`arrow_1`, `phone`), tokens, getters, validators and ARB strings removed; `lock_1` → `change_password`, `profile_1` → `personal_details` (different artwork from `lock` / `profile`, so not merged). The splash logo is now precached. Kept though unused: API enum values and parsed fields, token scales, documented core contracts (storage, API service, theme/locale cubits). Four Appium keys that were never wired are removed (developer approved), and so are the packages `lottie` (no animation files) and `bloc` (`flutter_bloc` re-exports it). `driver-fixes.md` was cleared (developer request); `#N` references below point to its git history. Driver app follow-up: the same unused tokens and helpers can go there.
+
 ## 2026-12-15 — iOS entry point set per flavor xcconfig
 Each `ios/Flutter/<Mode>-<flavor>.xcconfig` sets `FLUTTER_TARGET = lib/main_<flavor>.dart`, so Product → Archive in Xcode works after any Flutter command. Without it Xcode used `lib/main.dart` from `Generated.xcconfig`, which doesn't exist. Same fix as the driver app.
 

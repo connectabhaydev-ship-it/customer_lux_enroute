@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-15 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-16 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**381 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**377 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,10 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | removed (no longer on the screen) | `booking_rideSummary_notesEditLink` | Booking | Ride Summary |  |  |  |  | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-16 | removed (bell is hidden) | `home_home_notificationsButton` | Home | Home |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
+| 2026-12-16 | removed (never wired; line is hidden) | `tripHistory_tripDetails_amountPaidText` | Trip History | Trip Details |  |  |  |  | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-16 | removed (never wired; button is hidden) | `tripHistory_tripDetails_bookAgainButton` | Trip History | Trip Details |  |  |  |  | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-14 | added | `booking_vehicleInfo_nameText` | Booking | Vehicle info dialog | Vehicle name ("Sedan") | `WordFitText` | read | `BookingWidgetKeys.vehicleInfoNameText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-14 | added | `booking_vehicleInfo_taglineText` | Booking | Vehicle info dialog | Tagline ("(Most Popular)") | `Text` | read | `BookingWidgetKeys.vehicleInfoTaglineText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-14 | added | `booking_rideSummary_airportCard` | Booking | Ride Summary | Airport details card (terminal, flight) | `AppSectionCard` | read | `BookingWidgetKeys.rideSummaryAirportCard` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
@@ -177,7 +181,6 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-03 | added | `booking_rideSummary_nameField` | Booking | Ride Summary | Customer name (prefilled with the rider's name) | `CustomFormField` | type | `BookingWidgetKeys.rideSummaryNameField` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_nameEditLink` | Booking | Ride Summary | "Edit" on the customer name (unlocks and focuses the field) | `FieldSuffixLink` | tap | `BookingWidgetKeys.rideSummaryNameEditLink` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_notesField` | Booking | Ride Summary | Notes for the driver | `CustomFormField` | type | `BookingWidgetKeys.rideSummaryNotesField` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_rideSummary_notesEditLink` | Booking | Ride Summary | "Edit" on the notes (unlocks and focuses the field) | `FieldSuffixLink` | tap | `BookingWidgetKeys.rideSummaryNotesEditLink` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_terminalRow` | Booking | Ride Summary | Airport terminal line (airport pickup) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryTerminalRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_flightNumberRow` | Booking | Ride Summary | Flight number line (airport pickup) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFlightNumberRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_meetAndGreetRow` | Booking | Ride Summary | "Meet & Greet Service" tick (when chosen) | `AppCheckbox` | read | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
@@ -253,7 +256,6 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `booking_confirmation_status` | Booking | Booking confirmation | "Driver pending" status | `AppStatusLabel` | read | `BookingWidgetKeys.confirmationStatus` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_cancelButton` | Booking | Booking confirmation | "Cancel" | `AppTextLink` | tap | `BookingWidgetKeys.confirmationCancelButton` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `home_home_greetingText` | Home | Home | "Good Morning, Alex" greeting | `TypewriterText` | read | `HomeWidgetKeys.greetingText` | `lib/features/home/presentation/screens/home_screen.dart` |
-| 2026-12-02 | added | `home_home_notificationsButton` | Home | Home | Notifications bell | `AppCircleButton` | tap | `HomeWidgetKeys.notificationsButton` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-02 | added | `home_home_map` | Home | Home | Map | `HomeMap` | read | `HomeWidgetKeys.map` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-02 | added | `home_home_whereToText` | Home | Home | "Where to?" title | `Text` | read | `HomeWidgetKeys.whereToText` | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-02 | added | `home_home_dropOffField` | Home | Home | "Enter DropOff Location" field (read-only, rotating hints) | `AnimatedHintField` | tap | `HomeWidgetKeys.dropOffField` | `lib/features/home/presentation/screens/home_screen.dart` |
@@ -318,8 +320,6 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `tripHistory_tripDetails_vehicleRow` | Trip History | Trip Details | Vehicle type, time, distance and fare | `TripVehicleRow` | read | `TripHistoryWidgetKeys.detailsVehicleRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-02 | added | `tripHistory_tripDetails_routeBox` | Trip History | Trip Details | Pickup / drop-off | `TripRouteBox` | read | `TripHistoryWidgetKeys.detailsRouteBox` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-02 | added | `tripHistory_tripDetails_pendingBanner` | Trip History | Trip Details | "Driver assignment pending" notice (pending trips) | `AppInfoBanner` | read | `TripHistoryWidgetKeys.detailsPendingBanner` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
-| 2026-12-02 | added | `tripHistory_tripDetails_amountPaidText` | Trip History | Trip Details | "$70.99" amount paid (completed trips) | `Text` | read | `TripHistoryWidgetKeys.detailsAmountPaidText` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
-| 2026-12-02 | added | `tripHistory_tripDetails_bookAgainButton` | Trip History | Trip Details | "Book this route again" (completed trips) | `AppButton` | tap | `TripHistoryWidgetKeys.detailsBookAgainButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-02 | added | `tripHistory_tripDetails_cancelRideButton` | Trip History | Trip Details | "Cancel Ride" | `AppTextLink` | tap | `TripHistoryWidgetKeys.detailsCancelRideButton` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-02 | added | `tripHistory_tripReceipt_page` | Trip History | Trip Receipt | Page root | `Scaffold` | wait | `TripHistoryWidgetKeys.receiptPage` | `lib/features/trip_history/presentation/screens/trip_receipt_screen.dart` |
 | 2026-12-02 | added | `tripHistory_tripReceipt_dateTimeText` | Trip History | Trip Receipt | Trip date and time | `Text` | read | `TripHistoryWidgetKeys.receiptDateTimeText` | `lib/features/trip_history/presentation/screens/trip_receipt_screen.dart` |
@@ -778,7 +778,6 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Customer name (prefilled with the rider's name) | `CustomFormField` | type | `booking_rideSummary_nameField` | `BookingWidgetKeys.rideSummaryNameField` |
 | "Edit" on the customer name (unlocks and focuses the field) | `FieldSuffixLink` | tap | `booking_rideSummary_nameEditLink` | `BookingWidgetKeys.rideSummaryNameEditLink` |
 | Notes for the driver | `CustomFormField` | type | `booking_rideSummary_notesField` | `BookingWidgetKeys.rideSummaryNotesField` |
-| "Edit" on the notes (unlocks and focuses the field) | `FieldSuffixLink` | tap | `booking_rideSummary_notesEditLink` | `BookingWidgetKeys.rideSummaryNotesEditLink` |
 | Airport terminal line (airport pickup) | `AppDetailRow` | read | `booking_rideSummary_terminalRow` | `BookingWidgetKeys.rideSummaryTerminalRow` |
 | Flight number line (airport pickup) | `AppDetailRow` | read | `booking_rideSummary_flightNumberRow` | `BookingWidgetKeys.rideSummaryFlightNumberRow` |
 | "Meet & Greet Service" tick (when chosen) | `AppCheckbox` | read | `booking_rideSummary_meetAndGreetRow` | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` |
@@ -872,7 +871,6 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `home_home_page` | `HomeWidgetKeys.page` |
 | "Good Morning, Alex" greeting | `TypewriterText` | read | `home_home_greetingText` | `HomeWidgetKeys.greetingText` |
-| Notifications bell | `AppCircleButton` | tap | `home_home_notificationsButton` | `HomeWidgetKeys.notificationsButton` |
 | Map | `HomeMap` | read | `home_home_map` | `HomeWidgetKeys.map` |
 | "Where to?" title | `Text` | read | `home_home_whereToText` | `HomeWidgetKeys.whereToText` |
 | "Enter DropOff Location" field (read-only, rotating hints) | `AnimatedHintField` | tap | `home_home_dropOffField` | `HomeWidgetKeys.dropOffField` |
@@ -1090,8 +1088,6 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Card hold released" notice (cancelled, no fee) | `AppInfoBanner` | read | `tripHistory_tripDetails_holdReleasedBanner` | `TripHistoryWidgetKeys.detailsHoldReleasedBanner` |
 | "Cancellation fee unpaid" notice (fee charge failed) | `AppInfoBanner` | read | `tripHistory_tripDetails_feeUnpaidBanner` | `TripHistoryWidgetKeys.detailsFeeUnpaidBanner` |
 | "Driver assignment pending" notice (pending trips) | `AppInfoBanner` | read | `tripHistory_tripDetails_pendingBanner` | `TripHistoryWidgetKeys.detailsPendingBanner` |
-| "$70.99" amount paid (completed trips) | `Text` | read | `tripHistory_tripDetails_amountPaidText` | `TripHistoryWidgetKeys.detailsAmountPaidText` |
-| "Book this route again" (completed trips) | `AppButton` | tap | `tripHistory_tripDetails_bookAgainButton` | `TripHistoryWidgetKeys.detailsBookAgainButton` |
 | "Cancel Ride" | `AppTextLink` | tap | `tripHistory_tripDetails_cancelRideButton` | `TripHistoryWidgetKeys.detailsCancelRideButton` |
 | "Rate your driver" (completed, not rated or skipped) | `AppButton` | tap | `tripHistory_tripDetails_rateButton` | `TripHistoryWidgetKeys.detailsRateButton` |
 | "Go to Ride" (driver assigned → on trip) | `AppButton` | tap | `tripHistory_tripDetails_goToRideButton` | `TripHistoryWidgetKeys.detailsGoToRideButton` |

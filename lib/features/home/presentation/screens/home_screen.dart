@@ -156,11 +156,10 @@ class _Header extends StatelessWidget {
           ),
         ),
         // TODO(notifications): bell hidden until the Notifications screen
-        // exists. Restore it (key HomeWidgetKeys.notificationsButton) and
-        // re-add it to home_widget_keys_test.dart:
+        // exists. Restore it with a new HomeWidgetKeys entry
+        // (home_home_notificationsButton), also in home_widget_keys_test.dart:
         // AppSpacing.hGapMd,
         // AppCircleButton(
-        //   key: HomeWidgetKeys.notificationsButton,
         //   icon: UniversalImage(path: Assets.svgs.bell.path),
         //   semanticLabel: l10n.kNotifications,
         //   onTap: () {},

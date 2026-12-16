@@ -49,8 +49,8 @@ void main() {
     for (final key in [
       HomeWidgetKeys.page,
       HomeWidgetKeys.greetingText,
-      // TODO(notifications): re-add HomeWidgetKeys.notificationsButton when
-      // the bell is shown again.
+      // TODO(notifications): add the bell's key when it is shown
+      // again.
       HomeWidgetKeys.map,
       HomeWidgetKeys.whereToText,
       HomeWidgetKeys.dropOffField,

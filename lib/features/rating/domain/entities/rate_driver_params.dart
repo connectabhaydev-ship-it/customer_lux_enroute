@@ -32,8 +32,6 @@ class RateDriverParams extends Equatable {
   /// Tip in USD, charged to the booking's card.
   final num? tip;
 
-  bool get isSkip => rating == null;
-
   @override
   List<Object?> get props => [bookingId, rating, remarks, questionIds, tip];
 }

@@ -25,9 +25,6 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
 
   static const String _tag = 'Booking';
 
-  /// The map's focus button: the customer's current position.
-  Future<GeoPoint?> myLocation() => _location.currentLocation();
-
   /// Where the map opens: the pickup, else the position Home already read,
   /// so the map doesn't start on the default city and then jump.
   GeoPoint? get mapStart => state.pickup?.point ?? _location.cachedLocation;

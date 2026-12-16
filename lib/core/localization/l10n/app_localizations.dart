@@ -235,12 +235,6 @@ abstract class AppLocalizations {
   /// **'Received an invalid response from the server ({statusCode}).'**
   String kErrorBadResponse(int statusCode);
 
-  /// No description provided for @kFieldRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'This field is required'**
-  String get kFieldRequired;
-
   /// No description provided for @kEmailRequired.
   ///
   /// In en, this message translates to:
@@ -307,59 +301,11 @@ abstract class AppLocalizations {
   /// **'Please enter a valid name'**
   String get kInvalidName;
 
-  /// No description provided for @kFirstNameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'First name is required'**
-  String get kFirstNameRequired;
-
-  /// No description provided for @kInvalidFirstName.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid first name'**
-  String get kInvalidFirstName;
-
-  /// No description provided for @kLastNameRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Last name is required'**
-  String get kLastNameRequired;
-
-  /// No description provided for @kInvalidLastName.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid last name'**
-  String get kInvalidLastName;
-
-  /// No description provided for @kUsernameEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Username cannot be empty'**
-  String get kUsernameEmpty;
-
-  /// No description provided for @kUsernameLengthError.
-  ///
-  /// In en, this message translates to:
-  /// **'Username must be between 3 and 16 characters'**
-  String get kUsernameLengthError;
-
-  /// No description provided for @kUsernameInvalidChars.
-  ///
-  /// In en, this message translates to:
-  /// **'Username can contain only letters, numbers, _ and -'**
-  String get kUsernameInvalidChars;
-
   /// No description provided for @kMobileNumberRequired.
   ///
   /// In en, this message translates to:
   /// **'Phone number is required'**
   String get kMobileNumberRequired;
-
-  /// No description provided for @kInvalidMobileNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone number must contain only digits and be 7 to 15 digits long'**
-  String get kInvalidMobileNumber;
 
   /// No description provided for @kInvalidMobileForCountry.
   ///
@@ -1219,12 +1165,6 @@ abstract class AppLocalizations {
   /// **'Your profile photo has been updated.'**
   String get kProfilePhotoUpdated;
 
-  /// No description provided for @kAddAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Account'**
-  String get kAddAccount;
-
   /// No description provided for @kCardNumber.
   ///
   /// In en, this message translates to:
@@ -1651,12 +1591,6 @@ abstract class AppLocalizations {
   /// **'Meet & Greet Service'**
   String get kMeetAndGreetService;
 
-  /// No description provided for @kBookedHours.
-  ///
-  /// In en, this message translates to:
-  /// **'Booked Hours'**
-  String get kBookedHours;
-
   /// No description provided for @kTerminalNumber.
   ///
   /// In en, this message translates to:
@@ -1668,18 +1602,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flight Number'**
   String get kFlightNumber;
-
-  /// No description provided for @kKidsBoosterSeat.
-  ///
-  /// In en, this message translates to:
-  /// **'Kids Booster Seat'**
-  String get kKidsBoosterSeat;
-
-  /// No description provided for @kIncluded.
-  ///
-  /// In en, this message translates to:
-  /// **'Included'**
-  String get kIncluded;
 
   /// No description provided for @kContinue.
   ///

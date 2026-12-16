@@ -26,13 +26,8 @@ abstract final class AppValidators {
     r"^(?=.{2,}$)[\p{L}'-]+(?: [\p{L}'-]+)*$",
     unicode: true,
   );
-  static final _usernameRegex = RegExp(r'^[A-Za-z0-9_-]+$');
-  static final _mobileRegex = RegExp(r'^\d{7,15}$');
   static final _digitsRegex = RegExp(r'^\d+$');
   static final _nonDigitsRegex = RegExp(r'\D');
-
-  static String? required(String? value) =>
-      _isBlank(value) ? appL10n.kFieldRequired : null;
 
   /// A money amount above 0, up to [AppConstants.maxTipAmount] (custom
   /// driver tip).
@@ -102,28 +97,6 @@ abstract final class AppValidators {
 
   static String? name(String? value) =>
       _name(value, appL10n.kNameRequired, appL10n.kInvalidName);
-
-  static String? firstName(String? value) =>
-      _name(value, appL10n.kFirstNameRequired, appL10n.kInvalidFirstName);
-
-  static String? lastName(String? value) =>
-      _name(value, appL10n.kLastNameRequired, appL10n.kInvalidLastName);
-
-  static String? username(String? value) {
-    final v = value?.trim() ?? '';
-    if (v.isEmpty) return appL10n.kUsernameEmpty;
-    if (v.length < 3 || v.length > 16) return appL10n.kUsernameLengthError;
-    if (!_usernameRegex.hasMatch(v)) return appL10n.kUsernameInvalidChars;
-    return null;
-  }
-
-  /// Digits only (no country code), 7–15 long.
-  static String? mobile(String? value) {
-    final v = value?.trim() ?? '';
-    if (v.isEmpty) return appL10n.kMobileNumberRequired;
-    if (!_mobileRegex.hasMatch(v)) return appL10n.kInvalidMobileNumber;
-    return null;
-  }
 
   /// Mobile number (digits only, no dial code) valid for [country]:
   /// one of its lengths and, when known, its leading digits.

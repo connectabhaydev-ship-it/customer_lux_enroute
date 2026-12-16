@@ -71,7 +71,7 @@ class _ProfileView extends StatelessWidget {
     final items = <(Key, String, String, VoidCallback?)>[
       (
         ProfileWidgetKeys.personalDetailsTile,
-        Assets.svgs.profile1.path,
+        Assets.svgs.personalDetails.path,
         l10n.kPersonalDetails,
         () async {
           // Personal Details may save the profile; show it on return.
@@ -81,7 +81,7 @@ class _ProfileView extends StatelessWidget {
       ),
       (
         ProfileWidgetKeys.changePasswordTile,
-        Assets.svgs.lock1.path,
+        Assets.svgs.changePassword.path,
         l10n.kChangePassword,
         () => context.push(ChangePasswordScreen.routeName),
       ),

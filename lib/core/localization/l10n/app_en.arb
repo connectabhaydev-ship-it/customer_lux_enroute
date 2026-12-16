@@ -38,7 +38,6 @@
       }
     }
   },
-  "kFieldRequired": "This field is required",
   "kEmailRequired": "Email is required",
   "kInvalidEmail": "Please enter a valid email address",
   "kPasswordRequired": "Password is required",
@@ -50,15 +49,7 @@
   "kOldNewCannotBeSame": "New password cannot be the same as the old password",
   "kNameRequired": "Name is required",
   "kInvalidName": "Please enter a valid name",
-  "kFirstNameRequired": "First name is required",
-  "kInvalidFirstName": "Please enter a valid first name",
-  "kLastNameRequired": "Last name is required",
-  "kInvalidLastName": "Please enter a valid last name",
-  "kUsernameEmpty": "Username cannot be empty",
-  "kUsernameLengthError": "Username must be between 3 and 16 characters",
-  "kUsernameInvalidChars": "Username can contain only letters, numbers, _ and -",
   "kMobileNumberRequired": "Phone number is required",
-  "kInvalidMobileNumber": "Phone number must contain only digits and be 7 to 15 digits long",
   "kInvalidMobileForCountry": "Enter a valid {country} phone number",
   "@kInvalidMobileForCountry": {
     "placeholders": {
@@ -266,7 +257,6 @@
   "kSaveChanges": "Save Changes",
   "kProfileUpdated": "Your profile has been updated.",
   "kProfilePhotoUpdated": "Your profile photo has been updated.",
-  "kAddAccount": "Add Account",
   "kCardNumber": "Card Number",
   "kCardNumberHint": "xxxx-xxxx-xxxx-xxxx",
   "kCardHolderName": "Card Holder Name",
@@ -346,11 +336,8 @@
   "kEnterTerminalNumber": "Enter Terminal Number",
   "kEnterFlightNumber": "Enter Flight Number",
   "kMeetAndGreetService": "Meet & Greet Service",
-  "kBookedHours": "Booked Hours",
   "kTerminalNumber": "Terminal Number",
   "kFlightNumber": "Flight Number",
-  "kKidsBoosterSeat": "Kids Booster Seat",
-  "kIncluded": "Included",
   "kContinue": "Continue",
   "kChooseLocations": "Choose Locations",
   "kChooseRide": "Choose Vehicle",

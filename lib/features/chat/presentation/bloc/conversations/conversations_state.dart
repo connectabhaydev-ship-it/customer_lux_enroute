@@ -31,8 +31,6 @@ class ConversationsState extends Equatable {
   /// After a delete: the server's message, or `''` for the app's own text.
   final String? successMessage;
 
-  bool get isFirstLoad => conversations == null;
-
   bool get isBusy => apiStatus.isLoading || loadingMore;
 
   ConversationsState copyWith({

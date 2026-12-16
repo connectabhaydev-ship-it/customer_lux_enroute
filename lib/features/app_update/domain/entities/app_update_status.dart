@@ -11,8 +11,6 @@ class AppUpdateStatus {
     this.message,
   });
 
-  static const AppUpdateStatus upToDate = AppUpdateStatus();
-
   /// This version must be updated before the app can be used.
   final bool forceUpdate;
 

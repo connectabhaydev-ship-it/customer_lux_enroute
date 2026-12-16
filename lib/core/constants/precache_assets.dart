@@ -10,6 +10,8 @@ abstract final class PrecacheAssets {
   const PrecacheAssets._();
 
   static final List<String> paths = [
+    // Splash screen logo
+    Assets.icLauncher.launcherIcon.path,
     // Welcome + auth screens
     Assets.images.authFormLogo.path,
     Assets.svgs.welcomeIntro.path,

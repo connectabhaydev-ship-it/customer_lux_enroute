@@ -13,10 +13,4 @@ extension MapX on Map<String, dynamic> {
     });
     return result;
   }
-
-  /// Drops null values and converts the rest to strings (query params, form fields).
-  Map<String, String> toStringMap() => {
-    for (final entry in entries)
-      if (entry.value != null) entry.key: entry.value.toString(),
-  };
 }

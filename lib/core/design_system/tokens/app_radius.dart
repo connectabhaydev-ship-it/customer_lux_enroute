@@ -49,9 +49,7 @@ abstract final class AppRadius {
   /// The Rate Driver feedback box: same corners as the [chip]s above it.
   static const BorderRadius inputMultiline = chip;
   static const BorderRadius card = rMd;
-  static const BorderRadius fab = rLg;
   static const BorderRadius dialog = rXl;
-  static const BorderRadius snackBar = rXs;
   static const BorderRadius otpBox = rLg; // design: OTP boxes
   static const BorderRadius segment = rMd; // design: Upcoming / Past
   static const BorderRadius tripCard = BorderRadius.all(
@@ -61,11 +59,6 @@ abstract final class AppRadius {
 
   /// Bottom sheets round only the top corners.
   static const BorderRadius bottomSheet = BorderRadius.vertical(top: radiusXl);
-
-  /// Panel with rounded bottom corners (design: booking confirmation).
-  static const BorderRadius panelBottom = BorderRadius.vertical(
-    bottom: Radius.circular(lgXl),
-  );
 
   /// Bottom nav bar rounds only the top corners (design).
   static const BorderRadius navigationBar = BorderRadius.vertical(

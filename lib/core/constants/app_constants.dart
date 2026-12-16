@@ -14,7 +14,6 @@ abstract final class AppConstants {
   static const String debugPassword = 'Test@123';
 
   // Pagination
-  static const int defaultPage = 1;
   static const int defaultPageSize = 20;
 
   /// Chat history page (`limit`; the API's default is 100).

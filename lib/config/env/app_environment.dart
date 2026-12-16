@@ -5,8 +5,6 @@ enum AppEnvironment {
   staging,
   production;
 
-  bool get isDevelopment => this == AppEnvironment.development;
-  bool get isStaging => this == AppEnvironment.staging;
   bool get isProduction => this == AppEnvironment.production;
 
   /// Corner-banner label so testers always know which backend they're on.

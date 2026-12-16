@@ -38,10 +38,6 @@ class ChatState extends Equatable {
   /// The other person has this chat open (`isOnline` / `isOffline`).
   final bool peerOnline;
 
-  bool get isFirstLoad => messages == null;
-
-  bool get isEmpty => messages?.isEmpty ?? false;
-
   /// Older history remains on the server.
   bool get hasMore => serverCount < totalCount;
 

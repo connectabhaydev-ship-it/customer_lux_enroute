@@ -28,9 +28,6 @@ class FakeChatRepository implements ChatRepository {
   }
 
   @override
-  String? get myId => 'me';
-
-  @override
   Future<Either<Exception, ChatPage>> getMessages({
     required String peerId,
     required int offset,

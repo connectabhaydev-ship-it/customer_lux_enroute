@@ -20,10 +20,7 @@ abstract final class HomeWidgetKeys {
   /// "Good Morning, Alex" greeting | TypewriterText | read | added 2026-12-02
   static const greetingText = ValueKey<String>('home_home_greetingText');
 
-  /// Notifications bell | AppCircleButton | tap | added 2026-12-02
-  static const notificationsButton = ValueKey<String>(
-    'home_home_notificationsButton',
-  );
+  // removed 2026-12-16: home_home_notificationsButton (bell is hidden)
 
   /// Map | HomeMap | read | added 2026-12-02
   static const map = ValueKey<String>('home_home_map');

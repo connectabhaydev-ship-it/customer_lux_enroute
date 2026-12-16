@@ -18,10 +18,6 @@ enum FareComponentType {
   /// The API value, or null when unknown.
   static FareComponentType? fromApi(String? value) =>
       EnumUtils.fromBackendKey(values, value, (t) => t.name);
-
-  bool get isDiscount =>
-      this == FareComponentType.couponDiscount ||
-      this == FareComponentType.referralDiscount;
 }
 
 /// UI text for a fare breakdown line.

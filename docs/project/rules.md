@@ -212,7 +212,7 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - `test/architecture/offline_first_test.dart` enforces the HydratedBloc / `cache: off` rule.
 
 ## Animations
-- **Flutter's built-in animation APIs only.** No animation packages; Lottie is already a dependency and is used only for designer-provided files.
+- **Flutter's built-in animation APIs only.** No animation packages (Lottie included) unless the developer approves one for a designer-provided file.
 - Page transitions come from the theme (`pageTransitionsTheme`: Material fade-forwards on Android, native slide on iOS). Never add per-route transitions without a reason.
 - Entrances: `EntranceAnimation` (fade + slight rise; `delay: AppMotion.stagger(i)` for lists). State changes: `AppAnimatedSwitcher`. Both live in `core/motion/`. Otherwise use implicit widgets (`AnimatedOpacity`, `AnimatedContainer`, `AnimatedAlign`, `AnimatedSize`, `TweenAnimationBuilder`) before writing an `AnimationController`.
 - Durations and curves come from `AppMotion` only. `test/architecture/no_raw_values_test.dart` fails on raw `Duration(...)`.

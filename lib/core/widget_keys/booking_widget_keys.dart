@@ -293,10 +293,7 @@ abstract final class BookingWidgetKeys {
     'booking_rideSummary_notesField',
   );
 
-  /// "Edit" on the notes (unlocks and focuses the field) | FieldSuffixLink | tap | added 2026-12-03
-  static const rideSummaryNotesEditLink = ValueKey<String>(
-    'booking_rideSummary_notesEditLink',
-  );
+  // removed 2026-12-16: booking_rideSummary_notesEditLink (no longer on the screen)
 
   // removed 2026-12-14: booking_rideSummary_hoursRow (booked hours moved into the date line, as on Trip Details)
 

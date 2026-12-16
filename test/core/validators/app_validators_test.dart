@@ -51,22 +51,11 @@ void main() {
       expect(AppValidators.name('R2D2'), isNotNull);
     });
 
-    test('mobile is 7 to 15 digits', () {
-      expect(AppValidators.mobile('123456'), isNotNull);
-      expect(AppValidators.mobile('9876543210'), isNull);
-      expect(AppValidators.mobile('98765abc10'), isNotNull);
-    });
-
     test('otp checks digits and length', () {
       expect(AppValidators.otp('12ab'), 'OTP must contain digits only');
       expect(AppValidators.otp('12'), 'OTP must be 4 digits long');
       expect(AppValidators.otp('1234'), isNull);
       expect(AppValidators.otp('123456', length: 6), isNull);
-    });
-
-    test('required', () {
-      expect(AppValidators.required('   '), 'This field is required');
-      expect(AppValidators.required('x'), isNull);
     });
 
     test('cardNumber: known network, its length, Luhn', () {

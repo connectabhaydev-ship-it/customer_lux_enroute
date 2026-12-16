@@ -31,8 +31,8 @@ class ChatRepositoryImpl implements ChatRepository {
   final BaseFileUploadService _upload;
   final BaseNotificationService _notifications;
 
-  @override
-  String? get myId => _auth.userId;
+  /// The signed-in user's id; null when signed out.
+  String? get _myId => _auth.userId;
 
   @override
   Future<Either<Exception, ChatPage>> getMessages({
@@ -44,13 +44,13 @@ class ChatRepositoryImpl implements ChatRepository {
       peerId: peerId,
       offset: offset,
       limit: limit,
-      myId: myId,
+      myId: _myId,
     ),
   );
 
   @override
   Stream<ChatEvent> events(String peerId) {
-    final me = myId;
+    final me = _myId;
     if (me == null) return const Stream.empty();
     return _realtime.events(myId: me, peerId: peerId);
   }
@@ -65,7 +65,7 @@ class ChatRepositoryImpl implements ChatRepository {
 
   @override
   ChatMessage? sendText({required String peerId, required String text}) {
-    final me = myId;
+    final me = _myId;
     if (me == null) return null;
     final message = ChatMessageModel(
       messageId: IdUtils.uuidV4(),
@@ -89,13 +89,13 @@ class ChatRepositoryImpl implements ChatRepository {
 
   @override
   void markRead(String peerId) {
-    final me = myId;
+    final me = _myId;
     if (me != null) _realtime.publishRead(myId: me, peerId: peerId);
   }
 
   @override
   ChatMessage? draftImage({required String peerId, required String path}) {
-    final me = myId;
+    final me = _myId;
     if (me == null) return null;
     return ChatMessageModel(
       messageId: IdUtils.uuidV4(),
@@ -156,7 +156,7 @@ class ChatRepositoryImpl implements ChatRepository {
 
   @override
   void setChatOpen(String peerId, {required bool open}) {
-    final me = myId;
+    final me = _myId;
     if (me == null) return;
     _realtime.publishPresence(myId: me, peerId: peerId, online: open);
     _notifications.setOpenConversation(
@@ -174,7 +174,7 @@ class ChatRepositoryImpl implements ChatRepository {
       offset: offset,
       limit: limit,
       search: search,
-      myId: myId,
+      myId: _myId,
     ),
   );
 
