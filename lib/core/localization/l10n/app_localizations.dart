@@ -151,12 +151,6 @@ abstract class AppLocalizations {
   /// **'Open Settings'**
   String get kOpenSettings;
 
-  /// No description provided for @kPermissionRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Permission Required'**
-  String get kPermissionRequired;
-
   /// No description provided for @kUploadPhoto.
   ///
   /// In en, this message translates to:
@@ -181,23 +175,29 @@ abstract class AppLocalizations {
   /// **'Crop Image'**
   String get kCropImage;
 
+  /// Title of the settings dialog when camera access is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn On Camera Access'**
+  String get kTurnOnCameraAccess;
+
+  /// Title of the settings dialog when photo access is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn On Photo Access'**
+  String get kTurnOnPhotoAccess;
+
   /// No description provided for @kCameraPermissionDescription.
   ///
   /// In en, this message translates to:
-  /// **'Camera access is off. Allow it in Settings to take a photo.'**
+  /// **'The camera is off for LUX Enroute. Turn it on in Settings to take your photo.'**
   String get kCameraPermissionDescription;
 
   /// No description provided for @kPhotosPermissionDescription.
   ///
   /// In en, this message translates to:
-  /// **'Photo access is off. Allow it in Settings to choose a photo.'**
+  /// **'Photo access is off for LUX Enroute. Turn it on in Settings to choose your photo.'**
   String get kPhotosPermissionDescription;
-
-  /// No description provided for @kPermissionRequiredDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'This permission is required to use this feature. Please enable it in settings.'**
-  String get kPermissionRequiredDescription;
 
   /// No description provided for @kErrorTimeout.
   ///
@@ -1966,8 +1966,38 @@ abstract class AppLocalizations {
   /// No description provided for @kLocationPermissionMessage.
   ///
   /// In en, this message translates to:
-  /// **'Allow location access so we can set your pickup to where you are.'**
+  /// **'Location is off, so we can\'t set your pickup to where you are. Turn it on in Settings to use your current location.'**
   String get kLocationPermissionMessage;
+
+  /// Title of the dialogs that ask for location.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn On Location'**
+  String get kTurnOnLocation;
+
+  /// Why location is needed, shown before the system prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your pickup to where you are in one tap, without typing the address.'**
+  String get kLocationRationaleMessage;
+
+  /// Title of the dialogs that ask for notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn On Notifications'**
+  String get kTurnOnNotifications;
+
+  /// Why notifications are needed, shown before the system prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Know when your chauffeur accepts, is on the way and has arrived, and never miss a message, even when the app is closed.'**
+  String get kNotificationRationaleMessage;
+
+  /// Notifications refused for good: asks to turn them on in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off, so you could miss ride updates and chauffeur messages. Turn them on in Settings to stay informed.'**
+  String get kNotificationPermissionMessage;
 
   /// System notification settings: name of the channel for ride updates.
   ///

@@ -31,6 +31,7 @@ class BookingFare extends Equatable {
     this.isTipIncluded = false,
     this.amountDue,
     this.details,
+    this.estimatedDetails,
   });
 
   /// Held on the card at booking (`estimatedAmount`).
@@ -72,6 +73,10 @@ class BookingFare extends Equatable {
   /// The itemised fare (`fareBreakdown`); null when not sent.
   final FareDetails? details;
 
+  /// The itemised estimate (`estimatedFareBreakdown`, same shape as
+  /// [details]); null when not sent.
+  final FareDetails? estimatedDetails;
+
   @override
   List<Object?> get props => [
     estimatedAmount,
@@ -96,5 +101,6 @@ class BookingFare extends Equatable {
     isTipIncluded,
     amountDue,
     details,
+    estimatedDetails,
   ];
 }

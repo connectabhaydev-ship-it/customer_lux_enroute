@@ -1,14 +1,17 @@
 import 'package:location/location.dart';
 
+import '../../../generated/assets.gen.dart';
+import '../../enums/app_permission.dart';
 import '../../localization/app_l10n.dart';
+import '../../widgets/universal_image.dart';
 import '../logger_service/logger_service.dart';
 import '../permission_service.dart';
 import 'base_location_service.dart';
 import 'geo_point.dart';
 
 /// [BaseLocationService] backed by the `location` package (foreground only).
-/// A permanently denied permission offers to open the app settings through
-/// [PermissionService].
+/// Explains why before the system prompt; a permanently denied permission
+/// offers to open the app settings, both through [PermissionService].
 class DeviceLocationService implements BaseLocationService {
   DeviceLocationService(this._permissionService, {Location? location})
     : _location = location ?? Location();
@@ -73,11 +76,17 @@ class DeviceLocationService implements BaseLocationService {
   Future<bool> _hasPermission() async {
     var status = await _location.hasPermission();
     if (status == PermissionStatus.denied) {
+      // Why first, then the system prompt. Refused: no settings dialog on top.
+      await _permissionService.explain(
+        icon: UniversalImage(path: Assets.svgs.locationPin.path),
+        title: AppPermission.location.title(appL10n),
+        message: AppPermission.location.message(appL10n),
+      );
       status = await _location.requestPermission();
-    }
-    if (status == PermissionStatus.deniedForever &&
+    } else if (status == PermissionStatus.deniedForever &&
         await _permissionService.showOpenSettingsDialog(
-          message: appL10n.kLocationPermissionMessage,
+          title: AppPermission.location.title(appL10n),
+          message: AppPermission.location.settingsMessage(appL10n),
         )) {
       // Back from the settings: use what the customer chose there.
       status = await _location.hasPermission();

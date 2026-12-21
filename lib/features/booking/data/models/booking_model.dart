@@ -174,6 +174,9 @@ class BookingModel extends BookingEntity {
     isTipIncluded: JsonUtils.toBool(json['isTipIncluded']),
     amountDue: JsonUtils.toNum(json['amountDue']),
     details: FareDetailsModel.fromJson(json['fareBreakdown']),
+    estimatedDetails: FareDetailsModel.fromJson(
+      json['estimatedFareBreakdown'],
+    ),
   );
 
   static BookingPayment _payment(Map<String, dynamic> json) => BookingPayment(

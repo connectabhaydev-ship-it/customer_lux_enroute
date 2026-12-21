@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-21 — REST calls use /api/v1
+Every path in `ApiEndpoints` is built from one prefix, `_api = '/api/v1'`, so a build never mixes `/api` and `/api/v1` (backend migration note; `API_BASE_URL` stays the host). v1 equals the current `/api` except the vehicle `subtitle` / `perks`, already integrated. Checked on dev that the paths outside the backend's v1 list (`version/check`, `webview`, `s3upload/image-upload-sync`) answer under v1 too. `estimatedFareBreakdown` on bookings is now parsed (`BookingFare.estimatedDetails`), not shown yet. Driver app follow-up: move its `ApiEndpoints` to the same prefix when its backend note arrives.
+
 ## 2026-12-18 — Hourly hours and miles come from the admin settings
 The hour picker is built from `GET /api/settings/hourly`: min, then up by `hourGap`, while ≤ max. The fixed 2 / 3 / 4 list is gone. The call sends no `vehicleId`, because the form comes before a vehicle is chosen. Choose Vehicle filters by each vehicle's min / max hours instead. `hourGap` can be 0.5, so hours are `num` throughout, shown with a decimal pattern. `HourlySettingsCubit` (HydratedCubit) fetches at once when nothing is cached; otherwise it shows the cache and refreshes in the background on every 5th open (`AppConstants.hourlySettingsRefreshEvery`; developer request). `includedMiles` (booking, vehicle summary) is display only: shown on Trip Details and the vehicle info perks. Driver app follow-up: show the booking's `includedMiles` on hourly rides (not a shared design change, so no `driver-fixes.md` row).
 
@@ -844,3 +847,6 @@ Dio timeouts (30 s) already fail correctly (`test/core/network/dio_timeout_test.
 
 ## 2026-12-21 — Ride Summary needs a card to continue
 With no saved card the payment slot shows the Payment page's empty state (`NoSavedCards`, `inline`: smaller image, secondary button; Retry if the list failed) and Continue is disabled (`RideSummaryState.canBook`). The cubit's `kAddCardToBook` guard stays as a fallback. `AppEmptyState` gained optional `padding` / `actionGap` for this (Driver app: driver-fixes.md #33).
+
+## 2026-12-21 — Permissions asked like the driver app
+Location and notifications are asked as in the driver app: an explain dialog first (`PermissionService.explain`, icon + `AppPermission` title/why, Continue), then the system prompt; refused for good → an "Open Settings" dialog with the permission's own title and message. Wording lives in `core/enums/AppPermission` (+ `PermissionAccess`). Notifications are asked through FCM only (the extra Android plugin prompt was dropped, it could prompt twice). Every settings dialog names what to turn on (camera and photos too, `ImagePickSource.deniedTitle`); the generic "Permission Required" text is gone. The driver's ride-step gate (`ensureForRide`) is driver-only.

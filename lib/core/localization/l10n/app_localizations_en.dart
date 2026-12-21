@@ -42,9 +42,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kOpenSettings => 'Open Settings';
 
   @override
-  String get kPermissionRequired => 'Permission Required';
-
-  @override
   String get kUploadPhoto => 'Upload Photo';
 
   @override
@@ -57,16 +54,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kCropImage => 'Crop Image';
 
   @override
+  String get kTurnOnCameraAccess => 'Turn On Camera Access';
+
+  @override
+  String get kTurnOnPhotoAccess => 'Turn On Photo Access';
+
+  @override
   String get kCameraPermissionDescription =>
-      'Camera access is off. Allow it in Settings to take a photo.';
+      'The camera is off for LUX Enroute. Turn it on in Settings to take your photo.';
 
   @override
   String get kPhotosPermissionDescription =>
-      'Photo access is off. Allow it in Settings to choose a photo.';
-
-  @override
-  String get kPermissionRequiredDescription =>
-      'This permission is required to use this feature. Please enable it in settings.';
+      'Photo access is off for LUX Enroute. Turn it on in Settings to choose your photo.';
 
   @override
   String get kErrorTimeout =>
@@ -1003,7 +1002,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kLocationPermissionMessage =>
-      'Allow location access so we can set your pickup to where you are.';
+      'Location is off, so we can\'t set your pickup to where you are. Turn it on in Settings to use your current location.';
+
+  @override
+  String get kTurnOnLocation => 'Turn On Location';
+
+  @override
+  String get kLocationRationaleMessage =>
+      'Set your pickup to where you are in one tap, without typing the address.';
+
+  @override
+  String get kTurnOnNotifications => 'Turn On Notifications';
+
+  @override
+  String get kNotificationRationaleMessage =>
+      'Know when your chauffeur accepts, is on the way and has arrived, and never miss a message, even when the app is closed.';
+
+  @override
+  String get kNotificationPermissionMessage =>
+      'Notifications are off, so you could miss ride updates and chauffeur messages. Turn them on in Settings to stay informed.';
 
   @override
   String get kNotificationChannelBookings => 'Trip updates';

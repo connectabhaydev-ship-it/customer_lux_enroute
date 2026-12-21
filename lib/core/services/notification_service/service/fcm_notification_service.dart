@@ -4,13 +4,18 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../../../generated/assets.gen.dart';
 import '../../../constants/app_constants.dart';
 import '../../../constants/key_constants.dart';
+import '../../../enums/app_permission.dart';
+import '../../../enums/permission_access.dart';
 import '../../../enums/push_notification_type.dart';
 import '../../../localization/app_l10n.dart';
 import '../../../network/constants/api_endpoints.dart';
 import '../../../network/dio/api_service.dart';
+import '../../../widgets/universal_image.dart';
 import '../../logger_service/logger_service.dart';
+import '../../permission_service.dart';
 import '../../storage_service/base_storage_service.dart';
 import '../model/push_notification_model.dart';
 import '../navigator/notification_navigator.dart';
@@ -32,6 +37,7 @@ class FcmNotificationService implements BaseNotificationService {
     this._navigator,
     this._storage,
     this._api,
+    this._permissionService,
     this._isSignedIn,
   );
 
@@ -39,6 +45,7 @@ class FcmNotificationService implements BaseNotificationService {
   final NotificationNavigator _navigator;
   final BaseStorageService _storage;
   final ApiService _api;
+  final PermissionService _permissionService;
 
   /// Whether a session is active: a refreshed token is sent only then
   /// (login sends it otherwise).
@@ -146,8 +153,9 @@ class FcmNotificationService implements BaseNotificationService {
   /// ==============================================================
   /// Called where notifications are needed (dashboard), after [init].
   /// The system dialog shows only once; later calls return the saved
-  /// answer, so this never nags. A denial is only logged: the user can turn
-  /// notifications on in the system settings.
+  /// answer. While the prompt can show, an explain dialog goes first;
+  /// refused for good before this call, the settings are offered instead.
+  /// A refusal just now gets no second dialog.
   @override
   Future<void> requestPermission() async {
     if (!await _initOnce()) return;
@@ -165,10 +173,22 @@ class FcmNotificationService implements BaseNotificationService {
   }
 
   Future<void> _requestPermission() async {
-    // 🤖 Android 13+: runtime POST_NOTIFICATIONS permission.
-    await _local.requestAndroidPermission();
+    final access = _accessOf(
+      (await FirebaseMessaging.instance.getNotificationSettings())
+          .authorizationStatus,
+    );
+    // Refused for good earlier: only the settings can turn them on.
+    if (access == PermissionAccess.blocked) return _offerSettings();
+    if (access == PermissionAccess.askable) {
+      await _permissionService.explain(
+        icon: UniversalImage(path: Assets.svgs.bell.path),
+        title: AppPermission.notifications.title(appL10n),
+        message: AppPermission.notifications.message(appL10n),
+      );
+    }
 
-    // 🍏 iOS (and older Android, where it's always granted).
+    // 🍏🤖 iOS and Android 13+ (older Android is always granted). Asking
+    // through the local plugin too would prompt twice.
     final settings = await FirebaseMessaging.instance.requestPermission(
       /// 🔔 Show banners / alerts.
       alert: true,
@@ -200,6 +220,32 @@ class FcmNotificationService implements BaseNotificationService {
       case AuthorizationStatus.deniedPermanently:
         AppLogger.info('🔴 [Denied] Notifications turned off', tag: _tag);
     }
+  }
+
+  /// iOS prompts once, so a refusal is final; Android may prompt again.
+  static PermissionAccess _accessOf(AuthorizationStatus status) =>
+      switch (status) {
+        AuthorizationStatus.authorized ||
+        AuthorizationStatus.provisional => PermissionAccess.granted,
+        AuthorizationStatus.notDetermined => PermissionAccess.askable,
+        AuthorizationStatus.denied =>
+          defaultTargetPlatform == TargetPlatform.iOS
+              ? PermissionAccess.blocked
+              : PermissionAccess.askable,
+        AuthorizationStatus.deniedPermanently => PermissionAccess.blocked,
+      };
+
+  /// "Open Settings" dialog; back from the settings, fetches the token if
+  /// the customer turned notifications on there.
+  Future<void> _offerSettings() async {
+    if (!await _permissionService.showOpenSettingsDialog(
+      title: AppPermission.notifications.title(appL10n),
+      message: AppPermission.notifications.settingsMessage(appL10n),
+    )) {
+      return;
+    }
+    final settings = await FirebaseMessaging.instance.getNotificationSettings();
+    if (_accessOf(settings.authorizationStatus).isGranted) await deviceToken();
   }
 
   /// ==============================================================

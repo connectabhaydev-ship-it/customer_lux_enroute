@@ -22,8 +22,8 @@ class PermissionService {
   /// (denied, permanently denied, restricted) shows the settings dialog.
   Future<bool> request(
     Permission permission, {
-    String? title,
-    String? message,
+    required String title,
+    required String message,
   }) async {
     final status = await permission.request();
     if (status.isGranted || status.isLimited) return true;
@@ -36,15 +36,33 @@ class PermissionService {
     return status.isGranted || status.isLimited;
   }
 
-  /// "Permission Required" dialog; "Open Settings" opens the app settings.
+  /// A short in-app explanation before a system permission prompt, so the
+  /// customer knows why to allow; Continue (or closing it) goes on to the
+  /// prompt. [icon] is its badge, like the app's other dialogs.
+  Future<void> explain({
+    required Widget icon,
+    required String title,
+    required String message,
+  }) => _dialogService.confirm(
+    icon: icon,
+    title: title,
+    message: message,
+    confirmLabel: appL10n.kContinue,
+    tone: AppDialogTone.neutral,
+  );
+
+  /// [title] names what to turn on; "Open Settings" opens the app settings.
   /// Completes when the customer comes back to the app; true then, so the
   /// caller re-checks the permission. False when they cancel.
-  Future<bool> showOpenSettingsDialog({String? title, String? message}) async {
+  Future<bool> showOpenSettingsDialog({
+    required String title,
+    required String message,
+  }) async {
     final l10n = appL10n;
     final openSettings = await _dialogService.confirm(
       icon: UniversalImage(path: Assets.svgs.warning.path),
-      title: title ?? l10n.kPermissionRequired,
-      message: message ?? l10n.kPermissionRequiredDescription,
+      title: title,
+      message: message,
       confirmLabel: l10n.kOpenSettings,
       cancelLabel: l10n.kCancel,
       tone: AppDialogTone.neutral,
