@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/extensions.dart';
-import '../../../../core/localization/l10n/app_localizations.dart';
-import '../../../../core/utils/currency_utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
@@ -31,149 +29,142 @@ class VehicleInfoDialog extends StatelessWidget {
     final text = context.text;
     final l10n = context.l10n;
     final imageUrl = option.imageUrl;
-    final tagline = option.tagline;
-    final subtitle = option.subtitle;
-    final p = option.perks;
+    final tagline = option.tagline.sentenceCase;
+    final subtitle = option.subtitle?.sentenceCase;
     final (passengers, luggage) = (
       option.passengerCapacity,
       option.luggageCapacity,
     );
-    final perks = [
-      if (p?.freeWaitingMins ?? option.freeWaitingMins case final mins?
-          when mins > 0)
-        l10n.kFreeWaitMinutes(mins),
-      if (p?.airportFreeWaitingMins case final mins? when mins > 0)
-        l10n.kAirportFreeWaitMinutes(mins),
-      if (p?.allInclusiveRates ?? false) l10n.kAllInclusiveRates,
-      if (p?.hasWifi ?? false) l10n.kFreeInternet,
-      if (p?.professionalChauffeur ?? false) l10n.kProfessionalChauffeur,
-      if (p != null && p.isMeetAndGreetFree)
-        l10n.kFreeMeetAndGreet
-      else if (p?.meetAndGreetCharge case final charge? when charge > 0)
-        l10n.kMeetAndGreetFor(
-          CurrencyUtils.format(charge, currencyCode: option.currencyCode),
-        ),
-      if (p?.freeCancellationMinutes case final mins? when mins > 0)
-        l10n.kFreeCancellationBefore(_duration(l10n, mins)),
-      // One line: "Book hourly from 2 to 12 hours", or whichever is sent.
-      if (_positive(option.minBookingHours) case final min?)
-        if (_positive(option.maxBookingHours) case final max?)
-          l10n.kBookingHoursRange(min, max)
-        else
-          l10n.kMinBookingHours(min)
-      else if (_positive(option.maxBookingHours) case final max?)
-        l10n.kMaxBookingHours(max),
-      // The vehicle's own rate, not the miles for the rider's chosen hours.
-      if (option.includedMilesPerHour case final miles? when miles > 0)
-        l10n.kMilesIncludedPerHour(miles),
-      if (option.hourlyBookingDetails case final details?
-          when details.isNotEmpty)
-        details,
-    ];
+    final perks = option.perkTexts;
     return Dialog(
       key: CommonWidgetKeys.dialog,
-      child: SingleChildScrollView(
-        padding: AppSpacing.allLg,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.kRideInformation,
-                    key: CommonWidgetKeys.dialogTitle,
-                    style: text.headlineSmall,
-                  ),
-                ),
-                AppSpacing.hGapSm,
-                AppCircleButton.close(
-                  key: BookingWidgetKeys.vehicleInfoCloseButton,
-                  onTap: () => Navigator.of(context).pop(),
-                ),
-              ],
-            ),
-            if (imageUrl != null) ...[
-              AppSpacing.vGapLg,
-              _OutlinedBox(
-                // Inset past the corner curve so the clip never cuts the car.
-                padding: AppSpacing.allSm,
-                child: AspectRatio(
-                  aspectRatio: AppSizes.confirmationCarAspectRatio,
-                  child: UniversalImage.network(imageUrl, fit: BoxFit.contain),
-                ),
-              ),
-            ],
-            AppSpacing.vGapLg,
-            Center(
-              child: WordFitText(
-                option.name,
-                key: BookingWidgetKeys.vehicleInfoNameText,
-                style: text.headlineLarge,
-              ),
-            ),
-            if (subtitle != null) ...[
-              AppSpacing.vGapXs,
-              Text(
-                l10n.kInParentheses(subtitle),
-                key: BookingWidgetKeys.vehicleInfoSubtitleText,
-                textAlign: TextAlign.center,
-                style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
-              ),
-            ] else if (tagline.isNotEmpty) ...[
-              AppSpacing.vGapXs,
-              Text(
-                l10n.kInParentheses(tagline),
-                key: BookingWidgetKeys.vehicleInfoTaglineText,
-                textAlign: TextAlign.center,
-                style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
-              ),
-            ],
-            if (passengers != null || luggage != null) ...[
-              AppSpacing.vGapLg,
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (passengers != null)
-                      Expanded(
-                        child: _Capacity(
-                          key: BookingWidgetKeys.vehicleInfoPassengersText,
-                          icon: Assets.svgs.passengers.path,
-                          label: l10n.kMaxPassengers,
-                          count: passengers,
-                        ),
-                      ),
-                    if (passengers != null && luggage != null)
-                      AppSpacing.hGapMd,
-                    if (luggage != null)
-                      Expanded(
-                        child: _Capacity(
-                          key: BookingWidgetKeys.vehicleInfoLuggageText,
-                          icon: Assets.svgs.luggage.path,
-                          label: l10n.kMaxLuggage,
-                          count: luggage,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-            if (perks.isNotEmpty) ...[
-              AppSpacing.vGapLg,
-              Column(
-                key: BookingWidgetKeys.vehicleInfoPerksList,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: context.screenHeight * AppSizes.dialogMaxHeightFactor,
+        ),
+        // The header stays put (close always visible); the rest scrolls.
+        child: Padding(
+          padding: AppSpacing.allLg,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
                 children: [
-                  for (final (i, perk) in perks.indexed) ...[
-                    if (i > 0) AppSpacing.vGapMd,
-                    _Perk(perk),
-                  ],
+                  Expanded(
+                    child: Text(
+                      l10n.kRideInformation,
+                      key: CommonWidgetKeys.dialogTitle,
+                      style: text.headlineSmall,
+                    ),
+                  ),
+                  AppSpacing.hGapSm,
+                  AppCircleButton.close(
+                    key: BookingWidgetKeys.vehicleInfoCloseButton,
+                    onTap: () => Navigator.of(context).pop(),
+                  ),
                 ],
               ),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (imageUrl != null) ...[
+                        AppSpacing.vGapLg,
+                        _OutlinedBox(
+                          // Inset past the corner curve so the clip never cuts the car.
+                          padding: AppSpacing.allSm,
+                          child: AspectRatio(
+                            aspectRatio: AppSizes.confirmationCarAspectRatio,
+                            child: UniversalImage.network(
+                              imageUrl,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+                      ],
+                      AppSpacing.vGapLg,
+                      Center(
+                        child: WordFitText(
+                          option.name,
+                          key: BookingWidgetKeys.vehicleInfoNameText,
+                          style: text.headlineLarge,
+                        ),
+                      ),
+                      if (subtitle != null) ...[
+                        AppSpacing.vGapXs,
+                        Text(
+                          l10n.kInParentheses(subtitle),
+                          key: BookingWidgetKeys.vehicleInfoSubtitleText,
+                          textAlign: TextAlign.center,
+                          style: text.bodyLarge?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ] else if (tagline.isNotEmpty) ...[
+                        AppSpacing.vGapXs,
+                        Text(
+                          l10n.kInParentheses(tagline),
+                          key: BookingWidgetKeys.vehicleInfoTaglineText,
+                          textAlign: TextAlign.center,
+                          style: text.bodyLarge?.copyWith(
+                            color: colors.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                      if (passengers != null || luggage != null) ...[
+                        AppSpacing.vGapLg,
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (passengers != null)
+                                Expanded(
+                                  child: _Capacity(
+                                    key: BookingWidgetKeys
+                                        .vehicleInfoPassengersText,
+                                    icon: Assets.svgs.passengers.path,
+                                    label: l10n.kMaxPassengers,
+                                    count: passengers,
+                                  ),
+                                ),
+                              if (passengers != null && luggage != null)
+                                AppSpacing.hGapMd,
+                              if (luggage != null)
+                                Expanded(
+                                  child: _Capacity(
+                                    key: BookingWidgetKeys
+                                        .vehicleInfoLuggageText,
+                                    icon: Assets.svgs.luggage.path,
+                                    label: l10n.kMaxLuggage,
+                                    count: luggage,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                      if (perks.isNotEmpty) ...[
+                        AppSpacing.vGapLg,
+                        Column(
+                          key: BookingWidgetKeys.vehicleInfoPerksList,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final (i, perk) in perks.indexed) ...[
+                              if (i > 0) AppSpacing.vGapMd,
+                              _Perk(perk),
+                            ],
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -295,20 +286,5 @@ class _Perk extends StatelessWidget {
       AppSpacing.hGapSm,
       Expanded(child: Text(label, style: context.text.bodyLarge)),
     ],
-  );
-}
-
-/// [value] when above 0, else null.
-num? _positive(num? value) => value != null && value > 0 ? value : null;
-
-/// `90` → "1 hour 30 minutes", `120` → "2 hours", `45` → "45 minutes".
-String _duration(AppLocalizations l10n, num totalMinutes) {
-  final total = totalMinutes.round();
-  final (hours, minutes) = (total ~/ 60, total % 60);
-  if (hours == 0) return l10n.kMinutesCount(minutes);
-  if (minutes == 0) return l10n.kHoursOption(hours);
-  return l10n.kHoursAndMinutes(
-    l10n.kHoursOption(hours),
-    l10n.kMinutesCount(minutes),
   );
 }

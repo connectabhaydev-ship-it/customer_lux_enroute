@@ -99,7 +99,8 @@ tool/build_flavor.sh <dev|staging|prod> <apk|appbundle|ipa> [extra flutter build
 
 tool/build_flavor.sh staging apk
 tool/build_flavor.sh prod appbundle --build-number 42 --obfuscate --split-debug-info=build/symbols/production
-tool/build_flavor.sh staging ipa --export-method ad-hoc
+tool/build_flavor.sh staging ipa                          # staging IPA (App Store / TestFlight)
+tool/build_flavor.sh staging ipa --export-method ad-hoc   # staging IPA for ad-hoc install
 ```
 
 The script:
@@ -138,7 +139,15 @@ The shared Xcode schemes are named after the flavors (`development`, `staging`, 
 | IPA for ad-hoc install | `flutter build ipa --release --export-method ad-hoc "${ARGS[@]}"` | `build/ios/ipa/*.ipa` |
 | App without signing (CI check) | `flutter build ios --release --no-codesign "${ARGS[@]}"` | `build/ios/iphoneos/Runner.app` |
 
-Before the first signed build, open `ios/Runner.xcworkspace` in Xcode, go to **Runner → Signing & Capabilities**, and set the **Team** for every configuration (`Debug|Release|Profile-<flavor>`). Each flavor has its own bundle ID, so each needs its own App ID / provisioning profile.
+Staging IPA as one command, without the script (skips the env check and env-class regeneration):
+
+```bash
+flutter build ipa --release --flavor staging -t lib/main_staging.dart --dart-define-from-file=env/.env.staging
+```
+
+The IPA is written to `build/ios/ipa/`. Staging and production both use the bundle ID `com.cluxapp.ios` (the live App Store app).
+
+Before the first signed build, open `ios/Runner.xcworkspace` in Xcode, go to **Runner → Signing & Capabilities**, and set the **Team** for every configuration (`Debug|Release|Profile-<flavor>`). Development has its own bundle ID; staging and production share `com.cluxapp.ios`, so they share an App ID / provisioning profile.
 
 Upload: drag the `.ipa` into **Transporter**, or open the `.xcarchive` in Xcode → Organizer → Distribute App.
 

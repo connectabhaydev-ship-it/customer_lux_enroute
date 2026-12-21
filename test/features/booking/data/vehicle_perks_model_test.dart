@@ -19,6 +19,7 @@ void main() {
       'allInclusiveRates': true,
       'professionalChauffeur': true,
     },
+    'perkTexts': ['15 minutes of free wait time', 'Free Internet'],
   };
 
   test('parses subtitle and every perk', () {
@@ -45,12 +46,24 @@ void main() {
     final back = VehicleOptionModel.fromJson(v.toJson());
     expect(back.subtitle, v.subtitle);
     expect(back.perks, v.perks);
+    expect(back.perkTexts, v.perkTexts);
   });
 
   test('no perks sent → null', () {
     expect(
       VehicleOptionModel.fromJson(const {'vehicleId': 'v2'}).perks,
       isNull,
+    );
+  });
+
+  test('perkTexts parsed in order; empty when not sent', () {
+    expect(VehicleOptionModel.fromJson(json).perkTexts, [
+      '15 minutes of free wait time',
+      'Free Internet',
+    ]);
+    expect(
+      VehicleOptionModel.fromJson(const {'vehicleId': 'v2'}).perkTexts,
+      isEmpty,
     );
   });
 }

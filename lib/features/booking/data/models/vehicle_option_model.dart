@@ -37,6 +37,7 @@ class VehicleOptionModel extends VehicleOption {
     super.freeWaitingMins,
     super.waitingChargesPerMin,
     super.perks,
+    super.perkTexts,
     super.sortOrder,
     super.status,
     super.createdAt,
@@ -76,10 +77,8 @@ class VehicleOptionModel extends VehicleOption {
       pickDropMinCharge: JsonUtils.toNum(json['pickDropMinCharge']),
       freeWaitingMins: JsonUtils.toNum(json['freeWaitingMins']),
       waitingChargesPerMin: JsonUtils.toNum(json['waitingChargesPerMin']),
-      perks: switch (JsonUtils.toMap(json['perks'])) {
-        final perks? => VehiclePerksModel.fromJson(perks),
-        null => null,
-      },
+      perks: _perks(json),
+      perkTexts: JsonUtils.toStringList(json['perkTexts']),
       sortOrder: JsonUtils.toInt(json['sortOrder']),
       status: JsonUtils.toText(json['status']),
       createdAt: JsonUtils.toDate(json['creationDate']),
@@ -112,6 +111,7 @@ class VehicleOptionModel extends VehicleOption {
     freeWaitingMins: v.freeWaitingMins,
     waitingChargesPerMin: v.waitingChargesPerMin,
     perks: v.perks,
+    perkTexts: v.perkTexts,
     sortOrder: v.sortOrder,
     status: v.status,
     createdAt: v.createdAt,
@@ -146,11 +146,31 @@ class VehicleOptionModel extends VehicleOption {
       final p? => VehiclePerksModel.fromEntity(p).toJson(),
       null => null,
     },
+    'perkTexts': perkTexts,
     'sortOrder': ?sortOrder,
     'status': ?status,
     'creationDate': ?createdAt?.toUtc().toIso8601String(),
     'insertDate': ?_epoch(insertedAt),
   };
+
+  /// `perks`, falling back to the same flags the API also sends at the
+  /// vehicle's top level (`hasWifi`, `allInclusiveRates`,
+  /// `professionalChauffeur`) when `perks` omits them or is missing.
+  static VehiclePerksModel? _perks(Map<String, dynamic> json) {
+    final perks = JsonUtils.toMap(json['perks']);
+    final flags = {
+      for (final key in _topLevelPerkFlags)
+        if (json[key] != null) key: json[key],
+    };
+    if (perks == null && flags.isEmpty) return null;
+    return VehiclePerksModel.fromJson({...flags, ...?perks});
+  }
+
+  static const _topLevelPerkFlags = [
+    'hasWifi',
+    'allInclusiveRates',
+    'professionalChauffeur',
+  ];
 
   static int? _epoch(DateTime? at) =>
       at == null ? null : JsonUtils.toEpochSeconds(at);

@@ -40,6 +40,7 @@ extension LocalizationContextX on BuildContext {
 
 extension MediaQueryContextX on BuildContext {
   double get screenWidth => MediaQuery.sizeOf(this).width;
+  double get screenHeight => MediaQuery.sizeOf(this).height;
 
   /// Bottom inset a scroll view pads by so its end clears whatever covers
   /// it (home indicator, or the bottom nav when the shell extends its body).

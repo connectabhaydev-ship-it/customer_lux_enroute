@@ -9,4 +9,12 @@ extension StringX on String {
         ? digits
         : '${AppStrings.phonePlus}$digits';
   }
+
+  /// API free text as a sentence: the first letter upper-case, the rest
+  /// as sent (`bookings available` → `Bookings available`).
+  String get sentenceCase {
+    final text = trimLeft();
+    if (text.isEmpty) return text;
+    return '${text[0].toUpperCase()}${text.substring(1)}';
+  }
 }

@@ -260,7 +260,7 @@ class _VehicleCard extends StatelessWidget {
                       ],
                     ),
                     Text(
-                      option.tagline,
+                      option.tagline.sentenceCase,
                       style: text.bodySmall?.copyWith(color: colors.tertiary),
                     ),
                     AppSpacing.vGapSm,

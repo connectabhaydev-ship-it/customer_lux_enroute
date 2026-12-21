@@ -32,6 +32,7 @@ abstract final class FakeVehicleOptions {
         meetAndGreetCharge: 15,
         hasWifi: true,
       ),
+      perkTexts: ['15 minutes of free wait time', 'Free Internet'],
       estimate: FareEstimate(
         amount: 80,
         breakdown: [

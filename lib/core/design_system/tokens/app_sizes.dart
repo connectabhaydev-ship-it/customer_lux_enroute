@@ -134,6 +134,10 @@ abstract final class AppSizes {
   /// Chat empty-state icon inside [softCircle].
   static const double emptyChatIcon = 55;
 
+  /// A content dialog (Ride Information) is at most this share of the
+  /// screen height; its content scrolls past that.
+  static const double dialogMaxHeightFactor = 0.7;
+
   /// A chat bubble is at most this share of the screen width.
   static const double chatBubbleWidthFactor = 0.75;
 

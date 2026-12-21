@@ -34,6 +34,7 @@ class VehicleOption extends Equatable {
     this.freeWaitingMins,
     this.waitingChargesPerMin,
     this.perks,
+    this.perkTexts = const [],
     this.sortOrder,
     this.status,
     this.createdAt,
@@ -88,6 +89,10 @@ class VehicleOption extends Equatable {
   /// `perks`; null when not sent.
   final VehiclePerks? perks;
 
+  /// `perkTexts`: the perk lines, ready to show in order; empty when not
+  /// sent.
+  final List<String> perkTexts;
+
   /// Admin's display order (not sent for every vehicle).
   final int? sortOrder;
 
@@ -140,6 +145,7 @@ class VehicleOption extends Equatable {
     freeWaitingMins: freeWaitingMins,
     waitingChargesPerMin: waitingChargesPerMin,
     perks: perks,
+    perkTexts: perkTexts,
     sortOrder: sortOrder,
     status: status,
     createdAt: createdAt,
@@ -173,6 +179,7 @@ class VehicleOption extends Equatable {
     freeWaitingMins,
     waitingChargesPerMin,
     perks,
+    perkTexts,
     sortOrder,
     status,
     createdAt,
