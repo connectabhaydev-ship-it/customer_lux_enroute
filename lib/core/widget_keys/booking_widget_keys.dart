@@ -350,6 +350,16 @@ abstract final class BookingWidgetKeys {
   static ValueKey<String> rideSummaryCardTile(String cardId) =>
       ValueKey<String>('booking_rideSummary_cardTile_$cardId');
 
+  /// No Saved Cards empty state (payment slot) | AppEmptyState | read | added 2026-12-21
+  static const rideSummaryNoCardsState = ValueKey<String>(
+    'booking_rideSummary_noCardsState',
+  );
+
+  /// "Add your card" (opens Add Card) / "Retry" (failed load) | AppButton | tap | added 2026-12-21
+  static const rideSummaryNoCardsButton = ValueKey<String>(
+    'booking_rideSummary_noCardsButton',
+  );
+
   /// Continue (creates the booking) | AppButton | tap | added 2026-12-03
   static const rideSummaryContinueButton = ValueKey<String>(
     'booking_rideSummary_continueButton',

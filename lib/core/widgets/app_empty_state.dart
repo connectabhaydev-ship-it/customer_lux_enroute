@@ -25,6 +25,8 @@ class AppEmptyState extends StatelessWidget {
     this.physics,
     this.imageSize = AppSizes.emptyStateImage,
     this.imageGap = AppSpacing.xs,
+    this.padding = AppSpacing.screen,
+    this.actionGap = AppSpacing.xxxl,
     super.key,
   });
 
@@ -39,6 +41,13 @@ class AppEmptyState extends StatelessWidget {
   final String title;
   final String? message;
 
+  /// Space around the content; a screen's padding by default. Inline in an
+  /// already padded screen, pass a vertical-only padding.
+  final EdgeInsetsGeometry padding;
+
+  /// Gap between the message and the [action].
+  final double actionGap;
+
   /// Optional button under the text, e.g. an [AppButton].
   final Widget? action;
 
@@ -52,11 +61,11 @@ class AppEmptyState extends StatelessWidget {
     // dragged; falls back to the content's own height when unbounded.
     builder: (context, constraints) => SingleChildScrollView(
       physics: physics,
-      padding: AppSpacing.screen,
+      padding: padding,
       child: ConstrainedBox(
         constraints: BoxConstraints(
           minHeight: constraints.hasBoundedHeight
-              ? (constraints.maxHeight - AppSpacing.screen.vertical).clamp(
+              ? (constraints.maxHeight - padding.vertical).clamp(
                   0,
                   double.infinity,
                 )
@@ -90,7 +99,7 @@ class AppEmptyState extends StatelessWidget {
             ),
           ),
         ],
-        if (action != null) ...[AppSpacing.vGapXxxl, action!],
+        if (action != null) ...[SizedBox(height: actionGap), action!],
       ],
     ),
   );

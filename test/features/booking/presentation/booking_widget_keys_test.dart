@@ -6,6 +6,7 @@ import 'package:customer_lux_enroute/core/localization/l10n/app_localizations.da
 import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
+import 'package:customer_lux_enroute/features/auth/domain/use_cases/auth_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/booking_draft.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/fare_estimate.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
@@ -27,6 +28,7 @@ import 'package:customer_lux_enroute/features/booking/presentation/screens/choos
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_vehicle_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/pickup_date_time_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/ride_summary_screen.dart';
+import 'package:customer_lux_enroute/features/profile/domain/use_cases/card_use_case.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,6 +37,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../support/auth_test_harness.dart';
 import '../../../support/fake_booking_repository.dart';
+import '../../../support/fake_booking_updates_repository.dart';
 import '../../../support/fake_map_services.dart';
 import '../../../support/fake_vehicle_options.dart';
 
@@ -430,6 +433,47 @@ void main() {
     await tester.pumpAndSettle();
     expect(field(BookingWidgetKeys.rideSummaryNameField).readOnly, isFalse);
     expect(find.byKey(BookingWidgetKeys.rideSummaryNameEditLink), findsNothing);
+  });
+
+  testWidgets('Ride Summary without a card: empty state, Continue disabled', (
+    tester,
+  ) async {
+    await setUpAuthScreens();
+    await getIt.unregister<RideSummaryCubit>();
+    getIt.registerFactory(
+      () => RideSummaryCubit(
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+        bookingUpdates: fakeBookingUpdates(),
+        cardUseCase: CardUseCase(FakeCardRepository()),
+        authUseCase: getIt<AuthUseCase>(),
+      ),
+    );
+    await tester.pumpWidget(
+      authApp(
+        RideSummaryScreen(
+          args: RideSummaryArgs(
+            draft: _airportDraft,
+            vehicle: FakeVehicleOptions.options.last,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(BookingWidgetKeys.rideSummaryNoCardsState),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(BookingWidgetKeys.rideSummaryNoCardsButton),
+      findsOneWidget,
+    );
+    expect(find.text('No Saved Cards'), findsOneWidget);
+    expect(find.byKey(BookingWidgetKeys.rideSummaryAddCardLink), findsNothing);
+    final button = tester.widget<AppButton>(
+      find.byKey(BookingWidgetKeys.rideSummaryContinueButton),
+    );
+    expect(button.onPressed, isNull);
   });
 
   testWidgets('Ride Summary shows the booked hours (hourly)', (tester) async {

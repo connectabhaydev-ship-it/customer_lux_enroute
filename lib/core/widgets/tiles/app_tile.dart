@@ -48,8 +48,8 @@ class AppTile extends StatelessWidget {
   final Widget? titleBadge;
   final String? subtitle;
 
-  /// Lines the subtitle may take before it ellipsizes.
-  final int subtitleMaxLines;
+  /// Lines the subtitle may take before it ellipsizes; null shows it whole.
+  final int? subtitleMaxLines;
 
   /// Extra line under the subtitle (e.g. card holder · expiry).
   final Widget? footer;
@@ -145,7 +145,9 @@ class AppTile extends StatelessWidget {
                   Text(
                     subtitle!,
                     maxLines: subtitleMaxLines,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: subtitleMaxLines == null
+                        ? null
+                        : TextOverflow.ellipsis,
                     style: context.text.bodyMedium?.copyWith(
                       color: colors.onSurfaceVariant,
                     ),

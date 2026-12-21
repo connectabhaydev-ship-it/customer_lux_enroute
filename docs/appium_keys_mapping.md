@@ -2,7 +2,7 @@
 
 Generated 2026-12-21 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**379 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**381 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -18,6 +18,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-21 | added | `booking_vehicleInfo_subtitleText` | Booking | Vehicle info dialog | Subtitle ("(Mercedes S class or similar)") | `Text` | read | `BookingWidgetKeys.vehicleInfoSubtitleText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-21 | added | `booking_rideSummary_noCardsState` | Booking | Ride Summary | No Saved Cards empty state (payment slot) | `AppEmptyState` | read | `BookingWidgetKeys.rideSummaryNoCardsState` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-21 | added | `booking_rideSummary_noCardsButton` | Booking | Ride Summary | "Add your card" (opens Add Card) / "Retry" (failed load) | `AppButton` | tap | `BookingWidgetKeys.rideSummaryNoCardsButton` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-18 | added | `tripHistory_tripDetails_includedMilesRow` | Trip History | Trip Details | Miles included on an hourly ride | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsIncludedMilesRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-16 | removed (no longer on the screen) | `booking_rideSummary_notesEditLink` | Booking | Ride Summary |  |  |  |  | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-16 | removed (bell is hidden) | `home_home_notificationsButton` | Home | Home |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
@@ -791,6 +793,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Fare total | `AppDetailRow` | read | `booking_rideSummary_fareTotalRow` | `BookingWidgetKeys.rideSummaryFareTotalRow` |
 | "Add card" (opens Add Card) | `AppTextLink` | tap | `booking_rideSummary_addCardLink` | `BookingWidgetKeys.rideSummaryAddCardLink` |
 | Saved card row (tap selects it; radio on the end) | `AppTile` | tap | `booking_rideSummary_cardTile_<cardId>` | `BookingWidgetKeys.rideSummaryCardTile(String cardId)` |
+| No Saved Cards empty state (payment slot) | `AppEmptyState` | read | `booking_rideSummary_noCardsState` | `BookingWidgetKeys.rideSummaryNoCardsState` |
+| "Add your card" (opens Add Card) / "Retry" (failed load) | `AppButton` | tap | `booking_rideSummary_noCardsButton` | `BookingWidgetKeys.rideSummaryNoCardsButton` |
 | Continue (creates the booking) | `AppButton` | tap | `booking_rideSummary_continueButton` | `BookingWidgetKeys.rideSummaryContinueButton` |
 
 ### Booking confirmation

@@ -36,6 +36,15 @@ class RideSummaryState extends Equatable {
   bool get loadingCards =>
       cards.isEmpty && (cardsStatus.isLoading || cardsStatus.isInitial);
 
+  /// Loaded (or failed) with no card: the payment slot asks for one.
+  bool get noCards => cards.isEmpty && !loadingCards;
+
+  /// The card list failed and there is nothing to show: tap retries.
+  bool get cardsFailed => noCards && cardsStatus.isError;
+
+  /// Continue needs a selected card; without one it stays disabled.
+  bool get canBook => !loadingCards && selectedCardId != null;
+
   RideSummaryState copyWith({
     List<PaymentMethodEntity>? cards,
     ApiStatus? cardsStatus,

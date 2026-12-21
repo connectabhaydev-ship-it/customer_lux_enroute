@@ -15,6 +15,7 @@ import '../../../../injection_container.dart';
 import '../../domain/entities/add_card_result.dart';
 import '../../domain/entities/payment_method_entity.dart';
 import '../bloc/payment_methods/payment_methods_cubit.dart';
+import '../widgets/no_saved_cards.dart';
 import '../widgets/payment_card_text.dart';
 import '../widgets/payment_card_tile.dart';
 import 'card_details_screen.dart';
@@ -98,19 +99,11 @@ class _PaymentView extends StatelessWidget {
       body:
           AppAnimatedSwitcher(
             child: cards.isEmpty && !loading
-                ? AppEmptyState(
+                ? NoSavedCards(
                     key: ProfileWidgetKeys.paymentEmptyState,
+                    buttonKey: ProfileWidgetKeys.paymentEmptyAddButton,
                     physics: const AlwaysScrollableScrollPhysics(),
-                    image: UniversalImage(
-                      path: Assets.images.noSavedCards.path,
-                    ),
-                    title: l10n.kNoSavedCards,
-                    message: l10n.kNoSavedCardsMessage,
-                    action: AppButton.primary(
-                      key: ProfileWidgetKeys.paymentEmptyAddButton,
-                      label: l10n.kAddYourCard,
-                      onPressed: () => _addCard(context),
-                    ),
+                    onAdd: () => _addCard(context),
                   )
                 : _CardList(cards: loading ? _placeholders : cards)
                       .skeletonize(loading: loading),

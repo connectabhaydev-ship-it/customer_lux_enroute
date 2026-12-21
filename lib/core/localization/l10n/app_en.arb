@@ -518,7 +518,11 @@
   },
   "kAddCardToBook": "Add a payment card to book your trip.",
   "@kAddCardToBook": {
-    "description": "Book Now without a default card."
+    "description": "Ride Summary: toast if Continue runs without a card."
+  },
+  "kCardsLoadFailed": "Couldn't load your cards",
+  "@kCardsLoadFailed": {
+    "description": "Ride Summary: payment slot when the card list failed to load."
   },
   "kCardHoldFailed": "We couldn't hold the fare on your card. Please choose another card and try again.",
   "@kCardHoldFailed": {

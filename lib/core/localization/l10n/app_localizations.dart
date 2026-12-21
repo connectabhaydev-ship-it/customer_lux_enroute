@@ -2071,11 +2071,17 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get kRetry;
 
-  /// Book Now without a default card.
+  /// Ride Summary: toast if Continue runs without a card.
   ///
   /// In en, this message translates to:
   /// **'Add a payment card to book your trip.'**
   String get kAddCardToBook;
+
+  /// Ride Summary: payment slot when the card list failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your cards'**
+  String get kCardsLoadFailed;
 
   /// Book Now: the card hold failed.
   ///

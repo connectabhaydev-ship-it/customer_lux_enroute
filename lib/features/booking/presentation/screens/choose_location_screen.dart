@@ -303,9 +303,8 @@ class _Suggestions extends StatelessWidget {
     if (state.searchStatus.isLoading && state.suggestions.isEmpty) {
       return const AppLoadingIndicator();
     }
-    // Narrow screens: compact rows (one-line address, tighter padding), so
-    // several suggestions fit above the keyboard.
-    final compact = MediaQuery.sizeOf(context).width < AppBreakpoints.narrow;
+    // Compact rows like recent destinations, but the full address shows so
+    // similar places can be told apart.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -316,14 +315,12 @@ class _Suggestions extends StatelessWidget {
             leadingSize: AppSizes.iconSm,
             title: suggestion.title,
             subtitle: suggestion.subtitle,
-            subtitleMaxLines: compact ? 1 : 2,
-            minHeight: compact
-                ? AppSizes.minTouchTarget
-                : AppSizes.listTileHeight,
-            padding: compact ? AppSpacing.allSm : AppTile.defaultPadding,
+            subtitleMaxLines: null,
+            padding: AppTile.compactPadding,
+            minHeight: AppSizes.buttonHeight,
             onTap: () => onTap(suggestion),
           ),
-          if (compact) AppSpacing.vGapXs else AppSpacing.vGapSmd,
+          AppSpacing.vGapSm,
         ],
       ],
     );

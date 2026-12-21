@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/extensions.dart';
+import '../../../../core/motion/motion.dart';
 import '../../../../core/network/network.dart';
 import '../../../../core/services/maps_service/driving_route.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
@@ -14,6 +15,7 @@ import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
 import '../../../profile/domain/entities/add_card_result.dart';
 import '../../../profile/presentation/screens/card_details_screen.dart';
+import '../../../profile/presentation/widgets/no_saved_cards.dart';
 import '../../../profile/presentation/widgets/payment_card_picker.dart';
 import '../../../trip_history/presentation/widgets/trip_airport_card.dart';
 import '../../../trip_history/presentation/widgets/trip_date_time.dart';
@@ -33,7 +35,8 @@ import 'choose_vehicle_screen.dart';
 /// card (time with booked hours, the stops, booster seat / meet & greet
 /// ticks); airport details (terminal, flight); the fare breakdown;
 /// customer name and
-/// notes, locked until "Edit"; the payment card (radio) with Add card; Continue books.
+/// notes, locked until "Edit"; the payment card (radio) with Add card, or
+/// the "No Saved Cards" empty state; Continue books and is disabled without a card.
 class RideSummaryScreen extends StatelessWidget {
   const RideSummaryScreen({required this.args, super.key});
 
@@ -271,22 +274,39 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
                     Expanded(
                       child: Text(l10n.kPayment, style: text.titleMedium),
                     ),
-                    AppTextLink(
-                      key: BookingWidgetKeys.rideSummaryAddCardLink,
-                      text: l10n.kAddCard,
-                      underline: true,
-                      color: context.colors.tertiary,
-                      onTap: _addCard,
-                    ),
+                    // The empty state has its own add button.
+                    if (!state.noCards)
+                      AppTextLink(
+                        key: BookingWidgetKeys.rideSummaryAddCardLink,
+                        text: l10n.kAddCard,
+                        underline: true,
+                        color: context.colors.tertiary,
+                        onTap: _addCard,
+                      ),
                   ],
                 ),
                 AppSpacing.vGapMd,
-                PaymentCardPicker(
-                  cards: state.cards,
-                  selectedId: state.selectedCardId,
-                  onSelect: cubit.selectCard,
-                  tileKey: BookingWidgetKeys.rideSummaryCardTile,
-                  loading: state.loadingCards,
+                // No card: the Payment page's empty state (Add your card, or
+                // Retry a failed load); Continue stays disabled until a card
+                // is selected.
+                AppAnimatedSwitcher(
+                  child: state.noCards
+                      ? NoSavedCards(
+                          key: BookingWidgetKeys.rideSummaryNoCardsState,
+                          buttonKey: BookingWidgetKeys.rideSummaryNoCardsButton,
+                          inline: true,
+                          onAdd: _addCard,
+                          onRetry: state.cardsFailed
+                              ? () => unawaited(cubit.loadCards())
+                              : null,
+                        )
+                      : PaymentCardPicker(
+                          cards: state.cards,
+                          selectedId: state.selectedCardId,
+                          onSelect: cubit.selectCard,
+                          tileKey: BookingWidgetKeys.rideSummaryCardTile,
+                          loading: state.loadingCards,
+                        ),
                 ),
                 AppSpacing.vGapLg,
               ],
@@ -294,13 +314,12 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
           ),
           bottomAction: BlocBuilder<RideSummaryCubit, RideSummaryState>(
             buildWhen: (a, b) =>
-                a.bookingStatus != b.bookingStatus ||
-                a.loadingCards != b.loadingCards,
+                a.bookingStatus != b.bookingStatus || a.canBook != b.canBook,
             builder: (context, state) => AppButton.primary(
               key: BookingWidgetKeys.rideSummaryContinueButton,
               label: l10n.kContinue,
               isLoading: state.bookingStatus.isLoading,
-              onPressed: state.loadingCards ? null : _continue,
+              onPressed: state.canBook ? _continue : null,
             ),
           ),
         ),

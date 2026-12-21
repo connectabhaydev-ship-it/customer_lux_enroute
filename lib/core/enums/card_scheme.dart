@@ -53,7 +53,6 @@ enum CardScheme {
 
 /// UI text and logo for [CardScheme].
 extension CardSchemeX on CardScheme {
-
   /// "Visa", "Mastercard", "American Express" … "Card" for [CardScheme.other].
   String label(AppLocalizations l10n) => switch (this) {
     CardScheme.visa => l10n.kCardSchemeVisa,

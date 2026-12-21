@@ -1088,6 +1088,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kAddCardToBook => 'Add a payment card to book your trip.';
 
   @override
+  String get kCardsLoadFailed => 'Couldn\'t load your cards';
+
+  @override
   String get kCardHoldFailed =>
       'We couldn\'t hold the fare on your card. Please choose another card and try again.';
 
