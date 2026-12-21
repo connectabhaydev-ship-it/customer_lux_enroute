@@ -18,6 +18,8 @@ class RouteCard extends StatelessWidget {
     this.addressMaxLines,
     this.header,
     this.footer,
+    this.pickupTrailing,
+    this.dropOffTrailing,
     super.key,
   });
 
@@ -34,6 +36,10 @@ class RouteCard extends StatelessWidget {
   /// Extra content below the stops, after a divider.
   final Widget? footer;
 
+  /// Optional widgets at the centre end of each stop (Ride Summary: edit).
+  final Widget? pickupTrailing;
+  final Widget? dropOffTrailing;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -46,9 +52,17 @@ class RouteCard extends StatelessWidget {
       divided: true,
       addressMaxLines: addressMaxLines,
       stops: [
-        RouteStop(caption: l10n.kPickupCaption, address: pickup),
+        RouteStop(
+          caption: l10n.kPickupCaption,
+          address: pickup,
+          trailing: pickupTrailing,
+        ),
         if (dropOff != null && dropOff.isNotEmpty)
-          RouteStop(caption: l10n.kDropOffCaption, address: dropOff),
+          RouteStop(
+            caption: l10n.kDropOffCaption,
+            address: dropOff,
+            trailing: dropOffTrailing,
+          ),
       ],
     );
     return Container(

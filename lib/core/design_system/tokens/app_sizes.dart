@@ -65,8 +65,8 @@ abstract final class AppSizes {
   static const double fieldIcon = iconSm;
 
   /// Round "clear text" badge inside a text field, and the cross on it.
-  static const double fieldClearBadge = fieldIcon;
-  static const double fieldClearGlyph = chevronGlyph;
+  static const double fieldClearBadge = iconXs;
+  static const double fieldClearGlyph = 8;
   static const double otpBoxHeight = 56;
 
   /// Height of the typing cursor drawn in the active OTP box.

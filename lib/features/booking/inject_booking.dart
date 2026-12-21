@@ -11,6 +11,7 @@ import 'domain/repositories/ride_tracking_repository.dart';
 import 'domain/use_cases/booking_updates_use_case.dart';
 import 'domain/use_cases/booking_use_case.dart';
 import 'domain/use_cases/ride_tracking_use_case.dart';
+import 'presentation/args/ride_summary_args.dart';
 import 'presentation/bloc/booking_request_cubit.dart';
 import 'presentation/bloc/choose_location_cubit.dart';
 import 'presentation/bloc/choose_on_map_cubit.dart';
@@ -19,6 +20,7 @@ import 'presentation/bloc/hourly_settings_cubit.dart';
 import 'presentation/bloc/pickup_date_time_cubit.dart';
 import 'presentation/bloc/ride_estimate_cubit.dart';
 import 'presentation/bloc/ride_summary_cubit.dart';
+import 'presentation/bloc/ride_trip_cubit.dart';
 
 /// Registers the booking feature.
 void injectBooking() {
@@ -64,6 +66,13 @@ void injectBooking() {
         bookingUpdates: getIt(),
         cardUseCase: getIt(),
         authUseCase: getIt(),
+      ),
+    )
+    ..registerFactoryParam<RideTripCubit, RideSummaryArgs, void>(
+      (args, _) => RideTripCubit(
+        draft: args.draft,
+        vehicle: args.vehicle,
+        bookingUseCase: getIt(),
       ),
     )
     ..registerFactory(() => RideEstimateCubit(mapsService: getIt()))

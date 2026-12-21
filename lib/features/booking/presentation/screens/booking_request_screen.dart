@@ -14,7 +14,6 @@ import '../../../../core/validators/app_validators.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
-import '../../domain/entities/hourly_settings.dart';
 import '../args/booking_request_args.dart';
 import '../args/choose_location_args.dart';
 import '../args/choose_vehicle_args.dart';
@@ -23,6 +22,7 @@ import '../bloc/booking_request_cubit.dart';
 import '../bloc/booking_request_state.dart';
 import '../bloc/hourly_settings_cubit.dart';
 import '../bloc/hourly_settings_state.dart';
+import '../widgets/booked_hours_sheet.dart';
 import 'choose_location_screen.dart';
 import 'choose_vehicle_screen.dart';
 import 'pickup_date_time_screen.dart';
@@ -523,41 +523,15 @@ class _FormSheet extends StatelessWidget {
   static String? _hoursLabel(BuildContext context, num? hours) {
     if (hours == null) return null;
     final settings = context.read<HourlySettingsCubit>().state.settings;
-    return _hoursWithMiles(context, hours, settings);
+    return hoursWithMiles(context, hours, settings);
   }
 
-  /// "3 hours include 60 miles"; just "3 hours" when no miles are included.
-  static String _hoursWithMiles(
-    BuildContext context,
-    num hours,
-    HourlySettings? settings,
-  ) {
-    final l10n = context.l10n;
-    final miles = settings?.includedMilesFor(hours) ?? 0;
-    return miles > 0
-        ? l10n.kHoursIncludeMiles(hours, miles)
-        : l10n.kHoursOption(hours);
-  }
-
-  /// "Select Hours" sheet: the admin's hours (min → max by gap); keeps
-  /// the choice. Without settings yet, fetches them again (a failure toasts).
+  /// "Select Hours" sheet; keeps the choice.
   Future<void> _pickHours(BuildContext context) async {
     final cubit = context.read<BookingRequestCubit>();
-    final settings = context.read<HourlySettingsCubit>();
-    final hourly = settings.state.settings;
-    if (hourly == null) return settings.fetch();
-    final hours = await AppOptionSheet.show<num>(
+    final hours = await pickBookedHours(
       context,
-      title: context.l10n.kSelectHours,
       selected: cubit.state.bookedHours,
-      options: [
-        for (final h in hourly.hourOptions)
-          AppOption(
-            value: h,
-            label: _hoursWithMiles(context, h, hourly),
-            key: BookingWidgetKeys.hoursOption(h),
-          ),
-      ],
     );
     if (hours != null && !cubit.isClosed) cubit.setBookedHours(hours);
   }

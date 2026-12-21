@@ -137,12 +137,11 @@ class _ChooseLocationViewState extends State<_ChooseLocationView> {
   }
 
   FieldIcon _mapIcon(LocationField field) => FieldIcon.trailing(
-    Assets.images.selectLocation.path,
+    Assets.svgs.selectLocation.path,
     key: field.isPickup
         ? BookingWidgetKeys.chooseLocationPickupMapIcon
         : BookingWidgetKeys.chooseLocationDropOffMapIcon,
     semanticLabel: context.l10n.kSelectOnMap,
-    tint: false,
     onTap: () => _chooseOnMap(field),
   );
 
@@ -310,7 +309,6 @@ class _StopRow extends StatelessWidget {
   }
 }
 
-/// Gap between two stop rows, with the dashed line carried through it.
 /// Filled round badge with a cross that empties a field.
 class _ClearBadge extends StatelessWidget {
   const _ClearBadge({required this.onTap, super.key});
@@ -334,9 +332,8 @@ class _ClearBadge extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: colors.onSurfaceVariant.withValues(
-                alpha: AppOpacity.halfEmphasis,
-              ),
+              // Same field-icon grey as the map icon beside it.
+              color: colors.onSurfaceVariant,
             ),
             child: UniversalImage(
               path: Assets.svgs.cross.path,
@@ -351,6 +348,7 @@ class _ClearBadge extends StatelessWidget {
   }
 }
 
+/// Gap between two stop rows, with the dashed line carried through it.
 class _StopGap extends StatelessWidget {
   const _StopGap();
 

@@ -257,6 +257,11 @@
   "kLogout": "Logout",
   "kPersonalDetails": "Personal Details",
   "kEdit": "Edit",
+  "kEditPickup": "Edit pickup",
+  "kEditDropOff": "Edit drop-off",
+  "kEditPickupTime": "Edit pickup time",
+  "kEditHours": "Edit hours",
+  "kEditAirportDetails": "Edit airport details",
   "kEditProfile": "Edit Profile",
   "kSaveChanges": "Save Changes",
   "kProfileUpdated": "Your profile has been updated.",
@@ -856,6 +861,8 @@
   "@kHoursIncludeMiles": {"description": "Hourly ride: an hours option with the miles included, e.g. \"3 hours include 60 miles\".", "placeholders": {"count": {"type": "num", "format": "decimalPattern"}, "miles": {"type": "num", "format": "decimalPattern"}}},
   "kIncludedMiles": "Included miles",
   "@kIncludedMiles": {"description": "Trip details: label of the miles included on an hourly ride."},
+  "kMilesIncluded": "{miles} miles included",
+  "@kMilesIncluded": {"description": "Ride Summary: miles included with the booked hours, e.g. \"60 miles included\".", "placeholders": {"miles": {"type": "num", "format": "decimalPattern"}}},
   "kMilesCount": "{miles} miles",
   "@kMilesCount": {"description": "A distance in miles, e.g. \"60 miles\".", "placeholders": {"miles": {"type": "num", "format": "decimalPattern"}}}
 }

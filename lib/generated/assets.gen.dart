@@ -54,9 +54,6 @@ class $AssetsImagesGen {
   /// File path: assets/images/pickup_marker.png
   AssetGenImage get pickupMarker => const AssetGenImage('assets/images/pickup_marker.png');
 
-  /// File path: assets/images/select_location.png
-  AssetGenImage get selectLocation => const AssetGenImage('assets/images/select_location.png');
-
   /// List of all assets
   List<AssetGenImage> get values => [
     accountLoggedOut,
@@ -68,7 +65,6 @@ class $AssetsImagesGen {
     noHistory,
     noSavedCards,
     pickupMarker,
-    selectLocation,
   ];
 }
 
@@ -128,6 +124,9 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/directions.svg
   SvgGenImage get directions => const SvgGenImage('assets/svgs/directions.svg');
+
+  /// File path: assets/svgs/edit.svg
+  SvgGenImage get edit => const SvgGenImage('assets/svgs/edit.svg');
 
   /// File path: assets/svgs/email.svg
   SvgGenImage get email => const SvgGenImage('assets/svgs/email.svg');
@@ -219,6 +218,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/refund_policy.svg
   SvgGenImage get refundPolicy => const SvgGenImage('assets/svgs/refund_policy.svg');
 
+  /// File path: assets/svgs/select_location.svg
+  SvgGenImage get selectLocation => const SvgGenImage('assets/svgs/select_location.svg');
+
   /// File path: assets/svgs/send.svg
   SvgGenImage get send => const SvgGenImage('assets/svgs/send.svg');
 
@@ -256,6 +258,7 @@ class $AssetsSvgsGen {
     copyright,
     cross,
     directions,
+    edit,
     email,
     emailChange,
     emptyChat,
@@ -286,6 +289,7 @@ class $AssetsSvgsGen {
     profileImageEdit,
     ratingStar,
     refundPolicy,
+    selectLocation,
     send,
     star,
     termsAndConditions,

@@ -27,10 +27,9 @@ abstract final class PrecacheAssets {
     Assets.svgs.locationPin.path,
     // Blocking loading overlay
     Assets.images.appLogo.path,
-    // Empty states (trip history, payment) and the choose location artwork
+    // Empty states (trip history, payment)
     Assets.images.noHistory.path,
     Assets.images.noSavedCards.path,
-    Assets.images.selectLocation.path,
     // Signed-out-elsewhere dialog (shown without warning on a 401)
     Assets.images.accountLoggedOut.path,
   ];

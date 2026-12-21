@@ -16,6 +16,7 @@ class FieldIcon extends StatelessWidget {
     this.onTap,
     this.semanticLabel,
     this.tint = true,
+    this.color,
   }) : _leading = true;
 
   const FieldIcon.trailing(
@@ -24,6 +25,7 @@ class FieldIcon extends StatelessWidget {
     this.onTap,
     this.semanticLabel,
     this.tint = true,
+    this.color,
   }) : _leading = false;
 
   /// Asset path, e.g. `Assets.svgs.lock.path`.
@@ -35,6 +37,10 @@ class FieldIcon extends StatelessWidget {
 
   /// Draw the asset in the field-icon grey; false keeps its own colours.
   final bool tint;
+
+  /// Tint colour when [tint] is on; defaults to the field-icon grey (e.g.
+  /// `colors.tertiary` for an accent action icon).
+  final Color? color;
   final bool _leading;
 
   @override
@@ -71,7 +77,9 @@ class FieldIcon extends StatelessWidget {
         child: UniversalImage(
           path: path,
           fit: BoxFit.scaleDown,
-          color: tint ? Theme.of(context).colorScheme.onSurfaceVariant : null,
+          color: tint
+              ? color ?? Theme.of(context).colorScheme.onSurfaceVariant
+              : null,
         ),
       ),
     ),

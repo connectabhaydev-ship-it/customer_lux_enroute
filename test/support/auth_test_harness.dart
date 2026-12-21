@@ -16,6 +16,7 @@ import 'package:customer_lux_enroute/features/auth/presentation/bloc/social_phon
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/social_sign_in/social_sign_in_cubit.dart';
 import 'package:customer_lux_enroute/features/auth/presentation/bloc/verify_otp/verify_otp_bloc.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/args/ride_summary_args.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/booking_request_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_location_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_on_map_cubit.dart';
@@ -24,6 +25,7 @@ import 'package:customer_lux_enroute/features/booking/presentation/bloc/hourly_s
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/pickup_date_time_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_estimate_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_summary_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_trip_cubit.dart';
 import 'package:customer_lux_enroute/features/chat/domain/entities/peer_unread_count.dart';
 import 'package:customer_lux_enroute/features/chat/domain/use_cases/chat_use_case.dart';
 import 'package:customer_lux_enroute/features/chat/presentation/bloc/peer_unread/peer_unread_cubit.dart';
@@ -365,6 +367,13 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
           ]),
         ),
         authUseCase: useCase,
+      ),
+    )
+    ..registerFactoryParam<RideTripCubit, RideSummaryArgs, void>(
+      (args, _) => RideTripCubit(
+        draft: args.draft,
+        vehicle: args.vehicle,
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
       ),
     )
     ..registerFactory(() => RideEstimateCubit(mapsService: getIt()))

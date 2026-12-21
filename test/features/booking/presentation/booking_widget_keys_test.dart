@@ -373,13 +373,17 @@ void main() {
       BookingWidgetKeys.rideSummaryPage,
       BookingWidgetKeys.rideSummaryVehicleRow,
       BookingWidgetKeys.rideSummaryDateTimeText,
+      BookingWidgetKeys.rideSummaryDateTimeEditIcon,
       BookingWidgetKeys.rideSummaryRouteBox,
+      BookingWidgetKeys.rideSummaryPickupEditIcon,
+      BookingWidgetKeys.rideSummaryDropOffEditIcon,
       BookingWidgetKeys.rideSummaryNameField,
       BookingWidgetKeys.rideSummaryNameEditLink,
       BookingWidgetKeys.rideSummaryNotesField,
       BookingWidgetKeys.rideSummaryTerminalRow,
       BookingWidgetKeys.rideSummaryFlightNumberRow,
       BookingWidgetKeys.rideSummaryAirportCard,
+      BookingWidgetKeys.rideSummaryAirportEditIcon,
       BookingWidgetKeys.rideSummaryMeetAndGreetRow,
       BookingWidgetKeys.rideSummaryBoosterSeatRow,
       BookingWidgetKeys.rideSummaryFareRow('baseFare'),
@@ -450,6 +454,44 @@ void main() {
     expect(find.byKey(BookingWidgetKeys.rideSummaryNameEditLink), findsNothing);
   });
 
+  testWidgets('Airport details sheet keys are wired; Save updates the card', (
+    tester,
+  ) async {
+    await setUpAuthScreens();
+    await tester.pumpWidget(
+      authApp(
+        RideSummaryScreen(
+          args: RideSummaryArgs(
+            draft: _airportDraft,
+            vehicle: FakeVehicleOptions.options.last,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(BookingWidgetKeys.rideSummaryAirportEditIcon),
+    );
+    await tester.tap(find.byKey(BookingWidgetKeys.rideSummaryAirportEditIcon));
+    await tester.pumpAndSettle();
+    for (final key in [
+      BookingWidgetKeys.airportSheet,
+      BookingWidgetKeys.airportSheetTerminalField,
+      BookingWidgetKeys.airportSheetFlightNumberField,
+      BookingWidgetKeys.airportSheetSaveButton,
+    ]) {
+      expect(find.byKey(key), findsOneWidget, reason: key.value);
+    }
+    await tester.enterText(
+      find.byKey(BookingWidgetKeys.airportSheetFlightNumberField),
+      'LX99',
+    );
+    await tester.tap(find.byKey(BookingWidgetKeys.airportSheetSaveButton));
+    await tester.pumpAndSettle();
+    expect(find.byKey(BookingWidgetKeys.airportSheet), findsNothing);
+    expect(find.text('LX99'), findsOneWidget);
+  });
+
   testWidgets('Ride Summary without a card: empty state, Continue disabled', (
     tester,
   ) async {
@@ -510,16 +552,25 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // Booked hours join the date line, as on Trip Details.
+    // Booked hours on their own line, editable like the time.
+    String hoursText() => tester
+        .widget<Text>(find.byKey(BookingWidgetKeys.rideSummaryHoursText))
+        .textSpan!
+        .toPlainText();
+    expect(hoursText(), contains('3 hours'));
+    await tester.tap(find.byKey(BookingWidgetKeys.rideSummaryHoursEditIcon));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(BookingWidgetKeys.hoursOption(4)));
+    await tester.pumpAndSettle();
+    expect(hoursText(), contains('4 hours'));
+    // Editable here: shown unticked when not chosen.
     expect(
       tester
-          .widget<Text>(find.byKey(BookingWidgetKeys.rideSummaryDateTimeText))
-          .data,
-      contains('3 hours'),
-    );
-    expect(
-      find.byKey(BookingWidgetKeys.rideSummaryBoosterSeatRow),
-      findsNothing,
+          .widget<AppCheckbox>(
+            find.byKey(BookingWidgetKeys.rideSummaryBoosterSeatRow),
+          )
+          .value,
+      isFalse,
     );
     // Customer Details and Notes show even without meet & greet.
     expect(find.text('Customer Details'), findsOneWidget);

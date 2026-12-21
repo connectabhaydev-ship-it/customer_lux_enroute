@@ -19,7 +19,9 @@ class RideEstimateCubit extends Cubit<DrivingRoute> {
 
   /// Fetches the route for [trip] when its time or distance is missing;
   /// hourly rides (no drop-off) have none. A failure keeps it hidden.
+  /// Called again after the stops change: the old route is dropped first.
   Future<void> fillIn(TripEntity trip) async {
+    if (!state.isEmpty) emit(DrivingRoute.none);
     final (from, to) = (trip.pickupPoint, trip.dropOffPoint);
     final known = trip.durationMinutes > 0 && trip.distanceMiles > 0;
     if (known || trip.isHourly || from == null || to == null) return;

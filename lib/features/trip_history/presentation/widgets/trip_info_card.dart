@@ -18,6 +18,10 @@ class TripInfoCard extends StatelessWidget {
     this.boosterSeatKey,
     this.meetAndGreetKey,
     this.noteKey,
+    this.pickupTrailing,
+    this.dropOffTrailing,
+    this.onBoosterSeatChanged,
+    this.onMeetAndGreetChanged,
     super.key,
   });
 
@@ -31,25 +35,35 @@ class TripInfoCard extends StatelessWidget {
   final Key? meetAndGreetKey;
   final Key? noteKey;
 
+  /// See [RouteCard.pickupTrailing] (Ride Summary: edit icons).
+  final Widget? pickupTrailing;
+  final Widget? dropOffTrailing;
+
+  /// Given (Ride Summary): the tick is shown on or off and can be changed;
+  /// otherwise it shows only when chosen, read-only. Meet & greet needs an
+  /// airport pickup either way.
+  final ValueChanged<bool>? onBoosterSeatChanged;
+  final ValueChanged<bool>? onMeetAndGreetChanged;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final note = trip.note;
     final rest = [
-      if (trip.boosterSeat)
+      if (trip.boosterSeat || onBoosterSeatChanged != null)
         AppCheckbox(
           key: boosterSeatKey,
-          value: true,
-          // Read-only: the rider chose it.
-          onChanged: (_) {},
+          value: trip.boosterSeat,
+          // Read-only unless editable: the rider chose it.
+          onChanged: onBoosterSeatChanged ?? (_) {},
           label: l10n.kIncludingKidsBoosterSeat,
         ),
-      if (trip.airportPickup && trip.meetAndGreet)
+      if (trip.airportPickup &&
+          (trip.meetAndGreet || onMeetAndGreetChanged != null))
         AppCheckbox(
           key: meetAndGreetKey,
-          value: true,
-          // Read-only: the rider chose it.
-          onChanged: (_) {},
+          value: trip.meetAndGreet,
+          onChanged: onMeetAndGreetChanged ?? (_) {},
           label: l10n.kMeetAndGreetService,
         ),
       if (note != null && note.isNotEmpty)
@@ -60,6 +74,8 @@ class TripInfoCard extends StatelessWidget {
       pickup: trip.pickupAddress,
       dropOff: trip.dropOffAddress,
       header: header,
+      pickupTrailing: pickupTrailing,
+      dropOffTrailing: dropOffTrailing,
       footer: rest.isEmpty
           ? null
           : Column(

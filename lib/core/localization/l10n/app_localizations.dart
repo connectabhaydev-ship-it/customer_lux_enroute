@@ -1153,6 +1153,36 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get kEdit;
 
+  /// No description provided for @kEditPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit pickup'**
+  String get kEditPickup;
+
+  /// No description provided for @kEditDropOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit drop-off'**
+  String get kEditDropOff;
+
+  /// No description provided for @kEditPickupTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit pickup time'**
+  String get kEditPickupTime;
+
+  /// No description provided for @kEditHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit hours'**
+  String get kEditHours;
+
+  /// No description provided for @kEditAirportDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit airport details'**
+  String get kEditAirportDetails;
+
   /// No description provided for @kEditProfile.
   ///
   /// In en, this message translates to:
@@ -2694,6 +2724,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Included miles'**
   String get kIncludedMiles;
+
+  /// Ride Summary: miles included with the booked hours, e.g. "60 miles included".
+  ///
+  /// In en, this message translates to:
+  /// **'{miles} miles included'**
+  String kMilesIncluded(num miles);
 
   /// A distance in miles, e.g. "60 miles".
   ///

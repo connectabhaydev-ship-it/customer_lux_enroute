@@ -59,6 +59,12 @@ class BookingDraft extends Equatable {
   final double distanceMiles;
 
   BookingDraft copyWith({
+    num? bookedHours,
+    DateTime? scheduledAt,
+    bool? boosterSeat,
+    String? airportTerminal,
+    String? flightNumber,
+    bool? meetAndGreet,
     String? note,
     String? meetAndGreetName,
     int? durationMinutes,
@@ -67,18 +73,36 @@ class BookingDraft extends Equatable {
     type: type,
     pickup: pickup,
     dropOff: dropOff,
-    bookedHours: bookedHours,
-    scheduledAt: scheduledAt,
-    boosterSeat: boosterSeat,
+    bookedHours: bookedHours ?? this.bookedHours,
+    scheduledAt: scheduledAt ?? this.scheduledAt,
+    boosterSeat: boosterSeat ?? this.boosterSeat,
     airportPickup: airportPickup,
-    airportTerminal: airportTerminal,
-    flightNumber: flightNumber,
-    meetAndGreet: meetAndGreet,
+    airportTerminal: airportTerminal ?? this.airportTerminal,
+    flightNumber: flightNumber ?? this.flightNumber,
+    meetAndGreet: meetAndGreet ?? this.meetAndGreet,
     note: note ?? this.note,
     meetAndGreetName: meetAndGreetName ?? this.meetAndGreetName,
     durationMinutes: durationMinutes ?? this.durationMinutes,
     distanceMiles: distanceMiles ?? this.distanceMiles,
   );
+
+  /// The same trip between new stops; the old drive time and distance no
+  /// longer apply (0 until re-estimated).
+  BookingDraft withStops(PlaceAddress pickup, PlaceAddress? dropOff) =>
+      BookingDraft(
+        type: type,
+        pickup: pickup,
+        dropOff: dropOff,
+        bookedHours: bookedHours,
+        scheduledAt: scheduledAt,
+        boosterSeat: boosterSeat,
+        airportPickup: airportPickup,
+        airportTerminal: airportTerminal,
+        flightNumber: flightNumber,
+        meetAndGreet: meetAndGreet,
+        note: note,
+        meetAndGreetName: meetAndGreetName,
+      );
 
   /// Fills a missing (0) drive time or distance from [route].
   BookingDraft withRoute(DrivingRoute route) => route.isEmpty

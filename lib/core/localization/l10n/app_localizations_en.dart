@@ -580,6 +580,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kEdit => 'Edit';
 
   @override
+  String get kEditPickup => 'Edit pickup';
+
+  @override
+  String get kEditDropOff => 'Edit drop-off';
+
+  @override
+  String get kEditPickupTime => 'Edit pickup time';
+
+  @override
+  String get kEditHours => 'Edit hours';
+
+  @override
+  String get kEditAirportDetails => 'Edit airport details';
+
+  @override
   String get kEditProfile => 'Edit Profile';
 
   @override
@@ -1443,6 +1458,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kIncludedMiles => 'Included miles';
+
+  @override
+  String kMilesIncluded(num miles) {
+    final intl.NumberFormat milesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String milesString = milesNumberFormat.format(miles);
+
+    return '$milesString miles included';
+  }
 
   @override
   String kMilesCount(num miles) {

@@ -729,7 +729,7 @@ Chat ships in the next phase. `_showMessages = false` in `profile_screen.dart` h
 Every button is `AppSizes.buttonHeight` (52). `AppButton` lost its `height:` parameter, `buttonHeightLg`/`socialButtonHeight` were removed, the Material button themes use the same minimum height. The chat composer's 40 dp slots moved to `AppSizes.composerAction`. Driver app: `driver-fixes.md` #3.
 
 ## 2026-12-10 — Field map icon
-Choose Locations: the Map button is gone; each field has a full-colour map icon (`assets/images/select_location.png`) as a trailing `FieldIcon` (new `tint: false`) that opens the pin picker for that field. Key `booking_chooseLocation_mapButton` removed (on request), replaced by `…_pickupMapIcon` / `…_dropOffMapIcon`. Driver app: `driver-fixes.md` #6.
+Choose Locations: the Map button is gone; each field has a map icon (`assets/svgs/select_location.svg`, field-icon grey since 2026-12-21; was a full-colour PNG with `tint: false`) as a trailing `FieldIcon` that opens the pin picker for that field. Key `booking_chooseLocation_mapButton` removed (on request), replaced by `…_pickupMapIcon` / `…_dropOffMapIcon`. Driver app: `driver-fixes.md` #6.
 
 ## 2026-12-10 — Default field limit
 `CustomFormField` without a `maxLength` is capped at `AppConstants.fieldMaxLength` (200) with no counter. An explicit `maxLength` (booking note 500) keeps its counter. Phone, OTP and card fields keep their own formatter limits. Driver app: `driver-fixes.md` #7.
@@ -856,3 +856,12 @@ Location and notifications are asked as in the driver app: an explain dialog fir
 
 ## 2026-12-21 — Ride Summary customer details always shown
 Customer details (name) and notes now show on Ride Summary in every case, not only with Meet & Greet. The create API still has no passenger-name field, so the name is sent as `meetAndGreetUserName` only with Meet & Greet (see 2026-12-03).
+
+## 2026-12-21 — Ride Summary edit icon
+The customer name's "Edit" text link is now the `edit.svg` icon in the accent yellow (`FieldIcon` gained `color`); key value kept.
+
+## 2026-12-21 — Ride Summary stops editable
+Yellow edit icons at the end of pickup / drop-off open Choose Location; new stops re-estimate the chosen vehicle's fare on Ride Summary (`RideTripCubit`, skeleton while loading, Continue waits; no fare → Continue re-estimates). Choose your Ride and the booking form are not updated on back.
+
+## 2026-12-21 — Ride Summary trip fully editable
+Time (Pickup date screen), hours (shared `booked_hours_sheet.dart`, also used by Where to?), booster seat and meet & greet re-estimate the fare: all are in the estimate body (`scheduledEpoch`, `bookedHours`, `hasBoosterSeat`, `isMeetAndGreetService`). Terminal / flight number (`AirportDetailsSheet`) don't. Edit icons are grey (`onSurfaceVariant`), not yellow. Airport pickup itself is not toggled here.

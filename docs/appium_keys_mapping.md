@@ -2,7 +2,7 @@
 
 Generated 2026-12-21 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**387 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**397 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -22,8 +22,18 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-21 | added | `booking_chooseLocation_pickupClearIcon` | Booking | Choose Locations | Pickup field clear icon (empty the field) | `FieldIcon` | tap | `BookingWidgetKeys.chooseLocationPickupClearIcon` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-21 | added | `booking_chooseLocation_dropOffClearIcon` | Booking | Choose Locations | Drop-off field clear icon (empty the field) | `FieldIcon` | tap | `BookingWidgetKeys.chooseLocationDropOffClearIcon` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-21 | added | `booking_vehicleInfo_subtitleText` | Booking | Vehicle info dialog | Subtitle ("(Mercedes S class or similar)") | `Text` | read | `BookingWidgetKeys.vehicleInfoSubtitleText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
+| 2026-12-21 | added | `booking_rideSummary_dateTimeEditIcon` | Booking | Ride Summary | Edit icon on the pickup time (opens Pickup date) | `PressableContainer` | tap | `BookingWidgetKeys.rideSummaryDateTimeEditIcon` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-21 | added | `booking_rideSummary_hoursText` | Booking | Ride Summary | Booked hours, with included miles (Hourly) | `Text` | read | `BookingWidgetKeys.rideSummaryHoursText` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-21 | added | `booking_rideSummary_hoursEditIcon` | Booking | Ride Summary | Edit icon on the booked hours (opens Select Hours; Hourly) | `PressableContainer` | tap | `BookingWidgetKeys.rideSummaryHoursEditIcon` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-21 | added | `booking_rideSummary_airportEditIcon` | Booking | Ride Summary | Edit icon on Airport Details (opens the airport details sheet) | `PressableContainer` | tap | `BookingWidgetKeys.rideSummaryAirportEditIcon` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-21 | added | `booking_rideSummary_pickupEditIcon` | Booking | Ride Summary | Edit icon on the pickup stop (opens Choose Location) | `PressableContainer` | tap | `BookingWidgetKeys.rideSummaryPickupEditIcon` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-21 | added | `booking_rideSummary_dropOffEditIcon` | Booking | Ride Summary | Edit icon on the drop-off stop (opens Choose Location) | `PressableContainer` | tap | `BookingWidgetKeys.rideSummaryDropOffEditIcon` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-21 | added | `booking_rideSummary_noCardsState` | Booking | Ride Summary | No Saved Cards empty state (payment slot) | `AppEmptyState` | read | `BookingWidgetKeys.rideSummaryNoCardsState` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-21 | added | `booking_rideSummary_noCardsButton` | Booking | Ride Summary | "Add your card" (opens Add Card) / "Retry" (failed load) | `AppButton` | tap | `BookingWidgetKeys.rideSummaryNoCardsButton` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-21 | added | `booking_airportSheet_sheet` | Booking | Airport details sheet | Sheet root | `AirportDetailsSheet` | read | `BookingWidgetKeys.airportSheet` | `lib/features/booking/presentation/widgets/airport_details_sheet.dart` |
+| 2026-12-21 | added | `booking_airportSheet_terminalField` | Booking | Airport details sheet | Terminal number field | `CustomFormField` | type | `BookingWidgetKeys.airportSheetTerminalField` | `lib/features/booking/presentation/widgets/airport_details_sheet.dart` |
+| 2026-12-21 | added | `booking_airportSheet_flightNumberField` | Booking | Airport details sheet | Flight number field | `CustomFormField` | type | `BookingWidgetKeys.airportSheetFlightNumberField` | `lib/features/booking/presentation/widgets/airport_details_sheet.dart` |
+| 2026-12-21 | added | `booking_airportSheet_saveButton` | Booking | Airport details sheet | "Save Changes" | `AppButton` | tap | `BookingWidgetKeys.airportSheetSaveButton` | `lib/features/booking/presentation/widgets/airport_details_sheet.dart` |
 | 2026-12-21 | added | `tripHistory_tripDetails_chatUnreadBadge` | Trip History | Trip Details | Unread messages from the driver on the chat button | `ChatUnreadBadge` | read | `TripHistoryWidgetKeys.detailsChatUnreadBadge` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-21 | added | `tripHistory_activeRide_chatUnreadBadge` | Trip History | Active Ride | Unread messages from the driver on the chat button | `ChatUnreadBadge` | read | `TripHistoryWidgetKeys.activeChatUnreadBadge` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-18 | added | `tripHistory_tripDetails_includedMilesRow` | Trip History | Trip Details | Miles included on an hourly ride | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsIncludedMilesRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
@@ -189,12 +199,12 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-03 | added | `booking_rideSummary_dateTimeText` | Booking | Ride Summary | Pickup date and time | `Text` | read | `BookingWidgetKeys.rideSummaryDateTimeText` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_routeBox` | Booking | Ride Summary | Pickup / drop-off with the time above | `RouteCard` | read | `BookingWidgetKeys.rideSummaryRouteBox` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_nameField` | Booking | Ride Summary | Customer name (prefilled with the rider's name) | `CustomFormField` | type | `BookingWidgetKeys.rideSummaryNameField` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_rideSummary_nameEditLink` | Booking | Ride Summary | "Edit" on the customer name (unlocks and focuses the field) | `FieldSuffixLink` | tap | `BookingWidgetKeys.rideSummaryNameEditLink` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-03 | added | `booking_rideSummary_nameEditLink` | Booking | Ride Summary | Edit icon on the customer name (unlocks and focuses the field) | `FieldIcon` | tap | `BookingWidgetKeys.rideSummaryNameEditLink` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_notesField` | Booking | Ride Summary | Notes for the driver | `CustomFormField` | type | `BookingWidgetKeys.rideSummaryNotesField` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_terminalRow` | Booking | Ride Summary | Airport terminal line (airport pickup) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryTerminalRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_flightNumberRow` | Booking | Ride Summary | Flight number line (airport pickup) | `AppDetailRow` | read | `BookingWidgetKeys.rideSummaryFlightNumberRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_rideSummary_meetAndGreetRow` | Booking | Ride Summary | "Meet & Greet Service" tick (when chosen) | `AppCheckbox` | read | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
-| 2026-12-03 | added | `booking_rideSummary_boosterSeatRow` | Booking | Ride Summary | "Kids Booster Seat" tick (when chosen) | `AppCheckbox` | read | `BookingWidgetKeys.rideSummaryBoosterSeatRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-03 | added | `booking_rideSummary_meetAndGreetRow` | Booking | Ride Summary | "Meet & Greet Service" tick (airport pickup; changes re-estimate the fare) | `AppCheckbox` | tap | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-03 | added | `booking_rideSummary_boosterSeatRow` | Booking | Ride Summary | "Kids Booster Seat" tick (changes re-estimate the fare) | `AppCheckbox` | tap | `BookingWidgetKeys.rideSummaryBoosterSeatRow` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_addCardLink` | Booking | Ride Summary | "Add card" (opens Add Card) | `AppTextLink` | tap | `BookingWidgetKeys.rideSummaryAddCardLink` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_cardTile_<cardId>` | Booking | Ride Summary | Saved card row (tap selects it; radio on the end) | `AppTile` | tap | `BookingWidgetKeys.rideSummaryCardTile(String cardId)` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-03 | added | `booking_rideSummary_continueButton` | Booking | Ride Summary | Continue (creates the booking) | `AppButton` | tap | `BookingWidgetKeys.rideSummaryContinueButton` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
@@ -791,12 +801,18 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Pickup date and time | `Text` | read | `booking_rideSummary_dateTimeText` | `BookingWidgetKeys.rideSummaryDateTimeText` |
 | Pickup / drop-off with the time above | `RouteCard` | read | `booking_rideSummary_routeBox` | `BookingWidgetKeys.rideSummaryRouteBox` |
 | Customer name (prefilled with the rider's name) | `CustomFormField` | type | `booking_rideSummary_nameField` | `BookingWidgetKeys.rideSummaryNameField` |
-| "Edit" on the customer name (unlocks and focuses the field) | `FieldSuffixLink` | tap | `booking_rideSummary_nameEditLink` | `BookingWidgetKeys.rideSummaryNameEditLink` |
+| Edit icon on the customer name (unlocks and focuses the field) | `FieldIcon` | tap | `booking_rideSummary_nameEditLink` | `BookingWidgetKeys.rideSummaryNameEditLink` |
+| Edit icon on the pickup time (opens Pickup date) | `PressableContainer` | tap | `booking_rideSummary_dateTimeEditIcon` | `BookingWidgetKeys.rideSummaryDateTimeEditIcon` |
+| Booked hours, with included miles (Hourly) | `Text` | read | `booking_rideSummary_hoursText` | `BookingWidgetKeys.rideSummaryHoursText` |
+| Edit icon on the booked hours (opens Select Hours; Hourly) | `PressableContainer` | tap | `booking_rideSummary_hoursEditIcon` | `BookingWidgetKeys.rideSummaryHoursEditIcon` |
+| Edit icon on Airport Details (opens the airport details sheet) | `PressableContainer` | tap | `booking_rideSummary_airportEditIcon` | `BookingWidgetKeys.rideSummaryAirportEditIcon` |
+| Edit icon on the pickup stop (opens Choose Location) | `PressableContainer` | tap | `booking_rideSummary_pickupEditIcon` | `BookingWidgetKeys.rideSummaryPickupEditIcon` |
+| Edit icon on the drop-off stop (opens Choose Location) | `PressableContainer` | tap | `booking_rideSummary_dropOffEditIcon` | `BookingWidgetKeys.rideSummaryDropOffEditIcon` |
 | Notes for the driver | `CustomFormField` | type | `booking_rideSummary_notesField` | `BookingWidgetKeys.rideSummaryNotesField` |
 | Airport terminal line (airport pickup) | `AppDetailRow` | read | `booking_rideSummary_terminalRow` | `BookingWidgetKeys.rideSummaryTerminalRow` |
 | Flight number line (airport pickup) | `AppDetailRow` | read | `booking_rideSummary_flightNumberRow` | `BookingWidgetKeys.rideSummaryFlightNumberRow` |
-| "Meet & Greet Service" tick (when chosen) | `AppCheckbox` | read | `booking_rideSummary_meetAndGreetRow` | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` |
-| "Kids Booster Seat" tick (when chosen) | `AppCheckbox` | read | `booking_rideSummary_boosterSeatRow` | `BookingWidgetKeys.rideSummaryBoosterSeatRow` |
+| "Meet & Greet Service" tick (airport pickup; changes re-estimate the fare) | `AppCheckbox` | tap | `booking_rideSummary_meetAndGreetRow` | `BookingWidgetKeys.rideSummaryMeetAndGreetRow` |
+| "Kids Booster Seat" tick (changes re-estimate the fare) | `AppCheckbox` | tap | `booking_rideSummary_boosterSeatRow` | `BookingWidgetKeys.rideSummaryBoosterSeatRow` |
 | Airport details card (terminal, flight) | `AppSectionCard` | read | `booking_rideSummary_airportCard` | `BookingWidgetKeys.rideSummaryAirportCard` |
 | Fare breakdown line, by its charge key | `AppDetailRow` | read | `booking_rideSummary_fareRow_<fareType>` | `BookingWidgetKeys.rideSummaryFareRow(String fareType)` |
 | Subtotal (only when there are discounts) | `AppDetailRow` | read | `booking_rideSummary_fareSubtotalRow` | `BookingWidgetKeys.rideSummaryFareSubtotalRow` |
@@ -806,6 +822,17 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | No Saved Cards empty state (payment slot) | `AppEmptyState` | read | `booking_rideSummary_noCardsState` | `BookingWidgetKeys.rideSummaryNoCardsState` |
 | "Add your card" (opens Add Card) / "Retry" (failed load) | `AppButton` | tap | `booking_rideSummary_noCardsButton` | `BookingWidgetKeys.rideSummaryNoCardsButton` |
 | Continue (creates the booking) | `AppButton` | tap | `booking_rideSummary_continueButton` | `BookingWidgetKeys.rideSummaryContinueButton` |
+
+### Airport details sheet
+
+`lib/features/booking/presentation/widgets/airport_details_sheet.dart`
+
+| Widget (element) | Type | Action | Key | Dart |
+|---|---|---|---|---|
+| Sheet root | `AirportDetailsSheet` | read | `booking_airportSheet_sheet` | `BookingWidgetKeys.airportSheet` |
+| Terminal number field | `CustomFormField` | type | `booking_airportSheet_terminalField` | `BookingWidgetKeys.airportSheetTerminalField` |
+| Flight number field | `CustomFormField` | type | `booking_airportSheet_flightNumberField` | `BookingWidgetKeys.airportSheetFlightNumberField` |
+| "Save Changes" | `AppButton` | tap | `booking_airportSheet_saveButton` | `BookingWidgetKeys.airportSheetSaveButton` |
 
 ### Booking confirmation
 

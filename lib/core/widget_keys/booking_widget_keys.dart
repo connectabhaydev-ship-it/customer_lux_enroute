@@ -298,9 +298,39 @@ abstract final class BookingWidgetKeys {
     'booking_rideSummary_nameField',
   );
 
-  /// "Edit" on the customer name (unlocks and focuses the field) | FieldSuffixLink | tap | added 2026-12-03
+  /// Edit icon on the customer name (unlocks and focuses the field) | FieldIcon | tap | added 2026-12-03
   static const rideSummaryNameEditLink = ValueKey<String>(
     'booking_rideSummary_nameEditLink',
+  );
+
+  /// Edit icon on the pickup time (opens Pickup date) | PressableContainer | tap | added 2026-12-21
+  static const rideSummaryDateTimeEditIcon = ValueKey<String>(
+    'booking_rideSummary_dateTimeEditIcon',
+  );
+
+  /// Booked hours, with included miles (Hourly) | Text | read | added 2026-12-21
+  static const rideSummaryHoursText = ValueKey<String>(
+    'booking_rideSummary_hoursText',
+  );
+
+  /// Edit icon on the booked hours (opens Select Hours; Hourly) | PressableContainer | tap | added 2026-12-21
+  static const rideSummaryHoursEditIcon = ValueKey<String>(
+    'booking_rideSummary_hoursEditIcon',
+  );
+
+  /// Edit icon on Airport Details (opens the airport details sheet) | PressableContainer | tap | added 2026-12-21
+  static const rideSummaryAirportEditIcon = ValueKey<String>(
+    'booking_rideSummary_airportEditIcon',
+  );
+
+  /// Edit icon on the pickup stop (opens Choose Location) | PressableContainer | tap | added 2026-12-21
+  static const rideSummaryPickupEditIcon = ValueKey<String>(
+    'booking_rideSummary_pickupEditIcon',
+  );
+
+  /// Edit icon on the drop-off stop (opens Choose Location) | PressableContainer | tap | added 2026-12-21
+  static const rideSummaryDropOffEditIcon = ValueKey<String>(
+    'booking_rideSummary_dropOffEditIcon',
   );
 
   /// Notes for the driver | CustomFormField | type | added 2026-12-03
@@ -322,12 +352,12 @@ abstract final class BookingWidgetKeys {
     'booking_rideSummary_flightNumberRow',
   );
 
-  /// "Meet & Greet Service" tick (when chosen) | AppCheckbox | read | added 2026-12-03
+  /// "Meet & Greet Service" tick (airport pickup; changes re-estimate the fare) | AppCheckbox | tap | added 2026-12-03
   static const rideSummaryMeetAndGreetRow = ValueKey<String>(
     'booking_rideSummary_meetAndGreetRow',
   );
 
-  /// "Kids Booster Seat" tick (when chosen) | AppCheckbox | read | added 2026-12-03
+  /// "Kids Booster Seat" tick (changes re-estimate the fare) | AppCheckbox | tap | added 2026-12-03
   static const rideSummaryBoosterSeatRow = ValueKey<String>(
     'booking_rideSummary_boosterSeatRow',
   );
@@ -373,6 +403,26 @@ abstract final class BookingWidgetKeys {
   /// Continue (creates the booking) | AppButton | tap | added 2026-12-03
   static const rideSummaryContinueButton = ValueKey<String>(
     'booking_rideSummary_continueButton',
+  );
+
+  // ── Screen: Airport details sheet | lib/features/booking/presentation/widgets/airport_details_sheet.dart
+
+  /// Sheet root | AirportDetailsSheet | read | added 2026-12-21
+  static const airportSheet = ValueKey<String>('booking_airportSheet_sheet');
+
+  /// Terminal number field | CustomFormField | type | added 2026-12-21
+  static const airportSheetTerminalField = ValueKey<String>(
+    'booking_airportSheet_terminalField',
+  );
+
+  /// Flight number field | CustomFormField | type | added 2026-12-21
+  static const airportSheetFlightNumberField = ValueKey<String>(
+    'booking_airportSheet_flightNumberField',
+  );
+
+  /// "Save Changes" | AppButton | tap | added 2026-12-21
+  static const airportSheetSaveButton = ValueKey<String>(
+    'booking_airportSheet_saveButton',
   );
 
   // ── Screen: Booking confirmation | lib/features/booking/presentation/screens/booking_confirmation_screen.dart

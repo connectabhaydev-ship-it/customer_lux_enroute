@@ -8,11 +8,19 @@ import 'route_marks.dart';
 /// One stop of [RouteStops].
 @immutable
 class RouteStop {
-  const RouteStop({required this.caption, required this.address});
+  const RouteStop({
+    required this.caption,
+    required this.address,
+    this.trailing,
+  });
 
   /// Small gray caption ("PICKUP", "DROP-OFF") from l10n.
   final String caption;
   final String address;
+
+  /// Optional widget at the end of the stop, centred on its caption and
+  /// address (Ride Summary: the edit icon).
+  final Widget? trailing;
 }
 
 /// Vertical route (design: trip cards, details, confirmation): the first stop
@@ -120,15 +128,24 @@ class _StopRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(stop.caption, style: captionStyle),
-                  AppSpacing.vGapXxs,
-                  Text(
-                    stop.address,
-                    maxLines: addressMaxLines,
-                    overflow: addressMaxLines == null
-                        ? null
-                        : TextOverflow.ellipsis,
-                    style: context.text.bodyMedium?.copyWith(color: textColor),
+                  _withTrailing(
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(stop.caption, style: captionStyle),
+                        AppSpacing.vGapXxs,
+                        Text(
+                          stop.address,
+                          maxLines: addressMaxLines,
+                          overflow: addressMaxLines == null
+                              ? null
+                              : TextOverflow.ellipsis,
+                          style: context.text.bodyMedium?.copyWith(
+                            color: textColor,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                   if (divided && !isLast) ...[
                     AppSpacing.vGapSm,
@@ -140,6 +157,19 @@ class _StopRow extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  /// [texts] with the stop's trailing widget at the centre end, if any.
+  Widget _withTrailing(Widget texts) {
+    final trailing = stop.trailing;
+    if (trailing == null) return texts;
+    return Row(
+      children: [
+        Expanded(child: texts),
+        AppSpacing.hGapSm,
+        trailing,
+      ],
     );
   }
 
