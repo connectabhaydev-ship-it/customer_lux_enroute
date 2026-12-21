@@ -7,7 +7,7 @@ Step 1 of the auth API integration. Login, sign-up, forgot password and the othe
 ## Goal
 One OTP flow (send code → verify → `otpToken`) that every feature reuses: sign-up, forgot password, profile update, and the first social login.
 
-## API (`docs/api/lux_livery.postman_collection.json` → 2. OTP)
+## API (OTP)
 | `ApiEndpoints` | Method + path | Request | Response |
 |---|---|---|---|
 | `otpCreate` | `POST /api/otp/create` | `mobile` or `email`, `type` | message |

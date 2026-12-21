@@ -3,6 +3,7 @@ import 'package:meta/meta.dart';
 
 import '../../../../core/enums/enums.dart';
 import 'fare_estimate.dart';
+import 'vehicle_perks.dart';
 
 /// A bookable vehicle class (Choose your Ride) with its pricing rules, and
 /// its fare for the chosen trip once estimated.
@@ -13,6 +14,7 @@ class VehicleOption extends Equatable {
     required this.name,
     required this.tagline,
     required this.currencyCode,
+    this.subtitle,
     this.imageUrl,
     this.type,
     this.modes = const [],
@@ -31,6 +33,7 @@ class VehicleOption extends Equatable {
     this.pickDropMinCharge,
     this.freeWaitingMins,
     this.waitingChargesPerMin,
+    this.perks,
     this.sortOrder,
     this.status,
     this.createdAt,
@@ -46,6 +49,9 @@ class VehicleOption extends Equatable {
   /// `tag`: "Most popular" (from the API, shown as-is); empty when not sent.
   final String tagline;
   final String currencyCode;
+
+  /// `subtitle`: "Mercedes S class or similar" (from the API, as-is).
+  final String? subtitle;
   final String? imageUrl;
 
   /// `vehicleType`; null when the server sent an unknown value.
@@ -79,6 +85,9 @@ class VehicleOption extends Equatable {
   final num? freeWaitingMins;
   final num? waitingChargesPerMin;
 
+  /// `perks`; null when not sent.
+  final VehiclePerks? perks;
+
   /// Admin's display order (not sent for every vehicle).
   final int? sortOrder;
 
@@ -111,6 +120,7 @@ class VehicleOption extends Equatable {
     name: name,
     tagline: tagline,
     currencyCode: currencyCode,
+    subtitle: subtitle,
     imageUrl: imageUrl,
     type: type,
     modes: modes,
@@ -129,6 +139,7 @@ class VehicleOption extends Equatable {
     pickDropMinCharge: pickDropMinCharge,
     freeWaitingMins: freeWaitingMins,
     waitingChargesPerMin: waitingChargesPerMin,
+    perks: perks,
     sortOrder: sortOrder,
     status: status,
     createdAt: createdAt,
@@ -142,6 +153,7 @@ class VehicleOption extends Equatable {
     name,
     tagline,
     currencyCode,
+    subtitle,
     imageUrl,
     type,
     modes,
@@ -160,6 +172,7 @@ class VehicleOption extends Equatable {
     pickDropMinCharge,
     freeWaitingMins,
     waitingChargesPerMin,
+    perks,
     sortOrder,
     status,
     createdAt,

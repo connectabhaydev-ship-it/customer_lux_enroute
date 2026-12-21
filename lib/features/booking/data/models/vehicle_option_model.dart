@@ -4,6 +4,7 @@ import '../../../../core/constants/constants.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/utils/json_utils.dart';
 import '../../domain/entities/vehicle_option.dart';
+import 'vehicle_perks_model.dart';
 
 /// A vehicle in `POST /api/vehicle/summary` → `data.vehicleList[]` and a
 /// booking's `vehicleDetails` (id in `_id`), also the cached form (same
@@ -16,6 +17,7 @@ class VehicleOptionModel extends VehicleOption {
     required super.name,
     required super.tagline,
     required super.currencyCode,
+    super.subtitle,
     super.imageUrl,
     super.type,
     super.modes,
@@ -34,6 +36,7 @@ class VehicleOptionModel extends VehicleOption {
     super.pickDropMinCharge,
     super.freeWaitingMins,
     super.waitingChargesPerMin,
+    super.perks,
     super.sortOrder,
     super.status,
     super.createdAt,
@@ -50,6 +53,7 @@ class VehicleOptionModel extends VehicleOption {
       name: JsonUtils.toText(json['vehicleName']) ?? '',
       tagline: JsonUtils.toText(json['tag']) ?? '',
       currencyCode: AppConstants.currencyCode,
+      subtitle: JsonUtils.toText(json['subtitle']),
       imageUrl: JsonUtils.toText(json['vehicleImage']),
       type: VehicleType.fromApi(JsonUtils.toText(json['vehicleType'])),
       modes: [
@@ -72,6 +76,10 @@ class VehicleOptionModel extends VehicleOption {
       pickDropMinCharge: JsonUtils.toNum(json['pickDropMinCharge']),
       freeWaitingMins: JsonUtils.toNum(json['freeWaitingMins']),
       waitingChargesPerMin: JsonUtils.toNum(json['waitingChargesPerMin']),
+      perks: switch (JsonUtils.toMap(json['perks'])) {
+        final perks? => VehiclePerksModel.fromJson(perks),
+        null => null,
+      },
       sortOrder: JsonUtils.toInt(json['sortOrder']),
       status: JsonUtils.toText(json['status']),
       createdAt: JsonUtils.toDate(json['creationDate']),
@@ -84,6 +92,7 @@ class VehicleOptionModel extends VehicleOption {
     name: v.name,
     tagline: v.tagline,
     currencyCode: v.currencyCode,
+    subtitle: v.subtitle,
     imageUrl: v.imageUrl,
     type: v.type,
     modes: v.modes,
@@ -102,6 +111,7 @@ class VehicleOptionModel extends VehicleOption {
     pickDropMinCharge: v.pickDropMinCharge,
     freeWaitingMins: v.freeWaitingMins,
     waitingChargesPerMin: v.waitingChargesPerMin,
+    perks: v.perks,
     sortOrder: v.sortOrder,
     status: v.status,
     createdAt: v.createdAt,
@@ -113,6 +123,7 @@ class VehicleOptionModel extends VehicleOption {
     'vehicleId': id,
     'vehicleName': name,
     'tag': tagline,
+    'subtitle': ?subtitle,
     'vehicleImage': ?imageUrl,
     'vehicleType': ?type?.name,
     'mode': [for (final type in modes) type.apiKey],
@@ -131,6 +142,10 @@ class VehicleOptionModel extends VehicleOption {
     'pickDropMinCharge': ?pickDropMinCharge,
     'freeWaitingMins': ?freeWaitingMins,
     'waitingChargesPerMin': ?waitingChargesPerMin,
+    'perks': ?switch (perks) {
+      final p? => VehiclePerksModel.fromEntity(p).toJson(),
+      null => null,
+    },
     'sortOrder': ?sortOrder,
     'status': ?status,
     'creationDate': ?createdAt?.toUtc().toIso8601String(),

@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-18 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-21 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**378 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**379 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | added | `booking_vehicleInfo_subtitleText` | Booking | Vehicle info dialog | Subtitle ("(Mercedes S class or similar)") | `Text` | read | `BookingWidgetKeys.vehicleInfoSubtitleText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-18 | added | `tripHistory_tripDetails_includedMilesRow` | Trip History | Trip Details | Miles included on an hourly ride | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsIncludedMilesRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-16 | removed (no longer on the screen) | `booking_rideSummary_notesEditLink` | Booking | Ride Summary |  |  |  |  | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-16 | removed (bell is hidden) | `home_home_notificationsButton` | Home | Home |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
@@ -750,6 +751,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Close ✕ | `AppCircleButton` | tap | `booking_vehicleInfo_closeButton` | `BookingWidgetKeys.vehicleInfoCloseButton` |
 | Vehicle name ("Sedan") | `WordFitText` | read | `booking_vehicleInfo_nameText` | `BookingWidgetKeys.vehicleInfoNameText` |
 | Tagline ("(Most Popular)") | `Text` | read | `booking_vehicleInfo_taglineText` | `BookingWidgetKeys.vehicleInfoTaglineText` |
+| Subtitle ("(Mercedes S class or similar)") | `Text` | read | `booking_vehicleInfo_subtitleText` | `BookingWidgetKeys.vehicleInfoSubtitleText` |
 | "Max 3" passengers | `Text` | read | `booking_vehicleInfo_passengersText` | `BookingWidgetKeys.vehicleInfoPassengersText` |
 | "Max 2" luggage | `Text` | read | `booking_vehicleInfo_luggageText` | `BookingWidgetKeys.vehicleInfoLuggageText` |
 | Perks list (tick bullets) | `Column` | read | `booking_vehicleInfo_perksList` | `BookingWidgetKeys.vehicleInfoPerksList` |

@@ -2640,6 +2640,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Book hourly from {min} to {max} hours'**
   String kBookingHoursRange(num min, num max);
+
+  /// Vehicle info perk from the vehicle's free waiting minutes at airport pickups.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute of free wait time at airports} other{{count} minutes of free wait time at airports}}'**
+  String kAirportFreeWaitMinutes(num count);
+
+  /// Vehicle info perk, shown when the vehicle's perks say allInclusiveRates.
+  ///
+  /// In en, this message translates to:
+  /// **'All-inclusive rates'**
+  String get kAllInclusiveRates;
+
+  /// Vehicle info perk, shown when the vehicle's perks say hasWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Internet'**
+  String get kFreeInternet;
+
+  /// Vehicle info perk, shown when the vehicle's perks say professionalChauffeur.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional Chauffeur'**
+  String get kProfessionalChauffeur;
+
+  /// Vehicle info perk when meet and greet is free.
+  ///
+  /// In en, this message translates to:
+  /// **'Free meet and greet'**
+  String get kFreeMeetAndGreet;
+
+  /// Vehicle info perk with the meet and greet price, e.g. "Meet and greet for $15.00".
+  ///
+  /// In en, this message translates to:
+  /// **'Meet and greet for {amount}'**
+  String kMeetAndGreetFor(String amount);
+
+  /// Vehicle info perk, e.g. "Free cancellation up until 1 hour 30 minutes before pickup".
+  ///
+  /// In en, this message translates to:
+  /// **'Free cancellation up until {time} before pickup'**
+  String kFreeCancellationBefore(String time);
+
+  /// A duration in minutes, e.g. "30 minutes".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute} other{{count} minutes}}'**
+  String kMinutesCount(num count);
+
+  /// A duration in hours and minutes, e.g. "1 hour 30 minutes" (both parts already worded).
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} {minutes}'**
+  String kHoursAndMinutes(String hours, String minutes);
 }
 
 class _AppLocalizationsDelegate

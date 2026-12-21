@@ -2,7 +2,7 @@
 
 Date: 2026-12-01 · Branch: `feature/2026-12-01-app-icons-splash-auth` · Status: **Done** (2026-12-01): built against placeholder endpoints
 
-Design: `assets/design_reference/01_auth.png`.
+Design: the auth screens in the design file.
 
 ## Goal
 A customer can create an account, verify their email, sign in, reset a forgotten password and stay signed in across launches. The splash sends them to Home if they're signed in, otherwise to Welcome.

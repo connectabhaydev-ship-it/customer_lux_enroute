@@ -829,3 +829,12 @@ The label chips' side room was map padding, which also moves the Google logo (bo
 
 ## 2026-12-14 — Map: cap the bounds-fit padding
 The maps SDK applies the bounds padding on all four sides, so the chips' side room (#9) made it larger than a small map (trip card, map above a sheet) could hold: the fit failed on Android (only logged) and zoomed out on iOS, so pins weren't fitted and refit did nothing. The padding is now capped at a quarter of the padded map's short side. Driver app: driver-fixes.md #11.
+
+## 2026-12-21 — Vehicle perks from the API
+Vehicles now send `subtitle` and a `perks` object (sample response from the backend; not in the Postman collection yet). `VehiclePerks` parses every perk field. Ride Information builds its lines from it: free wait (`perks.freeWaitingMins`, falling back to the top-level field), airport wait, all-inclusive, internet, chauffeur, meet and greet (free or `CurrencyUtils.format`'d charge), and free cancellation (minutes worded as hours + minutes). The subtitle replaces the tagline in the dialog's "( … )" line; the tagline still shows when no subtitle is sent.
+
+## 2026-12-21 — Reference collection and design screenshots removed
+`docs/api/lux_livery.postman_collection.json` and `assets/design_reference/` are deleted (out of date). API details now come from the doc or sample response the developer provides with each task; designs from the design file.
+
+## 2026-12-21 — `guardCall` catches every throw
+Dio timeouts (30 s) already fail correctly (`test/core/network/dio_timeout_test.dart`). But `guardCall` only caught `Exception`, so a parse `TypeError` escaped, the cubit stayed on `loading`, and its `isLoading` guard blocked Retry (QA: endless loader). Non-`Exception` throws are now logged and returned as `DataFormatException`. Driver app: mirror in `core/network/utils/guard_call.dart` (follow-up).

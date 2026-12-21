@@ -1470,4 +1470,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return 'Book hourly from $minString to $maxString hours';
   }
+
+  @override
+  String kAirportFreeWaitMinutes(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes of free wait time at airports',
+      one: '1 minute of free wait time at airports',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kAllInclusiveRates => 'All-inclusive rates';
+
+  @override
+  String get kFreeInternet => 'Free Internet';
+
+  @override
+  String get kProfessionalChauffeur => 'Professional Chauffeur';
+
+  @override
+  String get kFreeMeetAndGreet => 'Free meet and greet';
+
+  @override
+  String kMeetAndGreetFor(String amount) {
+    return 'Meet and greet for $amount';
+  }
+
+  @override
+  String kFreeCancellationBefore(String time) {
+    return 'Free cancellation up until $time before pickup';
+  }
+
+  @override
+  String kMinutesCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kHoursAndMinutes(String hours, String minutes) {
+    return '$hours $minutes';
+  }
 }

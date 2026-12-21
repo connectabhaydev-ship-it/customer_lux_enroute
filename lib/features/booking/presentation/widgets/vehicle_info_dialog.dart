@@ -2,13 +2,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/extensions.dart';
+import '../../../../core/localization/l10n/app_localizations.dart';
+import '../../../../core/utils/currency_utils.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../generated/assets.gen.dart';
 import '../../domain/entities/vehicle_option.dart';
 
 /// Choose Ride → info ("Ride Information"): the vehicle's image, name,
-/// tagline, passenger / luggage capacity cards and perks.
+/// subtitle (or tagline), passenger / luggage capacity cards and perks.
 class VehicleInfoDialog extends StatelessWidget {
   const VehicleInfoDialog({required this.option, super.key});
 
@@ -30,13 +32,29 @@ class VehicleInfoDialog extends StatelessWidget {
     final l10n = context.l10n;
     final imageUrl = option.imageUrl;
     final tagline = option.tagline;
+    final subtitle = option.subtitle;
+    final p = option.perks;
     final (passengers, luggage) = (
       option.passengerCapacity,
       option.luggageCapacity,
     );
     final perks = [
-      if (option.freeWaitingMins case final mins? when mins > 0)
+      if (p?.freeWaitingMins ?? option.freeWaitingMins case final mins?
+          when mins > 0)
         l10n.kFreeWaitMinutes(mins),
+      if (p?.airportFreeWaitingMins case final mins? when mins > 0)
+        l10n.kAirportFreeWaitMinutes(mins),
+      if (p?.allInclusiveRates ?? false) l10n.kAllInclusiveRates,
+      if (p?.hasWifi ?? false) l10n.kFreeInternet,
+      if (p?.professionalChauffeur ?? false) l10n.kProfessionalChauffeur,
+      if (p != null && p.isMeetAndGreetFree)
+        l10n.kFreeMeetAndGreet
+      else if (p?.meetAndGreetCharge case final charge? when charge > 0)
+        l10n.kMeetAndGreetFor(
+          CurrencyUtils.format(charge, currencyCode: option.currencyCode),
+        ),
+      if (p?.freeCancellationMinutes case final mins? when mins > 0)
+        l10n.kFreeCancellationBefore(_duration(l10n, mins)),
       // One line: "Book hourly from 2 to 12 hours", or whichever is sent.
       if (_positive(option.minBookingHours) case final min?)
         if (_positive(option.maxBookingHours) case final max?)
@@ -51,9 +69,6 @@ class VehicleInfoDialog extends StatelessWidget {
       if (option.hourlyBookingDetails case final details?
           when details.isNotEmpty)
         details,
-      // TODO(vehicle-info): the design's other perks (all-inclusive rates,
-      // free internet, chauffeur, meet & greet, free cancellation) aren't in
-      // the API; show them only once the API sends them (no static text).
     ];
     return Dialog(
       key: CommonWidgetKeys.dialog,
@@ -98,7 +113,15 @@ class VehicleInfoDialog extends StatelessWidget {
                 style: text.headlineLarge,
               ),
             ),
-            if (tagline.isNotEmpty) ...[
+            if (subtitle != null) ...[
+              AppSpacing.vGapXs,
+              Text(
+                l10n.kInParentheses(subtitle),
+                key: BookingWidgetKeys.vehicleInfoSubtitleText,
+                textAlign: TextAlign.center,
+                style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+              ),
+            ] else if (tagline.isNotEmpty) ...[
               AppSpacing.vGapXs,
               Text(
                 l10n.kInParentheses(tagline),
@@ -277,3 +300,15 @@ class _Perk extends StatelessWidget {
 
 /// [value] when above 0, else null.
 num? _positive(num? value) => value != null && value > 0 ? value : null;
+
+/// `90` → "1 hour 30 minutes", `120` → "2 hours", `45` → "45 minutes".
+String _duration(AppLocalizations l10n, num totalMinutes) {
+  final total = totalMinutes.round();
+  final (hours, minutes) = (total ~/ 60, total % 60);
+  if (hours == 0) return l10n.kMinutesCount(minutes);
+  if (minutes == 0) return l10n.kHoursOption(hours);
+  return l10n.kHoursAndMinutes(
+    l10n.kHoursOption(hours),
+    l10n.kMinutesCount(minutes),
+  );
+}

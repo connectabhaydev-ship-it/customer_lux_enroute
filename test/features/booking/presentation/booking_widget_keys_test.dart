@@ -301,6 +301,9 @@ void main() {
     for (final key in [
       BookingWidgetKeys.vehicleInfoDialog,
       BookingWidgetKeys.vehicleInfoCloseButton,
+      BookingWidgetKeys.vehicleInfoNameText,
+      BookingWidgetKeys.vehicleInfoSubtitleText,
+      BookingWidgetKeys.vehicleInfoPerksList,
     ]) {
       expect(find.byKey(key), findsOneWidget, reason: '$key');
     }

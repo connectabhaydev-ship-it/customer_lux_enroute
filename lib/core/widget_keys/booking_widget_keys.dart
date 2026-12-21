@@ -219,6 +219,11 @@ abstract final class BookingWidgetKeys {
     'booking_vehicleInfo_taglineText',
   );
 
+  /// Subtitle ("(Mercedes S class or similar)") | Text | read | added 2026-12-21
+  static const vehicleInfoSubtitleText = ValueKey<String>(
+    'booking_vehicleInfo_subtitleText',
+  );
+
   /// "Max 3" passengers | Text | read | added 2026-12-12
   static const vehicleInfoPassengersText = ValueKey<String>(
     'booking_vehicleInfo_passengersText',

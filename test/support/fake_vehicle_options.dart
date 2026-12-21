@@ -3,6 +3,7 @@ import 'package:customer_lux_enroute/features/booking/domain/entities/fare_break
 import 'package:customer_lux_enroute/features/booking/domain/entities/fare_details.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/fare_estimate.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/vehicle_option.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/vehicle_perks.dart';
 import 'package:meta/meta.dart';
 
 /// Sample vehicles and distance for booking widget tests.
@@ -24,6 +25,13 @@ abstract final class FakeVehicleOptions {
       id: 'fake-suv',
       name: 'SUV',
       tagline: 'Affordable, SUV journey',
+      subtitle: 'Cadillac Escalade or similar',
+      perks: VehiclePerks(
+        freeWaitingMins: 15,
+        freeCancellationMinutes: 90,
+        meetAndGreetCharge: 15,
+        hasWifi: true,
+      ),
       estimate: FareEstimate(
         amount: 80,
         breakdown: [
