@@ -38,8 +38,8 @@ abstract final class BookingWidgetKeys {
   /// "Select Hours" field (Hourly) | AppSelectField | tap | added 2026-12-02
   static const hoursField = ValueKey<String>('booking_whereTo_hoursField');
 
-  /// Hours option in the "Select Hours" sheet (2 / 3 / 4) | AppOptionSheet row | tap | added 2026-12-03
-  static ValueKey<String> hoursOption(int hours) =>
+  /// Hours option in the "Select Hours" sheet (admin's min → max by gap, e.g. 2 or 2.5) | AppOptionSheet row | tap | added 2026-12-03
+  static ValueKey<String> hoursOption(num hours) =>
       ValueKey<String>('booking_whereTo_hoursOption_$hours');
 
   /// "Charged for all booked hours" warning (Hourly) | AppInfoBanner | read | added 2026-12-03

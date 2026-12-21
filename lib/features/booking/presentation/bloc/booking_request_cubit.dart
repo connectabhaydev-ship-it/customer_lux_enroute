@@ -94,7 +94,7 @@ class BookingRequestCubit extends Cubit<BookingRequestState> {
 
   void setScheduledAt(DateTime at) => emit(state.copyWith(scheduledAt: at));
 
-  void setBookedHours(int hours) => emit(state.copyWith(bookedHours: hours));
+  void setBookedHours(num hours) => emit(state.copyWith(bookedHours: hours));
 
   /// Continue was tapped: fields show their errors from now on.
   void showErrors() => emit(state.copyWith(showErrors: true));

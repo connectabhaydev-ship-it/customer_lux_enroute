@@ -10,8 +10,8 @@ abstract final class AppConstants {
 
   // Debug login: prefilled on Login in debug, non-production builds only
   // (gated by `EnvironmentConfig.debugEmail`). Empty strings turn it off.
-  static const String debugEmail = 'test@yopmail.com';
-  static const String debugPassword = 'Test@123';
+  static const String debugEmail = 'david@yopmail.com';
+  static const String debugPassword = 'Qwerty@1234';
 
   // Pagination
   static const int defaultPageSize = 20;
@@ -116,8 +116,9 @@ abstract final class AppConstants {
   /// A ride can be scheduled no later than this from now.
   static const Duration pickupMaxLeadTime = Duration(days: 60);
 
-  /// Hours offered for an hourly ride.
-  static const List<int> bookingHourOptions = [2, 3, 4];
+  /// Cached hourly settings are refreshed in the background on every
+  /// this-many opens of the booking screen (fetched at once when uncached).
+  static const int hourlySettingsRefreshEvery = 5;
 
   /// Default character limit of a text field that sets no `maxLength`
   /// of its own (no counter shown).

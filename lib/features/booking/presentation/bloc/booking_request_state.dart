@@ -34,7 +34,7 @@ class BookingRequestState extends Equatable {
   final PlaceAddress? dropOff;
 
   /// Hourly only: hours booked (null until chosen).
-  final int? bookedHours;
+  final num? bookedHours;
 
   /// Driving route from pickup to drop-off (none until both are set): the
   /// map line, and the drive time and distance Ride Summary shows.
@@ -84,7 +84,7 @@ class BookingRequestState extends Equatable {
     BookingType? type,
     PlaceAddress? pickup,
     PlaceAddress? dropOff,
-    int? bookedHours,
+    num? bookedHours,
     DrivingRoute? route,
     bool? boosterSeat,
     bool? airportPickup,

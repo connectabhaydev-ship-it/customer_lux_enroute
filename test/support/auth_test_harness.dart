@@ -20,6 +20,7 @@ import 'package:customer_lux_enroute/features/booking/presentation/bloc/booking_
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_location_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_on_map_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/choose_vehicle_cubit.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/bloc/hourly_settings_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/pickup_date_time_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_estimate_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_summary_cubit.dart';
@@ -326,6 +327,11 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     )
     ..registerFactory(
       () => ChooseOnMapCubit(locationService: getIt(), mapsService: getIt()),
+    )
+    ..registerFactory(
+      () => HourlySettingsCubit(
+        bookingUseCase: BookingUseCase(FakeBookingRepository()),
+      ),
     )
     ..registerFactory(
       () => ChooseVehicleCubit(

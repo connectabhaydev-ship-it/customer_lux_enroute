@@ -514,6 +514,8 @@ void main() {
         scheduledAt: DateTime(2026, 10, 13, 9),
         status: TripStatus.completed,
         createdAt: DateTime(2026, 10, 12, 8),
+        bookedHours: 2,
+        includedMiles: 40,
         driverArrivedAt: DateTime(2026, 10, 13, 8, 55),
         rideStartedAt: DateTime(2026, 10, 13, 9, 1),
         rideEndedAt: DateTime(2026, 10, 13, 11, 2),
@@ -540,6 +542,7 @@ void main() {
       for (final key in [
         TripHistoryWidgetKeys.detailsDriverHeader,
         TripHistoryWidgetKeys.detailsBookedOnRow,
+        TripHistoryWidgetKeys.detailsIncludedMilesRow,
         TripHistoryWidgetKeys.detailsDriverArrivedRow,
         TripHistoryWidgetKeys.detailsRideStartedRow,
         TripHistoryWidgetKeys.detailsRideEndedRow,

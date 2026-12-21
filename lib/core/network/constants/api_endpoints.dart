@@ -50,6 +50,10 @@ abstract final class ApiEndpoints {
   static const String setDefaultCard = '/api/card/default';
   static String cardById(String id) => '$cards/$id';
 
+  // ── Settings ──
+  /// `GET` (token optional): hourly booking hours and included miles.
+  static const String hourlySettings = '/api/settings/hourly';
+
   // ── Vehicles ──
   /// `POST`: vehicles with the estimated amount for the trip in the body.
   static const String vehicleSummary = '/api/vehicle/summary';

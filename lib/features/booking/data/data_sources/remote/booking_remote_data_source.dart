@@ -8,6 +8,7 @@ import '../../models/booking_model.dart';
 import '../../models/booking_window_model.dart';
 import '../../models/cancellation_quote_model.dart';
 import '../../models/fare_estimate_model.dart';
+import '../../models/hourly_settings_model.dart';
 import '../../models/request/booking_request_model.dart';
 import '../../models/vehicle_option_model.dart';
 
@@ -15,6 +16,7 @@ import '../../models/vehicle_option_model.dart';
 /// plain "Success") where the screen shows one.
 abstract class BookingRemoteDataSource {
   Future<BookingWindowModel> getBookingWindow();
+  Future<HourlySettingsModel> getHourlySettings();
   Future<List<VehicleOptionModel>> getVehicles(BookingDraft draft);
   Future<FareEstimateModel> estimateFare(BookingDraft draft, String vehicleId);
   Future<({BookingModel booking, String message})> createBooking(
@@ -44,6 +46,14 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
   Future<BookingWindowModel> getBookingWindow() async =>
       BookingWindowModel.fromJson(
         _data(await _api.getApiService(url: ApiEndpoints.bookingTimeRange)),
+      );
+
+  /// `GET /api/settings/hourly` (token optional; no `vehicleId`: the
+  /// lowest minimum among active hourly vehicles).
+  @override
+  Future<HourlySettingsModel> getHourlySettings() async =>
+      HourlySettingsModel.fromJson(
+        _data(await _api.getApiService(url: ApiEndpoints.hourlySettings)),
       );
 
   /// `POST /api/vehicle/summary` → `data.vehicleList[]`.

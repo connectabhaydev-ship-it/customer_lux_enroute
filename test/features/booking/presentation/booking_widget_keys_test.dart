@@ -105,7 +105,8 @@ void main() {
         expect(find.text(error), findsOneWidget, reason: error);
       }
 
-      // The hours sheet offers 2 / 3 / 4 hours; the field shows the choice.
+      // The hours sheet offers the settings' 2 / 3 / 4 hours; the field shows
+      // the choice.
       await tester.ensureVisible(find.byKey(BookingWidgetKeys.hoursField));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(BookingWidgetKeys.hoursField));
@@ -121,7 +122,7 @@ void main() {
       }
       await tester.tap(find.byKey(BookingWidgetKeys.hoursOption(3)));
       await tester.pumpAndSettle();
-      expect(find.text('3 hours'), findsOneWidget);
+      expect(find.text('3 hours include 60 miles'), findsOneWidget);
       expect(find.text('Please select the hours'), findsNothing);
     },
   );

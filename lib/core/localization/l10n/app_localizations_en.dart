@@ -1002,22 +1002,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Account updates, offers and announcements.';
 
   @override
-  String kHoursOption(int count) {
+  String kHoursOption(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count hours',
+      other: '$countString hours',
       one: '1 hour',
     );
     return '$_temp0';
   }
 
   @override
-  String kHourlyRideHours(int count) {
+  String kHourlyRideHours(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Hourly · $count hours',
+      other: 'Hourly · $countString hours',
       one: 'Hourly · 1 hour',
     );
     return '$_temp0';
@@ -1381,13 +1389,85 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String kMinBookingHours(int count) {
+  String kMinBookingHours(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Book hourly from $count hours',
+      other: 'Book hourly from $countString hours',
       one: 'Book hourly from 1 hour',
     );
     return '$_temp0';
+  }
+
+  @override
+  String kMaxBookingHours(num count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Book hourly up to $countString hours',
+      one: 'Book hourly up to 1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kMilesIncludedPerHour(num miles) {
+    final intl.NumberFormat milesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String milesString = milesNumberFormat.format(miles);
+
+    return '$milesString miles included per hour';
+  }
+
+  @override
+  String kHoursIncludeMiles(num count, num miles) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat milesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String milesString = milesNumberFormat.format(miles);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString hours include $milesString miles',
+      one: '1 hour includes $milesString miles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kIncludedMiles => 'Included miles';
+
+  @override
+  String kMilesCount(num miles) {
+    final intl.NumberFormat milesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String milesString = milesNumberFormat.format(miles);
+
+    return '$milesString miles';
+  }
+
+  @override
+  String kBookingHoursRange(num min, num max) {
+    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String minString = minNumberFormat.format(min);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Book hourly from $minString to $maxString hours';
   }
 }

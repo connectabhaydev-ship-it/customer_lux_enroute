@@ -31,6 +31,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     this.dropOffPoint,
     this.ticketId,
     this.bookedHours,
+    this.includedMiles,
     this.airportPickup = false,
     this.airportTerminal,
     this.flightNumber,
@@ -105,7 +106,10 @@ class TripEntity extends Equatable with FareBreakdownMixin {
   final String? ticketId;
 
   /// Hourly rides: hours booked.
-  final int? bookedHours;
+  final num? bookedHours;
+
+  /// Hourly rides: miles included for [bookedHours] (display only).
+  final num? includedMiles;
 
   /// Airport pickup extras.
   final bool airportPickup;
@@ -243,6 +247,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     dropOffPoint: dropOffPoint ?? this.dropOffPoint,
     ticketId: ticketId,
     bookedHours: bookedHours,
+    includedMiles: includedMiles,
     airportPickup: airportPickup,
     airportTerminal: airportTerminal,
     flightNumber: flightNumber,
@@ -299,6 +304,7 @@ class TripEntity extends Equatable with FareBreakdownMixin {
     dropOffPoint,
     ticketId,
     bookedHours,
+    includedMiles,
     airportPickup,
     airportTerminal,
     flightNumber,

@@ -8,12 +8,16 @@ import '../entities/booking_window.dart';
 import '../entities/cancellation_quote.dart';
 import '../entities/create_booking_params.dart';
 import '../entities/fare_estimate.dart';
+import '../entities/hourly_settings.dart';
 import '../entities/vehicle_option.dart';
 
 /// The rider's bookings. Messages are the server's readable text, `''` when
 /// it sent only "Success".
 abstract class BookingRepository {
   Future<Either<Exception, BookingWindow>> getBookingWindow();
+
+  /// Admin's hourly booking settings (hours offered, miles per hour).
+  Future<Either<Exception, HourlySettings>> getHourlySettings();
 
   /// The vehicle catalogue for the trip (all ride types; filter with
   /// [VehicleOption.offers]).

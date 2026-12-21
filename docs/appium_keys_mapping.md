@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-16 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-18 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**377 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**378 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-18 | added | `tripHistory_tripDetails_includedMilesRow` | Trip History | Trip Details | Miles included on an hourly ride | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsIncludedMilesRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-16 | removed (no longer on the screen) | `booking_rideSummary_notesEditLink` | Booking | Ride Summary |  |  |  |  | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-16 | removed (bell is hidden) | `home_home_notificationsButton` | Home | Home |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
 | 2026-12-16 | removed (never wired; line is hidden) | `tripHistory_tripDetails_amountPaidText` | Trip History | Trip Details |  |  |  |  | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
@@ -167,7 +168,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-03 | added | `common_updateAvailable_updateNowButton` | Common | Update available | "Update Now" button | `AppButton` | tap | `CommonWidgetKeys.updateAvailableUpdateNowButton` | `lib/core/widgets/dialogs/update_available_dialog.dart` |
 | 2026-12-03 | added | `common_updateAvailable_updateLaterButton` | Common | Update available | "Update Later" link | `PressableContainer` | tap | `CommonWidgetKeys.updateAvailableUpdateLaterButton` | `lib/core/widgets/dialogs/update_available_dialog.dart` |
 | 2026-12-03 | added | `booking_whereTo_backButton` | Booking | Where to | Floating back button above the sheet | `AppCircleButton.back` | tap | `BookingWidgetKeys.backButton` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
-| 2026-12-03 | added | `booking_whereTo_hoursOption_<hours>` | Booking | Where to | Hours option in the "Select Hours" sheet (2 / 3 / 4) | `AppOptionSheet row` | tap | `BookingWidgetKeys.hoursOption(int hours)` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
+| 2026-12-03 | added | `booking_whereTo_hoursOption_<hours>` | Booking | Where to | Hours option in the "Select Hours" sheet (admin's min → max by gap, e.g. 2 or 2.5) | `AppOptionSheet row` | tap | `BookingWidgetKeys.hoursOption(num hours)` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
 | 2026-12-03 | added | `booking_whereTo_hourlyChargeBanner` | Booking | Where to | "Charged for all booked hours" warning (Hourly) | `AppInfoBanner` | read | `BookingWidgetKeys.hourlyChargeBanner` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
 | 2026-12-03 | added | `booking_whereTo_airportTerminalField` | Booking | Where to | Terminal number (airport pickup only) | `CustomFormField` | type | `BookingWidgetKeys.airportTerminalField` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
 | 2026-12-03 | added | `booking_whereTo_flightNumberField` | Booking | Where to | Flight number (airport pickup only) | `CustomFormField` | type | `BookingWidgetKeys.flightNumberField` | `lib/features/booking/presentation/screens/booking_request_screen.dart` |
@@ -684,7 +685,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Enter Pickup Location" field | `CustomFormField` | type | `booking_whereTo_pickupField` | `BookingWidgetKeys.pickupField` |
 | "Enter Dropoff Location" field (Pickup / Drop Off) | `CustomFormField` | type | `booking_whereTo_dropOffField` | `BookingWidgetKeys.dropOffField` |
 | "Select Hours" field (Hourly) | `AppSelectField` | tap | `booking_whereTo_hoursField` | `BookingWidgetKeys.hoursField` |
-| Hours option in the "Select Hours" sheet (2 / 3 / 4) | `AppOptionSheet row` | tap | `booking_whereTo_hoursOption_<hours>` | `BookingWidgetKeys.hoursOption(int hours)` |
+| Hours option in the "Select Hours" sheet (admin's min → max by gap, e.g. 2 or 2.5) | `AppOptionSheet row` | tap | `booking_whereTo_hoursOption_<hours>` | `BookingWidgetKeys.hoursOption(num hours)` |
 | "Charged for all booked hours" warning (Hourly) | `AppInfoBanner` | read | `booking_whereTo_hourlyChargeBanner` | `BookingWidgetKeys.hourlyChargeBanner` |
 | Pickup date and time field | `AppSelectField` | tap | `booking_whereTo_dateTimeField` | `BookingWidgetKeys.dateTimeField` |
 | "Including Kids booster seat" | `AppCheckbox` | tap | `booking_whereTo_boosterSeatCheckbox` | `BookingWidgetKeys.boosterSeatCheckbox` |
@@ -1095,6 +1096,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Chat with the assigned driver | `AppCircleButton` | tap | `tripHistory_tripDetails_chatButton` | `TripHistoryWidgetKeys.detailsChatButton` |
 | Call the assigned driver | `AppCircleButton` | tap | `tripHistory_tripDetails_callButton` | `TripHistoryWidgetKeys.detailsCallButton` |
 | "Booked On: …" below the booking ID | `Text.rich` | read | `tripHistory_tripDetails_bookedOnRow` | `TripHistoryWidgetKeys.detailsBookedOnRow` |
+| Miles included on an hourly ride | `AppDetailRow` | read | `tripHistory_tripDetails_includedMilesRow` | `TripHistoryWidgetKeys.detailsIncludedMilesRow` |
 | When the driver reached the pickup | `AppDetailRow` | read | `tripHistory_tripDetails_driverArrivedRow` | `TripHistoryWidgetKeys.detailsDriverArrivedRow` |
 | When the ride started | `AppDetailRow` | read | `tripHistory_tripDetails_rideStartedRow` | `TripHistoryWidgetKeys.detailsRideStartedRow` |
 | When the ride ended | `AppDetailRow` | read | `tripHistory_tripDetails_rideEndedRow` | `TripHistoryWidgetKeys.detailsRideEndedRow` |

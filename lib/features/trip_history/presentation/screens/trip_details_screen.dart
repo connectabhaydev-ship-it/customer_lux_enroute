@@ -112,6 +112,14 @@ class TripDetailsScreen extends StatelessWidget {
                   overdue: trip.showsOverdue,
                   overdueKey: TripHistoryWidgetKeys.detailsOverdueBadge,
                 ),
+                if (trip.includedMiles case final miles? when miles > 0) ...[
+                  AppSpacing.vGapSmd,
+                  AppDetailRow(
+                    key: TripHistoryWidgetKeys.detailsIncludedMilesRow,
+                    label: l10n.kIncludedMiles,
+                    value: l10n.kMilesCount(miles),
+                  ),
+                ],
                 if (trip.driverArrivedAt case final at?) ...[
                   AppSpacing.vGapSmd,
                   AppDetailRow(

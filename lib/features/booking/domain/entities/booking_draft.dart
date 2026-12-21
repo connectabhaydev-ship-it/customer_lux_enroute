@@ -33,7 +33,7 @@ class BookingDraft extends Equatable {
   final PlaceAddress? dropOff;
 
   /// Hourly only.
-  final int? bookedHours;
+  final num? bookedHours;
 
   /// Pickup date and time (local).
   final DateTime scheduledAt;

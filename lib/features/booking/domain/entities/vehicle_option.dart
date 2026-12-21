@@ -19,6 +19,9 @@ class VehicleOption extends Equatable {
     this.passengerCapacity,
     this.luggageCapacity,
     this.minBookingHours,
+    this.maxBookingHours,
+    this.includedMilesPerHour,
+    this.includedMiles,
     this.basePrice,
     this.hourlyPrice,
     this.additionalHourlyPrice,
@@ -54,8 +57,14 @@ class VehicleOption extends Equatable {
   final int? passengerCapacity;
   final int? luggageCapacity;
 
-  /// Fewest hours an hourly ride can book.
-  final int? minBookingHours;
+  /// Fewest and most hours an hourly ride can book.
+  final num? minBookingHours;
+  final num? maxBookingHours;
+
+  /// Miles included per booked hour, and in total for the sent
+  /// `bookedHours` (0 when no hours were sent). Display only.
+  final num? includedMilesPerHour;
+  final num? includedMiles;
 
   /// Hourly and point-to-point pricing rules.
   final num? basePrice;
@@ -89,10 +98,12 @@ class VehicleOption extends Equatable {
 
   /// Whether the vehicle can be booked as [type] for [hours]; the server
   /// refuses other bookings.
-  bool offers(BookingType type, {int? hours}) {
+  bool offers(BookingType type, {num? hours}) {
     if (modes.isNotEmpty && !modes.contains(type)) return false;
+    if (!type.isHourly || hours == null) return true;
     final min = minBookingHours;
-    return !type.isHourly || min == null || hours == null || hours >= min;
+    final max = maxBookingHours;
+    return (min == null || hours >= min) && (max == null || hours <= max);
   }
 
   VehicleOption withEstimate(FareEstimate? estimate) => VehicleOption(
@@ -106,6 +117,9 @@ class VehicleOption extends Equatable {
     passengerCapacity: passengerCapacity,
     luggageCapacity: luggageCapacity,
     minBookingHours: minBookingHours,
+    maxBookingHours: maxBookingHours,
+    includedMilesPerHour: includedMilesPerHour,
+    includedMiles: includedMiles,
     basePrice: basePrice,
     hourlyPrice: hourlyPrice,
     additionalHourlyPrice: additionalHourlyPrice,
@@ -134,6 +148,9 @@ class VehicleOption extends Equatable {
     passengerCapacity,
     luggageCapacity,
     minBookingHours,
+    maxBookingHours,
+    includedMilesPerHour,
+    includedMiles,
     basePrice,
     hourlyPrice,
     additionalHourlyPrice,

@@ -37,8 +37,17 @@ class VehicleInfoDialog extends StatelessWidget {
     final perks = [
       if (option.freeWaitingMins case final mins? when mins > 0)
         l10n.kFreeWaitMinutes(mins),
-      if (option.minBookingHours case final hours? when hours > 0)
-        l10n.kMinBookingHours(hours),
+      // One line: "Book hourly from 2 to 12 hours", or whichever is sent.
+      if (_positive(option.minBookingHours) case final min?)
+        if (_positive(option.maxBookingHours) case final max?)
+          l10n.kBookingHoursRange(min, max)
+        else
+          l10n.kMinBookingHours(min)
+      else if (_positive(option.maxBookingHours) case final max?)
+        l10n.kMaxBookingHours(max),
+      // The vehicle's own rate, not the miles for the rider's chosen hours.
+      if (option.includedMilesPerHour case final miles? when miles > 0)
+        l10n.kMilesIncludedPerHour(miles),
       if (option.hourlyBookingDetails case final details?
           when details.isNotEmpty)
         details,
@@ -265,3 +274,6 @@ class _Perk extends StatelessWidget {
     ],
   );
 }
+
+/// [value] when above 0, else null.
+num? _positive(num? value) => value != null && value > 0 ? value : null;

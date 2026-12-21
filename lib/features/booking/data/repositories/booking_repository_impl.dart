@@ -9,6 +9,7 @@ import '../../domain/entities/booking_window.dart';
 import '../../domain/entities/cancellation_quote.dart';
 import '../../domain/entities/create_booking_params.dart';
 import '../../domain/entities/fare_estimate.dart';
+import '../../domain/entities/hourly_settings.dart';
 import '../../domain/entities/vehicle_option.dart';
 import '../../domain/repositories/booking_repository.dart';
 import '../data_sources/local/booking_local_data_source.dart';
@@ -23,6 +24,10 @@ class BookingRepositoryImpl implements BookingRepository {
   @override
   Future<Either<Exception, BookingWindow>> getBookingWindow() =>
       guardCall(_remote.getBookingWindow);
+
+  @override
+  Future<Either<Exception, HourlySettings>> getHourlySettings() =>
+      guardCall(_remote.getHourlySettings);
 
   @override
   Future<Either<Exception, List<VehicleOption>>> getVehicles(

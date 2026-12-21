@@ -29,7 +29,7 @@ Date: 2026-12-02 · Branch: `feature/2026-12-02-home` · Status: **Where to? scr
 ## Booking API integration (2026-12-03)
 - Goal: wire the booking flow to `/api/booking` + `/api/vehicle/summary` (Postman "6. Bookings", "5. Vehicles" + the Cards & Bookings guide). Pickup/Drop-off and Hourly.
 - Data/domain: `BookingRemoteDataSource` → `BookingRepository` → `BookingUseCase` (window, vehicles with prices, create, cancellation preview, cancel). Book Now takes the rider's default card (`CardUseCase`); no card → Payment screen.
-- Where to?: Hours picker (2 / 3 / 4 h, `AppOptionSheet`), early-end warning for hourly, form validation (places, hours, date & time, airport terminal + flight number when airport pickup).
+- Where to?: Hours picker (`AppOptionSheet`; hours from the admin settings since 2026-12-18, see `hourly_settings_plan.md`), early-end warning for hourly, form validation (places, hours, date & time, airport terminal + flight number when airport pickup).
 - Pickup date: earliest / latest day from `GET /api/booking/valid/time/range` (fallback 2 h / 60 days).
 - Cancel Ride: shows the server's cancellation message, then `POST /api/booking/cancel`.
 - Open: response samples (create, vehicle summary, window, cancel preview): parsing follows the docs until they arrive; distance on Choose your Ride; booking list / details; extend hours; update destination; coupons.

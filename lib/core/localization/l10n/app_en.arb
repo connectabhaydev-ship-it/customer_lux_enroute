@@ -451,7 +451,8 @@
     "description": "Hourly ride: an hours option, e.g. \"3 hours\".",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "num",
+        "format": "decimalPattern"
       }
     }
   },
@@ -460,7 +461,8 @@
     "description": "Floating ride card: booking type of an hourly ride with its booked hours.",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "num",
+        "format": "decimalPattern"
       }
     }
   },
@@ -828,5 +830,17 @@
   "kFreeWaitMinutes": "{count, plural, =1{1 minute of free wait time} other{{count} minutes of free wait time}}",
   "@kFreeWaitMinutes": {"description": "Vehicle info perk from the vehicle's free waiting minutes.", "placeholders": {"count": {"type": "num"}}},
   "kMinBookingHours": "{count, plural, =1{Book hourly from 1 hour} other{Book hourly from {count} hours}}",
-  "@kMinBookingHours": {"description": "Vehicle info perk from the vehicle's minimum hourly booking.", "placeholders": {"count": {"type": "int"}}}
+  "@kMinBookingHours": {"description": "Vehicle info perk from the vehicle's minimum hourly booking.", "placeholders": {"count": {"type": "num", "format": "decimalPattern"}}},
+  "kMaxBookingHours": "{count, plural, =1{Book hourly up to 1 hour} other{Book hourly up to {count} hours}}",
+  "@kMaxBookingHours": {"description": "Vehicle info perk from the vehicle's maximum hourly booking.", "placeholders": {"count": {"type": "num", "format": "decimalPattern"}}},
+  "kMilesIncludedPerHour": "{miles} miles included per hour",
+  "@kMilesIncludedPerHour": {"description": "Hourly ride: miles included for each booked hour (admin setting).", "placeholders": {"miles": {"type": "num", "format": "decimalPattern"}}},
+  "kHoursIncludeMiles": "{count, plural, =1{1 hour includes {miles} miles} other{{count} hours include {miles} miles}}",
+  "@kHoursIncludeMiles": {"description": "Hourly ride: an hours option with the miles included, e.g. \"3 hours include 60 miles\".", "placeholders": {"count": {"type": "num", "format": "decimalPattern"}, "miles": {"type": "num", "format": "decimalPattern"}}},
+  "kIncludedMiles": "Included miles",
+  "@kIncludedMiles": {"description": "Trip details: label of the miles included on an hourly ride."},
+  "kMilesCount": "{miles} miles",
+  "@kMilesCount": {"description": "A distance in miles, e.g. \"60 miles\".", "placeholders": {"miles": {"type": "num", "format": "decimalPattern"}}},
+  "kBookingHoursRange": "Book hourly from {min} to {max} hours",
+  "@kBookingHoursRange": {"description": "Vehicle info perk: the vehicle's minimum and maximum hourly booking on one line.", "placeholders": {"min": {"type": "num", "format": "decimalPattern"}, "max": {"type": "num", "format": "decimalPattern"}}}
 }

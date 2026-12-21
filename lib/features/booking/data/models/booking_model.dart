@@ -162,6 +162,7 @@ class BookingModel extends BookingEntity {
     timeTaken: JsonUtils.toNum(json['timeTaken']),
     milesCovered: JsonUtils.toNum(json['milesCovered']),
     bookedHours: JsonUtils.toNum(json['bookedHours']),
+    includedMiles: JsonUtils.toNum(json['includedMiles']),
     extendedHoursHistory: JsonUtils.toMapList(json['extendedHoursHistory']),
     meetAndGreetCharges: JsonUtils.toNum(json['meetAndGreetCharges']),
     waitingCharges: JsonUtils.toNum(json['waitingCharges']),

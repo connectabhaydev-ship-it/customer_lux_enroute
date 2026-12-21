@@ -8,6 +8,7 @@ import 'package:customer_lux_enroute/features/booking/domain/entities/booking_wi
 import 'package:customer_lux_enroute/features/booking/domain/entities/cancellation_quote.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/create_booking_params.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/fare_estimate.dart';
+import 'package:customer_lux_enroute/features/booking/domain/entities/hourly_settings.dart';
 import 'package:customer_lux_enroute/features/booking/domain/entities/vehicle_option.dart';
 import 'package:customer_lux_enroute/features/booking/domain/repositories/booking_repository.dart';
 import 'package:dartz/dartz.dart';
@@ -17,9 +18,18 @@ import 'fake_vehicle_options.dart';
 /// In-memory bookings: [FakeVehicleOptions], a [window] (none = the app's
 /// own limits apply), and records of created / cancelled bookings. Set
 /// [failure] to make every call fail with it.
+/// 2, 3 or 4 hours, 20 miles included per hour.
+const fakeHourlySettings = HourlySettings(
+  minBookingHours: 2,
+  maxBookingHours: 4,
+  hourGap: 1,
+  includedMilesPerHour: 20,
+);
+
 class FakeBookingRepository implements BookingRepository {
   FakeBookingRepository({
     this.window,
+    this.hourlySettings = fakeHourlySettings,
     this.createdStatus = BookingStatus.scheduled,
     List<PlaceAddress> recentDropOffs = const [],
   }) : recentDropOffs = [...recentDropOffs];
@@ -28,6 +38,12 @@ class FakeBookingRepository implements BookingRepository {
   final List<PlaceAddress> recentDropOffs;
 
   final BookingWindow? window;
+
+  /// Returned by [getHourlySettings]; null fails the call.
+  HourlySettings? hourlySettings;
+
+  /// Calls to [getHourlySettings].
+  int hourlySettingsLoads = 0;
 
   /// Status of a created booking (`cancelled` = the card hold failed).
   final BookingStatus createdStatus;
@@ -53,6 +69,14 @@ class FakeBookingRepository implements BookingRepository {
   Future<Either<Exception, T>> _run<T>(T Function() value) async {
     final error = failure;
     return error == null ? Right(value()) : Left(error);
+  }
+
+  @override
+  Future<Either<Exception, HourlySettings>> getHourlySettings() async {
+    hourlySettingsLoads++;
+    final s = hourlySettings;
+    if (s == null) return Left(Exception('no settings'));
+    return _run(() => s);
   }
 
   @override

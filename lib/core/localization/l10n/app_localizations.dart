@@ -1961,13 +1961,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
-  String kHoursOption(int count);
+  String kHoursOption(num count);
 
   /// Floating ride card: booking type of an hourly ride with its booked hours.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{Hourly · 1 hour} other{Hourly · {count} hours}}'**
-  String kHourlyRideHours(int count);
+  String kHourlyRideHours(num count);
 
   /// Where to? (hourly): warning title.
   ///
@@ -2603,7 +2603,43 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{Book hourly from 1 hour} other{Book hourly from {count} hours}}'**
-  String kMinBookingHours(int count);
+  String kMinBookingHours(num count);
+
+  /// Vehicle info perk from the vehicle's maximum hourly booking.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Book hourly up to 1 hour} other{Book hourly up to {count} hours}}'**
+  String kMaxBookingHours(num count);
+
+  /// Hourly ride: miles included for each booked hour (admin setting).
+  ///
+  /// In en, this message translates to:
+  /// **'{miles} miles included per hour'**
+  String kMilesIncludedPerHour(num miles);
+
+  /// Hourly ride: an hours option with the miles included, e.g. "3 hours include 60 miles".
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour includes {miles} miles} other{{count} hours include {miles} miles}}'**
+  String kHoursIncludeMiles(num count, num miles);
+
+  /// Trip details: label of the miles included on an hourly ride.
+  ///
+  /// In en, this message translates to:
+  /// **'Included miles'**
+  String get kIncludedMiles;
+
+  /// A distance in miles, e.g. "60 miles".
+  ///
+  /// In en, this message translates to:
+  /// **'{miles} miles'**
+  String kMilesCount(num miles);
+
+  /// Vehicle info perk: the vehicle's minimum and maximum hourly booking on one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Book hourly from {min} to {max} hours'**
+  String kBookingHoursRange(num min, num max);
 }
 
 class _AppLocalizationsDelegate

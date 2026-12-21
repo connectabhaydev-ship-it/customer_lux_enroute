@@ -8,6 +8,7 @@ import '../entities/booking_window.dart';
 import '../entities/cancellation_quote.dart';
 import '../entities/create_booking_params.dart';
 import '../entities/fare_estimate.dart';
+import '../entities/hourly_settings.dart';
 import '../entities/vehicle_option.dart';
 import '../repositories/booking_repository.dart';
 
@@ -18,6 +19,9 @@ class BookingUseCase {
 
   Future<Either<Exception, BookingWindow>> getBookingWindow() =>
       _repository.getBookingWindow();
+
+  Future<Either<Exception, HourlySettings>> getHourlySettings() =>
+      _repository.getHourlySettings();
 
   Future<Either<Exception, List<VehicleOption>>> getVehicles(
     BookingDraft draft,

@@ -1,6 +1,6 @@
 # Lux Enroute Customer App — Knowledge Base
 
-Last updated: 2026-12-16
+Last updated: 2026-12-18
 
 The KB for `customer_lux_enroute`, the customer app for Lux Enroute. The driver app (`driver_lux_enroute`) uses **the same structure, flavors and KB layout**; see [project/shared-structure.md](project/shared-structure.md).
 
@@ -43,7 +43,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Animations (Flutter built-ins, `core/motion`, themed page transitions) | Done |
 | Auth (screens, session, refresh, routing) | UI + logic done against **placeholder endpoints** (no backend yet); Apple/Google sign-in pending packages |
 | Interceptor chain + `AppLogger` logging service | Done — raw logging is blocked by an architecture test |
-| Dashboard (bottom nav shell: Home / Trip History / Profile) | Shell done; Home UI done (live map, no API yet); Trip History done (bookings API, live via pushes) + Active Ride (map, driver, cancel); live tracking (smooth car, route shrinks as it moves, one route call per leg); Booking "Where to?" + Choose Locations + Choose on map + Pickup date done (Google Maps/Places/Routes; needs API key); booking API wired (window, vehicles, create, cancel; parsing to confirm with response samples) |
+| Dashboard (bottom nav shell: Home / Trip History / Profile) | Shell done; Home UI done (live map, no API yet); Trip History done (bookings API, live via pushes) + Active Ride (map, driver, cancel); live tracking (smooth car, route shrinks as it moves, one route call per leg); Booking "Where to?" + Choose Locations + Choose on map + Pickup date done (Google Maps/Places/Routes; needs API key); booking API wired (window, vehicles, create, cancel, hourly settings; parsing to confirm with response samples) |
 | App update check (launch, optional / forced prompt; shared with driver) | Done — needs `APP_STORE_ID` per flavor for iOS |
 | Rate Driver (after a completed ride: stars, questions, tip, remarks, skip) | Done — response shapes to confirm |
 | In-app web pages (static pages API) + full-screen image viewer | Done — URL from `GET /api/webview?status=`; only Terms/Privacy have an entry point so far |

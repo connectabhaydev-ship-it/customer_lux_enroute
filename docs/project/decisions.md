@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-18 — Hourly hours and miles come from the admin settings
+The hour picker is built from `GET /api/settings/hourly`: min, then up by `hourGap`, while ≤ max. The fixed 2 / 3 / 4 list is gone. The call sends no `vehicleId`, because the form comes before a vehicle is chosen. Choose Vehicle filters by each vehicle's min / max hours instead. `hourGap` can be 0.5, so hours are `num` throughout, shown with a decimal pattern. `HourlySettingsCubit` (HydratedCubit) fetches at once when nothing is cached; otherwise it shows the cache and refreshes in the background on every 5th open (`AppConstants.hourlySettingsRefreshEvery`; developer request). `includedMiles` (booking, vehicle summary) is display only: shown on Trip Details and the vehicle info perks. Driver app follow-up: show the booking's `includedMiles` on hourly rides (not a shared design change, so no `driver-fixes.md` row).
+
 ## 2026-12-16 — Forms come down evenly with the keyboard
 `AppScaffold`'s space under a form (`keyboardGap`) was removed in one frame when the keyboard finished closing, so the form stalled, then snapped 64 px. It now shrinks with the keyboard's height (`AppSizes.keyboardGapFullAt`) and makes up for the covered home-indicator inset. Driver app: `driver-fixes.md` #32.
 

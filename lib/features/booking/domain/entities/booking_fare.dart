@@ -19,6 +19,7 @@ class BookingFare extends Equatable {
     this.timeTaken,
     this.milesCovered,
     this.bookedHours,
+    this.includedMiles,
     this.extendedHoursHistory = const [],
     this.meetAndGreetCharges,
     this.waitingCharges,
@@ -49,6 +50,10 @@ class BookingFare extends Equatable {
 
   /// Hourly rides: hours booked and any extensions (shape not documented).
   final num? bookedHours;
+
+  /// Hourly rides: miles included for the booked hours (0 for pickup /
+  /// drop-off; updated when hours are extended). Display only.
+  final num? includedMiles;
   final List<Map<String, dynamic>> extendedHoursHistory;
 
   final num? meetAndGreetCharges;
@@ -79,6 +84,7 @@ class BookingFare extends Equatable {
     timeTaken,
     milesCovered,
     bookedHours,
+    includedMiles,
     extendedHoursHistory,
     meetAndGreetCharges,
     waitingCharges,

@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/extensions.dart';
@@ -15,12 +14,15 @@ import '../../../../core/validators/app_validators.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../injection_container.dart';
+import '../../domain/entities/hourly_settings.dart';
 import '../args/booking_request_args.dart';
 import '../args/choose_location_args.dart';
 import '../args/choose_vehicle_args.dart';
 import '../args/pickup_date_time_args.dart';
 import '../bloc/booking_request_cubit.dart';
 import '../bloc/booking_request_state.dart';
+import '../bloc/hourly_settings_cubit.dart';
+import '../bloc/hourly_settings_state.dart';
 import 'choose_location_screen.dart';
 import 'choose_vehicle_screen.dart';
 import 'pickup_date_time_screen.dart';
@@ -40,12 +42,24 @@ class BookingRequestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) {
-        final cubit = getIt<BookingRequestCubit>();
-        unawaited(cubit.start(dropOff: args.dropOff));
-        return cubit;
-      },
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) {
+            final cubit = getIt<BookingRequestCubit>();
+            unawaited(cubit.start(dropOff: args.dropOff));
+            return cubit;
+          },
+        ),
+        // Cached; fetched at once when uncached, else every few opens.
+        BlocProvider(
+          create: (_) {
+            final cubit = getIt<HourlySettingsCubit>();
+            unawaited(cubit.open());
+            return cubit;
+          },
+        ),
+      ],
       child: const _BookingRequestView(),
     );
   }
@@ -103,9 +117,19 @@ class _BookingRequestViewState extends State<_BookingRequestView> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final cubit = context.read<BookingRequestCubit>();
-    return BlocListener<BookingRequestCubit, BookingRequestState>(
-      listenWhen: (a, b) => a.pickup != b.pickup || a.dropOff != b.dropOff,
-      listener: _syncFields,
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<BookingRequestCubit, BookingRequestState>(
+          listenWhen: (a, b) => a.pickup != b.pickup || a.dropOff != b.dropOff,
+          listener: _syncFields,
+        ),
+        BlocListener<HourlySettingsCubit, HourlySettingsState>(
+          listenWhen: (a, b) =>
+              a.errorMessage != b.errorMessage && b.errorMessage != null,
+          listener: (_, state) =>
+              alertService.showErrorMessage(state.errorMessage!),
+        ),
+      ],
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         // Map behind the status bar: dark icons, set here so a
         // previous screen's light style doesn't stick.
@@ -496,21 +520,41 @@ class _FormSheet extends StatelessWidget {
       state.showErrors ? AutovalidateMode.always : AutovalidateMode.disabled;
 
   /// "3 hours", or null until hours are chosen.
-  static String? _hoursLabel(BuildContext context, int? hours) =>
-      hours == null ? null : context.l10n.kHoursOption(hours);
+  static String? _hoursLabel(BuildContext context, num? hours) {
+    if (hours == null) return null;
+    final settings = context.read<HourlySettingsCubit>().state.settings;
+    return _hoursWithMiles(context, hours, settings);
+  }
 
-  /// "Select Hours" sheet (2 / 3 / 4 hours); keeps the choice.
+  /// "3 hours include 60 miles"; just "3 hours" when no miles are included.
+  static String _hoursWithMiles(
+    BuildContext context,
+    num hours,
+    HourlySettings? settings,
+  ) {
+    final l10n = context.l10n;
+    final miles = settings?.includedMilesFor(hours) ?? 0;
+    return miles > 0
+        ? l10n.kHoursIncludeMiles(hours, miles)
+        : l10n.kHoursOption(hours);
+  }
+
+  /// "Select Hours" sheet: the admin's hours (min → max by gap); keeps
+  /// the choice. Without settings yet, fetches them again (a failure toasts).
   Future<void> _pickHours(BuildContext context) async {
     final cubit = context.read<BookingRequestCubit>();
-    final hours = await AppOptionSheet.show<int>(
+    final settings = context.read<HourlySettingsCubit>();
+    final hourly = settings.state.settings;
+    if (hourly == null) return settings.fetch();
+    final hours = await AppOptionSheet.show<num>(
       context,
       title: context.l10n.kSelectHours,
       selected: cubit.state.bookedHours,
       options: [
-        for (final h in AppConstants.bookingHourOptions)
+        for (final h in hourly.hourOptions)
           AppOption(
             value: h,
-            label: context.l10n.kHoursOption(h),
+            label: _hoursWithMiles(context, h, hourly),
             key: BookingWidgetKeys.hoursOption(h),
           ),
       ],

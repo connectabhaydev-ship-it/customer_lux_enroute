@@ -259,6 +259,11 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_bookedOnRow',
   );
 
+  /// Miles included on an hourly ride | AppDetailRow | read | added 2026-12-18
+  static const detailsIncludedMilesRow = ValueKey<String>(
+    'tripHistory_tripDetails_includedMilesRow',
+  );
+
   /// When the driver reached the pickup | AppDetailRow | read | added 2026-12-11
   static const detailsDriverArrivedRow = ValueKey<String>(
     'tripHistory_tripDetails_driverArrivedRow',
