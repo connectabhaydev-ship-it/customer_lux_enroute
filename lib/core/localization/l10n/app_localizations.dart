@@ -655,16 +655,28 @@ abstract class AppLocalizations {
   /// **'Enter your full name'**
   String get kEnterFullName;
 
-  /// No description provided for @kAgreeToTerms.
+  /// No description provided for @kAgreeToTermsPrefix.
   ///
   /// In en, this message translates to:
-  /// **'I agree to the Terms of Service and Privacy Policy.'**
-  String get kAgreeToTerms;
+  /// **'I agree to the '**
+  String get kAgreeToTermsPrefix;
+
+  /// No description provided for @kAgreeToTermsJoin.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get kAgreeToTermsJoin;
+
+  /// No description provided for @kAgreeToTermsSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get kAgreeToTermsSuffix;
 
   /// No description provided for @kAcceptTermsRequired.
   ///
   /// In en, this message translates to:
-  /// **'Please accept the Terms of Service and Privacy Policy.'**
+  /// **'Please accept the Terms and Conditions and Privacy Policy.'**
   String get kAcceptTermsRequired;
 
   /// No description provided for @kCreateAccount.

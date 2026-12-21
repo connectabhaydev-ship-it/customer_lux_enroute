@@ -5,6 +5,7 @@ import 'package:customer_lux_enroute/features/chat/domain/entities/chat_conversa
 import 'package:customer_lux_enroute/features/chat/domain/entities/chat_event.dart';
 import 'package:customer_lux_enroute/features/chat/domain/entities/chat_message.dart';
 import 'package:customer_lux_enroute/features/chat/domain/entities/chat_page.dart';
+import 'package:customer_lux_enroute/features/chat/domain/entities/peer_unread_count.dart';
 import 'package:customer_lux_enroute/features/chat/domain/repositories/chat_repository.dart';
 import 'package:dartz/dartz.dart';
 
@@ -25,6 +26,7 @@ class FakeChatRepository implements ChatRepository {
     await eventsController.close();
     await connection.close();
     await pushes.close();
+    await pushEvents.close();
   }
 
   @override
@@ -49,6 +51,11 @@ class FakeChatRepository implements ChatRepository {
 
   @override
   Stream<String?> get newMessagePushes => pushes.stream;
+
+  final pushEvents = StreamController<ChatEvent>.broadcast();
+
+  @override
+  Stream<ChatEvent> get newMessagePushEvents => pushEvents.stream;
 
   @override
   ChatMessage? sendText({required String peerId, required String text}) {
@@ -131,6 +138,18 @@ class FakeChatRepository implements ChatRepository {
   Future<Either<Exception, int>> getUnreadCount() async {
     calls.add('unread');
     return Right(unreadCount);
+  }
+
+  /// Answer of [getPeerUnreadCount]; [error] fails it.
+  PeerUnreadCount peerUnread = const PeerUnreadCount();
+
+  @override
+  Future<Either<Exception, PeerUnreadCount>> getPeerUnreadCount(
+    String peerId,
+  ) async {
+    calls.add('peerUnread:$peerId');
+    final e = error;
+    return e != null ? Left(e) : Right(peerUnread);
   }
 
   @override

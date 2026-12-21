@@ -2,7 +2,7 @@
 
 Generated 2026-12-21 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**381 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**385 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,9 +17,13 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | added | `auth_signUp_termsLink` | Auth | Sign up | "Terms and Conditions" link in the checkbox label | `Text` | tap | `AuthWidgetKeys.signUpTermsLink` | `lib/features/auth/presentation/screens/sign_up_screen.dart` |
+| 2026-12-21 | added | `auth_signUp_privacyLink` | Auth | Sign up | "Privacy Policy" link in the checkbox label | `Text` | tap | `AuthWidgetKeys.signUpPrivacyLink` | `lib/features/auth/presentation/screens/sign_up_screen.dart` |
 | 2026-12-21 | added | `booking_vehicleInfo_subtitleText` | Booking | Vehicle info dialog | Subtitle ("(Mercedes S class or similar)") | `Text` | read | `BookingWidgetKeys.vehicleInfoSubtitleText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-21 | added | `booking_rideSummary_noCardsState` | Booking | Ride Summary | No Saved Cards empty state (payment slot) | `AppEmptyState` | read | `BookingWidgetKeys.rideSummaryNoCardsState` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-21 | added | `booking_rideSummary_noCardsButton` | Booking | Ride Summary | "Add your card" (opens Add Card) / "Retry" (failed load) | `AppButton` | tap | `BookingWidgetKeys.rideSummaryNoCardsButton` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
+| 2026-12-21 | added | `tripHistory_tripDetails_chatUnreadBadge` | Trip History | Trip Details | Unread messages from the driver on the chat button | `ChatUnreadBadge` | read | `TripHistoryWidgetKeys.detailsChatUnreadBadge` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
+| 2026-12-21 | added | `tripHistory_activeRide_chatUnreadBadge` | Trip History | Active Ride | Unread messages from the driver on the chat button | `ChatUnreadBadge` | read | `TripHistoryWidgetKeys.activeChatUnreadBadge` | `lib/features/trip_history/presentation/screens/active_ride_screen.dart` |
 | 2026-12-18 | added | `tripHistory_tripDetails_includedMilesRow` | Trip History | Trip Details | Miles included on an hourly ride | `AppDetailRow` | read | `TripHistoryWidgetKeys.detailsIncludedMilesRow` | `lib/features/trip_history/presentation/screens/trip_details_screen.dart` |
 | 2026-12-16 | removed (no longer on the screen) | `booking_rideSummary_notesEditLink` | Booking | Ride Summary |  |  |  |  | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-16 | removed (bell is hidden) | `home_home_notificationsButton` | Home | Home |  |  |  |  | `lib/features/home/presentation/screens/home_screen.dart` |
@@ -626,6 +630,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | Phone number | `PhoneField` | type | `auth_signUp_phoneField` | `AuthWidgetKeys.signUpPhoneField` |
 | Password | `PasswordField` | type | `auth_signUp_passwordField` | `AuthWidgetKeys.signUpPasswordField` |
 | Accept terms | `AppCheckbox` | tap | `auth_signUp_termsCheckbox` | `AuthWidgetKeys.signUpTermsCheckbox` |
+| "Terms and Conditions" link in the checkbox label | `Text` | tap | `auth_signUp_termsLink` | `AuthWidgetKeys.signUpTermsLink` |
+| "Privacy Policy" link in the checkbox label | `Text` | tap | `auth_signUp_privacyLink` | `AuthWidgetKeys.signUpPrivacyLink` |
 | "Create Account" | `AppButton` | tap | `auth_signUp_createAccountButton` | `AuthWidgetKeys.signUpCreateAccountButton` |
 | "Log in" link | `AppTextLink` | tap | `auth_signUp_loginLink` | `AuthWidgetKeys.signUpLoginLink` |
 
@@ -1100,6 +1106,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Go to Ride" (driver assigned → on trip) | `AppButton` | tap | `tripHistory_tripDetails_goToRideButton` | `TripHistoryWidgetKeys.detailsGoToRideButton` |
 | Assigned driver (name, vehicle, plate, rating) | `AppPersonHeader` | read | `tripHistory_tripDetails_driverHeader` | `TripHistoryWidgetKeys.detailsDriverHeader` |
 | Chat with the assigned driver | `AppCircleButton` | tap | `tripHistory_tripDetails_chatButton` | `TripHistoryWidgetKeys.detailsChatButton` |
+| Unread messages from the driver on the chat button | `ChatUnreadBadge` | read | `tripHistory_tripDetails_chatUnreadBadge` | `TripHistoryWidgetKeys.detailsChatUnreadBadge` |
 | Call the assigned driver | `AppCircleButton` | tap | `tripHistory_tripDetails_callButton` | `TripHistoryWidgetKeys.detailsCallButton` |
 | "Booked On: …" below the booking ID | `Text.rich` | read | `tripHistory_tripDetails_bookedOnRow` | `TripHistoryWidgetKeys.detailsBookedOnRow` |
 | Miles included on an hourly ride | `AppDetailRow` | read | `tripHistory_tripDetails_includedMilesRow` | `TripHistoryWidgetKeys.detailsIncludedMilesRow` |
@@ -1158,6 +1165,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Rate your driver" (completed, not rated yet) | `AppButton` | tap | `tripHistory_activeRide_rateButton` | `TripHistoryWidgetKeys.activeRateButton` |
 | Driver photo, name, vehicle and rating | `AppPersonHeader` | read | `tripHistory_activeRide_driverHeader` | `TripHistoryWidgetKeys.activeDriverHeader` |
 | Chat with the driver | `AppCircleButton` | tap | `tripHistory_activeRide_chatButton` | `TripHistoryWidgetKeys.activeChatButton` |
+| Unread messages from the driver on the chat button | `ChatUnreadBadge` | read | `tripHistory_activeRide_chatUnreadBadge` | `TripHistoryWidgetKeys.activeChatUnreadBadge` |
 | Call the driver | `AppCircleButton` | tap | `tripHistory_activeRide_callButton` | `TripHistoryWidgetKeys.activeCallButton` |
 | Booking code | `Text` | read | `tripHistory_activeRide_bookingIdText` | `TripHistoryWidgetKeys.activeBookingIdText` |
 | Booked-on date | `Text` | read | `tripHistory_activeRide_bookedOnText` | `TripHistoryWidgetKeys.activeBookedOnText` |

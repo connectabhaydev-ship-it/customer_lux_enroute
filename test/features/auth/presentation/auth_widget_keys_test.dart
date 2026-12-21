@@ -73,6 +73,8 @@ void main() {
       AuthWidgetKeys.signUpPhoneField,
       AuthWidgetKeys.signUpPasswordField,
       AuthWidgetKeys.signUpTermsCheckbox,
+      AuthWidgetKeys.signUpTermsLink,
+      AuthWidgetKeys.signUpPrivacyLink,
       AuthWidgetKeys.signUpCreateAccountButton,
       AuthWidgetKeys.signUpLoginLink,
     ]),

@@ -249,6 +249,11 @@ abstract final class TripHistoryWidgetKeys {
     'tripHistory_tripDetails_chatButton',
   );
 
+  /// Unread messages from the driver on the chat button | ChatUnreadBadge | read | added 2026-12-21
+  static const detailsChatUnreadBadge = ValueKey<String>(
+    'tripHistory_tripDetails_chatUnreadBadge',
+  );
+
   /// Call the assigned driver | AppCircleButton | tap | added 2026-12-14
   static const detailsCallButton = ValueKey<String>(
     'tripHistory_tripDetails_callButton',
@@ -425,6 +430,11 @@ abstract final class TripHistoryWidgetKeys {
   /// Chat with the driver | AppCircleButton | tap | added 2026-12-10
   static const activeChatButton = ValueKey<String>(
     'tripHistory_activeRide_chatButton',
+  );
+
+  /// Unread messages from the driver on the chat button | ChatUnreadBadge | read | added 2026-12-21
+  static const activeChatUnreadBadge = ValueKey<String>(
+    'tripHistory_activeRide_chatUnreadBadge',
   );
 
   /// Call the driver | AppCircleButton | tap | added 2026-12-09

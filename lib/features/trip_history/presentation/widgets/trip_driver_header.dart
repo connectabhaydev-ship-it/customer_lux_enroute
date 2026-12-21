@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/constants.dart';
@@ -13,12 +12,13 @@ import '../../../../generated/assets.gen.dart';
 import '../../../../injection_container.dart';
 import '../../../booking/domain/entities/booking_driver.dart';
 import '../../../chat/presentation/args/chat_args.dart';
-import '../../../chat/presentation/screens/chat_screen.dart';
+import '../../../chat/presentation/widgets/peer_chat_button.dart';
 
 /// The driver: photo, name, vehicle and plate, rating (Active Ride, Trip
 /// Details). With [showActions] also the chat and call buttons, keyed per
 /// screen by [chatKey] / [callKey]. Once the ride is over ([status] not live) the driver can't be contacted;
 /// the vehicle and plate stay, so the rider can still identify the car.
+/// The chat button shows the driver's unread messages ([PeerChatButton]).
 class TripDriverHeader extends StatelessWidget {
   const TripDriverHeader({
     required this.driver,
@@ -26,6 +26,7 @@ class TripDriverHeader extends StatelessWidget {
     this.showActions = false,
     this.chatKey = TripHistoryWidgetKeys.activeChatButton,
     this.callKey = TripHistoryWidgetKeys.activeCallButton,
+    this.chatBadgeKey = TripHistoryWidgetKeys.activeChatUnreadBadge,
     super.key,
   });
 
@@ -39,6 +40,9 @@ class TripDriverHeader extends StatelessWidget {
   /// default.
   final Key chatKey;
   final Key callKey;
+
+  /// Widget key of the chat button's unread badge (Appium).
+  final Key chatBadgeKey;
 
   Future<void> _call(BuildContext context, String mobile) async {
     final message = context.l10n.kCouldNotCall;
@@ -62,18 +66,15 @@ class TripDriverHeader extends StatelessWidget {
       details: vehicle,
       actions: [
         if (driver.id case final driverId? when canContact)
-          AppCircleButton(
+          PeerChatButton(
             key: chatKey,
-            icon: UniversalImage(path: Assets.svgs.message.path),
+            badgeKey: chatBadgeKey,
             semanticLabel: context.l10n.kChatWithDriver,
-            onTap: () => context.push(
-              ChatScreen.routeName,
-              extra: ChatArgs(
-                peerId: driverId,
-                name: driver.fullName,
-                subtitle: vehicle.isEmpty ? null : vehicle,
-                imageUrl: driver.profilePicUrl,
-              ),
+            args: ChatArgs(
+              peerId: driverId,
+              name: driver.fullName,
+              subtitle: vehicle.isEmpty ? null : vehicle,
+              imageUrl: driver.profilePicUrl,
             ),
           ),
         if (driver.mobile case final mobile?

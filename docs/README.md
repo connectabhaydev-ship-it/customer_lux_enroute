@@ -47,7 +47,7 @@ Keep this KB current: every change that touches structure, flavors, env keys, de
 | Rate Driver (after a completed ride: stars, questions, tip, remarks, skip) | Done — response shapes to confirm |
 | In-app web pages (static pages API) + full-screen image viewer | Done — URL from `GET /api/v1/webview?status=`; only Terms/Privacy have an entry point so far |
 | Profile screen | UI done (menu rows not wired to screens yet) |
-| Chat (MQTT) | Done — same feature as the driver app: chat from Active Ride, Messages inbox from Profile, unread badge, images, `newMessage` push taps; needs broker values per flavor |
+| Chat (MQTT) | Done — same feature as the driver app: chat from Active Ride, Messages inbox from Profile, unread badges (Profile, chat button on Active Ride and Trip Details), images, `newMessage` push taps; needs broker values per flavor |
 | Styled widgets (buttons, fields, app bars, dialogs) | Stubs — come with the design system |
 | Auth service implementation | Pending — comes with the authentication feature |
 | Realtime (MQTT) | Transport done (from the driver app); Active Ride follows the booking topic and the driver's live location. Chat pending (customer-fixes #25) |

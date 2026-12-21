@@ -38,6 +38,9 @@ abstract final class AppSizes {
   /// Edit-photo badge on an avatar.
   static const double avatarBadge = 28;
 
+  /// Unread count on a round icon button (min height and width).
+  static const double countBadge = iconXs;
+
   /// Profile header photo (design: 124, white ring of [borderThick]).
   static const double avatarProfile = 124;
 

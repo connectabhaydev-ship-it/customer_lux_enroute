@@ -62,6 +62,7 @@ class TripOverviewCard extends StatelessWidget {
           showActions: true,
           chatKey: TripHistoryWidgetKeys.detailsChatButton,
           callKey: TripHistoryWidgetKeys.detailsCallButton,
+          chatBadgeKey: TripHistoryWidgetKeys.detailsChatUnreadBadge,
         ),
       AppSectionCard(
         color: context.colors.surface,

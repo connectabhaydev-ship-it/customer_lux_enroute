@@ -24,7 +24,9 @@ import 'package:customer_lux_enroute/features/booking/presentation/bloc/hourly_s
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/pickup_date_time_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_estimate_cubit.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/bloc/ride_summary_cubit.dart';
+import 'package:customer_lux_enroute/features/chat/domain/entities/peer_unread_count.dart';
 import 'package:customer_lux_enroute/features/chat/domain/use_cases/chat_use_case.dart';
+import 'package:customer_lux_enroute/features/chat/presentation/bloc/peer_unread/peer_unread_cubit.dart';
 import 'package:customer_lux_enroute/features/chat/presentation/bloc/unread_chats/unread_chats_cubit.dart';
 import 'package:customer_lux_enroute/features/home/presentation/bloc/home_cubit.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/add_card_param.dart';
@@ -315,6 +317,17 @@ Future<RecordingAuthRepository> setUpAuthScreens() async {
     )
     ..registerFactory(
       () => DriverLocationCubit(rideTracking: fakeRideTracking()),
+    )
+    ..registerFactory(
+      () => PeerUnreadCubit(
+        chatUseCase: ChatUseCase(
+          FakeChatRepository()
+            ..peerUnread = const PeerUnreadCount(
+              conversationId: 'me.d1',
+              unreadMessages: 2,
+            ),
+        ),
+      ),
     )
     ..registerFactory(
       () => BookingRequestCubit(locationService: getIt(), mapsService: getIt()),

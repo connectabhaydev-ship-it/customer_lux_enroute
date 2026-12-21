@@ -14,6 +14,9 @@ import 'package:customer_lux_enroute/features/booking/domain/entities/cancellati
 import 'package:customer_lux_enroute/features/booking/domain/entities/fare_breakdown_item.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_updates_use_case.dart';
 import 'package:customer_lux_enroute/features/booking/domain/use_cases/booking_use_case.dart';
+import 'package:customer_lux_enroute/features/chat/domain/entities/peer_unread_count.dart';
+import 'package:customer_lux_enroute/features/chat/domain/use_cases/chat_use_case.dart';
+import 'package:customer_lux_enroute/features/chat/presentation/bloc/peer_unread/peer_unread_cubit.dart';
 import 'package:customer_lux_enroute/features/rating/domain/entities/rating_question.dart';
 import 'package:customer_lux_enroute/features/rating/domain/entities/ride_rating.dart';
 import 'package:customer_lux_enroute/features/trip_history/data/models/trip_model.dart';
@@ -41,6 +44,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import '../../../support/auth_test_harness.dart';
 import '../../../support/fake_booking_repository.dart';
 import '../../../support/fake_booking_updates_repository.dart';
+import '../../../support/fake_chat_repository.dart';
 import '../../../support/fake_map_services.dart';
 import '../../../support/fake_ride_tracking_repository.dart';
 import '../../../support/in_memory_hydrated_storage.dart';
@@ -96,6 +100,14 @@ Future<void> pumpScreen(WidgetTester tester, TripHistoryState state) async {
     )
     ..registerFactory(
       () => DriverLocationCubit(rideTracking: fakeRideTracking()),
+    )
+    ..registerFactory(
+      () => PeerUnreadCubit(
+        chatUseCase: ChatUseCase(
+          FakeChatRepository()
+            ..peerUnread = const PeerUnreadCount(unreadMessages: 2),
+        ),
+      ),
     );
   await tester.pumpWidget(authApp(tripHistory(const TripHistoryScreen())));
   await tester.pumpAndSettle();
@@ -594,6 +606,7 @@ void main() {
       await tester.pumpAndSettle();
       for (final key in [
         TripHistoryWidgetKeys.detailsChatButton,
+        TripHistoryWidgetKeys.detailsChatUnreadBadge,
         TripHistoryWidgetKeys.detailsCallButton,
       ]) {
         expect(
@@ -735,6 +748,7 @@ void main() {
       TripHistoryWidgetKeys.activeTitleText,
       TripHistoryWidgetKeys.activeDriverHeader,
       TripHistoryWidgetKeys.activeChatButton,
+      TripHistoryWidgetKeys.activeChatUnreadBadge,
       TripHistoryWidgetKeys.activeCallButton,
       TripHistoryWidgetKeys.activeBookingIdText,
       TripHistoryWidgetKeys.activeBookedOnText,
