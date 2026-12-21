@@ -200,16 +200,31 @@ void main() {
       BookingWidgetKeys.chooseLocationDropOffField,
       BookingWidgetKeys.chooseLocationPickupMapIcon,
       BookingWidgetKeys.chooseLocationDropOffMapIcon,
+      BookingWidgetKeys.chooseLocationPickupClearIcon,
       BookingWidgetKeys.recentDestinationsText,
       BookingWidgetKeys.recentDestinationTile('r1'),
     ]) {
       expect(find.byKey(key), findsOneWidget, reason: '$key');
     }
 
-    await tester.enterText(
-      find.byKey(BookingWidgetKeys.chooseLocationDropOffField),
-      'Times',
+    // Empty drop-off → no clear icon; typing shows it, tapping empties it.
+    expect(
+      find.byKey(BookingWidgetKeys.chooseLocationDropOffClearIcon),
+      findsNothing,
     );
+    final dropOff = find.byKey(BookingWidgetKeys.chooseLocationDropOffField);
+    await tester.enterText(dropOff, 'Tim');
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(BookingWidgetKeys.chooseLocationDropOffClearIcon),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(BookingWidgetKeys.chooseLocationDropOffClearIcon),
+      findsNothing,
+    );
+
+    await tester.enterText(dropOff, 'Times');
     await tester.pumpAndSettle();
     final tile = find.byKey(
       BookingWidgetKeys.placeSuggestionTile(FakeMapsService.suggestion.placeId),

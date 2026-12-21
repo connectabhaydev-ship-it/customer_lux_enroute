@@ -110,6 +110,16 @@ abstract final class BookingWidgetKeys {
     'booking_chooseLocation_dropOffMapIcon',
   );
 
+  /// Pickup field clear icon (empty the field) | FieldIcon | tap | added 2026-12-21
+  static const chooseLocationPickupClearIcon = ValueKey<String>(
+    'booking_chooseLocation_pickupClearIcon',
+  );
+
+  /// Drop-off field clear icon (empty the field) | FieldIcon | tap | added 2026-12-21
+  static const chooseLocationDropOffClearIcon = ValueKey<String>(
+    'booking_chooseLocation_dropOffClearIcon',
+  );
+
   /// Search suggestion by place id | AppTile | tap | added 2026-12-02
   static ValueKey<String> placeSuggestionTile(String placeId) =>
       ValueKey<String>('booking_chooseLocation_placeSuggestionTile_$placeId');

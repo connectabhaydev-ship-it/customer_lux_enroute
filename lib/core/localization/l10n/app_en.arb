@@ -401,6 +401,7 @@
   "kRemoveAddressMessage": "Are you sure you want to remove this address from your recent destinations?",
   "kAddressRemoved": "Address removed",
   "kSelectOnMap": "Select on map",
+  "kClearText": "Clear",
   "kSelectYourLocation": "Select your location",
   "kChange": "Change",
   "kNewEmailAddress": "New email address",

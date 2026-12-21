@@ -146,6 +146,40 @@ class _ChooseLocationViewState extends State<_ChooseLocationView> {
     onTap: () => _chooseOnMap(field),
   );
 
+  /// Clear badge (shown while [field] has text) followed by the map icon.
+  /// The map icon keeps the field's minimum suffix slot, so it doesn't move
+  /// or shrink its touch area when the badge appears.
+  Widget _suffix(LocationField field) {
+    final controller = _controllerOf(field);
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, mapIcon) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (value.text.isNotEmpty)
+            _ClearBadge(
+              key: field.isPickup
+                  ? BookingWidgetKeys.chooseLocationPickupClearIcon
+                  : BookingWidgetKeys.chooseLocationDropOffClearIcon,
+              onTap: () => _clear(field),
+            ),
+          mapIcon!,
+        ],
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: AppSizes.minTouchTarget),
+        child: _mapIcon(field),
+      ),
+    );
+  }
+
+  /// Empties [field] (and its chosen place) and keeps typing there.
+  void _clear(LocationField field) {
+    _controllerOf(field).clear();
+    _onChanged(field, '');
+    _focusOf(field).requestFocus();
+  }
+
   /// Opens the pin picker for [field]; the pick goes into that field.
   Future<void> _chooseOnMap(LocationField field) async {
     final state = context.read<ChooseLocationCubit>().state;
@@ -186,7 +220,7 @@ class _ChooseLocationViewState extends State<_ChooseLocationView> {
                   ? TextInputAction.next
                   : TextInputAction.search,
               onChanged: (text) => _onChanged(LocationField.pickup, text),
-              suffixIcon: _mapIcon(LocationField.pickup),
+              suffix: _suffix(LocationField.pickup),
             ),
           ),
           if (_withDropOff) ...[
@@ -201,7 +235,7 @@ class _ChooseLocationViewState extends State<_ChooseLocationView> {
                 hintText: LocationField.dropOff.hint(l10n),
                 textInputAction: TextInputAction.search,
                 onChanged: (text) => _onChanged(LocationField.dropOff, text),
-                suffixIcon: _mapIcon(LocationField.dropOff),
+                suffix: _suffix(LocationField.dropOff),
               ),
             ),
           ],
@@ -277,6 +311,46 @@ class _StopRow extends StatelessWidget {
 }
 
 /// Gap between two stop rows, with the dashed line carried through it.
+/// Filled round badge with a cross that empties a field.
+class _ClearBadge extends StatelessWidget {
+  const _ClearBadge({required this.onTap, super.key});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return PressableContainer(
+      onTap: onTap,
+      tooltip: context.l10n.kClearText,
+      // Fills the field's height so the whole strip is tappable.
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
+        child: Center(
+          widthFactor: 1,
+          child: Container(
+            width: AppSizes.fieldClearBadge,
+            height: AppSizes.fieldClearBadge,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: colors.onSurfaceVariant.withValues(
+                alpha: AppOpacity.halfEmphasis,
+              ),
+            ),
+            child: UniversalImage(
+              path: Assets.svgs.cross.path,
+              width: AppSizes.fieldClearGlyph,
+              height: AppSizes.fieldClearGlyph,
+              color: colors.surface,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _StopGap extends StatelessWidget {
   const _StopGap();
 

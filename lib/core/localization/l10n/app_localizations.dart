@@ -1867,6 +1867,12 @@ abstract class AppLocalizations {
   /// **'Select on map'**
   String get kSelectOnMap;
 
+  /// No description provided for @kClearText.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get kClearText;
+
   /// No description provided for @kSelectYourLocation.
   ///
   /// In en, this message translates to:

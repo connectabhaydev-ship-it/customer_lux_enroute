@@ -2,7 +2,7 @@
 
 Generated 2026-12-21 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**385 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**387 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -19,6 +19,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12-21 | added | `auth_signUp_termsLink` | Auth | Sign up | "Terms and Conditions" link in the checkbox label | `Text` | tap | `AuthWidgetKeys.signUpTermsLink` | `lib/features/auth/presentation/screens/sign_up_screen.dart` |
 | 2026-12-21 | added | `auth_signUp_privacyLink` | Auth | Sign up | "Privacy Policy" link in the checkbox label | `Text` | tap | `AuthWidgetKeys.signUpPrivacyLink` | `lib/features/auth/presentation/screens/sign_up_screen.dart` |
+| 2026-12-21 | added | `booking_chooseLocation_pickupClearIcon` | Booking | Choose Locations | Pickup field clear icon (empty the field) | `FieldIcon` | tap | `BookingWidgetKeys.chooseLocationPickupClearIcon` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
+| 2026-12-21 | added | `booking_chooseLocation_dropOffClearIcon` | Booking | Choose Locations | Drop-off field clear icon (empty the field) | `FieldIcon` | tap | `BookingWidgetKeys.chooseLocationDropOffClearIcon` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
 | 2026-12-21 | added | `booking_vehicleInfo_subtitleText` | Booking | Vehicle info dialog | Subtitle ("(Mercedes S class or similar)") | `Text` | read | `BookingWidgetKeys.vehicleInfoSubtitleText` | `lib/features/booking/presentation/widgets/vehicle_info_dialog.dart` |
 | 2026-12-21 | added | `booking_rideSummary_noCardsState` | Booking | Ride Summary | No Saved Cards empty state (payment slot) | `AppEmptyState` | read | `BookingWidgetKeys.rideSummaryNoCardsState` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
 | 2026-12-21 | added | `booking_rideSummary_noCardsButton` | Booking | Ride Summary | "Add your card" (opens Add Card) / "Retry" (failed load) | `AppButton` | tap | `BookingWidgetKeys.rideSummaryNoCardsButton` | `lib/features/booking/presentation/screens/ride_summary_screen.dart` |
@@ -715,6 +717,8 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | "Where are you going?" drop-off field | `CustomFormField` | type | `booking_chooseLocation_dropOffField` | `BookingWidgetKeys.chooseLocationDropOffField` |
 | Pickup field map icon (open the pin picker) | `FieldIcon` | tap | `booking_chooseLocation_pickupMapIcon` | `BookingWidgetKeys.chooseLocationPickupMapIcon` |
 | Drop-off field map icon (open the pin picker) | `FieldIcon` | tap | `booking_chooseLocation_dropOffMapIcon` | `BookingWidgetKeys.chooseLocationDropOffMapIcon` |
+| Pickup field clear icon (empty the field) | `FieldIcon` | tap | `booking_chooseLocation_pickupClearIcon` | `BookingWidgetKeys.chooseLocationPickupClearIcon` |
+| Drop-off field clear icon (empty the field) | `FieldIcon` | tap | `booking_chooseLocation_dropOffClearIcon` | `BookingWidgetKeys.chooseLocationDropOffClearIcon` |
 | Search suggestion by place id | `AppTile` | tap | `booking_chooseLocation_placeSuggestionTile_<placeId>` | `BookingWidgetKeys.placeSuggestionTile(String placeId)` |
 | "Recent Destinations" title | `Text` | read | `booking_chooseLocation_recentDestinationsText` | `BookingWidgetKeys.recentDestinationsText` |
 | Recent destination by place id (long-press: remove) | `AppTile` | tap | `booking_chooseLocation_recentDestinationTile_<id>` | `BookingWidgetKeys.recentDestinationTile(String id)` |

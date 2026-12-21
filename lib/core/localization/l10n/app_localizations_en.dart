@@ -949,6 +949,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kSelectOnMap => 'Select on map';
 
   @override
+  String get kClearText => 'Clear';
+
+  @override
   String get kSelectYourLocation => 'Select your location';
 
   @override
