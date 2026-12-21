@@ -853,3 +853,6 @@ With no saved card the payment slot shows the Payment page's empty state (`NoSav
 
 ## 2026-12-21 — Permissions asked like the driver app
 Location and notifications are asked as in the driver app: an explain dialog first (`PermissionService.explain`, icon + `AppPermission` title/why, Continue), then the system prompt; refused for good → an "Open Settings" dialog with the permission's own title and message. Wording lives in `core/enums/AppPermission` (+ `PermissionAccess`). Notifications are asked through FCM only (the extra Android plugin prompt was dropped, it could prompt twice). Every settings dialog names what to turn on (camera and photos too, `ImagePickSource.deniedTitle`); the generic "Permission Required" text is gone. The driver's ride-step gate (`ensureForRide`) is driver-only.
+
+## 2026-12-21 — Ride Summary customer details always shown
+Customer details (name) and notes now show on Ride Summary in every case, not only with Meet & Greet. The create API still has no passenger-name field, so the name is sent as `meetAndGreetUserName` only with Meet & Greet (see 2026-12-03).

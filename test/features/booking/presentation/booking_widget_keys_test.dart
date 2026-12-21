@@ -521,9 +521,9 @@ void main() {
       find.byKey(BookingWidgetKeys.rideSummaryBoosterSeatRow),
       findsNothing,
     );
-    // No meet & greet → no Customer Details title or sign-name field.
-    expect(find.text('Customer Details'), findsNothing);
-    expect(find.byKey(BookingWidgetKeys.rideSummaryNameField), findsNothing);
+    // Customer Details and Notes show even without meet & greet.
+    expect(find.text('Customer Details'), findsOneWidget);
+    expect(find.byKey(BookingWidgetKeys.rideSummaryNameField), findsOneWidget);
     expect(find.text('Notes'), findsOneWidget);
   });
 

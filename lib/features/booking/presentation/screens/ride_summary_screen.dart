@@ -34,7 +34,7 @@ import 'choose_vehicle_screen.dart';
 /// Ride Summary (same cards as Trip Details): the vehicle card; the trip
 /// card (time with booked hours, the stops, booster seat / meet & greet
 /// ticks); airport details (terminal, flight); the fare breakdown;
-/// customer name and
+/// customer name (always shown) and
 /// notes, locked until "Edit"; the payment card (radio) with Add card, or
 /// the "No Saved Cards" empty state; Continue books and is disabled without a card.
 class RideSummaryScreen extends StatelessWidget {
@@ -82,8 +82,7 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
   @override
   void initState() {
     super.initState();
-    // Eager: the field may never build (no meet & greet), and dispose()
-    // must not read the context.
+    // Eager: dispose() must not read the context.
     _nameController = TextEditingController(
       text: context.read<RideSummaryCubit>().customerName,
     );
@@ -228,32 +227,31 @@ class _RideSummaryViewState extends State<_RideSummaryView> {
                   ),
                 ],
                 AppSpacing.vGapLg,
-                // Meet & greet sign name: only when the service was chosen.
-                if (_args.draft.meetAndGreet) ...[
-                  Text(l10n.kCustomerDetails, style: text.titleMedium),
-                  AppSpacing.vGapMd,
-                  ValueListenableBuilder<bool>(
-                    valueListenable: _nameUnlocked,
-                    builder: (context, unlocked, _) => CustomFormField(
-                      key: BookingWidgetKeys.rideSummaryNameField,
-                      controller: _nameController,
-                      focusNode: _nameFocus,
-                      readOnly: !unlocked,
-                      hintText: l10n.kCustomerName,
-                      textCapitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.done,
-                      suffix: unlocked
-                          ? null
-                          : FieldSuffixLink(
-                              key: BookingWidgetKeys.rideSummaryNameEditLink,
-                              text: l10n.kEdit,
-                              color: context.colors.tertiary,
-                              onTap: () => _unlock(_nameUnlocked, _nameFocus),
-                            ),
-                    ),
+                // Customer name: always shown; sent as the meet & greet
+                // sign name only when that service is chosen.
+                Text(l10n.kCustomerDetails, style: text.titleMedium),
+                AppSpacing.vGapMd,
+                ValueListenableBuilder<bool>(
+                  valueListenable: _nameUnlocked,
+                  builder: (context, unlocked, _) => CustomFormField(
+                    key: BookingWidgetKeys.rideSummaryNameField,
+                    controller: _nameController,
+                    focusNode: _nameFocus,
+                    readOnly: !unlocked,
+                    hintText: l10n.kCustomerName,
+                    textCapitalization: TextCapitalization.words,
+                    textInputAction: TextInputAction.done,
+                    suffix: unlocked
+                        ? null
+                        : FieldSuffixLink(
+                            key: BookingWidgetKeys.rideSummaryNameEditLink,
+                            text: l10n.kEdit,
+                            color: context.colors.tertiary,
+                            onTap: () => _unlock(_nameUnlocked, _nameFocus),
+                          ),
                   ),
-                  AppSpacing.vGapLg,
-                ],
+                ),
+                AppSpacing.vGapLg,
                 Text(l10n.kNotesTitle, style: text.titleMedium),
                 AppSpacing.vGapMd,
                 CustomFormField(
