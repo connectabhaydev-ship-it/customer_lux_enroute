@@ -168,6 +168,7 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - An empty list or screen shows `AppEmptyState`, **centred in the space left** below whatever sits above it (tabs, a summary card). In a `CustomScrollView` use `SliverEmptyFill(bottom: context.bottomInset, child: AppEmptyState(...))` with no spacer sliver after it; in a `Column` put it in `Expanded`. Never in a `SliverToBoxAdapter` (it sticks to the top).
 
 ## Images
+- **Asset folders by format:** `assets/images/` holds raster images only (PNG, JPG, WebP); every SVG goes in `assets/svgs/` (subfolders such as `assets/svgs/cards/` for card-brand logos). Prefer an SVG over a PNG when both exist. `test/architecture/asset_folders_test.dart` enforces this.
 - Every image (PNG or SVG; asset, network, file or memory) is shown with `UniversalImage` (`core/widgets/universal_image.dart`). For assets, pass the generated path: `UniversalImage(path: Assets.images.x.path)`.
 - Don't call `Image.asset` / `Image.network` / `Image.file` / `Image.memory`, `SvgPicture.*` or the generated `.image()` / `.svg()` directly, and don't build another image widget. If `UniversalImage` lacks something, extend it.
 - Without a `semanticLabel` the image is decorative and hidden from screen readers. Pass one when the image carries meaning.

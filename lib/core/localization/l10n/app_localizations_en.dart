@@ -678,6 +678,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kCardSchemeDiscover => 'Discover';
 
   @override
+  String get kCardSchemeDinersClub => 'Diners Club';
+
+  @override
+  String get kCardSchemeJcb => 'JCB';
+
+  @override
+  String get kCardSchemeUnionPay => 'UnionPay';
+
+  @override
+  String get kCardSchemeCartesBancaires => 'Cartes Bancaires';
+
+  @override
+  String get kCardSchemeEftposAu => 'eftpos Australia';
+
+  @override
+  String get kCardSchemeInterac => 'Interac';
+
+  @override
   String get kCardSchemeOther => 'Card';
 
   @override

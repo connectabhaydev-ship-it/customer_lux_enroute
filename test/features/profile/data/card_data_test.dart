@@ -301,7 +301,17 @@ void main() {
     expect(CardScheme.fromName('MasterCard'), CardScheme.mastercard);
     expect(CardScheme.fromName('AmericanExpress'), CardScheme.amex);
     expect(CardScheme.fromName('Discover'), CardScheme.discover);
-    expect(CardScheme.fromName('JCB'), CardScheme.other);
+    expect(CardScheme.fromName('JCB'), CardScheme.jcb);
+    expect(CardScheme.fromName('DinersClub'), CardScheme.dinersClub);
+    expect(CardScheme.fromName('diners'), CardScheme.dinersClub);
+    expect(CardScheme.fromName('UnionPay'), CardScheme.unionPay);
+    expect(CardScheme.fromName('cartes_bancaires'), CardScheme.cartesBancaires);
+    expect(CardScheme.fromName('eftpos_au'), CardScheme.eftposAu);
+    expect(CardScheme.fromName('Interac'), CardScheme.interac);
+    for (final scheme in CardScheme.values) {
+      expect(CardScheme.fromName(scheme.apiValue), scheme);
+    }
+    expect(CardScheme.fromName('Maestro'), CardScheme.other);
     expect(CardScheme.fromName(null), CardScheme.other);
   });
 }

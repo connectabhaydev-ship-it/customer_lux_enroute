@@ -45,9 +45,6 @@ class $AssetsImagesGen {
   /// File path: assets/images/location_marker.png
   AssetGenImage get locationMarker => const AssetGenImage('assets/images/location_marker.png');
 
-  /// File path: assets/images/master_card.png
-  AssetGenImage get masterCard => const AssetGenImage('assets/images/master_card.png');
-
   /// File path: assets/images/no_history.png
   AssetGenImage get noHistory => const AssetGenImage('assets/images/no_history.png');
 
@@ -60,9 +57,6 @@ class $AssetsImagesGen {
   /// File path: assets/images/select_location.png
   AssetGenImage get selectLocation => const AssetGenImage('assets/images/select_location.png');
 
-  /// File path: assets/images/visa_card.png
-  AssetGenImage get visaCard => const AssetGenImage('assets/images/visa_card.png');
-
   /// List of all assets
   List<AssetGenImage> get values => [
     accountLoggedOut,
@@ -71,12 +65,10 @@ class $AssetsImagesGen {
     driverMarker,
     dropOffMarker,
     locationMarker,
-    masterCard,
     noHistory,
     noSavedCards,
     pickupMarker,
     selectLocation,
-    visaCard,
   ];
 }
 
@@ -85,9 +77,6 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/add.svg
   SvgGenImage get add => const SvgGenImage('assets/svgs/add.svg');
-
-  /// File path: assets/svgs/amex_card.svg
-  SvgGenImage get amexCard => const SvgGenImage('assets/svgs/amex_card.svg');
 
   /// File path: assets/svgs/apple.svg
   SvgGenImage get apple => const SvgGenImage('assets/svgs/apple.svg');
@@ -119,6 +108,9 @@ class $AssetsSvgsGen {
   /// File path: assets/svgs/card.svg
   SvgGenImage get card => const SvgGenImage('assets/svgs/card.svg');
 
+  /// Directory path: assets/svgs/cards
+  $AssetsSvgsCardsGen get cards => const $AssetsSvgsCardsGen();
+
   /// File path: assets/svgs/change_password.svg
   SvgGenImage get changePassword => const SvgGenImage('assets/svgs/change_password.svg');
 
@@ -136,9 +128,6 @@ class $AssetsSvgsGen {
 
   /// File path: assets/svgs/directions.svg
   SvgGenImage get directions => const SvgGenImage('assets/svgs/directions.svg');
-
-  /// File path: assets/svgs/discover_card.svg
-  SvgGenImage get discoverCard => const SvgGenImage('assets/svgs/discover_card.svg');
 
   /// File path: assets/svgs/email.svg
   SvgGenImage get email => const SvgGenImage('assets/svgs/email.svg');
@@ -251,7 +240,6 @@ class $AssetsSvgsGen {
   /// List of all assets
   List<SvgGenImage> get values => [
     add,
-    amexCard,
     apple,
     arrowBack,
     arrowDown,
@@ -268,7 +256,6 @@ class $AssetsSvgsGen {
     copyright,
     cross,
     directions,
-    discoverCard,
     email,
     emailChange,
     emptyChat,
@@ -305,6 +292,58 @@ class $AssetsSvgsGen {
     tick,
     warning,
     welcomeIntro,
+  ];
+}
+
+class $AssetsSvgsCardsGen {
+  const $AssetsSvgsCardsGen();
+
+  /// File path: assets/svgs/cards/amex.svg
+  SvgGenImage get amex => const SvgGenImage('assets/svgs/cards/amex.svg');
+
+  /// File path: assets/svgs/cards/cartes_bancaires.svg
+  SvgGenImage get cartesBancaires => const SvgGenImage('assets/svgs/cards/cartes_bancaires.svg');
+
+  /// File path: assets/svgs/cards/diners_club.svg
+  SvgGenImage get dinersClub => const SvgGenImage('assets/svgs/cards/diners_club.svg');
+
+  /// File path: assets/svgs/cards/discover.svg
+  SvgGenImage get discover => const SvgGenImage('assets/svgs/cards/discover.svg');
+
+  /// File path: assets/svgs/cards/eftpos_au.svg
+  SvgGenImage get eftposAu => const SvgGenImage('assets/svgs/cards/eftpos_au.svg');
+
+  /// File path: assets/svgs/cards/generic.svg
+  SvgGenImage get generic => const SvgGenImage('assets/svgs/cards/generic.svg');
+
+  /// File path: assets/svgs/cards/interac.svg
+  SvgGenImage get interac => const SvgGenImage('assets/svgs/cards/interac.svg');
+
+  /// File path: assets/svgs/cards/jcb.svg
+  SvgGenImage get jcb => const SvgGenImage('assets/svgs/cards/jcb.svg');
+
+  /// File path: assets/svgs/cards/mastercard.svg
+  SvgGenImage get mastercard => const SvgGenImage('assets/svgs/cards/mastercard.svg');
+
+  /// File path: assets/svgs/cards/unionpay.svg
+  SvgGenImage get unionpay => const SvgGenImage('assets/svgs/cards/unionpay.svg');
+
+  /// File path: assets/svgs/cards/visa.svg
+  SvgGenImage get visa => const SvgGenImage('assets/svgs/cards/visa.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    amex,
+    cartesBancaires,
+    dinersClub,
+    discover,
+    eftposAu,
+    generic,
+    interac,
+    jcb,
+    mastercard,
+    unionpay,
+    visa,
   ];
 }
 

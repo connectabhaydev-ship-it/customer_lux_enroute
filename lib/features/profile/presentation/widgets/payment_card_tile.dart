@@ -37,9 +37,11 @@ class PaymentCardTile extends StatelessWidget {
     borderRadius: borderRadius,
     padding: AppTile.compactPadding,
     leadingSize: AppSizes.menuIconBoxSm,
-    leading: AppIconBox(
-      size: AppSizes.menuIconBoxSm,
-      child: UniversalImage(path: scheme.logoPath),
+    // The logo is its own card shape, so it fills the slot with no icon box.
+    leading: UniversalImage(
+      path: scheme.logoPath,
+      width: AppSizes.menuIconBoxSm,
+      fit: BoxFit.contain,
     ),
     title: title,
     titleBadge: titleBadge,

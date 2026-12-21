@@ -1345,6 +1345,42 @@ abstract class AppLocalizations {
   /// **'Discover'**
   String get kCardSchemeDiscover;
 
+  /// No description provided for @kCardSchemeDinersClub.
+  ///
+  /// In en, this message translates to:
+  /// **'Diners Club'**
+  String get kCardSchemeDinersClub;
+
+  /// No description provided for @kCardSchemeJcb.
+  ///
+  /// In en, this message translates to:
+  /// **'JCB'**
+  String get kCardSchemeJcb;
+
+  /// No description provided for @kCardSchemeUnionPay.
+  ///
+  /// In en, this message translates to:
+  /// **'UnionPay'**
+  String get kCardSchemeUnionPay;
+
+  /// No description provided for @kCardSchemeCartesBancaires.
+  ///
+  /// In en, this message translates to:
+  /// **'Cartes Bancaires'**
+  String get kCardSchemeCartesBancaires;
+
+  /// No description provided for @kCardSchemeEftposAu.
+  ///
+  /// In en, this message translates to:
+  /// **'eftpos Australia'**
+  String get kCardSchemeEftposAu;
+
+  /// No description provided for @kCardSchemeInterac.
+  ///
+  /// In en, this message translates to:
+  /// **'Interac'**
+  String get kCardSchemeInterac;
+
   /// No description provided for @kCardSchemeOther.
   ///
   /// In en, this message translates to:
