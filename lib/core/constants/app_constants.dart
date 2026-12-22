@@ -41,6 +41,11 @@ abstract final class AppConstants {
   /// "Coming soon", whatever is configured.
   static const bool socialLoginEnabled = false;
 
+  // TODO(tips): turn back on when riders may tip drivers again.
+  /// Tipping the driver (Rate Driver tip, Retry Tip, the failed-tip banner);
+  /// false hides it everywhere. Paid tips still show in the trip's payment.
+  static const bool tipsEnabled = false;
+
   /// Lines the address under a map marker's label may take (1 or 2).
   static const int mapLabelAddressMaxLines = 1;
 

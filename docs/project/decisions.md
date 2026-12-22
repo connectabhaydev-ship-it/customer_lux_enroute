@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-22 — Tipping hidden for now
+Riders can't tip drivers for now (developer request). `AppConstants.tipsEnabled = false` hides the Rate Driver tip section, the failed-tip banner and Retry Tip on Trip Details. The code, keys and API stay in place (`TODO(tips)`). Paid tips from the API still show in the payment rows. Tip UI tests are skipped while the flag is off.
+
 ## 2026-12-21 — Chat button shows the driver's unread messages
 The chat button on Active Ride and Trip Details is `PeerChatButton`, which owns its `PeerUnreadCubit`, so a screen gets the badge just by placing it (no per-screen setup). It shows the unread messages from the trip's driver (`GET /api/v1/chat/unreadCount?peerId=`, backend-confirmed; counts every trip with that driver). `PeerUnreadCubit` (HydratedCubit, one record for the last peer) calls the API only when the screen opens (not on resume or reconnect, developer request); after that each new message from the driver adds one without a call: an MQTT `chat` frame or a `newMessage` push (`senderId` = the driver), de-duplicated by `messageId` across both. Pushes are counted because a foreground push can arrive without the MQTT frame (seen on dev). Opening the chat pauses counting; closing it sets 0 locally, because the server's MQTT `read` is processed async. The badge is `ChatUnreadBadge(compact: true)`: a 16 dp circle (`AppSizes.countBadge`) so it doesn't cover the icon. Driver app: `driver-fixes.md` #35 (done 2026-12-21, same code).
 

@@ -297,7 +297,7 @@ void main() {
     expect(banner, findsNothing);
     expect(button, findsNothing);
     expect(find.text('Paid', skipOffstage: false), findsOneWidget);
-  });
+  }, skip: !AppConstants.tipsEnabled); // TODO(tips): tipping hidden.
 
   testWidgets('without saved cards the ride card is used', (tester) async {
     await setUpAuthScreens();

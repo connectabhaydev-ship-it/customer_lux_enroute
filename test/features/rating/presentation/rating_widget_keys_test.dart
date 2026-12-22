@@ -139,8 +139,9 @@ void main() {
       RatingWidgetKeys.ratingBar,
       RatingWidgetKeys.driverHeader,
       RatingWidgetKeys.questionChip('q1'),
-      for (final option in TipOption.values)
-        RatingWidgetKeys.tipChip(option.name),
+      if (AppConstants.tipsEnabled)
+        for (final option in TipOption.values)
+          RatingWidgetKeys.tipChip(option.name),
       RatingWidgetKeys.remarksField,
       RatingWidgetKeys.submitButton,
       for (var star = 1; star <= 5; star++) CommonWidgetKeys.ratingStar(star),
@@ -149,6 +150,11 @@ void main() {
     }
     expect(find.byKey(RatingWidgetKeys.tipAmountField), findsNothing);
 
+    // TODO(tips): tipping is hidden while AppConstants.tipsEnabled is false.
+    if (!AppConstants.tipsEnabled) {
+      expect(find.byKey(RatingWidgetKeys.tipChip('other')), findsNothing);
+      return;
+    }
     await tapVisible(tester, RatingWidgetKeys.tipChip('other'));
     expect(find.byKey(RatingWidgetKeys.tipAmountField), findsOneWidget);
   });
@@ -176,7 +182,7 @@ void main() {
     // No object in the response: it is re-read; the screen closes.
     expect(updates.refreshed, ['b1']);
     expect(find.byKey(RatingWidgetKeys.page), findsNothing);
-  });
+  }, skip: !AppConstants.tipsEnabled); // TODO(tips): tipping hidden.
 
   testWidgets('Skip publishes the returned result without a fetch', (
     tester,
@@ -215,7 +221,7 @@ void main() {
     await tapVisible(tester, RatingWidgetKeys.submitButton);
     expect(repo.sent, isEmpty);
     expect(find.text('Enter a tip amount above 0'), findsOneWidget);
-  });
+  }, skip: !AppConstants.tipsEnabled); // TODO(tips): tipping hidden.
 
   test('request body: rating with tip, and skip', () {
     expect(

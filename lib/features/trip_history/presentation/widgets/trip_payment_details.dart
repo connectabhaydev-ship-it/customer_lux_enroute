@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -66,6 +67,7 @@ class TripPaymentDetails extends StatelessWidget {
           ),
         ],
         if (banner != null) ...[AppSpacing.vGapMd, banner],
+        // TODO(tips): Retry Tip hidden while tipping is off.
         if (_tipFailed && trip.canRetryTip) ...[
           AppSpacing.vGapMd,
           TripRetryTipButton(trip: trip),
@@ -75,7 +77,10 @@ class TripPaymentDetails extends StatelessWidget {
   }
 
   /// A completed trip whose tip wasn't paid, with a reason or a retry.
+  /// TODO(tips): always false while tipping is off (banner and Retry Tip
+  /// hidden).
   bool get _tipFailed =>
+      AppConstants.tipsEnabled &&
       trip.status == TripStatus.completed &&
       trip.tipStatus != TipStatus.completed &&
       (trip.canRetryTip || trip.tipFailureReason != null);

@@ -145,15 +145,18 @@ class _RateDriverViewState extends State<_RateDriverView> {
                 ),
               ],
               const _QuestionChips(),
-              AppSpacing.vGapLg,
-              Text(l10n.kTipForDriver, style: context.text.titleMedium),
-              AppSpacing.vGapSm,
-              const _TipChips(),
-              _OtherTipField(
-                controller: _tipController,
-                focusNode: _tipFocus,
-                nextFocusNode: _remarksFocus,
-              ),
+              // TODO(tips): hidden while tipping is off; kept for re-enabling.
+              if (AppConstants.tipsEnabled) ...[
+                AppSpacing.vGapLg,
+                Text(l10n.kTipForDriver, style: context.text.titleMedium),
+                AppSpacing.vGapSm,
+                const _TipChips(),
+                _OtherTipField(
+                  controller: _tipController,
+                  focusNode: _tipFocus,
+                  nextFocusNode: _remarksFocus,
+                ),
+              ],
               AppSpacing.vGapLg,
               FieldTitle(l10n.kFeedbackTitle),
               CustomFormField(
