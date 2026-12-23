@@ -43,6 +43,7 @@ env/.env.<flavor>
 | `MQTT_USERNAME`, `MQTT_PASSWORD` | The broker login shared by every client (from the backend team); never logged | — | — |
 | `MQTT_TOPIC_ENV` | The server's `environment` (`dev` …): topics are `lux/{env}/…`. Empty = realtime off | — | — |
 | `APP_STORE_ID` | `EnvironmentConfig.appStoreId` → `AppUpdateGate`: iOS "Update Now" opens `apps.apple.com/app/id<ID>` (Android uses the package name). Empty = no iOS link | — | — |
+| `SUPPORT_PHONE` | `EnvironmentConfig.supportPhone` → Pickup Date "too soon" dialog's Call button (`tel:`). Empty = no Call button | — | — |
 | `GOOGLE_SERVER_CLIENT_ID` | `EnvironmentConfig.googleServerClientId` → `NativeSocialAuthService` (Google sign-in on Android; web OAuth client). Empty = Google off on Android | — | — |
 | `GOOGLE_IOS_CLIENT_ID` | `EnvironmentConfig.googleIosClientId` → `NativeSocialAuthService`. Empty = Google off on iOS | — | `NATIVE_KEYS` → `GIDClientID` in Info.plist |
 | `GOOGLE_IOS_REVERSED_CLIENT_ID` | — | — | `NATIVE_KEYS` only. Not in Info.plist while social login is off; restore `CFBundleURLTypes` at launch (`social-login-setup.md`) |

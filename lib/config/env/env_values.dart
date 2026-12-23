@@ -12,6 +12,7 @@ abstract interface class EnvValues {
   String get mqttPassword;
   String get mqttTopicEnv;
   String get appStoreId;
+  String get supportPhone;
   String get googleServerClientId;
   String get googleIosClientId;
   String get appleServiceId;

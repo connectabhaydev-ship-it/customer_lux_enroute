@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
@@ -98,5 +100,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(taps, 1);
     semantics.dispose();
+  });
+
+  testWidgets('a message link is tappable and keeps the dialog open', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    var taps = 0;
+    final context = navigation.navigatorStateKey.currentContext!;
+    unawaited(
+      AppDialog.show(
+        context,
+        title: 'Alert',
+        message: 'Call on this number +1 555 0100 now',
+        messageLink: '+1 555 0100',
+        onMessageLink: () => taps++,
+        confirmLabel: 'Call',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(CommonWidgetKeys.dialogMessageLink), findsOneWidget);
+    await tester.tap(find.byKey(CommonWidgetKeys.dialogMessageLink));
+    await tester.pumpAndSettle();
+    expect(taps, 1);
+    expect(find.byKey(CommonWidgetKeys.dialog), findsOneWidget);
   });
 }

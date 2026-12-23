@@ -6,6 +6,7 @@ import '../../extensions/widget_extensions.dart';
 import '../../widget_keys/widget_keys.dart';
 import '../buttons/app_button.dart';
 import '../buttons/app_circle_button.dart';
+import '../links/app_text_link.dart';
 import '../pressable_container.dart';
 
 /// Colour family of the dialog's icon badge and main button.
@@ -59,6 +60,8 @@ class AppDialog extends StatefulWidget {
     this.icon,
     this.illustration,
     this.message,
+    this.messageLink,
+    this.onMessageLink,
     this.secondaryLabel,
     this.cancelLabel,
     this.tone = AppDialogTone.destructive,
@@ -79,6 +82,11 @@ class AppDialog extends StatefulWidget {
   final Widget? illustration;
   final String title;
   final String? message;
+
+  /// Part of [message] shown as a tappable link (e.g. a phone number);
+  /// [onMessageLink] runs on tap. Plain text when either is null.
+  final String? messageLink;
+  final VoidCallback? onMessageLink;
   final String confirmLabel;
 
   /// Optional second button under the main one ([AppDialogResult.secondary]).
@@ -114,6 +122,8 @@ class AppDialog extends StatefulWidget {
     required String title,
     required String message,
     required String confirmLabel,
+    String? messageLink,
+    VoidCallback? onMessageLink,
     String? cancelLabel,
     AppDialogTone tone = AppDialogTone.destructive,
     bool ringedIcon = true,
@@ -132,6 +142,8 @@ class AppDialog extends StatefulWidget {
         illustration: illustration,
         title: title,
         message: message,
+        messageLink: messageLink,
+        onMessageLink: onMessageLink,
         confirmLabel: confirmLabel,
         cancelLabel: cancelLabel,
         tone: tone,
@@ -230,6 +242,8 @@ class _AppDialogState extends State<AppDialog> {
       :illustration,
       :title,
       :message,
+      :messageLink,
+      :onMessageLink,
       :confirmLabel,
       :secondaryLabel,
       :cancelLabel,
@@ -244,6 +258,8 @@ class _AppDialogState extends State<AppDialog> {
     return AppDialogFrame(
       title: title,
       message: message,
+      messageLink: messageLink,
+      onMessageLink: onMessageLink,
       icon:
           illustration ??
           (icon == null
@@ -313,6 +329,8 @@ class AppDialogFrame extends StatelessWidget {
     required this.title,
     required this.child,
     this.message,
+    this.messageLink,
+    this.onMessageLink,
     this.icon,
     this.onClose,
     this.closeKey,
@@ -322,6 +340,11 @@ class AppDialogFrame extends StatelessWidget {
 
   final String title;
   final String? message;
+
+  /// Part of [message] shown as a tappable link; [onMessageLink] runs on
+  /// tap. Plain text when either is null or [message] doesn't contain it.
+  final String? messageLink;
+  final VoidCallback? onMessageLink;
 
   /// Badge above the title (already styled). None when null.
   final Widget? icon;
@@ -335,6 +358,40 @@ class AppDialogFrame extends StatelessWidget {
 
   /// False hides the close ✕ (blocking dialogs); the top padding stays.
   final bool showClose;
+
+  /// [message], with [messageLink] (when found) as a black underlined link.
+  Widget _message(BuildContext context, String message) {
+    final style = context.text.bodyMedium?.copyWith(
+      color: context.colors.onSurfaceVariant,
+    );
+    final link = messageLink;
+    final onLink = onMessageLink;
+    final at = link == null || link.isEmpty ? -1 : message.indexOf(link);
+    if (link == null || onLink == null || at < 0) {
+      return Text(message, textAlign: TextAlign.center, style: style);
+    }
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: message.substring(0, at)),
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: AppTextLink(
+              key: CommonWidgetKeys.dialogMessageLink,
+              text: link,
+              onTap: onLink,
+              color: context.colors.onSurface,
+              underline: true,
+              style: style,
+            ),
+          ),
+          TextSpan(text: message.substring(at + link.length)),
+        ],
+      ),
+      textAlign: TextAlign.center,
+      style: style,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -385,13 +442,7 @@ class AppDialogFrame extends StatelessWidget {
                   ),
                   if (message != null) ...[
                     AppSpacing.vGapSm,
-                    Text(
-                      message,
-                      textAlign: TextAlign.center,
-                      style: context.text.bodyMedium?.copyWith(
-                        color: context.colors.onSurfaceVariant,
-                      ),
-                    ),
+                    _message(context, message),
                   ],
                   AppSpacing.vGapLg,
                   child,

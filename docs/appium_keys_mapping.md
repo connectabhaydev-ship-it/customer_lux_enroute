@@ -1,8 +1,8 @@
 # Appium Key Mapping
 
-Generated 2026-12-21 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
+Generated 2026-12-23 from the widget-keys classes in `lib/core/widget_keys/` by `tool/generate_key_mapping.py`. **Do not edit by hand**: change the keys file and re-run the script. Spreadsheet version: `docs/appium_keys_mapping.xlsx`.
 
-**397 keys** · 37 of them are key builders that end with an id (shown as `<id>`).
+**399 keys** · 36 of them are key builders that end with an id (shown as `<id>`).
 
 ## How to use
 
@@ -17,6 +17,10 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 
 | Date | Change | Key | Feature | Screen | Widget (element) | Type | Action | Dart | File |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | added | `common_dialog_messageLink` | Common | Confirmation dialog | Tappable part of the message (e.g. a phone number) | `AppTextLink` | tap | `CommonWidgetKeys.dialogMessageLink` | `lib/core/widgets/dialogs/app_dialog.dart` |
+| 2026-12-23 | added | `booking_pickupDateTime_timeField` | Booking | Pickup date | Pickup time field (opens the clock dial) | `AppSelectField` | tap | `BookingWidgetKeys.pickupDateTimeTimeField` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
+| 2026-12-23 | added | `booking_pickupDateTime_tooSoonDialog` | Booking | Pickup date | Too-soon "Alert" dialog | `AppDialog` | wait | `BookingWidgetKeys.pickupDateTimeTooSoonDialog` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
+| 2026-12-23 | removed (slot chips replaced by the clock picker) | `booking_pickupDateTime_timeSlot_<HH:mm>` | Booking | Pickup date |  |  |  |  | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
 | 2026-12-21 | added | `auth_signUp_termsLink` | Auth | Sign up | "Terms and Conditions" link in the checkbox label | `Text` | tap | `AuthWidgetKeys.signUpTermsLink` | `lib/features/auth/presentation/screens/sign_up_screen.dart` |
 | 2026-12-21 | added | `auth_signUp_privacyLink` | Auth | Sign up | "Privacy Policy" link in the checkbox label | `Text` | tap | `AuthWidgetKeys.signUpPrivacyLink` | `lib/features/auth/presentation/screens/sign_up_screen.dart` |
 | 2026-12-21 | added | `booking_chooseLocation_pickupClearIcon` | Booking | Choose Locations | Pickup field clear icon (empty the field) | `FieldIcon` | tap | `BookingWidgetKeys.chooseLocationPickupClearIcon` | `lib/features/booking/presentation/screens/choose_location_screen.dart` |
@@ -266,8 +270,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 | 2026-12-02 | added | `booking_chooseVehicle_bookNowButton` | Booking | Choose vehicle | "Continue" (opens Ride Summary; was "Book Now", same key) | `AppButton` | tap | `BookingWidgetKeys.chooseVehicleBookNowButton` | `lib/features/booking/presentation/screens/choose_vehicle_screen.dart` |
 | 2026-12-02 | added | `booking_pickupDateTime_page` | Booking | Pickup date | Page root | `Scaffold` | wait | `BookingWidgetKeys.pickupDateTimePage` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
 | 2026-12-02 | added | `booking_pickupDateTime_calendar` | Booking | Pickup date | Calendar | `AppCalendar` | tap | `BookingWidgetKeys.pickupDateTimeCalendar` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
-| 2026-12-02 | added | `booking_pickupDateTime_timeSlot_<id>` | Booking | Pickup date | Time slot by time (HH:mm) | `AppChip` | tap | `BookingWidgetKeys.pickupTimeSlot(String id)` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
-| 2026-12-02 | added | `booking_pickupDateTime_eventText` | Booking | Pickup date | "Pickup: July 20 at 11:00 am" | `Text` | read | `BookingWidgetKeys.pickupDateTimeEventText` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
+| 2026-12-02 | added | `booking_pickupDateTime_eventText` | Booking | Pickup date | "Pickup: July 20 at 11:00 AM" | `Text` | read | `BookingWidgetKeys.pickupDateTimeEventText` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
 | 2026-12-02 | added | `booking_pickupDateTime_scheduleButton` | Booking | Pickup date | "Schedule" | `AppButton` | tap | `BookingWidgetKeys.pickupDateTimeScheduleButton` | `lib/features/booking/presentation/screens/pickup_date_time_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_page` | Booking | Booking confirmation | Page root | `Scaffold` | wait | `BookingWidgetKeys.confirmationPage` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
 | 2026-12-02 | added | `booking_confirmation_titleText` | Booking | Booking confirmation | "Your SUV Ride is booked." | `Text` | read | `BookingWidgetKeys.confirmationTitleText` | `lib/features/booking/presentation/screens/booking_confirmation_screen.dart` |
@@ -451,6 +454,7 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|
 | Dialog card root | `AppDialog` | wait | `common_dialog_page` | `CommonWidgetKeys.dialog` |
 | Title | `Text` | read | `common_dialog_titleText` | `CommonWidgetKeys.dialogTitle` |
+| Tappable part of the message (e.g. a phone number) | `AppTextLink` | tap | `common_dialog_messageLink` | `CommonWidgetKeys.dialogMessageLink` |
 | Main action ("Yes, Cancel", "Logout") | `AppButton` | tap | `common_dialog_confirmButton` | `CommonWidgetKeys.dialogConfirmButton` |
 | Secondary text action ("Cancel") | `PressableContainer` | tap | `common_dialog_cancelButton` | `CommonWidgetKeys.dialogCancelButton` |
 | Second button ("Choose from Gallery") | `AppButton` | tap | `common_dialog_secondaryButton` | `CommonWidgetKeys.dialogSecondaryButton` |
@@ -786,9 +790,10 @@ Keys added, renamed or removed after the first rollout (2026-12-01), newest firs
 |---|---|---|---|---|
 | Page root | `Scaffold` | wait | `booking_pickupDateTime_page` | `BookingWidgetKeys.pickupDateTimePage` |
 | Calendar | `AppCalendar` | tap | `booking_pickupDateTime_calendar` | `BookingWidgetKeys.pickupDateTimeCalendar` |
-| Time slot by time (HH:mm) | `AppChip` | tap | `booking_pickupDateTime_timeSlot_<id>` | `BookingWidgetKeys.pickupTimeSlot(String id)` |
-| "Pickup: July 20 at 11:00 am" | `Text` | read | `booking_pickupDateTime_eventText` | `BookingWidgetKeys.pickupDateTimeEventText` |
+| Pickup time field (opens the clock dial) | `AppSelectField` | tap | `booking_pickupDateTime_timeField` | `BookingWidgetKeys.pickupDateTimeTimeField` |
+| "Pickup: July 20 at 11:00 AM" | `Text` | read | `booking_pickupDateTime_eventText` | `BookingWidgetKeys.pickupDateTimeEventText` |
 | "Schedule" | `AppButton` | tap | `booking_pickupDateTime_scheduleButton` | `BookingWidgetKeys.pickupDateTimeScheduleButton` |
+| Too-soon "Alert" dialog | `AppDialog` | wait | `booking_pickupDateTime_tooSoonDialog` | `BookingWidgetKeys.pickupDateTimeTooSoonDialog` |
 
 ### Ride Summary
 

@@ -10,6 +10,7 @@ export 'theme/component_themes/custom_dialog_theme.dart';
 export 'theme/component_themes/custom_input_decoration_theme.dart';
 export 'theme/component_themes/custom_switch_theme.dart';
 export 'theme/component_themes/custom_tab_bar_theme.dart';
+export 'theme/component_themes/custom_time_picker_theme.dart';
 export 'tokens/app_breakpoints.dart';
 export 'tokens/app_colors.dart';
 export 'tokens/app_elevation.dart';

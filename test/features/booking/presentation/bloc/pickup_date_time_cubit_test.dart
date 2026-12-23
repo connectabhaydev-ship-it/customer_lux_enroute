@@ -20,7 +20,7 @@ void main() {
     final c = cubit(null);
     await c.start(null);
     expect(c.state.firstDate, DateTime(2026, 7, 18));
-    expect(c.state.lastDate, DateTime(2026, 9, 16));
+    expect(c.state.lastDate, DateTime(2026, 9, 15));
     expect(c.state.selected, DateTime(2026, 7, 18, 12, 30));
     await c.close();
   });
@@ -33,8 +33,11 @@ void main() {
       ),
     );
     await c.start(null);
-    expect(c.state.firstDate, DateTime(2026, 7, 19));
-    expect(c.state.lastDate, DateTime(2026, 7, 25));
+    // Today stays pickable (its times show the too-soon dialog); the form
+    // opens on the first bookable time.
+    expect(c.state.firstDate, DateTime(2026, 7, 18));
+    expect(c.state.day, DateTime(2026, 7, 19));
+    expect(c.state.lastDate, DateTime(2026, 7, 24));
     expect(c.state.selected, DateTime(2026, 7, 19, 6, 30));
     await c.close();
   });
@@ -61,8 +64,25 @@ void main() {
     await reopened.start(null);
     expect(bookings.windowLoads, 0);
     expect(reopened.state.window, window);
-    expect(reopened.state.lastDate, DateTime(2026, 7, 25));
+    expect(reopened.state.lastDate, DateTime(2026, 7, 24));
     expect(reopened.state.selected, DateTime(2026, 7, 19, 6, 30));
     await reopened.close();
+  });
+
+  test('any time can be picked; inside the lead time is too soon', () async {
+    final c = cubit(null);
+    await c.start(null);
+    expect(c.minLeadTime, const Duration(hours: 2));
+    expect(c.isPast(c.timeOnDay(10, 9)), isTrue);
+    expect(c.isPast(c.timeOnDay(10, 10)), isTrue);
+    expect(c.isPast(c.timeOnDay(10, 11)), isFalse);
+    expect(c.isTooSoon(c.timeOnDay(12, 9)), isTrue);
+    expect(c.isTooSoon(c.timeOnDay(12, 17)), isFalse);
+    c.selectTime(c.timeOnDay(14, 17));
+    expect(c.state.selected, DateTime(2026, 7, 18, 14, 17));
+    // Another day keeps the exact time of day.
+    c.selectDay(DateTime(2026, 7, 21));
+    expect(c.state.selected, DateTime(2026, 7, 21, 14, 17));
+    await c.close();
   });
 }

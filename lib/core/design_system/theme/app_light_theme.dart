@@ -16,6 +16,7 @@ import 'component_themes/custom_dialog_theme.dart';
 import 'component_themes/custom_input_decoration_theme.dart';
 import 'component_themes/custom_switch_theme.dart';
 import 'component_themes/custom_tab_bar_theme.dart';
+import 'component_themes/custom_time_picker_theme.dart';
 
 /// Light theme built only from the stylesheet palette and tokens.
 @immutable
@@ -108,6 +109,7 @@ abstract final class AppLightTheme {
       textButtonTheme: CustomButtonTheme.text(colors),
       cardTheme: CustomCardTheme.light(colors),
       datePickerTheme: CustomDatePickerTheme.light(colors),
+      timePickerTheme: CustomTimePickerTheme.light(colors),
       bottomSheetTheme: CustomBottomSheetTheme.light(colors),
       dividerTheme: DividerThemeData(
         color: colors.outlineVariant,

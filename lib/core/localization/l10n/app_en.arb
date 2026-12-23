@@ -864,5 +864,17 @@
   "kMilesIncluded": "{miles} miles included",
   "@kMilesIncluded": {"description": "Ride Summary: miles included with the booked hours, e.g. \"60 miles included\".", "placeholders": {"miles": {"type": "num", "format": "decimalPattern"}}},
   "kMilesCount": "{miles} miles",
-  "@kMilesCount": {"description": "A distance in miles, e.g. \"60 miles\".", "placeholders": {"miles": {"type": "num", "format": "decimalPattern"}}}
+  "@kMilesCount": {"description": "A distance in miles, e.g. \"60 miles\".", "placeholders": {"miles": {"type": "num", "format": "decimalPattern"}}},
+  "kCall": "Call",
+  "@kCall": {"description": "Button that opens the phone app to call a number."},
+  "kOk": "OK",
+  "@kOk": {"description": "Button that closes an information dialog."},
+  "kPickupTooSoonTitle": "Alert",
+  "@kPickupTooSoonTitle": {"description": "Pickup Date: dialog title when the chosen time is inside the minimum lead time."},
+  "kPickupTooSoonMessage": "Can only schedule a ride at least {hours, plural, =1{1 hour} other{{hours} hours}} in advance. For less than {hours, plural, =1{1 hour} other{{hours} hours}} booking call on this number {phone}",
+  "@kPickupTooSoonMessage": {"description": "Pickup Date: too-soon dialog message with the support number, e.g. \"… at least 2 hours in advance …\".", "placeholders": {"hours": {"type": "int"}, "phone": {"type": "String"}}},
+  "kPickupTooSoonNoPhoneMessage": "Can only schedule a ride at least {hours, plural, =1{1 hour} other{{hours} hours}} in advance.",
+  "@kPickupTooSoonNoPhoneMessage": {"description": "Pickup Date: too-soon dialog message when no support number is configured.", "placeholders": {"hours": {"type": "int"}}},
+  "kPickupTimePast": "This time has already passed. Please choose a later time.",
+  "@kPickupTimePast": {"description": "Pickup Date: error toast when the rider picks a time earlier than now (today)."}
 }

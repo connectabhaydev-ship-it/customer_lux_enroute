@@ -28,6 +28,7 @@ import 'package:customer_lux_enroute/features/booking/presentation/screens/choos
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_vehicle_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/pickup_date_time_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/ride_summary_screen.dart';
+import 'package:customer_lux_enroute/features/booking/presentation/widgets/pickup_too_soon_dialog.dart';
 import 'package:customer_lux_enroute/features/profile/domain/use_cases/card_use_case.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -705,7 +706,7 @@ void main() {
       BookingWidgetKeys.pickupDateTimeCalendar,
       BookingWidgetKeys.pickupDateTimeEventText,
       BookingWidgetKeys.pickupDateTimeScheduleButton,
-      BookingWidgetKeys.pickupTimeSlot('11:00'),
+      BookingWidgetKeys.pickupDateTimeTimeField,
       CommonWidgetKeys.calendarMonthText,
       CommonWidgetKeys.calendarPreviousMonthButton,
       CommonWidgetKeys.calendarNextMonthButton,
@@ -721,11 +722,42 @@ void main() {
     );
     expect(cubit.state.selected, DateTime(2026, 7, 20, 13));
 
-    // Today offers only slots 2 h or more ahead; past days can't be picked.
+    // Today keeps the chosen time when it's bookable; past days can't be
+    // picked.
     await tester.tap(find.byKey(CommonWidgetKeys.calendarDay('2026-07-18')));
     await tester.pumpAndSettle();
-    expect(cubit.state.slots.first, DateTime(2026, 7, 18, 12, 30));
     expect(cubit.state.selected, DateTime(2026, 7, 18, 13));
+    expect(cubit.isTooSoon(cubit.timeOnDay(11, 17)), isTrue);
+    expect(cubit.isTooSoon(cubit.timeOnDay(12, 17)), isFalse);
+
+    // The time field opens the clock dial.
+    final field = find.byKey(BookingWidgetKeys.pickupDateTimeTimeField);
+    await tester.ensureVisible(field);
+    await tester.tap(field);
+    await tester.pumpAndSettle();
+    expect(find.byType(TimePickerDialog), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(cubit.state.selected, DateTime(2026, 7, 18, 13));
+
+    // A time under 2 h ahead gets the too-soon dialog.
+    unawaited(
+      showPickupTooSoonDialog(
+        tester.element(field),
+        minLeadTime: cubit.minLeadTime,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(BookingWidgetKeys.pickupDateTimeTooSoonDialog),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(CommonWidgetKeys.dialogConfirmButton));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(BookingWidgetKeys.pickupDateTimeTooSoonDialog),
+      findsNothing,
+    );
     await tester.tap(find.byKey(CommonWidgetKeys.calendarDay('2026-07-17')));
     await tester.pumpAndSettle();
     expect(cubit.state.day, DateTime(2026, 7, 18));

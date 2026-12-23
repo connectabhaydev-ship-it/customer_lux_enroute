@@ -1476,4 +1476,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$milesString miles';
   }
+
+  @override
+  String get kCall => 'Call';
+
+  @override
+  String get kOk => 'OK';
+
+  @override
+  String get kPickupTooSoonTitle => 'Alert';
+
+  @override
+  String kPickupTooSoonMessage(int hours, String phone) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    return 'Can only schedule a ride at least $_temp0 in advance. For less than $_temp1 booking call on this number $phone';
+  }
+
+  @override
+  String kPickupTooSoonNoPhoneMessage(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours hours',
+      one: '1 hour',
+    );
+    return 'Can only schedule a ride at least $_temp0 in advance.';
+  }
+
+  @override
+  String get kPickupTimePast =>
+      'This time has already passed. Please choose a later time.';
 }

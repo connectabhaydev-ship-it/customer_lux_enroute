@@ -47,6 +47,10 @@ final class EnvironmentConfig {
   /// link on iOS; empty until the app is listed.
   String get appStoreId => values.appStoreId.trim();
 
+  /// Support line (`SUPPORT_PHONE`, shown as written) riders call to book a pickup
+  /// sooner than the booking window allows; empty = no Call button.
+  String get supportPhone => values.supportPhone.trim();
+
   /// Google OAuth *web* client ID (`GOOGLE_SERVER_CLIENT_ID`): required by
   /// Google sign-in on Android (Credential Manager). Empty = sign-in off.
   String get googleServerClientId => values.googleServerClientId.trim();

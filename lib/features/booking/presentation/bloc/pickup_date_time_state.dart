@@ -3,8 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/entities/booking_window.dart';
 
-/// Pickup date: the month shown, the chosen day, its time slots and the
-/// chosen slot.
+/// Pickup date: the month shown, the chosen day and the chosen time.
 @immutable
 class PickupDateTimeState extends Equatable {
   const PickupDateTimeState({
@@ -12,23 +11,19 @@ class PickupDateTimeState extends Equatable {
     required this.lastDate,
     required this.month,
     required this.day,
-    this.slots = const [],
     this.selected,
     this.window,
   });
 
-  /// Earliest day with a free slot in the booking window.
+  /// Today (its times inside the minimum lead time show the dialog).
   final DateTime firstDate;
 
-  /// Latest day a ride can be scheduled.
+  /// Latest day a ride can be scheduled (every time on it is in the window).
   final DateTime lastDate;
 
   /// First day of the month shown.
   final DateTime month;
   final DateTime day;
-
-  /// Times left on [day] (today: only those past the minimum lead time).
-  final List<DateTime> slots;
 
   /// Chosen pickup date and time.
   final DateTime? selected;
@@ -43,7 +38,6 @@ class PickupDateTimeState extends Equatable {
         lastDate: lastDate,
         month: month ?? this.month,
         day: day,
-        slots: slots,
         selected: selected ?? this.selected,
         window: window,
       );
@@ -54,7 +48,6 @@ class PickupDateTimeState extends Equatable {
     lastDate,
     month,
     day,
-    slots,
     selected,
     window,
   ];

@@ -46,6 +46,9 @@ final class EnvStaging implements EnvValues {
   @EnviedField(varName: EnvKeys.appStoreId, defaultValue: '')
   static final String _appStoreId = _EnvStaging._appStoreId;
 
+  @EnviedField(varName: EnvKeys.supportPhone, defaultValue: '')
+  static final String _supportPhone = _EnvStaging._supportPhone;
+
   @EnviedField(varName: EnvKeys.googleServerClientId, defaultValue: '')
   static final String _googleServerClientId = _EnvStaging._googleServerClientId;
 
@@ -93,6 +96,9 @@ final class EnvStaging implements EnvValues {
 
   @override
   String get appStoreId => _appStoreId;
+
+  @override
+  String get supportPhone => _supportPhone;
 
   @override
   String get googleServerClientId => _googleServerClientId;

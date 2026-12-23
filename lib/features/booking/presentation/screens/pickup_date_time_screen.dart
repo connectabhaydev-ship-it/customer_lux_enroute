@@ -12,6 +12,7 @@ import '../../../../injection_container.dart';
 import '../args/pickup_date_time_args.dart';
 import '../bloc/pickup_date_time_cubit.dart';
 import '../bloc/pickup_date_time_state.dart';
+import '../widgets/pickup_too_soon_dialog.dart';
 import 'booking_request_screen.dart';
 
 /// Pickup date: "Book a Car" card with a calendar, time slots, the chosen
@@ -41,9 +42,43 @@ class PickupDateTimeScreen extends StatelessWidget {
   }
 }
 
-/// "9:00 am" (time slots and the Event line).
-String _slotTime(DateTime at) =>
-    DateTimeUtils.format(at, 'h:mm a').toLowerCase();
+/// Opens the clock dial on the chosen time (else the earliest bookable one)
+/// and selects the picked time on the chosen day. A past time (today) is
+/// refused with an error toast; one inside the minimum lead time shows the
+/// too-soon "Alert" dialog. Neither changes the selection.
+Future<void> _pickTime(BuildContext context) async {
+  final cubit = context.read<PickupDateTimeCubit>();
+  final picked = await showTimePicker(
+    context: context,
+    initialTime: TimeOfDay.fromDateTime(cubit.suggestedTime),
+    initialEntryMode: TimePickerEntryMode.dial,
+  );
+  if (picked == null || !context.mounted) return;
+  final at = cubit.timeOnDay(picked.hour, picked.minute);
+  if (cubit.isPast(at)) {
+    alertService.showErrorMessage(context.l10n.kPickupTimePast);
+    return;
+  }
+  if (cubit.isTooSoon(at)) {
+    await showPickupTooSoonDialog(context, minLeadTime: cubit.minLeadTime);
+    return;
+  }
+  cubit.selectTime(at);
+}
+
+/// Returns [at] to the booking form, unless time has moved it inside the
+/// minimum lead time while the screen was open.
+void _schedule(BuildContext context, DateTime at) {
+  final cubit = context.read<PickupDateTimeCubit>();
+  if (cubit.isTooSoon(at)) {
+    showPickupTooSoonDialog(context, minLeadTime: cubit.minLeadTime);
+    return;
+  }
+  context.pop<DateTime>(at);
+}
+
+/// "9:00 AM" (time field and the Event line).
+String _timeText(DateTime at) => DateTimeUtils.format(at, 'h:mm a');
 
 class _ScheduleCard extends StatelessWidget {
   const _ScheduleCard();
@@ -88,22 +123,20 @@ class _ScheduleCard extends StatelessWidget {
               ).withPadding(AppSpacing.card),
               const CommonDivider(),
               AppSpacing.vGapMd,
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: AppSpacing.hMd,
-                child: Row(
-                  children: [
-                    for (final at in state.slots) ...[
-                      if (at != state.slots.first) AppSpacing.hGapSmd,
-                      _TimeSlotChip(
-                        at: at,
-                        selected: at == selected,
-                        onTap: () => cubit.selectSlot(at),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  FieldTitle(l10n.kPickupTime),
+                  AppSpacing.vGapSm,
+                  AppSelectField(
+                    key: BookingWidgetKeys.pickupDateTimeTimeField,
+                    prefixIcon: Assets.svgs.clock.path,
+                    hintText: l10n.kPickupTime,
+                    value: selected == null ? null : _timeText(selected),
+                    onTap: () => _pickTime(context),
+                  ),
+                ],
+              ).withPadding(AppSpacing.hMd),
               AppSpacing.vGapLg,
               if (selected != null)
                 Text.rich(
@@ -119,7 +152,7 @@ class _ScheduleCard extends StatelessWidget {
                       TextSpan(
                         text: l10n.kDateAtTime(
                           DateTimeUtils.format(selected, 'MMMM d'),
-                          _slotTime(selected),
+                          _timeText(selected),
                         ),
                       ),
                     ],
@@ -133,75 +166,13 @@ class _ScheduleCard extends StatelessWidget {
                 label: l10n.kSchedule,
                 onPressed: selected == null
                     ? null
-                    : () => context.pop<DateTime>(selected),
+                    : () => _schedule(context, selected),
               ).withPadding(AppSpacing.hSmd),
               AppSpacing.vGapMd,
             ],
           );
         },
       ),
-    );
-  }
-}
-
-/// A time slot chip that scrolls itself into view of the slot row when it is
-/// the selected one: on open (jump) and when the selection changes (animated).
-class _TimeSlotChip extends StatefulWidget {
-  const _TimeSlotChip({
-    required this.at,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final DateTime at;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  State<_TimeSlotChip> createState() => _TimeSlotChipState();
-}
-
-class _TimeSlotChipState extends State<_TimeSlotChip> {
-  @override
-  void initState() {
-    super.initState();
-    if (widget.selected) _reveal(animate: false);
-  }
-
-  @override
-  void didUpdateWidget(_TimeSlotChip oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.selected && (!oldWidget.selected || oldWidget.at != widget.at)) {
-      _reveal(animate: true);
-    }
-  }
-
-  /// Centres this chip in the horizontal slot row only (not the page).
-  void _reveal({required bool animate}) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final box = context.findRenderObject();
-      final scrollable = Scrollable.maybeOf(context);
-      if (box == null || scrollable == null) return;
-      final reduceMotion = MediaQuery.disableAnimationsOf(context);
-      scrollable.position.ensureVisible(
-        box,
-        alignment: 0.5,
-        duration: animate && !reduceMotion ? AppMotion.normal : Duration.zero,
-        curve: AppMotion.standard,
-      );
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AppChip(
-      key: BookingWidgetKeys.pickupTimeSlot(
-        DateTimeUtils.format(widget.at, 'HH:mm'),
-      ),
-      label: _slotTime(widget.at),
-      selected: widget.selected,
-      onTap: widget.onTap,
     );
   }
 }

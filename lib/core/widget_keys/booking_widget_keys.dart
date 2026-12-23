@@ -260,11 +260,14 @@ abstract final class BookingWidgetKeys {
     'booking_pickupDateTime_calendar',
   );
 
-  /// Time slot by time (HH:mm) | AppChip | tap | added 2026-12-02
-  static ValueKey<String> pickupTimeSlot(String id) =>
-      ValueKey<String>('booking_pickupDateTime_timeSlot_$id');
+  // removed 2026-12-23: booking_pickupDateTime_timeSlot_<HH:mm> (slot chips replaced by the clock picker)
 
-  /// "Pickup: July 20 at 11:00 am" | Text | read | added 2026-12-02
+  /// Pickup time field (opens the clock dial) | AppSelectField | tap | added 2026-12-23
+  static const pickupDateTimeTimeField = ValueKey<String>(
+    'booking_pickupDateTime_timeField',
+  );
+
+  /// "Pickup: July 20 at 11:00 AM" | Text | read | added 2026-12-02
   static const pickupDateTimeEventText = ValueKey<String>(
     'booking_pickupDateTime_eventText',
   );
@@ -272,6 +275,11 @@ abstract final class BookingWidgetKeys {
   /// "Schedule" | AppButton | tap | added 2026-12-02
   static const pickupDateTimeScheduleButton = ValueKey<String>(
     'booking_pickupDateTime_scheduleButton',
+  );
+
+  /// Too-soon "Alert" dialog | AppDialog | wait | added 2026-12-23
+  static const pickupDateTimeTooSoonDialog = ValueKey<String>(
+    'booking_pickupDateTime_tooSoonDialog',
   );
 
   // ── Screen: Ride Summary | lib/features/booking/presentation/screens/ride_summary_screen.dart

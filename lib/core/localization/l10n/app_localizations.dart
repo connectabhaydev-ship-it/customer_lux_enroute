@@ -2736,6 +2736,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{miles} miles'**
   String kMilesCount(num miles);
+
+  /// Button that opens the phone app to call a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get kCall;
+
+  /// Button that closes an information dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get kOk;
+
+  /// Pickup Date: dialog title when the chosen time is inside the minimum lead time.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get kPickupTooSoonTitle;
+
+  /// Pickup Date: too-soon dialog message with the support number, e.g. "… at least 2 hours in advance …".
+  ///
+  /// In en, this message translates to:
+  /// **'Can only schedule a ride at least {hours, plural, =1{1 hour} other{{hours} hours}} in advance. For less than {hours, plural, =1{1 hour} other{{hours} hours}} booking call on this number {phone}'**
+  String kPickupTooSoonMessage(int hours, String phone);
+
+  /// Pickup Date: too-soon dialog message when no support number is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Can only schedule a ride at least {hours, plural, =1{1 hour} other{{hours} hours}} in advance.'**
+  String kPickupTooSoonNoPhoneMessage(int hours);
+
+  /// Pickup Date: error toast when the rider picks a time earlier than now (today).
+  ///
+  /// In en, this message translates to:
+  /// **'This time has already passed. Please choose a later time.'**
+  String get kPickupTimePast;
 }
 
 class _AppLocalizationsDelegate

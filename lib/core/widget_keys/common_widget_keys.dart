@@ -71,6 +71,11 @@ abstract final class CommonWidgetKeys {
   /// Title | Text | read
   static const dialogTitle = ValueKey<String>('common_dialog_titleText');
 
+  /// Tappable part of the message (e.g. a phone number) | AppTextLink | tap | added 2026-12-23
+  static const dialogMessageLink = ValueKey<String>(
+    'common_dialog_messageLink',
+  );
+
   /// Main action ("Yes, Cancel", "Logout") | AppButton | tap
   static const dialogConfirmButton = ValueKey<String>(
     'common_dialog_confirmButton',
