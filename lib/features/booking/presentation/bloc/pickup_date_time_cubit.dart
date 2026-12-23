@@ -7,8 +7,9 @@ import '../../domain/use_cases/booking_use_case.dart';
 import 'pickup_date_time_state.dart';
 
 /// Pickup date: a day within the booking window, then any time of day from
-/// the clock picker. A time inside the minimum lead time ([isTooSoon]) is
-/// refused by the screen with the "call to book" dialog. Offline-first: the
+/// the clock picker, starting on the current time. A time inside the minimum
+/// lead time ([isTooSoon]) is refused on Schedule with the "call to book"
+/// dialog. Offline-first: the
 /// server's window is cached and, once stored, never fetched again (the
 /// server still checks the time on booking; logout clears it). Until it is
 /// first fetched (or if that fails) the app's own limits apply. Only the
@@ -71,8 +72,7 @@ class PickupDateTimeCubit extends HydratedCubit<PickupDateTimeState> {
   Duration get minLeadTime => (_window ?? _defaultWindow).earliest;
 
   /// Time the clock opens on: the chosen one, else the first bookable.
-  DateTime get suggestedTime =>
-      state.selected ?? _firstBookable(_now(), _window ?? _defaultWindow);
+  DateTime get suggestedTime => state.selected ?? _nextMinute(_now());
 
   /// [hour]:[minute] on the chosen day.
   DateTime timeOnDay(int hour, int minute) =>
@@ -100,10 +100,9 @@ class PickupDateTimeCubit extends HydratedCubit<PickupDateTimeState> {
     final window = stored ?? _defaultWindow;
     final firstDate = _dateOnly(now);
     final lastDate = _lastDay(now, window);
-    final earliestDay = _dateOnly(_firstBookable(now, window));
-    final wanted = initial == null ? earliestDay : _dateOnly(initial);
+    final wanted = initial == null ? firstDate : _dateOnly(initial);
     final day = wanted.isBefore(firstDate)
-        ? earliestDay
+        ? firstDate
         : (wanted.isAfter(lastDate) ? lastDate : wanted);
     return _show(firstDate, lastDate, day, initial, now, window, stored);
   }
@@ -120,18 +119,13 @@ class PickupDateTimeCubit extends HydratedCubit<PickupDateTimeState> {
     final kept = prefer == null
         ? null
         : DateTime(day.year, day.month, day.day, prefer.hour, prefer.minute);
-    final first = _firstBookable(now, window);
-    // Kept time when bookable; else the first bookable time, on a later day
-    // at the same time of day. Nothing on a day with no bookable time left
-    // (the rider picks one and gets the dialog).
-    final firstDay = _dateOnly(first);
-    final selected = kept != null && !_isTooSoon(kept, now, window.earliest)
+    // Kept time unless it has passed; else the current time (next minute),
+    // on another day at the same time of day. No lead time is added here:
+    // Schedule shows the too-soon "Alert" when it is too close.
+    final next = _nextMinute(now);
+    final selected = kept != null && kept.isAfter(now)
         ? kept
-        : day == firstDay
-        ? first
-        : day.isAfter(firstDay)
-        ? DateTime(day.year, day.month, day.day, first.hour, first.minute)
-        : null;
+        : DateTime(day.year, day.month, day.day, next.hour, next.minute);
     return PickupDateTimeState(
       firstDate: firstDate,
       lastDate: lastDate,
@@ -142,20 +136,9 @@ class PickupDateTimeCubit extends HydratedCubit<PickupDateTimeState> {
     );
   }
 
-  /// First bookable time: now + the minimum lead time, rounded up to the
-  /// next [AppConstants.pickupSlotInterval] (a tidy default, e.g. 12:30 PM).
-  static DateTime _firstBookable(DateTime now, BookingWindow window) {
-    final earliest = now.add(window.earliest);
-    final step = AppConstants.pickupSlotInterval.inMinutes;
-    final minutes = earliest.hour * Duration.minutesPerHour + earliest.minute;
-    final exact =
-        earliest.second == 0 &&
-        earliest.millisecond == 0 &&
-        earliest.microsecond == 0 &&
-        minutes % step == 0;
-    final rounded = exact ? minutes : (minutes ~/ step + 1) * step;
-    return DateTime(earliest.year, earliest.month, earliest.day, 0, rounded);
-  }
+  /// The next whole minute after [now] (the default pickup time).
+  static DateTime _nextMinute(DateTime now) =>
+      DateTime(now.year, now.month, now.day, now.hour, now.minute + 1);
 
   /// Last day whose every time is still inside the window.
   static DateTime _lastDay(DateTime now, BookingWindow window) {

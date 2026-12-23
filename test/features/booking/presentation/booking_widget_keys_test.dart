@@ -28,7 +28,6 @@ import 'package:customer_lux_enroute/features/booking/presentation/screens/choos
 import 'package:customer_lux_enroute/features/booking/presentation/screens/choose_vehicle_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/pickup_date_time_screen.dart';
 import 'package:customer_lux_enroute/features/booking/presentation/screens/ride_summary_screen.dart';
-import 'package:customer_lux_enroute/features/booking/presentation/widgets/pickup_too_soon_dialog.dart';
 import 'package:customer_lux_enroute/features/profile/domain/use_cases/card_use_case.dart';
 import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -740,13 +739,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(cubit.state.selected, DateTime(2026, 7, 18, 13));
 
-    // A time under 2 h ahead gets the too-soon dialog.
-    unawaited(
-      showPickupTooSoonDialog(
-        tester.element(field),
-        minLeadTime: cubit.minLeadTime,
-      ),
-    );
+    // A time under 2 h ahead can be chosen; Schedule shows the too-soon
+    // dialog and stays on the screen.
+    cubit.selectTime(cubit.timeOnDay(11, 17));
+    await tester.pumpAndSettle();
+    final schedule = find.byKey(BookingWidgetKeys.pickupDateTimeScheduleButton);
+    await tester.ensureVisible(schedule);
+    await tester.tap(schedule);
     await tester.pumpAndSettle();
     expect(
       find.byKey(BookingWidgetKeys.pickupDateTimeTooSoonDialog),

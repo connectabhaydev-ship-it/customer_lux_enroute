@@ -112,9 +112,6 @@ abstract final class AppConstants {
   static const int recentDropOffsLimit = 5;
 
   // Booking
-  /// Gap between pickup time slots (10:30 AM · 11:00 AM …).
-  static const Duration pickupSlotInterval = Duration(minutes: 30);
-
   /// A ride can be scheduled no sooner than this from now.
   static const Duration pickupMinLeadTime = Duration(hours: 2);
 

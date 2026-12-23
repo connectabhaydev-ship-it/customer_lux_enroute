@@ -16,12 +16,12 @@ void main() {
     now: () => now,
   );
 
-  test('without the server window: 2 hours to 60 days ahead', () async {
+  test('without the server window: opens now, up to 60 days ahead', () async {
     final c = cubit(null);
     await c.start(null);
     expect(c.state.firstDate, DateTime(2026, 7, 18));
     expect(c.state.lastDate, DateTime(2026, 9, 15));
-    expect(c.state.selected, DateTime(2026, 7, 18, 12, 30));
+    expect(c.state.selected, DateTime(2026, 7, 18, 10, 11));
     await c.close();
   });
 
@@ -33,12 +33,12 @@ void main() {
       ),
     );
     await c.start(null);
-    // Today stays pickable (its times show the too-soon dialog); the form
-    // opens on the first bookable time.
+    // The form opens on the current time (next minute); the lead time is
+    // only checked on Schedule.
     expect(c.state.firstDate, DateTime(2026, 7, 18));
-    expect(c.state.day, DateTime(2026, 7, 19));
+    expect(c.state.day, DateTime(2026, 7, 18));
     expect(c.state.lastDate, DateTime(2026, 7, 24));
-    expect(c.state.selected, DateTime(2026, 7, 19, 6, 30));
+    expect(c.state.selected, DateTime(2026, 7, 18, 10, 11));
     await c.close();
   });
 
@@ -65,7 +65,7 @@ void main() {
     expect(bookings.windowLoads, 0);
     expect(reopened.state.window, window);
     expect(reopened.state.lastDate, DateTime(2026, 7, 24));
-    expect(reopened.state.selected, DateTime(2026, 7, 19, 6, 30));
+    expect(reopened.state.selected, DateTime(2026, 7, 18, 10, 11));
     await reopened.close();
   });
 

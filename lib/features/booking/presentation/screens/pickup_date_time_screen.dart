@@ -44,8 +44,8 @@ class PickupDateTimeScreen extends StatelessWidget {
 
 /// Opens the clock dial on the chosen time (else the earliest bookable one)
 /// and selects the picked time on the chosen day. A past time (today) is
-/// refused with an error toast; one inside the minimum lead time shows the
-/// too-soon "Alert" dialog. Neither changes the selection.
+/// refused with an error toast. The minimum lead time is checked on
+/// Schedule, not here.
 Future<void> _pickTime(BuildContext context) async {
   final cubit = context.read<PickupDateTimeCubit>();
   final picked = await showTimePicker(
@@ -59,15 +59,11 @@ Future<void> _pickTime(BuildContext context) async {
     alertService.showErrorMessage(context.l10n.kPickupTimePast);
     return;
   }
-  if (cubit.isTooSoon(at)) {
-    await showPickupTooSoonDialog(context, minLeadTime: cubit.minLeadTime);
-    return;
-  }
   cubit.selectTime(at);
 }
 
-/// Returns [at] to the booking form, unless time has moved it inside the
-/// minimum lead time while the screen was open.
+/// Returns [at] to the booking form, or shows the too-soon "Alert" dialog
+/// when [at] is inside the minimum lead time.
 void _schedule(BuildContext context, DateTime at) {
   final cubit = context.read<PickupDateTimeCubit>();
   if (cubit.isTooSoon(at)) {
