@@ -16,7 +16,7 @@ The chat button on Active Ride and Trip Details shows how many messages from the
 - UI: `AppCircleButton` gets an optional `badge` overlay (top-end), filled with `ChatUnreadBadge(compact: true)` (16 dp); inside `PeerChatButton` (owns its cubit; used by `TripDriverHeader`). Widget keys `tripHistory_activeRide_chatUnreadBadge`, `tripHistory_tripDetails_chatUnreadBadge`.
 
 ## Impact
-- `AppCircleButton` badge option → `driver-fixes.md` row; driver app mirrors the same flow with the customer id (decisions follow-up).
+- `AppCircleButton` badge option; driver app mirrors the same flow with the customer id (decisions follow-up).
 
 ## Open
 - Badge look and position: no design, defaults to `ChatUnreadBadge` on the button's top-end corner.

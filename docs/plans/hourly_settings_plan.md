@@ -17,7 +17,7 @@ The hourly booking hour picker and the included-miles text come from the admin s
 - **`POST /api/vehicle/summary`:** parse `maxBookingHours`, `includedMilesPerHour` and `includedMiles` into `VehicleOption`. `offers()` also hides vehicles whose `maxBookingHours` is below the chosen hours.
 - **Booking object:** parse `includedMiles` into `BookingFare` / `TripEntity` and show it on Trip Details for hourly rides (next to the booked hours).
 - **400 "at most N hours":** the server message is already shown through the existing error toast, so nothing new is needed. The customer app has no extend-hours flow.
-- **Out of scope:** the admin `GET/PUT /api/settings` endpoints, and the driver app's `includedMiles` display, which goes in `driver-fixes.md` as a follow-up.
+- **Out of scope:** the admin `GET/PUT /api/settings` endpoints, and the driver app's `includedMiles` display, a driver-app follow-up.
 
 ## Structure
 - `booking/domain/entities/hourly_settings.dart`, `data/models/hourly_settings_model.dart`

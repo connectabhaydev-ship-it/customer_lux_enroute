@@ -2,29 +2,32 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-24 — driver-fixes.md removed
+Developer request. Shared design changes are noted as a driver-app follow-up in their decision entry instead; old `#N` pointers were dropped.
+
 ## 2026-12-22 — Tipping hidden for now
 Riders can't tip drivers for now (developer request). `AppConstants.tipsEnabled = false` hides the Rate Driver tip section, the failed-tip banner and Retry Tip on Trip Details. The code, keys and API stay in place (`TODO(tips)`). Paid tips from the API still show in the payment rows. Tip UI tests are skipped while the flag is off.
 
 ## 2026-12-21 — Chat button shows the driver's unread messages
-The chat button on Active Ride and Trip Details is `PeerChatButton`, which owns its `PeerUnreadCubit`, so a screen gets the badge just by placing it (no per-screen setup). It shows the unread messages from the trip's driver (`GET /api/v1/chat/unreadCount?peerId=`, backend-confirmed; counts every trip with that driver). `PeerUnreadCubit` (HydratedCubit, one record for the last peer) calls the API only when the screen opens (not on resume or reconnect, developer request); after that each new message from the driver adds one without a call: an MQTT `chat` frame or a `newMessage` push (`senderId` = the driver), de-duplicated by `messageId` across both. Pushes are counted because a foreground push can arrive without the MQTT frame (seen on dev). Opening the chat pauses counting; closing it sets 0 locally, because the server's MQTT `read` is processed async. The badge is `ChatUnreadBadge(compact: true)`: a 16 dp circle (`AppSizes.countBadge`) so it doesn't cover the icon. Driver app: `driver-fixes.md` #35 (done 2026-12-21, same code).
+The chat button on Active Ride and Trip Details is `PeerChatButton`, which owns its `PeerUnreadCubit`, so a screen gets the badge just by placing it (no per-screen setup). It shows the unread messages from the trip's driver (`GET /api/v1/chat/unreadCount?peerId=`, backend-confirmed; counts every trip with that driver). `PeerUnreadCubit` (HydratedCubit, one record for the last peer) calls the API only when the screen opens (not on resume or reconnect, developer request); after that each new message from the driver adds one without a call: an MQTT `chat` frame or a `newMessage` push (`senderId` = the driver), de-duplicated by `messageId` across both. Pushes are counted because a foreground push can arrive without the MQTT frame (seen on dev). Opening the chat pauses counting; closing it sets 0 locally, because the server's MQTT `read` is processed async. The badge is `ChatUnreadBadge(compact: true)`: a 16 dp circle (`AppSizes.countBadge`) so it doesn't cover the icon.
 
 ## 2026-12-21 — REST calls use /api/v1
 Every path in `ApiEndpoints` is built from one prefix, `_api = '/api/v1'`, so a build never mixes `/api` and `/api/v1` (backend migration note; `API_BASE_URL` stays the host). v1 equals the current `/api` except the vehicle `subtitle` / `perks`, already integrated. Checked on dev that the paths outside the backend's v1 list (`version/check`, `webview`, `s3upload/image-upload-sync`) answer under v1 too. `estimatedFareBreakdown` on bookings is now parsed (`BookingFare.estimatedDetails`), not shown yet. Driver app follow-up: move its `ApiEndpoints` to the same prefix when its backend note arrives.
 
 ## 2026-12-18 — Hourly hours and miles come from the admin settings
-The hour picker is built from `GET /api/settings/hourly`: min, then up by `hourGap`, while ≤ max. The fixed 2 / 3 / 4 list is gone. The call sends no `vehicleId`, because the form comes before a vehicle is chosen. Choose Vehicle filters by each vehicle's min / max hours instead. `hourGap` can be 0.5, so hours are `num` throughout, shown with a decimal pattern. `HourlySettingsCubit` (HydratedCubit) fetches at once when nothing is cached; otherwise it shows the cache and refreshes in the background on every 5th open (`AppConstants.hourlySettingsRefreshEvery`; developer request). `includedMiles` (booking, vehicle summary) is display only: shown on Trip Details and the vehicle info perks. Driver app follow-up: show the booking's `includedMiles` on hourly rides (not a shared design change, so no `driver-fixes.md` row).
+The hour picker is built from `GET /api/settings/hourly`: min, then up by `hourGap`, while ≤ max. The fixed 2 / 3 / 4 list is gone. The call sends no `vehicleId`, because the form comes before a vehicle is chosen. Choose Vehicle filters by each vehicle's min / max hours instead. `hourGap` can be 0.5, so hours are `num` throughout, shown with a decimal pattern. `HourlySettingsCubit` (HydratedCubit) fetches at once when nothing is cached; otherwise it shows the cache and refreshes in the background on every 5th open (`AppConstants.hourlySettingsRefreshEvery`; developer request). `includedMiles` (booking, vehicle summary) is display only: shown on Trip Details and the vehicle info perks. Driver app follow-up: show the booking's `includedMiles` on hourly rides.
 
 ## 2026-12-16 — Forms come down evenly with the keyboard
-`AppScaffold`'s space under a form (`keyboardGap`) was removed in one frame when the keyboard finished closing, so the form stalled, then snapped 64 px. It now shrinks with the keyboard's height (`AppSizes.keyboardGapFullAt`) and makes up for the covered home-indicator inset. Driver app: `driver-fixes.md` #32.
+`AppScaffold`'s space under a form (`keyboardGap`) was removed in one frame when the keyboard finished closing, so the form stalled, then snapped 64 px. It now shrinks with the keyboard's height (`AppSizes.keyboardGapFullAt`) and makes up for the covered home-indicator inset.
 
 ## 2026-12-16 — Scrolling a form keeps the keyboard open
-The keyboard closed on finger down, so the screen resized mid-scroll and jumped. `OutsideTapUnfocus` (used by `CustomFormField` and `OtpField`) closes it only on a real tap outside, and form scroll views (`AppScaffold`, `AppDraggableSheet`, Retry Tip) no longer dismiss on drag. Search result lists (country picker, conversations) still do, to show more results. Driver app: `driver-fixes.md` #31.
+The keyboard closed on finger down, so the screen resized mid-scroll and jumped. `OutsideTapUnfocus` (used by `CustomFormField` and `OtpField`) closes it only on a real tap outside, and form scroll views (`AppScaffold`, `AppDraggableSheet`, Retry Tip) no longer dismiss on drag. Search result lists (country picker, conversations) still do, to show more results.
 
 ## 2026-12-16 — Text size and weight locked, phone text settings ignored
-`TextSettingsLock` (`lib/app/`) keeps the text scale at 1 and ignores the phone's bold text setting (developer request, for now), so layouts match the design on every phone. Trade-off: people who rely on larger or bold text don't get it; raise `AppFonts.maxTextScale` (e.g. 1.15) or drop `boldText: false` to allow it. It wraps all of `App`, because toasts sit above `MaterialApp`. Display size / zoom still follows the phone. Driver app: `driver-fixes.md` #30.
+`TextSettingsLock` (`lib/app/`) keeps the text scale at 1 and ignores the phone's bold text setting (developer request, for now), so layouts match the design on every phone. Trade-off: people who rely on larger or bold text don't get it; raise `AppFonts.maxTextScale` (e.g. 1.15) or drop `boldText: false` to allow it. It wraps all of `App`, because toasts sit above `MaterialApp`. Display size / zoom still follows the phone.
 
 ## 2026-12-16 — Cleanup: unused assets and dead code
-No behaviour change. Unused SVGs (`arrow_1`, `phone`), tokens, getters, validators and ARB strings removed; `lock_1` → `change_password`, `profile_1` → `personal_details` (different artwork from `lock` / `profile`, so not merged). The splash logo is now precached. Kept though unused: API enum values and parsed fields, token scales, documented core contracts (storage, API service, theme/locale cubits). Four Appium keys that were never wired are removed (developer approved), and so are the packages `lottie` (no animation files) and `bloc` (`flutter_bloc` re-exports it). `driver-fixes.md` was cleared (developer request); `#N` references below point to its git history. Driver app follow-up: the same unused tokens and helpers can go there.
+No behaviour change. Unused SVGs (`arrow_1`, `phone`), tokens, getters, validators and ARB strings removed; `lock_1` → `change_password`, `profile_1` → `personal_details` (different artwork from `lock` / `profile`, so not merged). The splash logo is now precached. Kept though unused: API enum values and parsed fields, token scales, documented core contracts (storage, API service, theme/locale cubits). Four Appium keys that were never wired are removed (developer approved), and so are the packages `lottie` (no animation files) and `bloc` (`flutter_bloc` re-exports it). Driver app follow-up: the same unused tokens and helpers can go there.
 
 ## 2026-12-15 — iOS entry point set per flavor xcconfig
 Each `ios/Flutter/<Mode>-<flavor>.xcconfig` sets `FLUTTER_TARGET = lib/main_<flavor>.dart`, so Product → Archive in Xcode works after any Flutter command. Without it Xcode used `lib/main.dart` from `Generated.xcconfig`, which doesn't exist. Same fix as the driver app.
@@ -45,13 +48,13 @@ Social login is not in this release, and an empty scheme may be rejected on uplo
 The receipt page is hidden, so tapping `rideCompletedPaymentSuccess` opens Trip details (it showed the receipt). The receipt screen and route stay, unused, until the more menu returns.
 
 ## 2026-12-15 — Profile header like the driver app, smaller menu rows
-Developer request. `ProfileHeader` is pinned and shows the photo (56) with name and email beside it on the dark area, as the driver's Settings tab does; the centred photo band (`ProfileAvatarBand`) is gone. Menu rows are 56 tall instead of 64 (`AppSizes.menuIconBoxSm` 40, 24 glyph); `AppSizes.menuIcon` is removed. Driver app: driver-fixes.md #29.
+Developer request. `ProfileHeader` is pinned and shows the photo (56) with name and email beside it on the dark area, as the driver's Settings tab does; the centred photo band (`ProfileAvatarBand`) is gone. Menu rows are 56 tall instead of 64 (`AppSizes.menuIconBoxSm` 40, 24 glyph); `AppSizes.menuIcon` is removed.
 
 ## 2026-12-15 — Counter at the field's edge, slimmer payment cards
-A field's character counter sits 2 px from the end edge (developer request). Every payment card row (Payment, Ride Summary, Retry Tip, Trip Details) is the shared `PaymentCardTile`: 40 logo box and compact padding, about 58 tall instead of 82. Driver app: driver-fixes.md #28.
+A field's character counter sits 2 px from the end edge (developer request). Every payment card row (Payment, Ride Summary, Retry Tip, Trip Details) is the shared `PaymentCardTile`: 40 logo box and compact padding, about 58 tall instead of 82.
 
 ## 2026-12-15 — Maps refit by themselves after 20 s
-A map the user panned or zoomed fits its content again after `AppMotion.mapAutoRefitDelay` without a touch (every `AppMap` except pin pickers; `AppConstants.mapAutoRefit = false` turns it off). It only moves the camera over data already in memory: no route or API call. A touch restarts the wait; it stops while the app is hidden and starts again in full on return. The maps package doesn't say who moved the camera, so `AppMap` counts a move after a touch as the user's. Driver app: already done there, except that a camera stop or finger lift while hidden starts no wait here (`framesEnabled` check in `_scheduleAutoRefit`; driver-fixes.md #27).
+A map the user panned or zoomed fits its content again after `AppMotion.mapAutoRefitDelay` without a touch (every `AppMap` except pin pickers; `AppConstants.mapAutoRefit = false` turns it off). It only moves the camera over data already in memory: no route or API call. A touch restarts the wait; it stops while the app is hidden and starts again in full on return. The maps package doesn't say who moved the camera, so `AppMap` counts a move after a touch as the user's. Driver app: already done there, except that a camera stop or finger lift while hidden starts no wait here (`framesEnabled` check in `_scheduleAutoRefit`).
 
 ## 2026-12-15 — The line to the pickup goes once the driver is there
 Within 100 m of the pickup (`TrackingConstants.reachedMeters`), by any road, the whole driver → pickup line is removed and stays gone (`RouteProgress.reached`, not cached). Before, a driver stopping over 50 m from the line left it on the map. Kept while the car is on the line with over 300 m still to drive (passing the pickup before a U-turn). No route call. Driver app: already done there.
@@ -72,10 +75,10 @@ Card rows (Payment, Ride Summary picker) read "•••• 4242 · Exp 12/30" f
 Bookings now send `isOverdue` (still `scheduled` 15+ min after pickup). Trip cards and Trip Details show an "Overdue" `AppToneBadge` (warning tone) beside the status while the ride hasn't started (`TripEntity.showsOverdue`). The backend also cancels rides not started within 2 h of pickup (`cancelledBy: system`), so `CancelledBy.system` now reads "Cancelled automatically" and the API's reason row explains why. Driver app: done the same day.
 
 ## 2026-12-14 — Profile menu as cards
-Profile rows follow the new design (cards, centred header). Disclaimer/terms/policy/help rows kept, though the design shows only five. Driver app: driver-fixes.md #3.
+Profile rows follow the new design (cards, centred header). Disclaimer/terms/policy/help rows kept, though the design shows only five.
 
 ## 2026-12-14 — Signed-out dialog uses the design's illustration
-The session-end dialog now matches the design: artwork via the new `AppDialog(illustration:)` (shown as-is, no badge), button "Log In Again". Text is generic ("You've Been Logged Out") instead of the design's "Logged In Elsewhere": a 401 can also be a plain expiry, so the app can't know another device was used. Driver app: driver-fixes.md #5.
+The session-end dialog now matches the design: artwork via the new `AppDialog(illustration:)` (shown as-is, no badge), button "Log In Again". Text is generic ("You've Been Logged Out") instead of the design's "Logged In Elsewhere": a 401 can also be a plain expiry, so the app can't know another device was used.
 
 ## 2026-12-14 — Session end on 401: stop, cancel, explain
 A login on another device kills this device's token; there's no backend event, so a 401 with a failed refresh is the signal. `UnauthorizedInterceptor` now runs `onSessionEnding` (MQTT disconnect) **before** `clearSession`, then `onSessionExpired`: `AuthTokenInterceptor.cancelInFlight()` cancels every authenticated request (they share a session `CancelToken`), and a signed-out dialog explains why, shown one frame later so the redirect to sign-in doesn't drop it. The failed request is rethrown as a cancel, so screens don't also toast. Driver app: done the same day; there `onSessionEnding` also stops location publishing.
@@ -87,7 +90,7 @@ A login on another device kills this device's token; there's no backend event, s
 `mqtt_client` leaves some socket errors unhandled (a write to a dead socket fails `Socket.done`), so losing the network sent a `SocketException` to the bootstrap zone handler. `MqttRealtimeService` now creates each client in a guarded zone: those errors are logged (`MQTT`, warning) and handled as a lost connection with the usual backoff retry. The updates stream has an `onError`; a test injects a fake client.
 
 ## 2026-12-12 — QA medium fixes (status bar, profile photo, booking wait, sheet buttons)
-`AppScaffold` always declares a status-bar style (`systemUiStyle`, default dark) and map screens declare dark, so a popped dark screen's style no longer sticks. Profile: only the title bar is pinned; the photo band scrolls under it (`ProfileAvatarBand`). Booking shows a blocking "Booking your ride…" overlay. `AppDraggableSheet` reports silent size changes too (controller, after the frame). Driver app: driver-fixes.md #1, #2.
+`AppScaffold` always declares a status-bar style (`systemUiStyle`, default dark) and map screens declare dark, so a popped dark screen's style no longer sticks. Profile: only the title bar is pinned; the photo band scrolls under it (`ProfileAvatarBand`). Booking shows a blocking "Booking your ride…" overlay. `AppDraggableSheet` reports silent size changes too (controller, after the frame).
 
 ## 2026-12-12 — Connectivity alerts wait for a settled status
 `InternetService` alerts only after the status holds for `AppConstants.connectivityAlertDelay` (2 s), and "back online" only after an offline alert, so the launch-time none → wifi flap shows no toast. "Back online" also needs a TCP connect to the API host (`apiBaseUrl`, `AppConstants.reachabilityTimeout`), because a network type doesn't guarantee internet access (connectivity_plus docs); no extra package. Driver app: same fix needed in its `internet_service.dart` (follow-up).
@@ -99,7 +102,7 @@ Removed `AppRole` / `AppConstants.appRole` and the driver `appType`s (`androidD`
 Google / Apple sign-in use `google_sign_in` and `sign_in_with_apple` (no Firebase) behind `BaseSocialAuthService`. A provider with empty env keys is off with a readable error. `social/login` has no response example: `isNewUser` is read from the body or `data`; a new rider adds a mobile (`SocialPhoneScreen`, `UR` code) and the call is repeated. `mobile` is sent as `+digits` like the other auth calls (doc says number). The API trusts the provider id without a token check: asked of the backend. Setup: `social-login-setup.md`. Driver app: no social login, nothing to mirror.
 
 ## 2026-12-12 — Map marker chips show the address
-`AppMapMarker.detail` adds the address under the caption on every map (speech bubble with an arrow; border yellow, black for drop-off; lines from `AppConstants.mapLabelAddressMaxLines`); Home reverse-geocodes the current position via `BaseMapsService.addressAt`. `mapLabelMaxWidth` 160 → 150. Driver app: driver-fixes.md #24.
+`AppMapMarker.detail` adds the address under the caption on every map (speech bubble with an arrow; border yellow, black for drop-off; lines from `AppConstants.mapLabelAddressMaxLines`); Home reverse-geocodes the current position via `BaseMapsService.addressAt`. `mapLabelMaxWidth` 160 → 150.
 `AppConstants.showMapLabels` turns the chips off on every map.
 
 ## 2026-12-12 — `driverDetails` and the ratings are typed on the booking
@@ -118,22 +121,22 @@ iOS in Lockdown Mode refuses every PDF in a WebView (WebKit error 102), so Terms
 `AppSizes.buttonHeight` (52) is now a minimum: from about 1.7× text the label was cut off. At normal text sizes nothing changes. From `customer-fixes.md` #40; the driver app already has it.
 
 ## 2026-12-11 — Chat messages are capped at 1000 characters, rating feedback at 500
-The composer had the common 200 limit, too short for a message (developer request; the API doc gives no limit, the developer confirmed the backend accepts both). It uses `AppConstants.chatMessageMaxLength`, with no counter so the pill keeps its height (`CustomFormField(showCounter: false)`). Rating feedback matches the booking note: 500 with a counter (`AppConstants.ratingFeedbackMaxLength`). Driver app: `driver-fixes.md` #22.
+The composer had the common 200 limit, too short for a message (developer request; the API doc gives no limit, the developer confirmed the backend accepts both). It uses `AppConstants.chatMessageMaxLength`, with no counter so the pill keeps its height (`CustomFormField(showCounter: false)`). Rating feedback matches the booking note: 500 with a counter (`AppConstants.ratingFeedbackMaxLength`).
 
 ## 2026-12-11 — Dashboard tab app bars are 48 high
-The 64 dp bar is sized for the back button, which tabs don't have, so Trip History and Profile looked too tall (developer request). `AppAppBar(centerTitle: true)` and `ProfileHeader` use `AppSizes.tabAppBarHeight` (24 title line + 12 above and below). Screens with a back button stay 64. Driver app: `driver-fixes.md` #21.
+The 64 dp bar is sized for the back button, which tabs don't have, so Trip History and Profile looked too tall (developer request). `AppAppBar(centerTitle: true)` and `ProfileHeader` use `AppSizes.tabAppBarHeight` (24 title line + 12 above and below). Screens with a back button stay 64.
 
 ## 2026-12-11 — Field text uses a 20px line
-Home's rotating hint was cropped: field text had the design's 100% line height (14px), but Poppins glyphs need 1.4, so any clip (rotating hint, ellipsis, scrolled text) cut them. `AppTextStyles.input` now has a 20px line and `AppSpacing.input` shrinks to match, so one-line fields stay 52. One-line captions that ellipsize (app bar subtitle, conversation preview, person header details) use the 140% line. Driver app: `driver-fixes.md` #20.
+Home's rotating hint was cropped: field text had the design's 100% line height (14px), but Poppins glyphs need 1.4, so any clip (rotating hint, ellipsis, scrolled text) cut them. `AppTextStyles.input` now has a 20px line and `AppSpacing.input` shrinks to match, so one-line fields stay 52. One-line captions that ellipsize (app bar subtitle, conversation preview, person header details) use the 140% line.
 
 ## 2026-12-11 — Larger text is one step smaller
-The large text looked too big (developer request). Every size above Body drops one step in `AppTextStyles`: Heading 1 32 → 28, Heading 2 24 → 20, Large Text 18 → 16, button 16 → 14. Body (14) and captions (12) stay, for readability. Weights are unchanged. This overrides the stylesheet sizes and the earlier 16/500 button spec. Driver app: `driver-fixes.md` #19.
+The large text looked too big (developer request). Every size above Body drops one step in `AppTextStyles`: Heading 1 32 → 28, Heading 2 24 → 20, Large Text 18 → 16, button 16 → 14. Body (14) and captions (12) stay, for readability. Weights are unchanged. This overrides the stylesheet sizes and the earlier 16/500 button spec.
 
 ## 2026-12-11 — Skeletons fade out over the content
-Content flashed when a shimmer ended: the package's cross-fade makes both sides half transparent midway, and lists cut to an entrance that starts blank. `SkeletonSwitcher` (`core/motion`, used by `skeletonize()`) shows the content at once and fades only the skeleton on top; an `EntranceAnimation` inside is skipped after a skeleton. Photos in `UniversalImage` do the same. Skeleton colours now follow the app theme, not the phone's dark mode. Driver app: `driver-fixes.md` #18.
+Content flashed when a shimmer ended: the package's cross-fade makes both sides half transparent midway, and lists cut to an entrance that starts blank. `SkeletonSwitcher` (`core/motion`, used by `skeletonize()`) shows the content at once and fades only the skeleton on top; an `EntranceAnimation` inside is skipped after a skeleton. Photos in `UniversalImage` do the same. Skeleton colours now follow the app theme, not the phone's dark mode.
 
 ## 2026-12-11 — Cancel / reject are red text links
-On Trip Details (was a red button) and Active Ride (was a yellow link), Cancel now looks like the booking confirmation's: a red `AppTextLink` below the primary button, so it reads as low priority. Confirmation steps (dialogs, Cancel Ride screen) keep their buttons. Keys unchanged. Rule in `rules.md`. Driver app: `driver-fixes.md` #17.
+On Trip Details (was a red button) and Active Ride (was a yellow link), Cancel now looks like the booking confirmation's: a red `AppTextLink` below the primary button, so it reads as low priority. Confirmation steps (dialogs, Cancel Ride screen) keep their buttons. Keys unchanged. Rule in `rules.md`.
 
 ## 2026-12-11 — Trip History: new and updated rides on top
 Both tabs sort by `updatedDate` desc again (asked for; replaces the pickup-time sort from customer-fixes #24). Live MQTT updates also move the card to the top, so the order is the same before and after a refresh.
@@ -142,37 +145,37 @@ Both tabs sort by `updatedDate` desc again (asked for; replaces the pickup-time 
 `TripHistoryCubit.loadMore(tab)` appends the next page; new upcoming trips get their booking topic like the rest. The offset is not plain `items.length`: trips added locally (new booking, ride just ended) don't count and bookings without a date do, so no ride is skipped. Only the first page is cached. Rides booked outside this app are still announced by push only (no per-user topic, see `docs/api/mqtt_backend.md`, Open).
 
 ## 2026-12-11 — Floating ride card on the dashboard
-`OnTripCards` floats over all tabs for rides under way (`TripStatus.isUnderway`: driver on the way, arrived, on trip). `TripHistoryCubit` moved up to `DashboardShell`, shared with Trip History, so both show the same live trips. At dashboard start it fetches only when no trip is stored; stored trips follow their booking topics. The shell gives the card's height to the tabs as their bottom inset, so tabs use `AppScaffold(safeBottom: false)` and end their scroll view with `context.bottomInset`. The carousel moves on its own (asked for), except with reduced motion or a screen reader. Driver app: driver-fixes.md #16.
+`OnTripCards` floats over all tabs for rides under way (`TripStatus.isUnderway`: driver on the way, arrived, on trip). `TripHistoryCubit` moved up to `DashboardShell`, shared with Trip History, so both show the same live trips. At dashboard start it fetches only when no trip is stored; stored trips follow their booking topics. The shell gives the card's height to the tabs as their bottom inset, so tabs use `AppScaffold(safeBottom: false)` and end their scroll view with `context.bottomInset`. The carousel moves on its own (asked for), except with reduced motion or a screen reader.
 
 ## 2026-12-11 — Unknown routes show "Page not found"
-The router's `errorBuilder` shows `PageNotFoundScreen` instead of go_router's default error page. The session redirect skips unknown locations (`sessionRedirect`), otherwise a signed-out user would land on Welcome without an explanation. The button goes back, or through `/splash` (Home or Welcome by session) when there is no previous screen, labelled "Back to Home" or "Back to Welcome" to match. A notification tapped there goes home first, then opens: go_router can't push onto an error page. Driver app: driver-fixes.md #15.
+The router's `errorBuilder` shows `PageNotFoundScreen` instead of go_router's default error page. The session redirect skips unknown locations (`sessionRedirect`), otherwise a signed-out user would land on Welcome without an explanation. The button goes back, or through `/splash` (Home or Welcome by session) when there is no previous screen, labelled "Back to Home" or "Back to Welcome" to match. A notification tapped there goes home first, then opens: go_router can't push onto an error page.
 
 ## 2026-12-11 — Large assets are precached at app start
 Same as the driver app: `bootstrap.dart` starts `UiUtils.precacheAssets(PrecacheAssets.paths)` right after binding init, unawaited, so decoding overlaps storage/Firebase/DI and launch isn't delayed. It no longer needs a `BuildContext`. Map markers are left out: the native map loads them itself, not through the image cache.
 
 ## 2026-12-11 — The camera-refit button shows the whole trip
-The refit button now fits the route, pickup, drop-off and driver on every map. Before, `AppMap` fitted only the route line when there was one (a car or pin off the line could be cut off), and Active Ride zoomed onto the driver alone. `AppMap.fitPoints` is the one place that picks the points, so automatic fits use it too. Driver app: driver-fixes.md #14.
+The refit button now fits the route, pickup, drop-off and driver on every map. Before, `AppMap` fitted only the route line when there was one (a car or pin off the line could be cut off), and Active Ride zoomed onto the driver alone. `AppMap.fitPoints` is the one place that picks the points, so automatic fits use it too.
 
 ## 2026-12-11 — Detail row values use the free space
-`AppDetailRow` capped its value at 40 % of the row, so a date and time wrapped beside a short label. The value now gets everything the label leaves free; 40 % is only its minimum beside a long label. Driver app: driver-fixes.md #13.
+`AppDetailRow` capped its value at 40 % of the row, so a date and time wrapped beside a short label. The value now gets everything the label leaves free; 40 % is only its minimum beside a long label.
 
 ## 2026-12-11 — A moved map pin is redrawn, not moved
-On the booking map the pickup pin stayed at its old place after a new pickup was chosen, although the right position was sent to the map plugin. `AppMap` now puts a pin's point in its marker id, so a move is a remove + add (adding always showed up). Gliding markers (the car) keep one id. The booking route is also cleared as soon as a place changes, so the camera fits the new places, then the new route. Driver app: driver-fixes.md #12.
+On the booking map the pickup pin stayed at its old place after a new pickup was chosen, although the right position was sent to the map plugin. `AppMap` now puts a pin's point in its marker id, so a move is a remove + add (adding always showed up). Gliding markers (the car) keep one id. The booking route is also cleared as soon as a place changes, so the camera fits the new places, then the new route.
 
 ## 2026-12-11 — Tighter text field sides
-Text fields have 16 dp at the start/end instead of 24, requested by the developer. Content, `FieldIcon` and the `PhoneField` prefix share one token, `AppSpacing.inputHorizontal`. Driver app: driver-fixes.md #10.
+Text fields have 16 dp at the start/end instead of 24, requested by the developer. Content, `FieldIcon` and the `PhoneField` prefix share one token, `AppSpacing.inputHorizontal`.
 
 ## 2026-12-11 — Focused fields clear the keyboard
-A focused field keeps at least 50 dp above the keyboard (`AppSpacing.keyboardGap`, 64). Flutter reveals only the cursor line + 20, so `CustomFormField` and `OtpField` set `scrollPadding` for the whole field, and a scrollable `AppScaffold` without a `bottomAction` adds the same room at its end while the keyboard is open. The chat composer stays docked on the keyboard. Driver app: driver-fixes.md #9.
+A focused field keeps at least 50 dp above the keyboard (`AppSpacing.keyboardGap`, 64). Flutter reveals only the cursor line + 20, so `CustomFormField` and `OtpField` set `scrollPadding` for the whole field, and a scrollable `AppScaffold` without a `bottomAction` adds the same room at its end while the keyboard is open. The chat composer stays docked on the keyboard.
 
 ## 2026-12-11 — Pickup needs an address
 When the current location's address can't be looked up, the booking pickup stays empty (it used to be a place with a blank address, shown as "Current Location", which passed validation). Continue then shows the pickup error and Choose your Ride doesn't open.
 
 ## 2026-12-11 — No leading gap in a padded AppScaffold
-`AppScaffold` already adds 16 dp under the app bar, so screens don't start their body with an `AppSpacing.vGap…` (removed from 14 screens). Only `padded: false` bodies and sheets add their own. Driver app: driver-fixes.md #8.
+`AppScaffold` already adds 16 dp under the app bar, so screens don't start their body with an `AppSpacing.vGap…` (removed from 14 screens). Only `padded: false` bodies and sheets add their own.
 
 ## 2026-12-10 — Checkbox rows have no touch-target slack
-`AppCheckbox` dropped its 48 dp minimum height: the 12 dp of empty space above and below the 24 dp box made checkbox rows look far apart. The row is now as tall as its content and screens set the gaps with spacing tokens (booking request: 16 dp around and between the checkboxes, 24 dp before the Request button). Every checkbox has a label, so the whole row stays the tap target. Follow-up: driver app, `docs/project/driver-fixes.md` #1–2.
+`AppCheckbox` dropped its 48 dp minimum height: the 12 dp of empty space above and below the 24 dp box made checkbox rows look far apart. The row is now as tall as its content and screens set the gaps with spacing tokens (booking request: 16 dp around and between the checkboxes, 24 dp before the Request button). Every checkbox has a label, so the whole row stays the tap target. Follow-up: driver app.
 
 ## 2026-12-10 — In-app web pages and image viewer
 Static pages (Terms, Privacy, Copyright, Help, Refund, Disclaimer) load `GET /api/webview/:status` straight into `AppWebViewScreen` (`webview_flutter`); the API redirects to the page, so there's no fetch. `TERMS_URL` / `PRIVACY_URL` env keys removed: the backend is the single source. Pattern from the Zippiee driver app (`docs/architecture/webview-reference.md`) without its cleartext/ATS exceptions, user-agent override, URL polling or `setState`. Photos open in `ImageViewerScreen` (`InteractiveViewer` + `UniversalImage`), not a WebView, to keep the disk cache. Both routes are open signed in or out (`CommonRoutes.open`). Only Terms/Privacy have an entry point (sign-up); the other pages wait for a design. Follow-up: mirror to the driver app.
@@ -724,21 +727,21 @@ Chat ships in the next phase. `_showMessages = false` in `profile_screen.dart` h
 ## 2026-12-10 — New booking fields: unreadChatCount, driverReleaseHistory
 `GET /api/booking` now sends both; the Postman doc has neither. `unreadChatCount` → `BookingEntity.unreadChatCount` (int, default 0). `driverReleaseHistory` is always `[]` in samples, so it's kept as a raw map list until its entry shape is known. Not shown in UI yet.
 
-- **2026-12-10 — Checkbox check mark.** `AppCheckbox` on-state is a filled black box with a white tick (`assets/svgs/check.svg`), drawn to match the developer's reference at their request; replaces the inner filled square. `AppRadius.checkboxFill` removed (unused). Driver app: `driver-fixes.md` #5.
+- **2026-12-10 — Checkbox check mark.** `AppCheckbox` on-state is a filled black box with a white tick (`assets/svgs/check.svg`), drawn to match the developer's reference at their request; replaces the inner filled square. `AppRadius.checkboxFill` removed (unused).
 
-- **2026-12-10 — One field height.** Every text field (auth, Home `AnimatedHintField`, booking `CustomFormField`/`AppSelectField`) uses the theme's 52 dp `AppSpacing.input`; the 72 dp `AppSpacing.inputLg` and the `contentPadding` params of `AnimatedHintField`/`AppSelectField` were removed. Driver app: `driver-fixes.md` #4.
+- **2026-12-10 — One field height.** Every text field (auth, Home `AnimatedHintField`, booking `CustomFormField`/`AppSelectField`) uses the theme's 52 dp `AppSpacing.input`; the 72 dp `AppSpacing.inputLg` and the `contentPadding` params of `AnimatedHintField`/`AppSelectField` were removed.
 
 ## 2026-12-10 — One button height (52 dp)
-Every button is `AppSizes.buttonHeight` (52). `AppButton` lost its `height:` parameter, `buttonHeightLg`/`socialButtonHeight` were removed, the Material button themes use the same minimum height. The chat composer's 40 dp slots moved to `AppSizes.composerAction`. Driver app: `driver-fixes.md` #3.
+Every button is `AppSizes.buttonHeight` (52). `AppButton` lost its `height:` parameter, `buttonHeightLg`/`socialButtonHeight` were removed, the Material button themes use the same minimum height. The chat composer's 40 dp slots moved to `AppSizes.composerAction`.
 
 ## 2026-12-10 — Field map icon
-Choose Locations: the Map button is gone; each field has a map icon (`assets/svgs/select_location.svg`, field-icon grey since 2026-12-21; was a full-colour PNG with `tint: false`) as a trailing `FieldIcon` that opens the pin picker for that field. Key `booking_chooseLocation_mapButton` removed (on request), replaced by `…_pickupMapIcon` / `…_dropOffMapIcon`. Driver app: `driver-fixes.md` #6.
+Choose Locations: the Map button is gone; each field has a map icon (`assets/svgs/select_location.svg`, field-icon grey since 2026-12-21; was a full-colour PNG with `tint: false`) as a trailing `FieldIcon` that opens the pin picker for that field. Key `booking_chooseLocation_mapButton` removed (on request), replaced by `…_pickupMapIcon` / `…_dropOffMapIcon`.
 
 ## 2026-12-10 — Default field limit
-`CustomFormField` without a `maxLength` is capped at `AppConstants.fieldMaxLength` (200) with no counter. An explicit `maxLength` (booking note 500) keeps its counter. Phone, OTP and card fields keep their own formatter limits. Driver app: `driver-fixes.md` #7.
+`CustomFormField` without a `maxLength` is capped at `AppConstants.fieldMaxLength` (200) with no counter. An explicit `maxLength` (booking note 500) keeps its counter. Phone, OTP and card fields keep their own formatter limits.
 
 ## 2026-12-11 — Sheet handles stay pinned
-`AppDraggableSheet` pins its handle (`PinnedHeaderSliver`, so it still drags the sheet) while the content scrolls under it. `AppSheetHandle` now includes its gaps: 16 dp above, 4 dp below (the heading's line adds about 11 dp, so both look equal), so sheet content starts without a leading gap. `AppOptionSheet` scrolls only its options, under the handle and title. Driver app: `driver-fixes.md` #11.
+`AppDraggableSheet` pins its handle (`PinnedHeaderSliver`, so it still drags the sheet) while the content scrolls under it. `AppSheetHandle` now includes its gaps: 16 dp above, 4 dp below (the heading's line adds about 11 dp, so both look equal), so sheet content starts without a leading gap. `AppOptionSheet` scrolls only its options, under the handle and title.
 
 ## 2026-12-11 — Booking confirmation buttons
 Back to Home comes first, then Cancel as a red `AppTextLink` (was a red Cancel Ride button above it). It keeps its key `booking_confirmation_cancelButton`. The black panel stays; the white-screen version was not kept.
@@ -764,16 +767,16 @@ Replaces "cards are not cached" (2026-12-02, 2026-12-03). `CardRepository` keeps
 Profile lists Disclaimer, Terms and Conditions, Privacy Policy, Refund Policy, Copyright and Help (same set as the driver Settings menu), each opening `StaticPageScreen`. Icons drawn for this app at the developer's request (20px, #292D32 two-tone, like the existing tile icons).
 
 ## 2026-12-12 — Menu icon size
-Profile menu icons render at `AppSizes.menuIcon` (26) inside the 48 dp card, so they fill more of it. Driver app: driver-fixes.md #23.
+Profile menu icons render at `AppSizes.menuIcon` (26) inside the 48 dp card, so they fill more of it.
 
 ## 2026-12-12 — Route dot alignment
-Route stop dots are centred on the caption line by measuring it (`TextPainter`, text scale included) instead of a fixed gap, so they stay aligned at any font size. Driver app: driver-fixes.md #25.
+Route stop dots are centred on the caption line by measuring it (`TextPainter`, text scale included) instead of a fixed gap, so they stay aligned at any font size.
 
 ## 2026-12-12 — Edge-to-edge bottom inset
-`AppScaffold` matches the driver app: a scrollable body pads `context.bottomInset` inside its scroll view (scrolls behind the gesture handle instead of leaving a band), a `bottomAction` sits above the inset in its own `SafeArea`, and `extendBody` is available for a floating nav. Driver app already does this; no driver-fixes row.
+`AppScaffold` matches the driver app: a scrollable body pads `context.bottomInset` inside its scroll view (scrolls behind the gesture handle instead of leaving a band), a `bottomAction` sits above the inset in its own `SafeArea`, and `extendBody` is available for a floating nav. Driver app already does this.
 
 ## 2026-12-12 — Downloaded stand-in icons
-At the developer's request, missing icons were downloaded instead of waiting for design assets: Material Symbols (Apache 2.0) for my-location, page-not-found, car placeholder (`VehicleImage`) and the Android notification icon (`ic_notification`); activemerchant/payment_icons (MIT) for the Amex and Discover logos. Replace them when the designer's assets arrive. Driver app: driver-fixes.md #26.
+At the developer's request, missing icons were downloaded instead of waiting for design assets: Material Symbols (Apache 2.0) for my-location, page-not-found, car placeholder (`VehicleImage`) and the Android notification icon (`ic_notification`); activemerchant/payment_icons (MIT) for the Amex and Discover logos. Replace them when the designer's assets arrive.
 
 ## 2026-12-12 — Live-ride pushes open tracking
 Pushes for an accepted, departed, arrived, waiting, started, extended or re-routed ride open `ActiveRideScreen` (`PushNotificationType.isLiveTracking`). Driver assigned or cancelled still opens Trip details.
@@ -795,22 +798,22 @@ Production iOS ships as the existing App Store Connect app (Apple ID `6454791295
 - Open (backend): the "You will be charged" capital Y is the server's cancellation text (L6); older bookings keep their saved "Sector 70, Sector 70" address.
 
 ## 2026-12-14 — Display text style (36 / 600)
-The booking confirmation title (design 40 / 600, line 50px) is one step down like the other headings: 36 / 600, line 45px (125%). New `AppTextStyles.display` → `displaySmall`. Driver app: driver-fixes.md #4.
+The booking confirmation title (design 40 / 600, line 50px) is one step down like the other headings: 36 / 600, line 45px (125%). New `AppTextStyles.display` → `displaySmall`.
 
 ## 2026-12-14 — Map fit waits until the map is uncovered
 A pin pick pops two screens at once, so the booking map got its markers while still hidden behind the closing screen and the camera fit was lost (pickup and drop-off overlapping, zoomed far out). `AppMap` now fits after the frame (new label padding applied) and, if a screen still covers its route, when that transition ends. Labels redraw only when their look changes. Driver app: mirrored in `app_map.dart`.
 
 ## 2026-12-14 — Trip Details uses the driver's Ride Details layout
-Look only; same fields and actions. One overview card (driver, white vehicle card with the fare under the name, "Booking ID: …"), then the route card with the time, status and ride/cancellation rows above the stops and booked-on, hours, booster seat / meet & greet ticks and the note below; airport details in their own titled card. `RouteCard` gains `header` / `footer` (already in the driver app: no driver-fixes row). Empty terminal / flight lines are now hidden, as in the driver app.
+Look only; same fields and actions. One overview card (driver, white vehicle card with the fare under the name, "Booking ID: …"), then the route card with the time, status and ride/cancellation rows above the stops and booked-on, hours, booster seat / meet & greet ticks and the note below; airport details in their own titled card. `RouteCard` gains `header` / `footer` (already in the driver app). Empty terminal / flight lines are now hidden, as in the driver app.
 
 ## 2026-12-14 — Ride Summary uses the Trip Details cards
 Look only; same fields. Ride Summary now shows `TripOverviewCard` (vehicle only), `TripInfoCard` (time with booked hours above the stops, booster seat / meet & greet ticks) and `TripAirportCard` (terminal, flight) under "Airport Details". `TripInfoCard` / `TripAirportCard` take their widget keys as parameters. Key `booking_rideSummary_hoursRow` removed (hours are in the date line); `booking_rideSummary_airportCard` added.
 
 ## 2026-12-14 — Trip status colours and distance in miles (driver customer-fixes #3, #4)
-Statuses use palette tones only: assigned `neutral`, on the way / arrived `inverse`, on trip / completed `success`. Trip time and distance take the actual value only when above 0 (the API sends 0 until the ride ends), else the estimate. Distance is kept in the API's miles (`TripEntity.distanceMiles`, cache key `distanceMiles`) and shown through `AppConstants.distanceUnit` + `DistanceUnit` (`kmPerMile` removed). Same as the driver app: no driver-fixes row.
+Statuses use palette tones only: assigned `neutral`, on the way / arrived `inverse`, on trip / completed `success`. Trip time and distance take the actual value only when above 0 (the API sends 0 until the ride ends), else the estimate. Distance is kept in the API's miles (`TripEntity.distanceMiles`, cache key `distanceMiles`) and shown through `AppConstants.distanceUnit` + `DistanceUnit` (`kmPerMile` removed). Same as the driver app.
 
 ## 2026-12-14 — Trip fare shown like the driver app
-`TripVehicleRow` always puts the fare at the end of the row in `headlineSmall` (the `fareBelowName` variant was removed) and shows `fareDetails.total` when sent, else the booked fare, the same as the driver's `RideVehicleRow` (`Ride.fareTotal`). The driver already does this, so there is no driver-fixes row.
+`TripVehicleRow` always puts the fare at the end of the row in `headlineSmall` (the `fareBelowName` variant was removed) and shows `fareDetails.total` when sent, else the booked fare, the same as the driver's `RideVehicleRow` (`Ride.fareTotal`). The driver already does this.
 
 ## 2026-12-14 — Ride Summary time and distance estimated in the app
 The booking APIs send no trip time or distance before booking, so `BaseMapsService.route` now returns a `DrivingRoute` (path, `distanceMeters`, `duration`, field mask extended) from the same `computeRoutes` call that draws the booking map: no extra request. `BookingRequestState.toDraft` copies its minutes and miles into `BookingDraft` (display only, never sent), and `bookingTrip` shows them on Ride Summary. Order: the fare estimate's `fareBreakdown.trip` (when sent, > 0) → the booking form's route → a route fetched once on Ride Summary (`RideEstimateCubit`, when the form's failed) → hidden. Hourly rides have no route, so the row stays hidden. Follow-up: the driver app's `BaseMapsService.route` can return `DrivingRoute` too (same shape).
@@ -819,25 +822,25 @@ The booking APIs send no trip time or distance before booking, so `BaseMapsServi
 UI strings say "trip", never "ride" (Cancel Trip, Trip Summary, Trip fare …). Code names (`trip_history`, `Trip…` classes, ARB keys, widget keys) stay as they are. Some lines were reworded rather than swapped: "ready to go", "trip type", "smoother trip experience", and the vehicle-picker title is "Choose Vehicle".
 
 ## 2026-12-14 — Trip Details payment card tile radius
-The payment card tile uses `AppRadius.tripCard` like the other Trip Details cards, via a new optional `AppTile.borderRadius` override. Driver app: driver-fixes.md #6.
+The payment card tile uses `AppRadius.tripCard` like the other Trip Details cards, via a new optional `AppTile.borderRadius` override.
 
 ## 2026-12-14 — Bordered vehicle photos: clip + border on top
-Boxes with a border around a vehicle photo (`AppIconBox`, the vehicle info dialog box) clip their content and draw the border in front, with inner padding wider than the corner curve so the clip never cuts the image. Driver app: driver-fixes.md #7.
+Boxes with a border around a vehicle photo (`AppIconBox`, the vehicle info dialog box) clip their content and draw the border in front, with inner padding wider than the corner curve so the clip never cuts the image.
 
 ## 2026-12-14 — Person header: trim outer line-height space
-The details line's 140% line height added space above and below it, so the gaps in `AppPersonHeader` looked uneven. Its texts use `AppTextStyles.trimOuterLeading`, and the gap under the name is `xxs` (the font keeps descender room below the name), so the gaps above and below the details line look the same. Driver app: driver-fixes.md #8.
+The details line's 140% line height added space above and below it, so the gaps in `AppPersonHeader` looked uneven. Its texts use `AppTextStyles.trimOuterLeading`, and the gap under the name is `xxs` (the font keeps descender room below the name), so the gaps above and below the details line look the same.
 
 ## 2026-12-14 — Map: Google logo kept in its corner
-The label chips' side room was map padding, which also moves the Google logo (bottom-left of the padded area). Only the top room stays map padding; the sides go into the fit padding. Driver app: driver-fixes.md #9.
+The label chips' side room was map padding, which also moves the Google logo (bottom-left of the padded area). Only the top room stays map padding; the sides go into the fit padding.
 
 ## 2026-12-14 — Disabled links dim; opposite actions lock each other
-`AppTextLink` fades to `AppOpacity.disabledContent` when `onTap` is null, like `AppButton` (same as the driver app). While one of two opposite actions sends a request, the other is disabled: Rate Driver (Skip ↔ Submit), Cancel Trip (Keep My Ride ↔ Confirm Cancellation), `AppDialog` (Cancel / secondary ↔ confirm), Change Contact (Edit number ↔ Verify). Driver app: driver-fixes.md #10.
+`AppTextLink` fades to `AppOpacity.disabledContent` when `onTap` is null, like `AppButton` (same as the driver app). While one of two opposite actions sends a request, the other is disabled: Rate Driver (Skip ↔ Submit), Cancel Trip (Keep My Ride ↔ Confirm Cancellation), `AppDialog` (Cancel / secondary ↔ confirm), Change Contact (Edit number ↔ Verify).
 
 ## 2026-12-14 — Refit button on every map
-`AppMap` shows `MapFocusButton.recenter` by default (`showRecenter`), above the focus button, so trip details / cancel trip and Choose on Map can refit too. Booking Request and Active Ride turn it off and keep their own button above the sheet; Home turns it off (one pin, the focus button covers it). With no pins (pin picker) refit returns to `initialTarget`. Driver app: driver-fixes.md #10.
+`AppMap` shows `MapFocusButton.recenter` by default (`showRecenter`), above the focus button, so trip details / cancel trip and Choose on Map can refit too. Booking Request and Active Ride turn it off and keep their own button above the sheet; Home turns it off (one pin, the focus button covers it). With no pins (pin picker) refit returns to `initialTarget`.
 
 ## 2026-12-14 — Map: cap the bounds-fit padding
-The maps SDK applies the bounds padding on all four sides, so the chips' side room (#9) made it larger than a small map (trip card, map above a sheet) could hold: the fit failed on Android (only logged) and zoomed out on iOS, so pins weren't fitted and refit did nothing. The padding is now capped at a quarter of the padded map's short side. Driver app: driver-fixes.md #11.
+The maps SDK applies the bounds padding on all four sides, so the chips' side room (#9) made it larger than a small map (trip card, map above a sheet) could hold: the fit failed on Android (only logged) and zoomed out on iOS, so pins weren't fitted and refit did nothing. The padding is now capped at a quarter of the padded map's short side.
 
 ## 2026-12-21 — Vehicle perks from the API
 Vehicles now send `subtitle` and a `perks` object (sample response from the backend; not in the Postman collection yet). `VehiclePerks` parses every perk field. Ride Information builds its lines from it: free wait (`perks.freeWaitingMins`, falling back to the top-level field), airport wait, all-inclusive, internet, chauffeur, meet and greet (free or `CurrencyUtils.format`'d charge), and free cancellation (minutes worded as hours + minutes). The subtitle replaces the tagline in the dialog's "( … )" line; the tagline still shows when no subtitle is sent.
@@ -852,7 +855,7 @@ Dio timeouts (30 s) already fail correctly (`test/core/network/dio_timeout_test.
 `CardScheme` now covers every Stripe brand (adds Diners Club, JCB, UnionPay, Cartes Bancaires, eftpos AU, Interac). All brand logos are SVGs in `assets/svgs/cards/` (Visa/Mastercard PNGs replaced by SVGs; `assets/images/` holds raster images only). The SVGs come from the MIT-licensed `activemerchant/payment_icons` set, the source of the earlier Amex/Discover ones; their `color(display-p3 …)` style fills are stripped (flutter_svg can't parse them and drew the logos blank). `cardScheme` is sent as Stripe's brand id (`diners`, `unionpay`, `cartes_bancaires`, `eftpos_au` …). Open: confirm the backend accepts these; cards added before this change were saved as `other`. In `PaymentCardTile`, brand logos fill the leading slot with no icon box; an unknown brand shows `cards/generic.svg` (Apache-2.0 `aaronfagan/svg-credit-card-payment-icons`, recoloured to `AppColors.black` + `yellow` chip). Driver app: mirror only if it shows saved cards (follow-up).
 
 ## 2026-12-21 — Ride Summary needs a card to continue
-With no saved card the payment slot shows the Payment page's empty state (`NoSavedCards`, `inline`: smaller image, secondary button; Retry if the list failed) and Continue is disabled (`RideSummaryState.canBook`). The cubit's `kAddCardToBook` guard stays as a fallback. `AppEmptyState` gained optional `padding` / `actionGap` for this (Driver app: driver-fixes.md #33).
+With no saved card the payment slot shows the Payment page's empty state (`NoSavedCards`, `inline`: smaller image, secondary button; Retry if the list failed) and Continue is disabled (`RideSummaryState.canBook`). The cubit's `kAddCardToBook` guard stays as a fallback. `AppEmptyState` gained optional `padding` / `actionGap` for this
 
 ## 2026-12-21 — Permissions asked like the driver app
 Location and notifications are asked as in the driver app: an explain dialog first (`PermissionService.explain`, icon + `AppPermission` title/why, Continue), then the system prompt; refused for good → an "Open Settings" dialog with the permission's own title and message. Wording lives in `core/enums/AppPermission` (+ `PermissionAccess`). Notifications are asked through FCM only (the extra Android plugin prompt was dropped, it could prompt twice). Every settings dialog names what to turn on (camera and photos too, `ImagePickSource.deniedTitle`); the generic "Permission Required" text is gone. The driver's ride-step gate (`ensureForRide`) is driver-only.
