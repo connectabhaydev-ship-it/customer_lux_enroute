@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/constants/constants.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/extensions/string_extensions.dart';
 import '../../../../core/widget_keys/widget_keys.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../auth/domain/entities/user_entity.dart';
@@ -21,6 +22,9 @@ class ProfileHeader extends StatelessWidget {
     final colors = context.colors;
     final name = user?.fullName.trim() ?? '';
     final email = user?.email.trim() ?? '';
+    // An Apple "Hide My Email" relay address means nothing to the rider:
+    // show their verified phone number instead.
+    final contact = email.isAppleRelayEmail ? user?.phone?.trim() ?? '' : email;
     return ColoredBox(
       color: colors.inverseSurface,
       child: SafeArea(
@@ -68,10 +72,10 @@ class ProfileHeader extends StatelessWidget {
                             color: colors.onInverseSurface,
                           ),
                         ),
-                        if (email.isNotEmpty) ...[
+                        if (contact.isNotEmpty) ...[
                           AppSpacing.vGapXs,
                           Text(
-                            email,
+                            contact,
                             key: ProfileWidgetKeys.emailText,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

@@ -68,6 +68,9 @@ class _ProfileView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
+    final canChangePassword = context.select(
+      (ProfileCubit cubit) => cubit.state.user?.canChangePassword ?? true,
+    );
     final items = <(Key, String, String, VoidCallback?)>[
       (
         ProfileWidgetKeys.personalDetailsTile,
@@ -79,12 +82,13 @@ class _ProfileView extends StatelessWidget {
           if (context.mounted) context.read<ProfileCubit>().syncFromSession();
         },
       ),
-      (
-        ProfileWidgetKeys.changePasswordTile,
-        Assets.svgs.changePassword.path,
-        l10n.kChangePassword,
-        () => context.push(ChangePasswordScreen.routeName),
-      ),
+      if (canChangePassword)
+        (
+          ProfileWidgetKeys.changePasswordTile,
+          Assets.svgs.changePassword.path,
+          l10n.kChangePassword,
+          () => context.push(ChangePasswordScreen.routeName),
+        ),
       (
         ProfileWidgetKeys.paymentTile,
         Assets.svgs.moneys.path,

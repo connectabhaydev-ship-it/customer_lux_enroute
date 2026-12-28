@@ -12,6 +12,7 @@ class SocialAccount {
     this.email,
     this.name,
     this.photoUrl,
+    this.idToken,
   });
 
   final SocialProvider provider;
@@ -21,4 +22,8 @@ class SocialAccount {
   final String? email;
   final String? name;
   final String? photoUrl;
+
+  /// Signed ID token (Google ID token, Apple identity token). The API
+  /// verifies it and reads the id and verified email from it.
+  final String? idToken;
 }

@@ -4,7 +4,7 @@ Lux Enroute has two Flutter apps in `~/AndroidStudioProjects/LuxEnroute/`:
 
 | App | Folder / package | ID prefix |
 |---|---|---|
-| Customer | `customer_lux_enroute` | `com.luxenroute.customer` (production iOS: `com.cluxapp.ios`) |
+| Customer | `customer_lux_enroute` | `com.luxenroute.customer` namespace; dev `com.luxenroute.customer.dev`, staging/production `com.cluxapp.app` / iOS `com.cluxapp.ios` |
 | Driver | `driver_lux_enroute` | `com.luxenroute.driver` |
 
 Both use the **same** structure, flavors and KB:

@@ -6,13 +6,13 @@
 |---|---|---|---|---|
 | development | `com.luxenroute.customer.dev` | `Lux Enroute Dev` | `lib/main_development.dart` | `env/.env.development` |
 | staging | Same as production (one store app) | `Lux Enroute Stg` | `lib/main_staging.dart` | `env/.env.staging` |
-| production | Android `com.luxenroute.customer` · iOS `com.cluxapp.ios` | `Lux Enroute` | `lib/main_production.dart` | `env/.env.production` |
+| production | Android `com.cluxapp.app` · iOS `com.cluxapp.ios` | `Lux Enroute` | `lib/main_production.dart` | `env/.env.production` |
 
 Development and staging show a corner **banner** (`DEV` / `STAGING`, yellow, bottom-right; `AppEnvironment.bannerLabel`, `lib/app/flavor_banner.dart`). Production shows none, and Flutter's DEBUG banner is disabled.
 
 Run and build with `tool/run.sh` / `tool/build_flavor.sh` (they check the env file and regenerate env classes first). See README §4–5.
 
-All IDs start with the `com.luxenroute.customer` prefix, except the staging and production iOS bundle ID `com.cluxapp.ios` (the existing App Store app: Apple ID `6454791295`, SKU `LuxEnroute`). The driver app uses `com.luxenroute.driver`.
+Development is `com.luxenroute.customer.dev`. Staging and production use the live store apps: Android `com.cluxapp.app` (Play) and iOS `com.cluxapp.ios` (App Store: Apple ID `6454791295`, SKU `LuxEnroute`). The driver app uses `com.luxenroute.driver`.
 
 **Staging shares the production IDs**: it is the test build for TestFlight, on the dev server for now. Installing one replaces the other (development installs beside them), and uploads of both need a build number not used before. Never submit a staging build for App Store review.
 
@@ -52,11 +52,11 @@ env/.env.<flavor>
 ## Android
 
 `android/app/build.gradle.kts`:
-- `appFlavors` maps flavor → `applicationIdSuffix` (`.dev` for development, none for staging and production).
+- `appFlavors` maps flavor → full `applicationId` (`com.luxenroute.customer.dev`; `com.cluxapp.app` for staging and production).
 - `readEnvFile(flavor)` parses `../env/.env.<flavor>`; dart-defines override it when their `FLAVOR` matches.
 - `resValue("string", "app_name", …)`. `AndroidManifest.xml` uses `android:label="@string/app_name"`.
 - `manifestPlaceholders["googleMapsApiKey"]` from `GOOGLE_MAPS_API_KEY_ANDROID` (Maps SDK meta-data in `AndroidManifest.xml`).
-- Namespace and `MainActivity` package: `com.luxenroute.customer`.
+- Namespace and `MainActivity` package: `com.luxenroute.customer` (independent of the application ID).
 - Firebase: one `google-services.json` per flavor in `android/app/src/<flavor>/` (read by the Google services Gradle plugin). All are in one Firebase project (`lux-enroute-d4397`); staging holds a copy of the production file (same ID): replace both together.
 
 ## iOS

@@ -12,10 +12,11 @@ plugins {
 // Each flavor reads its native values from ../env/.env.<flavor>.
 // Application IDs: staging and production = com.luxenroute.customer (one
 // store app); development adds .dev so it installs beside them.
+// Full application ID per flavor. Staging and production are the live Play app.
 val appFlavors = mapOf(
-    "development" to ".dev",
-    "staging" to "",
-    "production" to "",
+    "development" to "com.luxenroute.customer.dev",
+    "staging" to "com.cluxapp.app",
+    "production" to "com.cluxapp.app",
 )
 
 fun readEnvFile(flavor: String): Map<String, String> {
@@ -60,7 +61,6 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.luxenroute.customer"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -80,10 +80,10 @@ android {
     flavorDimensions += "environment"
 
     productFlavors {
-        appFlavors.forEach { (flavorName, idSuffix) ->
+        appFlavors.forEach { (flavorName, flavorAppId) ->
             create(flavorName) {
                 dimension = "environment"
-                applicationIdSuffix = idSuffix
+                applicationId = flavorAppId
                 val env = envValuesFor(flavorName)
                 resValue("string", "app_name", env["APP_NAME"] ?: "Lux Enroute")
                 manifestPlaceholders["googleMapsApiKey"] = env["GOOGLE_MAPS_API_KEY_ANDROID"] ?: ""

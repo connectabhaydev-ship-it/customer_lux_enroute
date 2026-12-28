@@ -6,6 +6,7 @@ import '../../../config/env/environment_config.dart';
 import '../../enums/enums.dart';
 import '../../localization/app_l10n.dart';
 import '../../network/network.dart';
+import '../../utils/jwt_utils.dart';
 import '../logger_service/logger_service.dart';
 import 'base_social_auth_service.dart';
 import 'social_account.dart';
@@ -79,6 +80,7 @@ class NativeSocialAuthService implements BaseSocialAuthService {
         email: account.email,
         name: account.displayName,
         photoUrl: account.photoUrl,
+        idToken: account.authentication.idToken,
       );
     } on GoogleSignInException catch (e, st) {
       if (e.code == GoogleSignInExceptionCode.canceled) return null;
@@ -109,7 +111,10 @@ class NativeSocialAuthService implements BaseSocialAuthService {
                 redirectUri: Uri.parse(_env.appleRedirectUri),
               ),
       );
-      final id = credential.userIdentifier;
+      // The Android web flow has no `userIdentifier`: the user is the
+      // identity token's `sub` (the server verifies the token).
+      final claims = JwtUtils.claims(credential.identityToken);
+      final id = credential.userIdentifier ?? claims?['sub'] as String?;
       if (id == null || id.isEmpty) {
         throw AppExceptions(appL10n.kSocialSignInFailed);
       }
@@ -120,8 +125,9 @@ class NativeSocialAuthService implements BaseSocialAuthService {
       return SocialAccount(
         provider: SocialProvider.apple,
         id: id,
-        email: credential.email,
+        email: credential.email ?? claims?['email'] as String?,
         name: name.isEmpty ? null : name,
+        idToken: credential.identityToken,
       );
     } on SignInWithAppleAuthorizationException catch (e, st) {
       if (e.code == AuthorizationErrorCode.canceled) return null;

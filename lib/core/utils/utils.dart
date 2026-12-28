@@ -8,6 +8,7 @@ export 'grouped_digits_formatter.dart';
 export 'id_utils.dart';
 export 'image_utils.dart';
 export 'json_utils.dart';
+export 'jwt_utils.dart';
 export 'polyline_utils.dart';
 export 'ui_utils.dart';
 export 'upper_case_formatter.dart';

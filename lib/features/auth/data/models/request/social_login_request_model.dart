@@ -5,7 +5,7 @@ import '../../../../../core/extensions/map_extensions.dart';
 import '../../../../../core/extensions/string_extensions.dart';
 import '../../../domain/entities/social_login_param.dart';
 
-/// Body for `POST /api/auth/social/login`.
+/// Body for `POST /api/v1/auth/social/login`.
 @immutable
 class SocialLoginRequestModel extends SocialLoginParams {
   SocialLoginRequestModel.fromEntity(
@@ -20,6 +20,7 @@ class SocialLoginRequestModel extends SocialLoginParams {
          profilePic: p.profilePic,
          mobile: p.mobile,
          otpToken: p.otpToken,
+         idToken: p.idToken,
        );
 
   /// Installed app version (`BaseAppInfoService.version`).
@@ -32,6 +33,9 @@ class SocialLoginRequestModel extends SocialLoginParams {
     final token = otpToken;
     return <String, dynamic>{
       'userType': provider.apiCode,
+      // The API takes the id and verified email from `idToken`; the raw
+      // id and email stay until the token becomes required.
+      'idToken': idToken,
       provider.idField: providerId,
       'email': email?.trim(),
       'firstName': firstName?.trim(),

@@ -39,7 +39,7 @@ abstract final class AppConstants {
 
   /// Social login on every platform; false keeps all its buttons on
   /// "Coming soon", whatever is configured.
-  static const bool socialLoginEnabled = false;
+  static const bool socialLoginEnabled = true;
 
   // TODO(tips): turn back on when riders may tip drivers again.
   /// Tipping the driver (Rate Driver tip, Retry Tip, the failed-tip banner);
@@ -52,6 +52,9 @@ abstract final class AppConstants {
   /// Sent as `deviceToken` (required at sign-up) when there is no FCM token:
   /// no Firebase config for the flavor, or the token couldn't be fetched.
   static const String placeholderDeviceToken = 'pending-fcm-token';
+
+  /// Domain of Apple "Hide My Email" relay addresses (Sign in with Apple).
+  static const String appleRelayEmailDomain = '@privaterelay.appleid.com';
 
   /// iOS: tries × delay to wait for the APNs token before asking FCM.
   static const int apnsTokenAttempts = 10;

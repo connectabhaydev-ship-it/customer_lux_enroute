@@ -2,6 +2,15 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-28 — Change Password hidden for social sign-ins
+A Google / Apple rider may have no current password, so the Profile tile is hidden. Decided locally: `UserEntity.socialProvider` is set at social login, stored with the session and kept through profile merges (`canChangePassword`). Gap: a rider who also has a password sees the tile only after an email sign-in. Open for the backend: a `hasPassword` flag, and whether `password/reset/mobile` works with no password set. Driver app: no social login, nothing to mirror.
+
+## 2026-12-28 — Social login turned on
+`AppConstants.socialLoginEnabled = true` (developer request): Google and Apple go live where configured. Apple on Android stays "Coming soon" until `APPLE_SERVICE_ID`/`APPLE_REDIRECT_URI` are set.
+
+## 2026-12-28 — Android staging/production ID is `com.cluxapp.app`
+Staging and production now use the live Play app's package `com.cluxapp.app`, which matches its Google OAuth client (like iOS `com.cluxapp.ios`). Dev stays `com.luxenroute.customer.dev`. `appFlavors` now sets a full `applicationId` per flavor; the namespace stays `com.luxenroute.customer`. Open: the staging/production `google-services.json` needs a `com.cluxapp.app` client, and the Android Maps key restriction needs the new package. Driver follow-up: check its live package (`com.luxdc.app`?).
+
 ## 2026-12-24 — driver-fixes.md removed
 Developer request. Shared design changes are noted as a driver-app follow-up in their decision entry instead; old `#N` pointers were dropped.
 
@@ -874,3 +883,9 @@ Time (Pickup date screen), hours (shared `booked_hours_sheet.dart`, also used by
 
 ## 2026-12-23 — Pickup time: clock picker, too-soon refused on Schedule
 Pickup Date's 30-min slot chips are replaced by a time field (`AppSelectField`) that opens Flutter's clock dial (`showTimePicker`, themed by `CustomTimePickerTheme`), so any minute can be picked (`pickupSlotInterval` removed). It opens on today at the current time (next minute), with no lead time added. A past time today is refused with an error toast (the dial can't disable times). Schedule checks the minimum lead time (server window, else 2 h): too soon → the "Alert" (wording from the client screenshot) with a tappable number and a Call button for the new `SUPPORT_PHONE` env key (no key → OK only). The last day is the last whole day inside the window. Key `booking_pickupDateTime_timeSlot_<HH:mm>` removed (approved), `booking_pickupDateTime_timeField` added. The support number has no API yet, so it lives in env.
+
+## 2026-12-28 — Social login sends the provider ID token
+`social/login` now sends `idToken` (Google `authentication.idToken`, Apple `identityToken`) on the first call and the signup call; the API verifies it. `googleId` / `appleId` / `email` are still sent until the API makes `idToken` required. `LoggingInterceptor` masks `idToken` and `otpToken`. Apple on Android returns no `userIdentifier`: the id (and email) come from the identity token's claims (`JwtUtils.claims`, unverified; the server verifies). Driver follow-up: same masking in its `LoggingInterceptor`.
+
+## 2026-12-28 — Apple "Hide My Email" in the profile header
+For a relay address (`@privaterelay.appleid.com`, `String.isAppleRelayEmail`) the profile header shows the rider's phone number instead of the random email; Personal Details keeps the real address. Mail reaches relay addresses only once the sending domain is registered with Apple (Sign in with Apple for Email Communication).

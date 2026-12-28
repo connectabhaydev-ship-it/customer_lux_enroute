@@ -46,8 +46,12 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Exception, SessionEntity?>> socialLogin(
     SocialLoginParams params,
   ) => guardCall(() async {
-    final session = await _remote.socialLogin(params);
-    if (session != null) await _authService.startSession(session);
+    final response = await _remote.socialLogin(params);
+    if (response == null) return null;
+    final session = response.copyWith(
+      user: response.user.signedInWith(params.provider),
+    );
+    await _authService.startSession(session);
     return session;
   });
 

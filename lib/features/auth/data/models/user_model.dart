@@ -1,5 +1,6 @@
 import 'package:meta/meta.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../../domain/entities/user_entity.dart';
 
 @immutable
@@ -10,6 +11,7 @@ class UserModel extends UserEntity {
     required super.email,
     super.phone,
     super.profilePic,
+    super.socialProvider,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
@@ -18,6 +20,8 @@ class UserModel extends UserEntity {
     email: json['email'] as String? ?? '',
     phone: json['mobile'] as String?,
     profilePic: _nonEmpty(json['profilePic']),
+    // Local only: written by [toJson] into the stored session.
+    socialProvider: SocialProvider.values.asNameMap()[json['socialProvider']],
   );
 
   /// The API sends `""` for "no photo".
@@ -30,6 +34,7 @@ class UserModel extends UserEntity {
     email: e.email,
     phone: e.phone,
     profilePic: e.profilePic,
+    socialProvider: e.socialProvider,
   );
 
   Map<String, dynamic> toJson() => {
@@ -38,5 +43,6 @@ class UserModel extends UserEntity {
     'email': email,
     'mobile': phone,
     'profilePic': profilePic,
+    'socialProvider': socialProvider?.name,
   };
 }

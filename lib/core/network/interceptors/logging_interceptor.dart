@@ -31,6 +31,8 @@ class LoggingInterceptor extends Interceptor {
     'token',
     'accesstoken',
     'refreshtoken',
+    'idtoken',
+    'otptoken',
     'otp',
     'pin',
     'cvv',

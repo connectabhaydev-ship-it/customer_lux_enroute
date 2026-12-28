@@ -18,7 +18,9 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../support/auth_test_harness.dart';
 
 void main() {
-  setUp(setUpAuthScreens);
+  late RecordingAuthRepository auth;
+
+  setUp(() async => auth = await setUpAuthScreens());
   tearDown(getIt.reset);
 
   testWidgets('ProfileWidgetKeys are wired', (tester) async {
@@ -53,6 +55,21 @@ void main() {
     ]) {
       expect(find.byKey(key), findsOneWidget, reason: '$key');
     }
+  });
+
+  testWidgets('Change Password is hidden for a social sign-in', (tester) async {
+    auth.currentUser = auth.currentUser?.signedInWith(SocialProvider.apple);
+    await tester.pumpWidget(
+      authApp(
+        BlocProvider(
+          create: (_) => getIt<ProfileCubit>(),
+          child: const ProfileScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(ProfileWidgetKeys.personalDetailsTile), findsOneWidget);
+    expect(find.byKey(ProfileWidgetKeys.changePasswordTile), findsNothing);
   });
 
   for (final row in [

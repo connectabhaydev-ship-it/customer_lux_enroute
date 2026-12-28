@@ -15,6 +15,7 @@ class SocialLoginParams {
     this.profilePic,
     this.mobile,
     this.otpToken,
+    this.idToken,
   });
 
   SocialLoginParams.fromAccount(SocialAccount a)
@@ -24,6 +25,7 @@ class SocialLoginParams {
         email: a.email,
         firstName: a.name,
         profilePic: a.photoUrl,
+        idToken: a.idToken,
       );
 
   final SocialProvider provider;
@@ -40,6 +42,9 @@ class SocialLoginParams {
   /// Step 2: from verifying the `UR` code.
   final String? otpToken;
 
+  /// Provider ID token; sent on both calls. Optional for now on the API.
+  final String? idToken;
+
   SocialLoginParams withMobile(String mobile, String otpToken) =>
       SocialLoginParams(
         provider: provider,
@@ -49,5 +54,6 @@ class SocialLoginParams {
         profilePic: profilePic,
         mobile: mobile,
         otpToken: otpToken,
+        idToken: idToken,
       );
 }

@@ -7,6 +7,7 @@ import 'package:customer_lux_enroute/core/network/network.dart';
 import 'package:customer_lux_enroute/core/services/services.dart';
 import 'package:customer_lux_enroute/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:customer_lux_enroute/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
+import 'package:customer_lux_enroute/features/auth/data/models/request/social_login_request_model.dart';
 import 'package:customer_lux_enroute/features/auth/data/models/session_model.dart';
 import 'package:customer_lux_enroute/features/auth/data/models/user_model.dart';
 import 'package:customer_lux_enroute/features/auth/data/repositories/auth_repository_impl.dart';
@@ -16,6 +17,7 @@ import 'package:customer_lux_enroute/features/auth/domain/entities/login_param.d
 import 'package:customer_lux_enroute/features/auth/domain/entities/resend_otp_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/reset_password_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/sign_up_param.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/social_login_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/user_availability_param.dart';
 import 'package:customer_lux_enroute/features/auth/domain/entities/verify_otp_param.dart';
 import 'package:dartz/dartz.dart';
@@ -80,6 +82,9 @@ class _FakeRemote implements AuthRemoteDataSource {
     if (error != null) throw error!;
     return _session;
   }
+
+  @override
+  Future<SessionModel?> socialLogin(SocialLoginParams params) async => _session;
 
   @override
   Future<String> deleteAccount() async {
@@ -185,6 +190,29 @@ void main() {
     remote.error = const BadRequestException('Wrong password');
     final result = await repo.login(params);
     expect(result.fold((e) => e.toString(), (_) => ''), 'Wrong password');
+  });
+
+  test('social sign-in is remembered until an email sign-in', () async {
+    final auth = service(FakeHttpAdapter.fixed(200, {}));
+    final repo = AuthRepositoryImpl(
+      remote: _FakeRemote(),
+      authService: auth,
+      socialAuth: _FakeSocialAuth(),
+    );
+    await repo.socialLogin(
+      const SocialLoginParams(provider: SocialProvider.google, providerId: 'g'),
+    );
+    // A profile response doesn't carry the provider; the merge keeps it.
+    final merged = await repo.updateCurrentUser(
+      const UserModel(id: '1', fullName: 'New Name', email: 'a@b.co'),
+    );
+    expect(merged?.fullName, 'New Name');
+    expect(merged?.canChangePassword, isFalse);
+    final stored = await local.readSession();
+    expect(stored?.user.socialProvider, SocialProvider.google);
+
+    await repo.login(const LoginParams(email: 'a@b.co', password: 'x'));
+    expect(repo.currentUser?.canChangePassword, isTrue);
   });
 
   group('login API', () {
@@ -519,5 +547,33 @@ void main() {
 
     expect((await repo.deleteAccount()).isLeft(), isTrue);
     expect(auth.isAuthenticated, isTrue);
+  });
+
+  test('social login body sends idToken on both calls', () {
+    const step1 = SocialLoginParams(
+      provider: SocialProvider.apple,
+      providerId: 'apple-1',
+      idToken: 'id-token',
+    );
+    final first = SocialLoginRequestModel.fromEntity(
+      step1,
+      version: '1.0.0',
+    ).toJson();
+    expect(first['userType'], 'apple');
+    expect(first['idToken'], 'id-token');
+    expect(first['appleId'], 'apple-1');
+
+    final signup = SocialLoginRequestModel.fromEntity(
+      step1.withMobile('+15551234567', '123456'),
+      version: '1.0.0',
+    ).toJson();
+    expect(signup['idToken'], 'id-token');
+    expect(signup['otpToken'], 123456);
+
+    final noToken = SocialLoginRequestModel.fromEntity(
+      const SocialLoginParams(provider: SocialProvider.google, providerId: 'g'),
+      version: '1.0.0',
+    ).toJson();
+    expect(noToken.containsKey('idToken'), isFalse);
   });
 }

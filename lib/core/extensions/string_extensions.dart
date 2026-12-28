@@ -1,6 +1,11 @@
+import '../constants/app_constants.dart';
 import '../constants/app_strings.dart';
 
 extension StringX on String {
+  /// An Apple "Hide My Email" relay address (forwards to the real inbox).
+  bool get isAppleRelayEmail =>
+      trim().toLowerCase().endsWith(AppConstants.appleRelayEmailDomain);
+
   /// A mobile number as the API expects it: trimmed, with one leading `+`
   /// (`15551234567` → `+15551234567`). The phone field accepts digits only.
   String get toApiMobile {
