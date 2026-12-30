@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:meta/meta.dart';
 
+import '../../../core/enums/enums.dart';
 import '../../../core/services/navigation_service/router.dart';
 import '../../../injection_container.dart';
 import '../domain/entities/payment_method_entity.dart';
@@ -24,7 +25,13 @@ abstract final class ProfileRoutes {
         appRoute(
           path: PersonalDetailsScreen.editPath,
           parentNavigatorKey: navigationService.navigatorStateKey,
-          builder: (_, _) => const PersonalDetailsScreen(editing: true),
+          builder: (_, state) => PersonalDetailsScreen(
+            editing: true,
+            initialField: switch (state.extra) {
+              final ProfileField field => field,
+              _ => null,
+            },
+          ),
         ),
       ],
     ),

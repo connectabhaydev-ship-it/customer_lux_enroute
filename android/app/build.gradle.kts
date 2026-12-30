@@ -10,13 +10,15 @@ plugins {
 
 // ── Flavors ─────────────────────────────────────────────────────────
 // Each flavor reads its native values from ../env/.env.<flavor>.
-// Application IDs: staging and production = com.luxenroute.customer (one
-// store app); development adds .dev so it installs beside them.
-// Full application ID per flavor. Staging and production are the live Play app.
+// Full application ID per flavor. Staging and production share one ID;
+// development adds .dev so it installs beside them.
+// TODO(play-store): before the Play Store release, set staging and production
+// to the live Play app's ID, com.cluxapp.app, and add that app in Firebase
+// (new google-services.json for both flavors). See docs/project/environments.md.
 val appFlavors = mapOf(
     "development" to "com.luxenroute.customer.dev",
-    "staging" to "com.cluxapp.app",
-    "production" to "com.cluxapp.app",
+    "staging" to "com.luxenroute.customer",
+    "production" to "com.luxenroute.customer",
 )
 
 fun readEnvFile(flavor: String): Map<String, String> {

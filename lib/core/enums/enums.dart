@@ -33,6 +33,7 @@ export 'otp_purpose.dart';
 export 'payment_card_action.dart';
 export 'payment_status.dart';
 export 'permission_access.dart';
+export 'profile_field.dart';
 export 'push_notification_type.dart';
 export 'realtime_qos.dart';
 export 'refund_status.dart';

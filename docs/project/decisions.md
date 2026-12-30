@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-30 — Empty Personal Details fields open Edit Profile on that field
+Developer request: an empty field looks active, and a tap opens Edit Profile with the keyboard on it (`ProfileField` as the route's `extra`). Email and phone need a code, so their change dialog opens instead, with its input focused.
+
+## 2026-12-30 — Android staging/production ID back to `com.luxenroute.customer` for now
+Developer request: it matches the Android app registered in Firebase (`com.cluxapp.app` has no client there, so the build had no matching `google-services.json`). Replaces the 2026-12-28 entry below until the Play Store release, which needs `com.cluxapp.app` (`TODO(play-store)`, steps in `environments.md`). iOS is unchanged. Open: Google sign-in needs an Android OAuth client for `com.luxenroute.customer`, and the backend's Apple callback must redirect to that package.
+
 ## 2026-12-28 — Change Password hidden for social sign-ins
 A Google / Apple rider may have no current password, so the Profile tile is hidden. Decided locally: `UserEntity.socialProvider` is set at social login, stored with the session and kept through profile merges (`canChangePassword`). Gap: a rider who also has a password sees the tile only after an email sign-in. Open for the backend: a `hasPassword` flag, and whether `password/reset/mobile` works with no password set. Driver app: no social login, nothing to mirror.
 

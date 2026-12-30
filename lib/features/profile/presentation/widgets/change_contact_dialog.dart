@@ -57,6 +57,15 @@ class _ChangeContactDialogState extends State<ChangeContactDialog> {
 
   bool get _isEmail => widget.channel.isEmail;
 
+  /// The dialog has one input: open ready to type.
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _valueFocus.requestFocus();
+    });
+  }
+
   @override
   void dispose() {
     _value.dispose();

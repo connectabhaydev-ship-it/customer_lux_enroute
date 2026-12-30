@@ -6,13 +6,18 @@
 |---|---|---|---|---|
 | development | `com.luxenroute.customer.dev` | `Lux Enroute Dev` | `lib/main_development.dart` | `env/.env.development` |
 | staging | Same as production (one store app) | `Lux Enroute Stg` | `lib/main_staging.dart` | `env/.env.staging` |
-| production | Android `com.cluxapp.app` · iOS `com.cluxapp.ios` | `Lux Enroute` | `lib/main_production.dart` | `env/.env.production` |
+| production | Android `com.luxenroute.customer` (temporary) · iOS `com.cluxapp.ios` | `Lux Enroute` | `lib/main_production.dart` | `env/.env.production` |
 
 Development and staging show a corner **banner** (`DEV` / `STAGING`, yellow, bottom-right; `AppEnvironment.bannerLabel`, `lib/app/flavor_banner.dart`). Production shows none, and Flutter's DEBUG banner is disabled.
 
 Run and build with `tool/run.sh` / `tool/build_flavor.sh` (they check the env file and regenerate env classes first). See README §4–5.
 
-Development is `com.luxenroute.customer.dev`. Staging and production use the live store apps: Android `com.cluxapp.app` (Play) and iOS `com.cluxapp.ios` (App Store: Apple ID `6454791295`, SKU `LuxEnroute`). The driver app uses `com.luxenroute.driver`.
+Development is `com.luxenroute.customer.dev`. Staging and production use iOS `com.cluxapp.ios` (the live App Store app: Apple ID `6454791295`, SKU `LuxEnroute`) and, for now, Android `com.luxenroute.customer`. The driver app uses `com.luxenroute.driver`.
+
+**TODO before the Play Store release (Android):** the live Play app is `com.cluxapp.app`, and Play only accepts an update with that ID.
+1. Set staging and production to `com.cluxapp.app` in `appFlavors` (`android/app/build.gradle.kts`).
+2. Add an Android app `com.cluxapp.app` in Firebase and replace both `google-services.json` files (staging, production).
+3. Allow the package and signing SHA-1 on the Android Maps key; check the Google OAuth client and the package in the backend's Apple callback.
 
 **Staging shares the production IDs**: it is the test build for TestFlight, on the dev server for now. Installing one replaces the other (development installs beside them), and uploads of both need a build number not used before. Never submit a staging build for App Store review.
 
@@ -52,7 +57,7 @@ env/.env.<flavor>
 ## Android
 
 `android/app/build.gradle.kts`:
-- `appFlavors` maps flavor → full `applicationId` (`com.luxenroute.customer.dev`; `com.cluxapp.app` for staging and production).
+- `appFlavors` maps flavor → full `applicationId` (`com.luxenroute.customer.dev`; `com.luxenroute.customer` for staging and production until the Play Store release).
 - `readEnvFile(flavor)` parses `../env/.env.<flavor>`; dart-defines override it when their `FLAVOR` matches.
 - `resValue("string", "app_name", …)`. `AndroidManifest.xml` uses `android:label="@string/app_name"`.
 - `manifestPlaceholders["googleMapsApiKey"]` from `GOOGLE_MAPS_API_KEY_ANDROID` (Maps SDK meta-data in `AndroidManifest.xml`).

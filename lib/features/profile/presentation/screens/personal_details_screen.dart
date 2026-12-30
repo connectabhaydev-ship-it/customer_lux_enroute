@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,7 +21,11 @@ import '../widgets/change_contact_dialog.dart';
 /// Personal Details (read-only, "Edit" action) and Edit Profile
 /// ([editing], "Save Changes") — one screen so the form is defined once.
 class PersonalDetailsScreen extends StatelessWidget {
-  const PersonalDetailsScreen({this.editing = false, super.key});
+  const PersonalDetailsScreen({
+    this.editing = false,
+    this.initialField,
+    super.key,
+  });
 
   static const String routeName = '/profile/personal-details';
   static const String editRouteName = '$routeName/$editPath';
@@ -30,17 +36,22 @@ class PersonalDetailsScreen extends StatelessWidget {
 
   final bool editing;
 
+  /// Edit mode: the field to start on, with the keyboard open (email and
+  /// phone open their change dialog).
+  final ProfileField? initialField;
+
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => getIt<ProfileCubit>(),
-    child: _PersonalDetailsView(editing: editing),
+    child: _PersonalDetailsView(editing: editing, initialField: initialField),
   );
 }
 
 class _PersonalDetailsView extends StatefulWidget {
-  const _PersonalDetailsView({required this.editing});
+  const _PersonalDetailsView({required this.editing, this.initialField});
 
   final bool editing;
+  final ProfileField? initialField;
 
   @override
   State<_PersonalDetailsView> createState() => _PersonalDetailsViewState();
@@ -63,6 +74,39 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
     _phone = TextEditingController();
     _country = ValueNotifier(CountryPhones.split(user?.phone).country);
     _fill(user);
+    final field = widget.initialField;
+    if (widget.editing && field != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _startOn(field));
+    }
+  }
+
+  /// Starts editing [field] once the page has finished sliding in, so the
+  /// keyboard / dialog doesn't open mid-transition.
+  void _startOn(ProfileField field) {
+    if (!mounted) return;
+    final transition = ModalRoute.of(context)?.animation;
+    if (transition == null || transition.isCompleted) {
+      _editField(field);
+      return;
+    }
+    void onStatus(AnimationStatus status) {
+      if (status.isAnimating) return;
+      transition.removeStatusListener(onStatus);
+      if (mounted && status.isCompleted) _editField(field);
+    }
+
+    transition.addStatusListener(onStatus);
+  }
+
+  void _editField(ProfileField field) {
+    switch (field) {
+      case ProfileField.name:
+        _nameFocus.requestFocus();
+      case ProfileField.email:
+        unawaited(_changeContact(OtpChannel.email));
+      case ProfileField.phone:
+        unawaited(_changeContact(OtpChannel.phone));
+    }
   }
 
   /// Shows [user]'s values in the fields.
@@ -91,8 +135,9 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
   }
 
   /// Edit saves to the stored session; show it on return (no API call).
-  Future<void> _openEdit() async {
-    await context.push(PersonalDetailsScreen.editRouteName);
+  /// [field] is the one to start on.
+  Future<void> _openEdit([ProfileField? field]) async {
+    await context.push(PersonalDetailsScreen.editRouteName, extra: field);
     if (mounted) context.read<ProfileCubit>().syncFromSession();
   }
 
@@ -235,31 +280,41 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
               ),
               AppSpacing.vGapXl,
               FieldTitle(l10n.kFullName),
-              NameField(
-                key: ProfileWidgetKeys.personalDetailsNameField,
+              _EditWhenEmpty(
                 controller: _name,
-                focusNode: _nameFocus,
-                enabled: editing,
-                onFieldSubmitted: (_) {
-                  if (_hasChanges(context.read<ProfileCubit>().state.user)) {
-                    _save();
-                  }
-                },
+                label: l10n.kFullName,
+                onTap: editing ? null : () => _openEdit(ProfileField.name),
+                builder: (active) => NameField(
+                  key: ProfileWidgetKeys.personalDetailsNameField,
+                  controller: _name,
+                  focusNode: _nameFocus,
+                  enabled: editing || active,
+                  onFieldSubmitted: (_) {
+                    if (_hasChanges(context.read<ProfileCubit>().state.user)) {
+                      _save();
+                    }
+                  },
+                ),
               ),
               AppSpacing.vGapMd,
               FieldTitle(l10n.kEmailAddress),
-              EmailField(
-                key: ProfileWidgetKeys.personalDetailsEmailField,
+              _EditWhenEmpty(
                 controller: _email,
-                enabled: editing,
-                readOnly: editing,
-                suffix: editing && !linkBelow
-                    ? FieldSuffixLink(
-                        text: l10n.kChange,
-                        key: ProfileWidgetKeys.editProfileEmailChangeButton,
-                        onTap: () => _changeContact(OtpChannel.email),
-                      )
-                    : null,
+                label: l10n.kEmailAddress,
+                onTap: editing ? null : () => _openEdit(ProfileField.email),
+                builder: (active) => EmailField(
+                  key: ProfileWidgetKeys.personalDetailsEmailField,
+                  controller: _email,
+                  enabled: editing || active,
+                  readOnly: editing,
+                  suffix: editing && !linkBelow
+                      ? FieldSuffixLink(
+                          text: l10n.kChange,
+                          key: ProfileWidgetKeys.editProfileEmailChangeButton,
+                          onTap: () => _changeContact(OtpChannel.email),
+                        )
+                      : null,
+                ),
               ),
               if (editing && linkBelow)
                 Align(
@@ -272,19 +327,24 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
                 ),
               AppSpacing.vGapMd,
               FieldTitle(l10n.kPhoneNumber),
-              PhoneField(
-                key: ProfileWidgetKeys.personalDetailsPhoneField,
-                country: _country,
+              _EditWhenEmpty(
                 controller: _phone,
-                enabled: editing,
-                readOnly: editing,
-                suffix: editing && !linkBelow
-                    ? FieldSuffixLink(
-                        text: l10n.kChange,
-                        key: ProfileWidgetKeys.editProfilePhoneChangeButton,
-                        onTap: () => _changeContact(OtpChannel.phone),
-                      )
-                    : null,
+                label: l10n.kPhoneNumber,
+                onTap: editing ? null : () => _openEdit(ProfileField.phone),
+                builder: (active) => PhoneField(
+                  key: ProfileWidgetKeys.personalDetailsPhoneField,
+                  country: _country,
+                  controller: _phone,
+                  enabled: editing || active,
+                  readOnly: editing,
+                  suffix: editing && !linkBelow
+                      ? FieldSuffixLink(
+                          text: l10n.kChange,
+                          key: ProfileWidgetKeys.editProfilePhoneChangeButton,
+                          onTap: () => _changeContact(OtpChannel.phone),
+                        )
+                      : null,
+                ),
               ),
               if (editing && linkBelow)
                 Align(
@@ -300,6 +360,42 @@ class _PersonalDetailsViewState extends State<_PersonalDetailsView> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// A view-mode field with no value: looks like an active field (not greyed
+/// out), can't be typed in, and a tap ([onTap]) opens Edit Profile. With a
+/// value, or without [onTap] (edit mode), it is just the built field.
+class _EditWhenEmpty extends StatelessWidget {
+  const _EditWhenEmpty({
+    required this.controller,
+    required this.label,
+    required this.onTap,
+    required this.builder,
+  });
+
+  final TextEditingController controller;
+
+  /// Screen-reader label: the field's title.
+  final String label;
+  final VoidCallback? onTap;
+
+  /// Builds the field; `active` is true when it must look enabled.
+  final Widget Function(bool active) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    if (onTap == null) return builder(false);
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (_, value, _) => value.text.trim().isEmpty
+          ? PressableContainer(
+              onTap: onTap,
+              semanticLabel: label,
+              child: ExcludeFocus(child: IgnorePointer(child: builder(true))),
+            )
+          : builder(false),
     );
   }
 }

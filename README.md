@@ -53,8 +53,8 @@ Re-run `build_runner` whenever you change an env file or add assets/fonts.
 | Flavor | App ID (Android & iOS) | Entry point | Env file |
 |---|---|---|---|
 | development | `com.luxenroute.customer.dev` | `lib/main_development.dart` | `env/.env.development` |
-| staging | `com.cluxapp.app` (iOS `com.cluxapp.ios`), same as production | `lib/main_staging.dart` | `env/.env.staging` |
-| production | `com.cluxapp.app` (iOS `com.cluxapp.ios`) | `lib/main_production.dart` | `env/.env.production` |
+| staging | `com.luxenroute.customer` (iOS `com.cluxapp.ios`), same as production | `lib/main_staging.dart` | `env/.env.staging` |
+| production | `com.luxenroute.customer`, temporary: `com.cluxapp.app` before the Play Store release (iOS `com.cluxapp.ios`) | `lib/main_production.dart` | `env/.env.production` |
 
 Staging and production share one ID, so one replaces the other on a device; development installs beside them.
 

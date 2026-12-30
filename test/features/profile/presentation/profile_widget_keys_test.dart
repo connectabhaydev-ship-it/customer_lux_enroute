@@ -1,6 +1,9 @@
+import 'package:customer_lux_enroute/core/design_system/design_system.dart';
 import 'package:customer_lux_enroute/core/enums/enums.dart';
+import 'package:customer_lux_enroute/core/localization/localization.dart';
 import 'package:customer_lux_enroute/core/widget_keys/widget_keys.dart';
 import 'package:customer_lux_enroute/core/widgets/widgets.dart';
+import 'package:customer_lux_enroute/features/auth/domain/entities/user_entity.dart';
 import 'package:customer_lux_enroute/features/profile/domain/entities/payment_method_entity.dart';
 import 'package:customer_lux_enroute/features/profile/domain/use_cases/card_use_case.dart';
 import 'package:customer_lux_enroute/features/profile/presentation/bloc/payment_methods/payment_methods_cubit.dart';
@@ -14,6 +17,8 @@ import 'package:customer_lux_enroute/injection_container.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart' show MaterialApp;
 
 import '../../../support/auth_test_harness.dart';
 
@@ -160,6 +165,85 @@ void main() {
         expect(find.byKey(key), findsNothing, reason: '$key');
       }
       expect(find.text('Test User'), findsOneWidget);
+    });
+  }
+
+  for (final (key, filled) in [
+    (ProfileWidgetKeys.personalDetailsNameField, false),
+    (ProfileWidgetKeys.personalDetailsEmailField, false),
+    (ProfileWidgetKeys.personalDetailsPhoneField, false),
+    (ProfileWidgetKeys.personalDetailsNameField, true),
+    (ProfileWidgetKeys.personalDetailsEmailField, true),
+    (ProfileWidgetKeys.personalDetailsPhoneField, true),
+  ]) {
+    testWidgets('tapping $key opens Edit Profile only when empty '
+        '(filled: $filled)', (tester) async {
+      auth.currentUser = UserEntity(
+        id: '1',
+        fullName: filled ? 'Test User' : '',
+        email: filled ? 'test@example.com' : '',
+        phone: filled ? '+12025550123' : null,
+      );
+      final router = GoRouter(
+        initialLocation: PersonalDetailsScreen.routeName,
+        routes: [
+          GoRoute(
+            path: PersonalDetailsScreen.routeName,
+            builder: (_, _) => const PersonalDetailsScreen(),
+            routes: [
+              GoRoute(
+                path: PersonalDetailsScreen.editPath,
+                builder: (_, state) => PersonalDetailsScreen(
+                  editing: true,
+                  initialField: state.extra as ProfileField?,
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        MaterialApp.router(
+          theme: AppLightTheme.theme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      );
+      await tester.pumpAndSettle();
+      // Empty: looks active (no grey fill). Filled: greyed out, view-only.
+      final field = tester.widget<CustomFormField>(
+        find.descendant(
+          of: find.byKey(key),
+          matching: find.byType(CustomFormField),
+        ),
+      );
+      expect(field.enabled, !filled);
+      expect(field.readOnly, isFalse);
+      await tester.tap(find.byKey(key), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(ProfileWidgetKeys.editProfilePage),
+        filled ? findsNothing : findsOneWidget,
+      );
+      if (filled) return;
+      // The tapped field is ready to type in: email / phone in their dialog.
+      final input = switch (key) {
+        ProfileWidgetKeys.personalDetailsEmailField =>
+          ProfileWidgetKeys.changeContactEmailField,
+        ProfileWidgetKeys.personalDetailsPhoneField =>
+          ProfileWidgetKeys.changeContactPhoneField,
+        _ => key,
+      };
+      final editable = tester.widget<EditableText>(
+        find.descendant(
+          of: find.byKey(input),
+          matching: find.byType(EditableText),
+        ),
+      );
+      expect(editable.focusNode.hasFocus, isTrue);
+      expect(tester.testTextInput.isVisible, isTrue);
     });
   }
 
