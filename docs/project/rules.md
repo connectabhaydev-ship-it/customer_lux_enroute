@@ -245,7 +245,7 @@ Same system as the Zippiee driver app. It applies to every task that adds or cha
 - **Parse every response field, used or not.** Models read every field the response sends into the entity (typed: numbers, bools, `DateTime` for epochs/ISO dates with `0`/`""` → null, enums where the API doc lists the values, else the raw string). Skip only exact duplicates (GeoJSON `…LocationPoint`) and Mongo's `__v`. Group large responses into sub-entities. Cached forms (`toJson`) write every field back. Use the `JsonUtils` readers.
 
 ## Small screens and large text
-- Text always shows at the design size and weight, whatever the phone's font size and bold text settings: `TextSettingsLock` locks the scale at 1 (`AppFonts.minTextScale` / `maxTextScale`) and ignores bold text for the whole app. Never override either in a screen or widget.
+- Text follows the phone's font size only between 1 and 1.15 times the design size, and always keeps the design weight: `TextSettingsLock` clamps the scale (`AppFonts.minTextScale` / `maxTextScale`) and ignores bold text for the whole app. Never override either in a screen or widget.
 - Bottom inset: scrolling content ends with the system inset as padding (it scrolls behind the gesture bar); never a `SafeArea` band that leaves empty white space.
 - Never split a word: names use `WordFitText`; one-line labels in fixed-height controls scale down (`FittedBox(fit: BoxFit.scaleDown)`), never ellipsis-cut or clip.
 - Below `AppBreakpoints.narrow`, stack side-by-side fields and collapse dense rows instead of squeezing them. Large screens keep the designed layout.

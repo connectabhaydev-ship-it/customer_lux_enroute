@@ -2,9 +2,9 @@ import 'package:flutter/widgets.dart';
 
 import '../core/design_system/design_system.dart';
 
-/// Keeps the app's text as designed, whatever the phone's text settings:
+/// Limits how far the phone's text settings can change the app's text:
 /// - font size: between [AppFonts.minTextScale] and [AppFonts.maxTextScale]
-///   (both 1 for now: always the design size);
+///   (never below the design size, slightly larger at most);
 /// - bold text: ignored, so every text keeps its own weight.
 ///
 /// Sits above the toast overlay and `MaterialApp`, so screens, dialogs, sheets

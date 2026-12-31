@@ -2,6 +2,9 @@
 
 Newest first. One entry per decision: what, why, date.
 
+## 2026-12-31 — Text can grow up to 1.15 with the phone's font size
+`AppFonts.maxTextScale` is raised from 1 to 1.15, so larger phone text applies up to 15%. The minimum stays 1 and bold text is still ignored. Replaces the scale lock in the 2026-12-16 entry below. Driver app follow-up: same token and comments.
+
 ## 2026-12-30 — Empty Personal Details fields open Edit Profile on that field
 Developer request: an empty field looks active, and a tap opens Edit Profile with the keyboard on it (`ProfileField` as the route's `extra`). Email and phone need a code, so their change dialog opens instead, with its input focused.
 
